@@ -6,6 +6,7 @@
 
 **Scan your room before an earthquake. Know where to protect yourself when it happens.**
 
+[![CI](https://github.com/osmandemiroz/life-triangle/actions/workflows/ci.yml/badge.svg)](https://github.com/osmandemiroz/life-triangle/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-iOS%2026%2B-000000?logo=apple&logoColor=white)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](#tech-stack)
 [![Frameworks](https://img.shields.io/badge/RoomPlan%20%7C%20ARKit%20%7C%20RealityKit-blue)](#tech-stack)
@@ -155,6 +156,16 @@ xcodebuild test \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:life-triangleTests
 ```
+
+## Continuous Integration
+
+Every push and pull request to `main` runs through [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on a macOS GitHub Actions runner:
+
+1. Resolves the latest stable Xcode and an available iPhone simulator on the runner.
+2. Builds the app in both **Debug** and **Release** configurations for iOS Simulator.
+3. Runs the full `life-triangleTests` suite against the Debug build and uploads the `.xcresult` bundle as an artifact.
+
+No signing, certificates, or secrets are required — the pipeline builds and tests against the Simulator only. Archiving and TestFlight/App Store delivery are intentionally not automated yet, since that requires provisioning this repository with real Apple Developer signing credentials.
 
 Coverage includes the full decision matrix a safety engine like this needs: a sturdy confirmed table is recommended, the same table next to a window or an unanchored cabinet is downgraded or rejected, a glass table is never accepted as verified cover, stairs and doorways are never auto-recommended, low-confidence detections are never silently treated as confirmed, and a room with no viable candidate returns an explicit warning rather than a fabricated zone.
 

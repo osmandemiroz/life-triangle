@@ -12,7 +12,7 @@
 import simd
 
 /// A plain 3D point/vector, Codable so it can be stored directly as a SwiftData attribute.
-struct Vector3D: Codable, Hashable, Sendable {
+nonisolated struct Vector3D: Codable, Hashable, Sendable {
     var x: Float
     var y: Float
     var z: Float
@@ -44,7 +44,7 @@ struct Vector3D: Codable, Hashable, Sendable {
 }
 
 /// Full 3D bounding dimensions (width = local X, height = local Y, depth = local Z).
-struct Dimensions3D: Codable, Hashable, Sendable {
+nonisolated struct Dimensions3D: Codable, Hashable, Sendable {
     var width: Float
     var height: Float
     var depth: Float
@@ -63,7 +63,7 @@ struct Dimensions3D: Codable, Hashable, Sendable {
 }
 
 /// A Codable mirror of `simd_float4x4`, stored column-major to match simd's own memory layout.
-struct Transform3D: Codable, Hashable, Sendable {
+nonisolated struct Transform3D: Codable, Hashable, Sendable {
     /// 16 values: columns.0.xyzw, columns.1.xyzw, columns.2.xyzw, columns.3.xyzw
     var values: [Float]
 
@@ -110,7 +110,7 @@ struct Transform3D: Codable, Hashable, Sendable {
 
 /// A rectangle in the room's horizontal (X/Z) ground plane, rotated by `yaw`, plus a vertical extent.
 /// This is the single geometric currency the Safety engine reasons about.
-struct OrientedRect2D: Codable, Hashable, Sendable {
+nonisolated struct OrientedRect2D: Codable, Hashable, Sendable {
     var centerX: Float
     var centerZ: Float
     var halfWidth: Float   // half-extent along the rect's local X axis

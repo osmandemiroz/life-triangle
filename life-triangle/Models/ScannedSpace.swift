@@ -10,7 +10,7 @@ import Foundation
 import SwiftData
 
 /// A qualitative, non-precise indicator of scan thoroughness (spec §17: never show a fake percentage).
-enum ScanQuality: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum ScanQuality: String, Codable, CaseIterable, Hashable, Sendable {
     case limited
     case fair
     case good

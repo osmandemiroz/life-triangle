@@ -12,7 +12,7 @@ import SwiftData
 
 /// The category of a recommended protection location. Ordered roughly by how much
 /// confidence the app can honestly express — never framed as "guaranteed safe" (spec §2).
-enum ProtectionZoneType: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum ProtectionZoneType: String, Codable, CaseIterable, Hashable, Sendable {
     case verifiedSturdyTable
     case probableTableNeedsVerification
     case lowHazardInteriorArea
@@ -51,7 +51,7 @@ enum ProtectionZoneType: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 /// Coarse categorical confidence shown in the UI — never a fabricated survival percentage (spec §17).
-enum SafetyTier: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum SafetyTier: String, Codable, CaseIterable, Hashable, Sendable {
     case recommended
     case potential
     case needsReview
@@ -77,7 +77,7 @@ enum SafetyTier: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 /// Positive factors supporting a protection zone recommendation. Always shown to the user (spec §16, §23).
-enum ProtectionReason: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum ProtectionReason: String, Codable, CaseIterable, Hashable, Sendable {
     case verifiedSturdyCover
     case clearOfWindowHazard
     case clearOfTallFurniture
@@ -102,7 +102,7 @@ enum ProtectionReason: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 /// Caveats attached to a protection zone even when it is still recommended (spec §16).
-enum ProtectionWarning: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum ProtectionWarning: String, Codable, CaseIterable, Hashable, Sendable {
     case nearUnknownHangingObject
     case unverifiedFurnitureStrength
     case unknownWallType
@@ -121,7 +121,7 @@ enum ProtectionWarning: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 /// The category of a hazard volume (spec §14).
-enum HazardKind: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum HazardKind: String, Codable, CaseIterable, Hashable, Sendable {
     case window
     case tallFurnitureTipping
     case storageShelving
@@ -168,7 +168,7 @@ enum HazardKind: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 /// A non-persisted, transient warning surfaced during analysis (e.g. "no cover found").
-struct SafetyWarning: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct SafetyWarning: Identifiable, Codable, Hashable, Sendable {
     enum Kind: String, Codable, Hashable, Sendable {
         case noProtectionZoneIdentified
         case scanIncomplete

@@ -11,14 +11,14 @@ import Foundation
 import SwiftData
 
 /// The outcome of asking the user a yes/no/not-sure verification question.
-enum VerificationState: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum VerificationState: String, Codable, CaseIterable, Hashable, Sendable {
     case unknown
     case confirmed
     case rejected
 }
 
 /// The kinds of verification questions the Verify Hazards screen can ask.
-enum VerificationQuestionKind: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum VerificationQuestionKind: String, Codable, CaseIterable, Hashable, Sendable {
     case sturdyTable
     case notGlassOrFolding
     case furnitureAnchored
@@ -38,7 +38,7 @@ enum VerificationQuestionKind: String, Codable, CaseIterable, Hashable, Sendable
 
 /// Whether a wall separates two interior spaces (spec §13). Never assumed — only
 /// confirmed by the user or inferred when two scanned rooms clearly share the wall.
-enum InteriorWallState: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum InteriorWallState: String, Codable, CaseIterable, Hashable, Sendable {
     case confirmedInterior
     case confirmedExterior
     case unknown

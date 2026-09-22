@@ -44,7 +44,7 @@ struct CompatibilityCheckView: View {
     }
 
     private func refresh() async {
-        summary = await CompatibilityChecker.currentSummary()
+        summary = CompatibilityChecker.currentSummary()
     }
 
     @ViewBuilder

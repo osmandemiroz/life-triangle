@@ -12,7 +12,7 @@
 import Foundation
 
 /// Mirrors `CapturedRoom.Object.Category`. Unknown/future RoomPlan categories map to `.other`.
-enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Sendable {
     case storage
     case refrigerator
     case stove
@@ -99,7 +99,7 @@ enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 /// Mirrors `CapturedRoom.Surface.Category`. RoomPlan's `door` case carries an `isOpen` flag.
-enum RoomSurfaceKind: Codable, Hashable, Sendable {
+nonisolated enum RoomSurfaceKind: Codable, Hashable, Sendable {
     case wall
     case floor
     case window
@@ -120,7 +120,7 @@ enum RoomSurfaceKind: Codable, Hashable, Sendable {
 }
 
 /// Mirrors `CapturedRoom.Confidence`.
-enum ScanConfidence: String, Codable, CaseIterable, Hashable, Sendable, Comparable {
+nonisolated enum ScanConfidence: String, Codable, CaseIterable, Hashable, Sendable, Comparable {
     case low
     case medium
     case high
@@ -146,7 +146,7 @@ enum ScanConfidence: String, Codable, CaseIterable, Hashable, Sendable, Comparab
 
 /// A plain, Codable, engine-facing representation of a RoomPlan (or manually corrected) object.
 /// This is what `SafetyAssessmentEngine` actually consumes — never SwiftData models directly.
-struct DetectedRoomObject: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct DetectedRoomObject: Identifiable, Codable, Hashable, Sendable {
     var id: UUID
     var category: RoomObjectCategory
     var confidence: ScanConfidence
@@ -163,7 +163,7 @@ struct DetectedRoomObject: Identifiable, Codable, Hashable, Sendable {
 }
 
 /// A plain, Codable, engine-facing representation of a RoomPlan wall/window/door/opening/floor.
-struct DetectedSurface: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct DetectedSurface: Identifiable, Codable, Hashable, Sendable {
     var id: UUID
     var kind: RoomSurfaceKind
     var confidence: ScanConfidence

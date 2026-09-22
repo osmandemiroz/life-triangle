@@ -10,7 +10,7 @@
 import Foundation
 import SwiftData
 
-enum ManualHazardKind: String, Codable, CaseIterable, Hashable, Sendable {
+nonisolated enum ManualHazardKind: String, Codable, CaseIterable, Hashable, Sendable {
     case mirror
     case tallShelf
     case hangingObject

@@ -2,7 +2,8 @@
 //  life_triangleApp.swift
 //  life-triangle
 //
-//  Created by Osman Demiröz on 22.09.2026.
+//  SafeZone AR — an on-device earthquake preparedness app. No backend, no
+//  account system, no network dependency for core functionality (spec §1).
 //
 
 import SwiftUI
@@ -12,7 +13,15 @@ import SwiftData
 struct life_triangleApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            ScannedSpace.self,
+            StoredSurface.self,
+            StoredObject.self,
+            UserVerification.self,
+            ProtectionZone.self,
+            HazardZone.self,
+            ManualHazard.self,
+            ManualProtectionPoint.self,
+            PreparednessItem.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +34,7 @@ struct life_triangleApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
         .modelContainer(sharedModelContainer)
     }

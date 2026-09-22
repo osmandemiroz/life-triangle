@@ -1,0 +1,180 @@
+//
+//  RoomTypes.swift
+//  life-triangle
+//
+//  App-owned mirrors of RoomPlan's category/confidence types, plus the plain
+//  value structs the Safety engine consumes. Keeping these separate from
+//  `RoomPlan.CapturedRoom` insulates the rest of the app (and the unit tests)
+//  from the framework's exact enum case list and makes the engine testable
+//  without importing RoomPlan at all.
+//
+
+import Foundation
+
+/// Mirrors `CapturedRoom.Object.Category`. Unknown/future RoomPlan categories map to `.other`.
+enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Sendable {
+    case storage
+    case refrigerator
+    case stove
+    case bed
+    case sink
+    case washerDryer
+    case toilet
+    case bathtub
+    case oven
+    case dishwasher
+    case table
+    case sofa
+    case chair
+    case fireplace
+    case television
+    case stairs
+    case other
+
+    var displayName: String {
+        switch self {
+        case .storage: return String(localized: "Storage Furniture")
+        case .refrigerator: return String(localized: "Refrigerator")
+        case .stove: return String(localized: "Stove")
+        case .bed: return String(localized: "Bed")
+        case .sink: return String(localized: "Sink")
+        case .washerDryer: return String(localized: "Washer / Dryer")
+        case .toilet: return String(localized: "Toilet")
+        case .bathtub: return String(localized: "Bathtub")
+        case .oven: return String(localized: "Oven")
+        case .dishwasher: return String(localized: "Dishwasher")
+        case .table: return String(localized: "Table")
+        case .sofa: return String(localized: "Sofa")
+        case .chair: return String(localized: "Chair")
+        case .fireplace: return String(localized: "Fireplace")
+        case .television: return String(localized: "Television")
+        case .stairs: return String(localized: "Stairs")
+        case .other: return String(localized: "Object")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .storage: return "archivebox"
+        case .refrigerator: return "refrigerator"
+        case .stove, .oven: return "flame"
+        case .bed: return "bed.double"
+        case .sink: return "sink"
+        case .washerDryer: return "washer"
+        case .toilet, .bathtub: return "shower"
+        case .dishwasher: return "dishwasher"
+        case .table: return "table.furniture"
+        case .sofa: return "sofa"
+        case .chair: return "chair"
+        case .fireplace: return "fireplace"
+        case .television: return "tv"
+        case .stairs: return "figure.stairs"
+        case .other: return "cube"
+        }
+    }
+
+    /// Objects the Safety engine will ever consider as a cover candidate.
+    var isPotentialCoverSurface: Bool {
+        switch self {
+        case .table: return true
+        default: return false
+        }
+    }
+
+    /// Objects whose own footprint must never be recommended as a protection area (spec §14, §35).
+    var isNeverProtectionArea: Bool {
+        switch self {
+        case .stairs: return true
+        default: return false
+        }
+    }
+
+    /// Objects treated as tall/tip-prone by default, pending anchoring confirmation.
+    var isPotentialTippingHazard: Bool {
+        switch self {
+        case .storage, .refrigerator, .washerDryer: return true
+        default: return false
+        }
+    }
+}
+
+/// Mirrors `CapturedRoom.Surface.Category`. RoomPlan's `door` case carries an `isOpen` flag.
+enum RoomSurfaceKind: Codable, Hashable, Sendable {
+    case wall
+    case floor
+    case window
+    case door(isOpen: Bool)
+    case opening
+    case other
+
+    var displayName: String {
+        switch self {
+        case .wall: return String(localized: "Wall")
+        case .floor: return String(localized: "Floor")
+        case .window: return String(localized: "Window")
+        case .door: return String(localized: "Door")
+        case .opening: return String(localized: "Opening")
+        case .other: return String(localized: "Surface")
+        }
+    }
+}
+
+/// Mirrors `CapturedRoom.Confidence`.
+enum ScanConfidence: String, Codable, CaseIterable, Hashable, Sendable, Comparable {
+    case low
+    case medium
+    case high
+
+    private var rank: Int {
+        switch self {
+        case .low: return 0
+        case .medium: return 1
+        case .high: return 2
+        }
+    }
+
+    static func < (lhs: ScanConfidence, rhs: ScanConfidence) -> Bool { lhs.rank < rhs.rank }
+
+    var displayName: String {
+        switch self {
+        case .low: return String(localized: "Low")
+        case .medium: return String(localized: "Medium")
+        case .high: return String(localized: "High")
+        }
+    }
+}
+
+/// A plain, Codable, engine-facing representation of a RoomPlan (or manually corrected) object.
+/// This is what `SafetyAssessmentEngine` actually consumes — never SwiftData models directly.
+struct DetectedRoomObject: Identifiable, Codable, Hashable, Sendable {
+    var id: UUID
+    var category: RoomObjectCategory
+    var confidence: ScanConfidence
+    var footprint: OrientedRect2D
+    var note: String
+
+    init(id: UUID = UUID(), category: RoomObjectCategory, confidence: ScanConfidence, footprint: OrientedRect2D, note: String = "") {
+        self.id = id
+        self.category = category
+        self.confidence = confidence
+        self.footprint = footprint
+        self.note = note
+    }
+}
+
+/// A plain, Codable, engine-facing representation of a RoomPlan wall/window/door/opening/floor.
+struct DetectedSurface: Identifiable, Codable, Hashable, Sendable {
+    var id: UUID
+    var kind: RoomSurfaceKind
+    var confidence: ScanConfidence
+    var footprint: OrientedRect2D
+    var interiorState: InteriorWallState
+
+    init(id: UUID = UUID(), kind: RoomSurfaceKind, confidence: ScanConfidence, footprint: OrientedRect2D, interiorState: InteriorWallState = .unknown) {
+        self.id = id
+        self.kind = kind
+        self.confidence = confidence
+        self.footprint = footprint
+        self.interiorState = interiorState
+    }
+}

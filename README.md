@@ -52,6 +52,7 @@ Most earthquake-preparedness content is static — a checklist, a poster, a para
 ### Earthquake Mode
 - A huge, offline, always-available **Drop · Cover · Hold On** screen — never gated behind a scan, never requiring the camera. Presented full-screen over anything, keeps the screen awake, and announces itself to VoiceOver.
 - Reachable in one tap from the home screen, from a **Home Screen quick action** (press and hold the app icon), and from **Siri, Shortcuts, and the Action button** via an App Intent.
+- **Picture-first steps** drawn to match the official Earthquake Country Alliance (Great ShakeOut) graphics: Drop · Cover · Hold On indoors, Lock · Cover · Hold On in a wheelchair, and a single clear panel for bed, outdoors, and driving. The same vector pictograms (`ProtectiveActionPictogram`) illustrate the drill, onboarding, the Life Triangle guide, and each protection spot's "What to do here" — offline, crisp at any size, light and dark.
 - **Situation-specific guidance** (indoors, in bed, wheelchair, outdoors, driving), a **flashlight** toggle, your saved spots per room with a reminder never to cross the room, and an **after-shaking checklist** (aftershocks, gas, trapped, texting).
 
 ### Preparedness & learning

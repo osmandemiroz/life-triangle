@@ -73,9 +73,18 @@ struct ExplainabilityView: View {
         }
 
         section(String(localized: "What to do here"), systemImage: "figure.fall", tint: .safeEmerald) {
-            Text(zone.type.guidance)
-                .font(.subheadline)
-                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .top, spacing: 14) {
+                if let action = zone.type.protectiveAction {
+                    ProtectiveActionPictogram(action: action)
+                        .frame(width: 88, height: 88)
+                        .padding(4)
+                        .background(.fill.quaternary, in: .rect(cornerRadius: 14, style: .continuous))
+                        .accessibilityHidden(true)
+                }
+                Text(zone.type.guidance)
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
 
         if !zone.reasons.isEmpty {

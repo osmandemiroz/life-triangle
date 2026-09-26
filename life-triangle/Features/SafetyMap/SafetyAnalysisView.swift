@@ -315,10 +315,7 @@ private struct VerdictCard: View {
                         .font(.headline)
                         .foregroundStyle(Color.safeEmerald)
                     headline(number: 1, zone: bestZone)
-                    Text(bestZone.type.guidance)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    guidance(for: bestZone.type)
                 } else if let bestZone, unanswered > 0 {
                     Label(String(localized: "Almost there"), systemImage: "exclamationmark.shield.fill")
                         .font(.headline)
@@ -333,20 +330,14 @@ private struct VerdictCard: View {
                         .font(.headline)
                         .foregroundStyle(Color.safeAmber)
                     headline(number: 1, zone: bestZone)
-                    Text(bestZone.type.guidance)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    guidance(for: bestZone.type)
                 } else {
                     Label(String(localized: "No protection spot found"), systemImage: "shield.slash")
                         .font(.headline)
                         .foregroundStyle(Color.safeAmber)
                     Text(String(localized: "No recommended protection location could be identified from this scan."))
                         .font(.subheadline.weight(.semibold))
-                    Text(String(localized: "In this room, Drop, Cover, and Hold On wherever you are: get down, protect your head and neck with your arms, and stay away from windows and tall furniture."))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    PictogramRow(action: .coverByInteriorWall, detail: String(localized: "In this room, Drop, Cover, and Hold On wherever you are: get down, protect your head and neck with your arms, and stay away from windows and tall furniture."))
                     if unanswered > 0 {
                         answerButton(unanswered)
                     } else {
@@ -358,6 +349,19 @@ private struct VerdictCard: View {
             }
         }
         .accessibilityElement(children: .contain)
+    }
+
+    /// What to do at the spot, beside a picture of the posture when it has one.
+    @ViewBuilder
+    private func guidance(for type: ProtectionZoneType) -> some View {
+        if let action = type.protectiveAction {
+            PictogramRow(action: action, detail: type.guidance)
+        } else {
+            Text(type.guidance)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func headline(number: Int, zone: ProtectionZone) -> some View {

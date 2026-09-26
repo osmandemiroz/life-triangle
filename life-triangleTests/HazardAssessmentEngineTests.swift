@@ -38,6 +38,22 @@ struct HazardAssessmentEngineTests {
         #expect(anchoredMargin < unanchoredMargin)
     }
 
+    @Test func tallerFurnitureGetsALargerTipEnvelope() {
+        let wardrobe = Fixtures.cabinet(x: 0, z: 0, height: 2.0)
+        let lowCabinet = Fixtures.cabinet(x: 5, z: 0, height: 0.9)
+        let hazards = HazardAssessmentEngine.generateHazards(objects: [wardrobe, lowCabinet], surfaces: [], manualHazards: [], verifications: [:])
+
+        let wardrobeMargin = hazards.first { $0.relatedObjectID == wardrobe.id }!.footprint.halfWidth - wardrobe.footprint.halfWidth
+        let cabinetMargin = hazards.first { $0.relatedObjectID == lowCabinet.id }!.footprint.halfWidth - lowCabinet.footprint.halfWidth
+        #expect(wardrobeMargin > cabinetMargin)
+    }
+
+    @Test func tipReachIsBoundedByHeuristics() {
+        #expect(HazardAssessmentEngine.tippingReach(forHeight: 0.2) == SafetyHeuristics.tippingMargin)
+        #expect(HazardAssessmentEngine.tippingReach(forHeight: 10) == SafetyHeuristics.maximumTippingReach)
+        #expect(abs(HazardAssessmentEngine.tippingReach(forHeight: 1.6) - 1.2) < 0.001)
+    }
+
     @Test func stairsAreAlwaysFlaggedAsHazard() {
         let stairs = Fixtures.stairs(x: 0, z: 0)
         let hazards = HazardAssessmentEngine.generateHazards(objects: [stairs], surfaces: [], manualHazards: [], verifications: [:])

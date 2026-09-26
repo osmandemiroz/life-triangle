@@ -18,8 +18,8 @@ enum Fixtures {
         DetectedRoomObject(category: .table, confidence: confidence, footprint: rect(x: x, z: z, w: w, d: d, minY: 0, maxY: 0.75))
     }
 
-    static func window(x: Float, z: Float, w: Float = 1.2) -> DetectedSurface {
-        DetectedSurface(kind: .window, confidence: .high, footprint: rect(x: x, z: z, w: w, d: 0.1, minY: 0.9, maxY: 2.1))
+    static func window(x: Float, z: Float, w: Float = 1.2, yaw: Float = 0) -> DetectedSurface {
+        DetectedSurface(kind: .window, confidence: .high, footprint: rect(x: x, z: z, w: w, d: 0.1, minY: 0.9, maxY: 2.1, yaw: yaw))
     }
 
     static func cabinet(x: Float, z: Float, w: Float = 0.9, d: Float = 0.5, height: Float = 1.9) -> DetectedRoomObject {

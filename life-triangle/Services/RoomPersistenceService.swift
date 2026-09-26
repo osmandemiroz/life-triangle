@@ -9,30 +9,40 @@
 //
 
 import Foundation
+import OSLog
 import RoomPlan
+import simd
 import SwiftData
 
 @MainActor
 enum RoomPersistenceService {
 
-    static func createScannedSpace(from room: CapturedRoom, name: String, isLidarScan: Bool, thumbnail: Data?, context: ModelContext) -> ScannedSpace {
+    static func createScannedSpace(from room: CapturedRoom, name: String, isLidarScan: Bool, worldMapData: Data?, context: ModelContext) -> ScannedSpace {
         let surfaces = RoomPlanMapper.mapSurfaces(room)
         let objects = RoomPlanMapper.mapObjects(room)
-        let quality = scanQuality(surfaceCount: surfaces.count, objectCount: objects.count)
+        return insertScannedSpace(name: name, surfaces: surfaces, objects: objects, isLidarScan: isLidarScan, worldMapData: worldMapData, context: context)
+    }
+
+    /// Persists already-mapped geometry. Separated from `createScannedSpace(from:)` so rooms can be
+    /// created without RoomPlan (sample data in debug builds, and tests).
+    @discardableResult
+    static func insertScannedSpace(name: String, surfaces: [DetectedSurface], objects: [DetectedRoomObject], isLidarScan: Bool, worldMapData: Data?, context: ModelContext) -> ScannedSpace {
+        let wallCount = surfaces.filter { if case .wall = $0.kind { return true } else { return false } }.count
+        let quality = scanQuality(wallCount: wallCount, surfaceCount: surfaces.count, objectCount: objects.count)
 
         let space = ScannedSpace(name: name, isLidarScan: isLidarScan, scanQuality: quality)
-        space.thumbnailData = thumbnail
+        space.worldMapData = worldMapData
         context.insert(space)
 
         for surface in surfaces {
             let stored = StoredSurface(kind: surface.kind, confidence: surface.confidence, footprint: surface.footprint, interiorState: surface.interiorState)
-            stored.scannedSpace = space
             context.insert(stored)
+            space.surfaces.append(stored)
         }
         for object in objects {
             let stored = StoredObject(id: object.id, category: object.category, confidence: object.confidence, footprint: object.footprint, note: object.note)
-            stored.scannedSpace = space
             context.insert(stored)
+            space.objects.append(stored)
         }
 
         recomputeSafety(for: space, context: context)
@@ -41,49 +51,44 @@ enum RoomPersistenceService {
 
     /// Re-runs the safety engine and replaces this space's persisted zones. Call after any
     /// change that could affect the result: verification answers, manual hazards/points, or
-    /// interior-wall confirmations.
-    static func recomputeSafety(for space: ScannedSpace, context: ModelContext) {
-        for zone in space.protectionZones { context.delete(zone) }
-        for zone in space.hazardZones { context.delete(zone) }
+    /// interior-wall confirmations. Pass `touchesUpdatedAt: false` for a plain refresh that
+    /// shouldn't move the room to the top of the recent list.
+    static func recomputeSafety(for space: ScannedSpace, context: ModelContext, touchesUpdatedAt: Bool = true) {
+        // Detach before deleting: SwiftData doesn't update a to-many array until the next save, so
+        // deleting alone would leave stale zones visible alongside the new ones.
+        let staleProtection = space.protectionZones
+        let staleHazards = space.hazardZones
+        space.protectionZones.removeAll()
+        space.hazardZones.removeAll()
+        staleProtection.forEach(context.delete)
+        staleHazards.forEach(context.delete)
 
-        var verificationMap: VerificationMap = [:]
-        for verification in space.verifications {
-            verificationMap[verification.objectID, default: [:]][verification.questionKind] = verification.state
-        }
-
-        let manualHazards = space.manualHazards.map { ManualHazardInput(id: $0.id, kind: $0.kind, footprint: $0.footprint) }
-        let manualPoints = space.manualProtectionPoints.map { ManualProtectionPointInput(id: $0.id, footprint: $0.footprint) }
-
-        let input = SafetyAssessmentInput(
-            objects: space.runtimeObjects(),
-            surfaces: space.runtimeSurfaces(),
-            manualHazards: manualHazards,
-            manualProtectionPoints: manualPoints,
-            verifications: verificationMap
-        )
-        let result = SafetyAssessmentEngine.assess(input)
+        let result = SafetyAssessmentEngine.assess(space.assessmentInput())
 
         for zone in result.protectionZones {
             let persisted = ProtectionZone(type: zone.type, footprint: zone.footprint, relatedObjectID: zone.relatedObjectID, reasons: zone.reasons, warnings: zone.warnings)
-            persisted.scannedSpace = space
             context.insert(persisted)
+            space.protectionZones.append(persisted)
         }
         for hazard in result.hazardZones {
             let persisted = HazardZone(kind: hazard.kind, footprint: hazard.footprint, relatedObjectID: hazard.relatedObjectID)
-            persisted.scannedSpace = space
             context.insert(persisted)
+            space.hazardZones.append(persisted)
         }
-        space.updatedAt = .now
+        if touchesUpdatedAt {
+            space.updatedAt = .now
+        }
+        save(context)
     }
 
     static func setVerification(objectID: UUID, question: VerificationQuestionKind, state: VerificationState, in space: ScannedSpace, context: ModelContext) {
-        if let existing = space.verifications.first(where: { $0.objectID == objectID && $0.questionKind == question }) {
+        if let existing = space.verifications.first(where: { $0.subjectID == objectID && $0.questionKind == question }) {
             existing.state = state
             existing.updatedAt = .now
         } else {
-            let verification = UserVerification(objectID: objectID, questionKind: question, state: state)
-            verification.scannedSpace = space
+            let verification = UserVerification(subjectID: objectID, questionKind: question, state: state)
             context.insert(verification)
+            space.verifications.append(verification)
         }
         recomputeSafety(for: space, context: context)
     }
@@ -96,39 +101,88 @@ enum RoomPersistenceService {
 
     static func addManualHazard(kind: ManualHazardKind, position: Vector3D, note: String, to space: ScannedSpace, context: ModelContext) {
         let hazard = ManualHazard(kind: kind, position: position, note: note)
-        hazard.scannedSpace = space
         context.insert(hazard)
+        space.manualHazards.append(hazard)
         recomputeSafety(for: space, context: context)
     }
 
-    static func addManualProtectionPoint(position: Vector3D, note: String, to space: ScannedSpace, context: ModelContext) {
+    /// Adds a user-marked protection point. Returns false when the engine rejected it because it
+    /// sits inside a hazard area — the marker is kept, but no protection zone is shown for it.
+    @discardableResult
+    static func addManualProtectionPoint(position: Vector3D, note: String, to space: ScannedSpace, context: ModelContext) -> Bool {
         let point = ManualProtectionPoint(position: position, note: note)
-        point.scannedSpace = space
         context.insert(point)
+        space.manualProtectionPoints.append(point)
+        recomputeSafety(for: space, context: context)
+        return space.protectionZones.contains { $0.relatedObjectID == point.id }
+    }
+
+    static func removeManualHazard(_ hazard: ManualHazard, from space: ScannedSpace, context: ModelContext) {
+        space.manualHazards.removeAll { $0.id == hazard.id }
+        context.delete(hazard)
+        recomputeSafety(for: space, context: context)
+    }
+
+    static func removeManualProtectionPoint(_ point: ManualProtectionPoint, from space: ScannedSpace, context: ModelContext) {
+        space.manualProtectionPoints.removeAll { $0.id == point.id }
+        context.delete(point)
         recomputeSafety(for: space, context: context)
     }
 
     static func setObjectCategory(_ category: RoomObjectCategory, for objectID: UUID, in space: ScannedSpace, context: ModelContext) {
-        guard let object = space.objects.first(where: { $0.id == objectID }) else { return }
+        guard let object = space.objects.first(where: { $0.id == objectID }), object.category != category else { return }
         object.category = category
         object.userCorrectedCategory = true
+        // Answers given for the old category no longer apply (e.g. "is this table sturdy?" for what
+        // turned out to be a cabinet), so they are cleared rather than silently reused.
+        let stale = space.verifications.filter { $0.subjectID == objectID }
+        space.verifications.removeAll { $0.subjectID == objectID }
+        stale.forEach(context.delete)
         recomputeSafety(for: space, context: context)
+    }
+
+    static func rename(_ space: ScannedSpace, to name: String, context: ModelContext) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        space.name = trimmed
+        space.updatedAt = .now
+        save(context)
     }
 
     static func deleteScannedSpace(_ space: ScannedSpace, context: ModelContext) {
         context.delete(space)
+        save(context)
     }
 
-    static func saveWorldMap(_ data: Data, for space: ScannedSpace) {
+    static func deleteAllScannedSpaces(context: ModelContext) {
+        let spaces = (try? context.fetch(FetchDescriptor<ScannedSpace>())) ?? []
+        spaces.forEach(context.delete)
+        save(context)
+    }
+
+    /// Stores a refreshed world map. Only call this after the AR session has successfully
+    /// relocalized against the room's existing map — a map from an unaligned session would put every
+    /// overlay in the wrong place on the next visit (spec §28).
+    static func saveWorldMap(_ data: Data, for space: ScannedSpace, context: ModelContext) {
         space.worldMapData = data
-        space.updatedAt = .now
+        save(context)
     }
 
-    private static func scanQuality(surfaceCount: Int, objectCount: Int) -> ScanQuality {
+    static func save(_ context: ModelContext) {
+        do {
+            try context.save()
+        } catch {
+            AppLog.persistence.error("Failed to save model context: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private static func scanQuality(wallCount: Int, surfaceCount: Int, objectCount: Int) -> ScanQuality {
+        // Fewer than three walls means the room outline itself is incomplete, whatever else was found.
+        guard wallCount >= 3 else { return .limited }
         switch surfaceCount + objectCount {
-        case 0...3: return .limited
-        case 4...8: return .fair
-        case 9...16: return .good
+        case 0...5: return .limited
+        case 6...9: return .fair
+        case 10...16: return .good
         default: return .thorough
         }
     }
@@ -159,8 +213,25 @@ private enum RoomPlanMapper {
             return mapSurface(surface, kind: .door(isOpen: isOpen))
         }
         let openings = room.openings.map { mapSurface($0, kind: .opening) }
-        let floors = room.floors.map { mapSurface($0, kind: .floor) }
+        let floors = room.floors.map { mapFloor($0) }
         return walls + windows + doors + openings + floors
+    }
+
+    /// Floors are horizontal: their plane is the surface's local X/Y, with local Z as the normal,
+    /// so they can't go through the vertical-panel mapping used for walls, windows, and doors.
+    private static func mapFloor(_ surface: CapturedRoom.Surface) -> DetectedSurface {
+        let transform = Transform3D(surface.transform)
+        let center = transform.translation
+        let localX = surface.transform.columns.0
+        // Matches OrientedRect2D's convention, where the rect's local X axis is (cos yaw, -sin yaw).
+        let yaw = atan2(-localX.z, localX.x)
+        let footprint = OrientedRect2D(
+            centerX: center.x, centerZ: center.z,
+            halfWidth: surface.dimensions.x / 2, halfDepth: surface.dimensions.y / 2,
+            yaw: yaw,
+            minY: center.y - 0.01, maxY: center.y
+        )
+        return DetectedSurface(id: surface.identifier, kind: .floor, confidence: mapConfidence(surface.confidence), footprint: footprint)
     }
 
     private static func mapSurface(_ surface: CapturedRoom.Surface, kind: RoomSurfaceKind) -> DetectedSurface {

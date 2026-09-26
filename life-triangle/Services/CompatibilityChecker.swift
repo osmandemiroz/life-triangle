@@ -22,8 +22,13 @@ struct DeviceCapabilitySummary: Sendable {
     var isLidarAvailable: Bool
     var cameraPermission: CameraPermissionState
 
+    /// The hardware can scan a room; camera permission may still need to be granted.
+    var isHardwareCapable: Bool {
+        isRoomPlanSupported && isLidarAvailable
+    }
+
     var isFullSpatialScanAvailable: Bool {
-        isRoomPlanSupported && isLidarAvailable && cameraPermission != .denied
+        isHardwareCapable && cameraPermission != .denied
     }
 }
 
@@ -36,6 +41,12 @@ enum CompatibilityChecker {
             isLidarAvailable: ARWorldTrackingConfiguration.supportsSceneReconstruction(.meshWithClassification),
             cameraPermission: cameraPermissionState()
         )
+    }
+
+    /// Whether this device can run the AR world tracking that the AR Safety Map and manual marker
+    /// placement rely on. False in the Simulator.
+    static var isWorldTrackingSupported: Bool {
+        ARWorldTrackingConfiguration.isSupported
     }
 
     static func cameraPermissionState() -> CameraPermissionState {

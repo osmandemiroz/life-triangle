@@ -3,7 +3,8 @@
 //  life-triangle
 //
 //  Strong haptics for critical moments only — never overused (spec §30).
-//  Falls back silently on devices/simulators without a haptic engine.
+//  Falls back silently on devices/simulators without a haptic engine, and
+//  respects the user's Haptic Feedback setting.
 //
 
 import CoreHaptics
@@ -13,17 +14,26 @@ import UIKit
 final class HapticsService {
     static let shared = HapticsService()
 
+    /// UserDefaults key shared with the Settings toggle (`@AppStorage`).
+    static let enabledKey = "hapticsEnabled"
+
     private var engine: CHHapticEngine?
 
     private init() {
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
         engine = try? CHHapticEngine()
+        engine?.isAutoShutdownEnabled = true
         try? engine?.start()
+    }
+
+    private var isEnabled: Bool {
+        UserDefaults.standard.object(forKey: Self.enabledKey) as? Bool ?? true
     }
 
     /// A single strong pulse — used for step changes in the Drop/Cover/Hold On drill and for
     /// critical warnings. Not used for routine UI feedback.
     func playCriticalPulse() {
+        guard isEnabled else { return }
         guard let engine else {
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
             return
@@ -40,9 +50,5 @@ final class HapticsService {
         } catch {
             UINotificationFeedbackGenerator().notificationOccurred(.warning)
         }
-    }
-
-    func playLightTap() {
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 }

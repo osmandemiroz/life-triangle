@@ -2,12 +2,17 @@
 //  ARSessionManager.swift
 //  life-triangle
 //
-//  Owns the AR session backing the Safety Map screen: scene reconstruction,
-//  depth occlusion, and relocalization against a previously saved room
-//  (spec §6, §18, §28).
+//  Owns the AR session behind the AR Safety Map and manual marker placement:
+//  scene reconstruction, depth occlusion, and relocalization against the
+//  world map captured with the room's scan (spec §6, §18, §28).
+//
+//  A room's geometry lives in the coordinate system of the AR session that
+//  scanned it. A fresh session has an unrelated origin, so nothing may be
+//  shown or placed until relocalization against the saved map succeeds.
 //
 
 import ARKit
+import OSLog
 import RealityKit
 
 @MainActor
@@ -18,14 +23,19 @@ final class ARSessionManager: NSObject {
     private(set) var relocalizationState: RelocalizationState = .notStarted
     let isSceneReconstructionSupported: Bool = ARWorldTrackingConfiguration.supportsSceneReconstruction(.meshWithClassification)
 
-    private weak var arView: ARView?
+    /// Held strongly so a refreshed world map can still be captured while the view is being torn down.
+    private var session: ARSession?
+
+    /// True once overlays can be trusted to line up with the real room.
+    var isAligned: Bool { relocalizationState == .succeeded }
 
     func start(in arView: ARView, savedWorldMapData: Data?) {
-        self.arView = arView
+        session = arView.session
         arView.session.delegate = self
 
         let configuration = ARWorldTrackingConfiguration()
         configuration.environmentTexturing = .automatic
+        configuration.planeDetection = [.horizontal, .vertical]
         if isSceneReconstructionSupported {
             configuration.sceneReconstruction = .meshWithClassification
             arView.environment.sceneUnderstanding.options.insert(.occlusion)
@@ -42,21 +52,17 @@ final class ARSessionManager: NSObject {
     }
 
     func stop() {
-        arView?.session.pause()
-        arView = nil
+        session?.pause()
+        session = nil
     }
 
     /// Captures the current world map for later relocalization, or nil if the session cannot
-    /// provide one right now (spec §28).
-    func captureWorldMap() async -> Data? {
-        guard let session = arView?.session else { return nil }
+    /// provide one right now or was never aligned with the room (spec §28).
+    func captureAlignedWorldMap() async -> Data? {
+        guard isAligned, let session else { return nil }
         return await withCheckedContinuation { (continuation: CheckedContinuation<Data?, Never>) in
-            session.getCurrentWorldMap { worldMap, _ in
-                guard let worldMap else {
-                    continuation.resume(returning: nil)
-                    return
-                }
-                continuation.resume(returning: WorldRelocalizationManager.archive(worldMap: worldMap))
+            session.getCurrentWorldMap { @Sendable worldMap, _ in
+                continuation.resume(returning: worldMap.flatMap { WorldRelocalizationManager.archive(worldMap: $0) })
             }
         }
     }
@@ -64,15 +70,16 @@ final class ARSessionManager: NSObject {
 
 extension ARSessionManager: ARSessionDelegate {
     nonisolated func session(_ session: ARSession, cameraDidChangeTrackingState camera: ARCamera) {
+        let trackingState = camera.trackingState
         Task { @MainActor in
-            self.trackingState = camera.trackingState
-            switch camera.trackingState {
+            self.trackingState = trackingState
+            switch trackingState {
             case .normal:
                 if self.relocalizationState == .relocalizing {
                     self.relocalizationState = .succeeded
                 }
             case .limited(.relocalizing):
-                if self.relocalizationState != .succeeded {
+                if self.relocalizationState != .succeeded && self.relocalizationState != .noSavedMap {
                     self.relocalizationState = .relocalizing
                 }
             default:
@@ -82,10 +89,10 @@ extension ARSessionManager: ARSessionDelegate {
     }
 
     nonisolated func session(_ session: ARSession, didFailWithError error: any Error) {
+        let message = error.localizedDescription
         Task { @MainActor in
-            if self.relocalizationState == .relocalizing {
-                self.relocalizationState = .failed
-            }
+            AppLog.ar.error("AR session failed: \(message, privacy: .public)")
+            self.relocalizationState = .failed
         }
     }
 }

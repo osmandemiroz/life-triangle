@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "version" : "1.0",
+  "strings" : {
+    "Open Earthquake Mode in ${applicationName}" : {
+      "comment" : "Siri phrase",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Earthquake Mode in ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} Deprem Modunu aç"
+          }
+        }
+      }
+    },
+    "Earthquake in ${applicationName}" : {
+      "comment" : "Siri phrase",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake in ${applicationName}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} deprem"
+          }
+        }
+      }
+    }
+  }
+}

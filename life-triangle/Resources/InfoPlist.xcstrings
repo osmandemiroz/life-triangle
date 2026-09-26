@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "version" : "1.0",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "App name shown on the Home Screen",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Camera permission prompt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR uses the camera to scan your room and to show safety overlays. Video is processed only on your device and never leaves it."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR, odanızı taramak ve güvenlik katmanlarını göstermek için kamerayı kullanır. Görüntü yalnızca cihazınızda işlenir ve cihazdan asla çıkmaz."
+          }
+        }
+      }
+    }
+  }
+}

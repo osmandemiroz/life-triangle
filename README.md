@@ -31,25 +31,34 @@ Most earthquake-preparedness content is static — a checklist, a poster, a para
 
 ## Key Features
 
-### Prepare Mode
-- **Guided RoomPlan scanning** with live coaching (`RoomCaptureView` + `RoomCaptureSession`), wall/object counters, and a scan-quality indicator.
-- **3D dollhouse review** of the scanned room built directly from captured geometry — no server round-trip.
-- **Explicit user verification** for every judgment computer vision can't make on its own: *is this table sturdy? is this cabinet anchored? is this TV wall-mounted?* Nothing is silently treated as confirmed.
-- **Manual AR hazard placement** for objects RoomPlan and LiDAR are unreliable around — mirrors, glass furniture, hanging decor.
+### Built for first-time users
+- **Four-page onboarding** that explains the app in plain language: what it does, the three-step flow, what to do when the ground shakes, and what the app honestly cannot do.
+- **Getting Started checklist** on the home screen (scan a room → answer the questions → practice the drill) that ticks itself off as you go.
+- **Step progress** ("Step 2 of 4") through the whole scan → review → verify → results flow, with scanning tips before the camera opens.
+- **How to Use** guide with a color legend and answers to the most common questions, reachable from the home screen and Settings.
 
-### AR Safety Map
-- Holographic **protection zones** (emerald) and **hazard volumes** (amber/red) rendered in place over the real room with RealityKit, with depth occlusion when scene reconstruction is available.
-- **World-map relocalization** (`ARWorldMap`) so a saved room's overlays reattach correctly on a later visit — and stay hidden entirely if relocalization can't be confirmed, rather than being placed at guessed coordinates.
-- Tap any zone for a **"Why this location?"** explanation: the specific reasons it was recommended, the caveats that still apply, and the limits of what the app can actually know.
+### Prepare Mode
+- **Guided RoomPlan scanning** with live coaching (`RoomCaptureView` + `RoomCaptureSession`), wall/window/object counters, a Cancel that confirms before discarding, retry on failure, and a naming step with one-tap suggestions.
+- **2D floor plan and 3D dollhouse review** of the scanned room built directly from captured geometry, with a nudge to rescan when coverage is thin.
+- **Explicit user verification** for every judgment computer vision can't make on its own: *is this table sturdy? is it solid, not glass or folding? is this cabinet anchored? is this TV wall-mounted? which walls are interior?* Each object gets its own card with a mini-plan showing which one is meant, and a "How do I check?" explanation. Nothing is silently treated as confirmed.
+- **Manual AR markers** for hazards RoomPlan and LiDAR are unreliable around (mirrors, glass furniture, hanging decor) and for safe spots you've judged yourself — placed only after the AR session has aligned with the scanned room.
+
+### Safety Map
+- **Plain-language verdict first:** "You have a protection spot — under the sturdy table", "Almost there — answer 3 questions", or an honest "No protection spot found" with what to do instead.
+- **Interactive 2D floor plan** that works anywhere (no AR, no LiDAR, not even being in the room): numbered protection spots, hazard envelopes clipped to the room outline, windows, doors, a scale bar, and a legend. It auto-rotates so walls are square to the screen.
+- **"Why this spot?" / "How to make it safer"** explanations for every zone: what to physically do there, the reasons it was chosen, the caveats, and practical mitigation for each hazard.
+- **Holographic AR view** of the same zones in the real room with RealityKit, depth occlusion, and ARKit's coaching overlay.
 
 ### Earthquake Mode
-- A single, huge, offline, always-available **Drop · Cover · Hold On** screen — never gated behind a scan, never requiring the camera.
-- Surfaces a previously saved protection point only as a reference, with an explicit reminder not to cross the room during shaking.
+- A huge, offline, always-available **Drop · Cover · Hold On** screen — never gated behind a scan, never requiring the camera. Presented full-screen over anything, keeps the screen awake, and announces itself to VoiceOver.
+- Reachable in one tap from the home screen, from a **Home Screen quick action** (press and hold the app icon), and from **Siri, Shortcuts, and the Action button** via an App Intent.
+- **Situation-specific guidance** (indoors, in bed, wheelchair, outdoors, driving), a **flashlight** toggle, your saved spots per room with a reminder never to cross the room, and an **after-shaking checklist** (aftershocks, gas, trapped, texting).
 
-### Preparedness Dashboard
-- **Prepare Home** checklist of established hazard-reduction actions (anchoring furniture, securing shelving, keeping exits clear).
-- **Practice drill** for the Drop/Cover/Hold On sequence with restrained haptic cues.
-- **Sources** screen crediting AFAD, FEMA, the American Red Cross, and the Earthquake Country Alliance, with a transparent note on where guidance (like the "Triangle of Life") is contested and why this app doesn't rely on it.
+### Preparedness & learning
+- **Practice drill:** a timed Drop → Cover → Hold On run-through (20 s or 60 s hold) with haptic and VoiceOver cues, tracking when you last practiced.
+- **Prepare Home** checklist of 12 established hazard-reduction and readiness actions, each with a one-line "how".
+- **Life Triangle or Drop, Cover, Hold On?** — a dedicated guide to the "triangle of life" (*yaşam üçgeni*) people often ask about: what it is, why AFAD, FEMA, the American Red Cross, and the Earthquake Country Alliance teach Drop, Cover, Hold On instead, what to do wherever you are, common mistakes, and how SafeZone's protection spots relate.
+- **Sources** screen crediting those organizations, with transparent notes on contested guidance and on the app's own distance heuristics.
 
 ### Limited Safety Mode
 On devices without LiDAR, the app never fakes automatic spatial detection. It falls back honestly to the checklist, the drill, and manual hazard marking — clearly labeled as a reduced-confidence mode.
@@ -60,11 +69,13 @@ The single most important constraint on this project: **the phone cannot know wh
 
 Concretely, this means:
 
-- No "survival guaranteed," no "structurally safe," no "life triangle" language anywhere in the product.
+- No "survival guaranteed," no "structurally safe" claims, and the app never recommends "life triangle" positions. The Life Triangle guide exists to explain the concept people search for and why established organizations teach Drop, Cover, Hold On instead.
 - No fabricated confidence numbers — no `93% safe`. Every recommendation uses categorical labels (**Recommended / Potential / Needs Review / Avoid**) and a separately-labeled *detection confidence*, which is never conflated with a safety score.
 - Every recommendation and every hazard is **explainable**: a real list of reasons and warnings, not a single computed boolean.
 - Anything the app cannot determine — table sturdiness, wall type, anchoring, LiDAR availability — routes to an explicit `unknown` / `needsVerification` state. It is never silently upgraded to "confirmed."
-- Geometric thresholds (window clearance, tipping margins) are centralized in one file and documented as **conservative internal heuristics**, not official standards — because no cited authority publishes a universal numeric clearance distance.
+- Geometric thresholds (window clearance, height-aware tipping reach) are centralized in one file and documented as **conservative internal heuristics**, not official standards — because no cited authority publishes a universal numeric clearance distance. Hazard volumes already include their clearance, so a margin is never applied twice.
+- Every verification question is phrased so **"Yes" is the safer answer**, and "Not Sure" is never upgraded to "Yes".
+- **AR overlays and markers only appear after relocalization.** RoomPlan reports geometry in its AR session's coordinates, so the scan's `ARWorldMap` is saved with the room; a fresh AR session must relocalize against it before anything is shown or placed.
 - If no protection candidate survives filtering, the app says so — *"No recommended protection location could be identified from this scan"* — and falls back to Drop, Cover, Hold On. It never renders a synthetic green zone to avoid an empty state.
 
 Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) practice from AFAD, FEMA, the American Red Cross, and the Earthquake Country Alliance — see the in-app Sources screen for details and caveats.
@@ -75,6 +86,7 @@ Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) p
 - Room scans, dimensions, and photos are never uploaded — there is no server to upload them to.
 - No account system, no analytics SDK, no ad SDK, no tracking.
 - The codebase contains zero networking calls (`grep -r "URLSession"` returns nothing) — this isn't a policy, it's a fact you can verify by reading the code.
+- Ships a `PrivacyInfo.xcprivacy` manifest declaring no tracking and no collected data (only the required-reason entry for `UserDefaults`).
 
 ## Tech Stack
 
@@ -113,15 +125,16 @@ RoomPlan capture → RoomPersistenceService (maps to plain value types)
 
 ```
 life-triangle/
-├── App/                 Root navigation, onboarding gate
+├── App/                 Root view, typed router, app state, quick action, Earthquake Mode App Intent
 ├── Models/               SwiftData models + plain geometry/domain value types
 ├── Safety/               SafetyAssessmentEngine, HazardAssessmentEngine, spatial math, heuristics
-├── Services/              RoomScanManager, ARSessionManager, RoomPersistenceService, CompatibilityChecker
+├── Services/              RoomScanManager, ARSessionManager, RoomPersistenceService, CompatibilityChecker,
+│                          haptics, flashlight, logging
 ├── AR/                   RealityKit renderers, AR views, world relocalization
-├── Features/              One folder per screen: Onboarding, Home, Scan, Review, Verification,
-│                          SafetyMap, Preparedness, Emergency, Settings
-├── Components/            Shared SwiftUI building blocks
-└── Resources/             Localizable.xcstrings (English + Turkish)
+├── Features/              One folder per area: Onboarding, Home, Scan, Review, Verification,
+│                          SafetyMap (results, floor plan, AR), Learn, Preparedness, Emergency, Settings
+├── Components/            Shared SwiftUI building blocks and theme
+└── Resources/             String catalogs for the app, Info.plist, and Siri phrases (English + Turkish)
 ```
 
 ## Requirements
@@ -133,7 +146,7 @@ life-triangle/
 | **Xcode** | 26 or later |
 | **iOS deployment target** | 26.0 |
 
-RoomPlan and AR world tracking require physical hardware — the Simulator can compile and run the UI, but cannot perform a real scan or relocalize an `ARWorldMap`.
+RoomPlan and AR world tracking require physical hardware — the Simulator can compile and run the UI, but cannot perform a real scan or relocalize an `ARWorldMap`. In Debug builds, **Settings → Developer → Add Sample Room** (or the `-sampleRoom YES` launch argument) inserts a synthetic room so the review, verification, and results flow can be exercised in the Simulator.
 
 ## Getting Started
 
@@ -147,7 +160,7 @@ Select a physical, LiDAR-capable device as the run destination and build. No API
 
 ## Testing
 
-The Safety and Hazard engines are pure, `nonisolated` logic and run without any device, simulator hardware, or SwiftData context:
+Unit tests (Swift Testing) cover the Safety and Hazard engines (pure, `nonisolated` logic), floor-plan projection math, SwiftData persistence against an in-memory store, checklist seeding, navigation rules, and model content such as SF Symbol names:
 
 ```bash
 xcodebuild test \
@@ -155,6 +168,17 @@ xcodebuild test \
   -scheme life-triangle \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:life-triangleTests
+```
+
+UI tests (XCTest) walk the first-run path — onboarding → home → Earthquake Mode — plus the guides and, in Debug, the sample-room results flow. Each launch uses an in-memory store and reset preferences:
+
+```bash
+xcodebuild test \
+  -project life-triangle.xcodeproj \
+  -scheme life-triangle \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -only-testing:life-triangleUITests \
+  -parallel-testing-enabled NO
 ```
 
 ## Continuous Integration
@@ -167,11 +191,11 @@ Every push and pull request to `main` runs through [`.github/workflows/ci.yml`](
 
 No signing, certificates, or secrets are required — the pipeline builds and tests against the Simulator only. Archiving and TestFlight/App Store delivery are intentionally not automated yet, since that requires provisioning this repository with real Apple Developer signing credentials.
 
-Coverage includes the full decision matrix a safety engine like this needs: a sturdy confirmed table is recommended, the same table next to a window or an unanchored cabinet is downgraded or rejected, a glass table is never accepted as verified cover, stairs and doorways are never auto-recommended, low-confidence detections are never silently treated as confirmed, and a room with no viable candidate returns an explicit warning rather than a fabricated zone.
+Coverage includes the full decision matrix a safety engine like this needs: a sturdy confirmed table is recommended, the same table next to a window or an unanchored cabinet is downgraded or rejected, a glass table is never accepted as verified cover, stairs and doorways are never auto-recommended, heavy objects hanging above a spot disqualify it regardless of height, low-confidence detections are never silently treated as confirmed, an interior wall with a window at one end still offers its clear part, and a room with no viable candidate returns an explicit warning rather than a fabricated zone.
 
 ## Localization
 
-Fully localized in **English** and **Turkish** via a String Catalog (`Resources/Localizable.xcstrings`), including the core behavioral guidance in both languages:
+Fully localized in **English** and **Turkish** via String Catalogs — every in-app string (`Localizable.xcstrings`), the Home Screen name and camera permission prompt (`InfoPlist.xcstrings`), and the Siri phrases (`AppShortcuts.xcstrings`) — including the core behavioral guidance in both languages:
 
 | English | Turkish |
 |---|---|
@@ -181,7 +205,9 @@ Fully localized in **English** and **Turkish** via a String Catalog (`Resources/
 
 ## Status
 
-Private preview. Core scanning, safety engine, AR rendering, and the full navigation flow are implemented and build cleanly; on-device LiDAR scanning and AR relocalization have not yet been validated against physical hardware.
+Release candidate. Core scanning, the safety engine, the floor plan, AR rendering, and the full navigation flow are implemented, build cleanly in Debug and Release, and pass the unit and UI test suites. The app declares its display name, export compliance (`ITSAppUsesNonExemptEncryption = NO`), and privacy manifest.
+
+Still to do before submission: validate on-device LiDAR scanning, world-map capture at the end of a scan, and AR relocalization against physical hardware; then prepare App Store screenshots and metadata.
 
 ## Disclaimer
 

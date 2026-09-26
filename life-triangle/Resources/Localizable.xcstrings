@@ -1,6 +1,22 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "“%@” and its safety map will be removed from this iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” and its safety map will be removed from this iPhone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” ve güvenlik haritası bu iPhone'dan silinecek."
+          }
+        }
+      }
+    },
     "%lld of %lld answered" : {
       "localizations" : {
         "en" : {
@@ -105,6 +121,22 @@
         }
       }
     },
+    "A car stopped at the side of the road with the parking brake set." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A car stopped at the side of the road with the parking brake set."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El freni çekilmiş hâlde yol kenarında duran bir araç."
+          }
+        }
+      }
+    },
     "A hanging object may fall during strong shaking." : {
       "localizations" : {
         "en" : {
@@ -133,6 +165,166 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duvara cıvatayla sabitlenmiş bir askı aparatı sayılır. Bir sehpa veya dolap üzerinde duran televizyon, kayışla bağlanmadıkça genellikle sabitlenmiş değildir."
+          }
+        }
+      }
+    },
+    "A person crouched in an open area, away from a building and a power line." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person crouched in an open area, away from a building and a power line."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binadan ve elektrik hattından uzakta, açık alanda çömelmiş bir kişi."
+          }
+        }
+      }
+    },
+    "A person dropping onto their hands and knees." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person dropping onto their hands and knees."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elleri ve dizleri üzerine çöken bir kişi."
+          }
+        }
+      }
+    },
+    "A person in a locked wheelchair bending forward, covering their head and neck with both arms." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person in a locked wheelchair bending forward, covering their head and neck with both arms."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilitli tekerlekli sandalyesinde öne eğilip iki koluyla başını ve boynunu koruyan bir kişi."
+          }
+        }
+      }
+    },
+    "A person in a wheelchair reaching down to lock the wheels." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person in a wheelchair reaching down to lock the wheels."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekerlekleri kilitlemek için aşağı uzanan, tekerlekli sandalyedeki bir kişi."
+          }
+        }
+      }
+    },
+    "A person kneeling beside an interior wall, bent over, covering their head and neck with both arms." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person kneeling beside an interior wall, bent over, covering their head and neck with both arms."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir iç duvarın yanında diz çökmüş, öne eğilip iki koluyla başını ve boynunu koruyan bir kişi."
+          }
+        }
+      }
+    },
+    "A person lying face down in bed, holding a pillow over their head." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person lying face down in bed, holding a pillow over their head."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatakta yüzüstü yatıp yastığı başının üzerinde tutan bir kişi."
+          }
+        }
+      }
+    },
+    "A person on their knees covering their head and neck with one arm, crawling toward a table." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person on their knees covering their head and neck with one arm, crawling toward a table."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir koluyla başını ve boynunu koruyarak dizlerinin üzerinde masaya doğru emekleyen bir kişi."
+          }
+        }
+      }
+    },
+    "A person sitting on a chair bending forward, covering their head and neck with both arms, with a cane beside them." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person sitting on a chair bending forward, covering their head and neck with both arms, with a cane beside them."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandalyede oturup öne eğilen, iki koluyla başını ve boynunu koruyan, bastonu yanında duran bir kişi."
+          }
+        }
+      }
+    },
+    "A person under a table, covering their head and neck with one arm and holding a table leg with the other hand." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person under a table, covering their head and neck with one arm and holding a table leg with the other hand."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masanın altında bir koluyla başını ve boynunu koruyan, diğer eliyle masanın ayağına tutunan bir kişi."
+          }
+        }
+      }
+    },
+    "A person walking uphill, away from the sea." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A person walking uphill, away from the sea."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denizden uzaklaşıp yokuş yukarı yürüyen bir kişi."
           }
         }
       }
@@ -265,6 +457,22 @@
         }
       }
     },
+    "About the illustrations" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About the illustrations"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizimler hakkında"
+          }
+        }
+      }
+    },
     "Accepted Zones (green)" : {
       "localizations" : {
         "en" : {
@@ -277,6 +485,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kabul Edilen Bölgeler (yeşil)"
+          }
+        }
+      }
+    },
+    "Add “Open Earthquake Mode” from the Shortcuts app." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add “Open Earthquake Mode” from the Shortcuts app."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirmeler uygulamasından “Deprem Modunu Aç” kestirmesini ekleyin."
           }
         }
       }
@@ -325,22 +549,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnek Oda Ekle"
-          }
-        }
-      }
-    },
-    "Add “Open Earthquake Mode” from the Shortcuts app." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add “Open Earthquake Mode” from the Shortcuts app."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kestirmeler uygulamasından “Deprem Modunu Aç” kestirmesini ekleyin."
           }
         }
       }
@@ -1717,6 +1925,54 @@
         }
       }
     },
+    "Don't: a person running out of a building while debris falls." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't: a person running out of a building while debris falls."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapmayın: moloz düşerken binadan dışarı koşan bir kişi."
+          }
+        }
+      }
+    },
+    "Don't: a person standing in a doorway." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't: a person standing in a doorway."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapmayın: kapı boşluğunda duran bir kişi."
+          }
+        }
+      }
+    },
+    "Don't: using an elevator." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't: using an elevator."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapmayın: asansör kullanmak."
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "en" : {
@@ -1845,6 +2101,54 @@
         }
       }
     },
+    "Drop · Cover · Hold On" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop · Cover · Hold On"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çök · Kapan · Tutun"
+          }
+        }
+      }
+    },
+    "Drop · Cover · Hold On drill" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop · Cover · Hold On drill"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çök · Kapan · Tutun tatbikatı"
+          }
+        }
+      }
+    },
+    "Drop · Cover · Hold On drill — never practiced" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop · Cover · Hold On drill — never practiced"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çök · Kapan · Tutun tatbikatı — henüz yapılmadı"
+          }
+        }
+      }
+    },
     "Drop next to an interior wall, away from windows and tall furniture. Cover your head and neck with both arms." : {
       "localizations" : {
         "en" : {
@@ -1905,54 +2209,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencerelerden uzakta, duvarın yanında dizlerinizin üzerine çökün. Sarsıntı durana kadar öne eğilip başınızı ve boynunuzu iki kolunuzla koruyun."
-          }
-        }
-      }
-    },
-    "Drop · Cover · Hold On" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drop · Cover · Hold On"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çök · Kapan · Tutun"
-          }
-        }
-      }
-    },
-    "Drop · Cover · Hold On drill" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drop · Cover · Hold On drill"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çök · Kapan · Tutun tatbikatı"
-          }
-        }
-      }
-    },
-    "Drop · Cover · Hold On drill — never practiced" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drop · Cover · Hold On drill — never practiced"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çök · Kapan · Tutun tatbikatı — henüz yapılmadı"
           }
         }
       }
@@ -3221,6 +3477,22 @@
         }
       }
     },
+    "If you can't get down to the floor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you can't get down to the floor"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yere çökemiyorsanız"
+          }
+        }
+      }
+    },
     "If you smell gas, leave right away." : {
       "localizations" : {
         "en" : {
@@ -3249,6 +3521,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mahsur kaldıysanız hareketsiz kalın ve işaret verin."
+          }
+        }
+      }
+    },
+    "Illustrations follow the official Drop, Cover, and Hold On graphics from the Earthquake Country Alliance (Great ShakeOut). FEMA's Ready.gov teaches the same actions." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustrations follow the official Drop, Cover, and Hold On graphics from the Earthquake Country Alliance (Great ShakeOut). FEMA's Ready.gov teaches the same actions."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizimler, Earthquake Country Alliance'ın (Great ShakeOut) resmî Çök, Kapan, Tutun görsellerini temel alır. FEMA'nın Ready.gov sitesi de aynı hareketleri öğretir."
           }
         }
       }
@@ -3701,22 +3989,6 @@
         }
       }
     },
-    "Keep Scanning" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep Scanning"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taramaya Devam Et"
-          }
-        }
-      }
-    },
     "Keep scanning" : {
       "localizations" : {
         "en" : {
@@ -3729,6 +4001,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taramaya devam edin"
+          }
+        }
+      }
+    },
+    "Keep Scanning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Scanning"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taramaya Devam Et"
           }
         }
       }
@@ -4053,18 +4341,18 @@
         }
       }
     },
-    "Lock your wheels, stay seated, bend forward, and cover your head and neck." : {
+    "LOCK" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lock your wheels, stay seated, bend forward, and cover your head and neck."
+            "value" : "LOCK"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tekerlekleri kilitleyin, oturmaya devam edin, öne eğilin ve başınızı ve boynunuzu koruyun."
+            "value" : "KİLİTLE"
           }
         }
       }
@@ -4081,6 +4369,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tekerlekleri kilitleyin. Öne eğilip kollarınızla başınızı ve boynunuzu koruyun."
+          }
+        }
+      }
+    },
+    "Lock your wheels. With a walker, carefully get as low as you can. Bend forward and cover your head and neck with your arms, a book, or a pillow." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lock your wheels. With a walker, carefully get as low as you can. Bend forward and cover your head and neck with your arms, a book, or a pillow."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekerlekleri kilitleyin. Yürüteç kullanıyorsanız dikkatlice olabildiğince alçalın. Öne eğilin ve başınızı ve boynunuzu kollarınızla, bir kitapla veya bir yastıkla koruyun."
           }
         }
       }
@@ -4513,6 +4817,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güvenle yapabiliyorsanız binalardan, ağaçlardan, sokak lambalarından ve elektrik hatlarından uzaklaşın; ardından Çök, Kapan, Tutun yapın."
+          }
+        }
+      }
+    },
+    "MOVE AWAY, THEN DROP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOVE AWAY, THEN DROP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UZAKLAŞ, SONRA ÇÖK"
           }
         }
       }
@@ -4965,22 +5285,6 @@
         }
       }
     },
-    "Not a Structural Assessment" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not a Structural Assessment"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yapısal Değerlendirme Değildir"
-          }
-        }
-      }
-    },
     "Not a structural assessment" : {
       "localizations" : {
         "en" : {
@@ -4993,6 +5297,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yapısal bir değerlendirme değildir"
+          }
+        }
+      }
+    },
+    "Not a Structural Assessment" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a Structural Assessment"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapısal Değerlendirme Değildir"
           }
         }
       }
@@ -5813,6 +6133,22 @@
         }
       }
     },
+    "PULL OVER & STOP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PULL OVER & STOP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KENARA ÇEK VE DUR"
+          }
+        }
+      }
+    },
     "Pull over away from bridges and power lines. Set the parking brake and stay inside." : {
       "localizations" : {
         "en" : {
@@ -6517,22 +6853,6 @@
         }
       }
     },
-    "Scan a Room" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scan a Room"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir Oda Tara"
-          }
-        }
-      }
-    },
     "Scan a room" : {
       "localizations" : {
         "en" : {
@@ -6545,6 +6865,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir oda tarayın"
+          }
+        }
+      }
+    },
+    "Scan a Room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan a Room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Oda Tara"
           }
         }
       }
@@ -6837,6 +7173,22 @@
         }
       }
     },
+    "See the official graphics" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the official graphics"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resmî görselleri görün"
+          }
+        }
+      }
+    },
     "See your safety map" : {
       "localizations" : {
         "en" : {
@@ -6993,6 +7345,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lavabo"
+          }
+        }
+      }
+    },
+    "Sit on a chair or bed, bend forward, and cover your head and neck with both arms. Keep your cane within reach." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit on a chair or bed, bend forward, and cover your head and neck with both arms. Keep your cane within reach."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sandalyeye veya yatağa oturun, öne eğilin ve iki kolunuzla başınızı ve boynunuzu koruyun. Bastonunuzu yakınınızda tutun."
           }
         }
       }
@@ -7217,6 +7585,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sarsıntı sırasında buradan uzak durun"
+          }
+        }
+      }
+    },
+    "STAY IN BED" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STAY IN BED"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YATAKTA KAL"
           }
         }
       }
@@ -7793,6 +8177,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güvenlik haritanızdaki numaralı yeşil noktalar Çök, Kapan, Tutun yapacağınız yerlerdir — sağlam olduğunu onayladığınız bir masanın altı veya pencerelerden ve yüksek mobilyalardan uzak bir iç duvarın yanı."
+          }
+        }
+      }
+    },
+    "The pictures of protective actions are drawn by SafeZone AR to match the official Drop, Cover, and Hold On graphics that the Earthquake Country Alliance publishes for the Great ShakeOut — including Lock, Cover, and Hold On for wheelchair and walker users. FEMA's Ready.gov teaches the same actions." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pictures of protective actions are drawn by SafeZone AR to match the official Drop, Cover, and Hold On graphics that the Earthquake Country Alliance publishes for the Great ShakeOut — including Lock, Cover, and Hold On for wheelchair and walker users. FEMA's Ready.gov teaches the same actions."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korunma hareketlerini gösteren çizimler, SafeZone AR tarafından Earthquake Country Alliance'ın Great ShakeOut için yayımladığı resmî Çök, Kapan, Tutun görselleriyle uyumlu olacak şekilde hazırlanmıştır; tekerlekli sandalye ve yürüteç kullananlar için Kilitle, Kapan, Tutun da buna dahildir. FEMA'nın Ready.gov sitesi de aynı hareketleri öğretir."
           }
         }
       }
@@ -9345,22 +9745,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kayıtlı noktalarınız"
-          }
-        }
-      }
-    },
-    "“%@” and its safety map will be removed from this iPhone." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” and its safety map will be removed from this iPhone."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” ve güvenlik haritası bu iPhone'dan silinecek."
           }
         }
       }

@@ -44,7 +44,7 @@ nonisolated enum ManualHazardKind: String, Codable, CaseIterable, Hashable, Send
         switch self {
         case .mirror: return "mirror.side.left"
         case .tallShelf: return "books.vertical"
-        case .hangingObject: return "light.ceiling"
+        case .hangingObject: return "lamp.ceiling"
         case .glassFurniture: return "cube.transparent"
         case .heavyWallDecoration: return "photo.artframe"
         case .other: return "exclamationmark.triangle"

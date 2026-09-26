@@ -24,6 +24,9 @@ nonisolated enum ScanQuality: String, Codable, CaseIterable, Hashable, Sendable 
         case .thorough: return String(localized: "Thorough Coverage")
         }
     }
+
+    /// Whether the scan captured so little that the user should be nudged to scan again.
+    var suggestsRescan: Bool { self == .limited }
 }
 
 /// A scanned room and everything derived from it.
@@ -74,6 +77,96 @@ final class ScannedSpace {
     /// Converts persisted objects/surfaces back into the plain value types the Safety engine consumes.
     func runtimeObjects() -> [DetectedRoomObject] { objects.map { $0.runtime } }
     func runtimeSurfaces() -> [DetectedSurface] { surfaces.map { $0.runtime } }
+
+    /// Per-object verification answers, in the shape the Safety engine consumes.
+    func verificationMap() -> VerificationMap {
+        var map: VerificationMap = [:]
+        for verification in verifications {
+            map[verification.subjectID, default: [:]][verification.questionKind] = verification.state
+        }
+        return map
+    }
+
+    /// Everything the Safety engine needs about this room, as plain value types.
+    func assessmentInput() -> SafetyAssessmentInput {
+        SafetyAssessmentInput(
+            objects: runtimeObjects(),
+            surfaces: runtimeSurfaces(),
+            manualHazards: manualHazards.map { ManualHazardInput(id: $0.id, kind: $0.kind, footprint: $0.footprint) },
+            manualProtectionPoints: manualProtectionPoints.map { ManualProtectionPointInput(id: $0.id, footprint: $0.footprint) },
+            verifications: verificationMap()
+        )
+    }
+
+    /// SwiftData does not preserve to-many ordering, so zones are sorted for stable numbering on the
+    /// floor plan, in lists, and in AR.
+    var sortedProtectionZones: [ProtectionZone] {
+        protectionZones.sorted {
+            if $0.type.sortRank != $1.type.sortRank { return $0.type.sortRank < $1.type.sortRank }
+            if $0.footprint.centerX != $1.footprint.centerX { return $0.footprint.centerX < $1.footprint.centerX }
+            return $0.footprint.centerZ < $1.footprint.centerZ
+        }
+    }
+
+    var sortedHazardZones: [HazardZone] {
+        hazardZones.sorted {
+            if $0.kind.displayName != $1.kind.displayName { return $0.kind.displayName < $1.kind.displayName }
+            if $0.footprint.centerX != $1.footprint.centerX { return $0.footprint.centerX < $1.footprint.centerX }
+            return $0.footprint.centerZ < $1.footprint.centerZ
+        }
+    }
+
+    /// The most confident protection zone in this room, if any.
+    var bestProtectionZone: ProtectionZone? { sortedProtectionZones.first }
+
+    /// True when a world map was captured with the scan, so AR overlays can be aligned to the room.
+    var hasARAlignment: Bool { worldMapData != nil }
+
+    /// Verification questions the Verify screen asks about this room, per object.
+    func verificationQuestions(for object: StoredObject) -> [VerificationQuestionKind] {
+        switch object.category {
+        case .table: return [.sturdyTable, .notGlassOrFolding]
+        case .television: return [.televisionMounted]
+        case let category where category.isPotentialTippingHazard: return [.furnitureAnchored]
+        default: return []
+        }
+    }
+
+    /// Objects the Verify screen asks about, in a stable order.
+    var objectsNeedingVerification: [StoredObject] {
+        objects
+            .filter { !verificationQuestions(for: $0).isEmpty }
+            .sorted {
+                if $0.category.displayName != $1.category.displayName { return $0.category.displayName < $1.category.displayName }
+                return $0.footprint.centerX < $1.footprint.centerX
+            }
+    }
+
+    /// The answer recorded for one question, or nil if the user hasn't answered it yet.
+    func answer(for objectID: UUID, question: VerificationQuestionKind) -> VerificationState? {
+        verifications.first { $0.subjectID == objectID && $0.questionKind == question }?.state
+    }
+
+    /// How many object questions are still unanswered. Walls are optional and not counted.
+    var unansweredQuestionCount: Int {
+        objectsNeedingVerification.reduce(0) { total, object in
+            total + verificationQuestions(for: object).filter { answer(for: object.id, question: $0) == nil }.count
+        }
+    }
+
+    var totalQuestionCount: Int {
+        objectsNeedingVerification.reduce(0) { $0 + verificationQuestions(for: $1).count }
+    }
+
+    /// Walls, sorted for stable numbering on the Verify screen.
+    var sortedWalls: [StoredSurface] {
+        surfaces
+            .filter { if case .wall = $0.kind { return true } else { return false } }
+            .sorted {
+                if $0.footprint.centerX != $1.footprint.centerX { return $0.footprint.centerX < $1.footprint.centerX }
+                return $0.footprint.centerZ < $1.footprint.centerZ
+            }
+    }
 }
 
 /// A persisted wall, window, door, opening, or floor.

@@ -48,6 +48,49 @@ nonisolated enum ProtectionZoneType: String, Codable, CaseIterable, Hashable, Se
         case .manualProtectionPoint: return String(localized: "Manually confirmed by you")
         }
     }
+
+    /// A few words naming the spot — short enough for Earthquake Mode, where nobody reads paragraphs.
+    var shortInstruction: String {
+        switch self {
+        case .verifiedSturdyTable: return String(localized: "Under the sturdy table")
+        case .probableTableNeedsVerification: return String(localized: "Under the table (not yet verified)")
+        case .lowHazardInteriorArea: return String(localized: "Beside the interior wall, away from windows")
+        case .secondaryFurnitureAdjacentArea: return String(localized: "The secondary protection area")
+        case .manualProtectionPoint: return String(localized: "The spot you marked")
+        }
+    }
+
+    /// What to physically do at this spot — always a Drop, Cover, Hold On variant (spec §3).
+    var guidance: String {
+        switch self {
+        case .verifiedSturdyTable, .probableTableNeedsVerification:
+            return String(localized: "Drop to your hands and knees, crawl under the table, and hold on to a leg with one hand. Protect your head and neck with the other arm. If the table moves, move with it.")
+        case .lowHazardInteriorArea, .secondaryFurnitureAdjacentArea:
+            return String(localized: "Drop to your knees beside the wall, away from windows. Bend forward and cover your head and neck with both arms until the shaking stops.")
+        case .manualProtectionPoint:
+            return String(localized: "Drop, Cover, and Hold On here: get low, protect your head and neck, and hold on until the shaking stops.")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .verifiedSturdyTable, .probableTableNeedsVerification: return "table.furniture"
+        case .lowHazardInteriorArea: return "square.split.bottomrightquarter"
+        case .secondaryFurnitureAdjacentArea: return "sofa"
+        case .manualProtectionPoint: return "mappin.and.ellipse"
+        }
+    }
+
+    /// Stable display order: most confident recommendations first.
+    var sortRank: Int {
+        switch self {
+        case .verifiedSturdyTable: return 0
+        case .manualProtectionPoint: return 1
+        case .probableTableNeedsVerification: return 2
+        case .lowHazardInteriorArea: return 3
+        case .secondaryFurnitureAdjacentArea: return 4
+        }
+    }
 }
 
 /// Coarse categorical confidence shown in the UI — never a fabricated survival percentage (spec §17).
@@ -69,9 +112,19 @@ nonisolated enum SafetyTier: String, Codable, CaseIterable, Hashable, Sendable {
     var symbolName: String {
         switch self {
         case .recommended: return "checkmark.shield.fill"
-        case .potential: return "questionmark.shield.fill"
+        case .potential: return "exclamationmark.shield.fill"
         case .needsReview: return "questionmark.circle.fill"
         case .avoid: return "exclamationmark.triangle.fill"
+        }
+    }
+
+    /// One-line meaning of the tier, used in legends and the How to Use guide.
+    var legendText: String {
+        switch self {
+        case .recommended: return String(localized: "Best place to Drop, Cover, and Hold On")
+        case .potential: return String(localized: "Could work — confirm it first")
+        case .needsReview: return String(localized: "The app needs more information")
+        case .avoid: return String(localized: "Stay away from here during shaking")
         }
     }
 }
@@ -163,6 +216,49 @@ nonisolated enum HazardKind: String, Codable, CaseIterable, Hashable, Sendable {
         case .manualHangingObject: return String(localized: "A hanging object may fall during strong shaking.")
         case .manualHeavyDecor: return String(localized: "Heavy wall decoration may fall during strong shaking.")
         case .manualOther: return String(localized: "You marked this location as a hazard.")
+        }
+    }
+
+    /// An established hazard-reduction action for this kind of hazard (spec §26) — never
+    /// structural-engineering advice.
+    var mitigation: String {
+        switch self {
+        case .window:
+            return String(localized: "Don't shelter near windows. Move beds, sofas, and desks away from them, and keep heavy objects off the windowsill.")
+        case .tallFurnitureTipping, .storageShelving:
+            return String(localized: "Anchor it to a wall stud with furniture straps or L-brackets, and keep heavy items on the lowest shelves.")
+        case .television:
+            return String(localized: "Mount it to the wall or secure it to its stand with safety straps.")
+        case .stoveOvenFireplace:
+            return String(localized: "Don't shelter here. Know how to turn off your gas supply and keep flammable items away.")
+        case .stairs:
+            return String(localized: "Never try to use stairs while the ground is shaking. Wait until it stops.")
+        case .manualGlass:
+            return String(localized: "Replace glass tops with safer materials or apply safety film, and don't shelter under or beside them.")
+        case .manualMirror:
+            return String(localized: "Screw or bolt mirrors to the wall and avoid hanging them above beds or sofas.")
+        case .manualHangingObject:
+            return String(localized: "Use closed hooks for hanging lamps and plants, and keep them away from where people sit or sleep.")
+        case .manualHeavyDecor:
+            return String(localized: "Secure frames with closed hooks or earthquake putty, and move heavy pieces away from beds and sofas.")
+        case .manualOther:
+            return String(localized: "Secure or move this object so it cannot fall on anyone.")
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .window: return "window.casement"
+        case .tallFurnitureTipping: return "cabinet"
+        case .storageShelving: return "books.vertical"
+        case .television: return "tv"
+        case .stoveOvenFireplace: return "flame"
+        case .stairs: return "figure.stairs"
+        case .manualGlass: return "cube.transparent"
+        case .manualMirror: return "mirror.side.left"
+        case .manualHangingObject: return "lamp.ceiling"
+        case .manualHeavyDecor: return "photo.artframe"
+        case .manualOther: return "exclamationmark.triangle"
         }
     }
 }

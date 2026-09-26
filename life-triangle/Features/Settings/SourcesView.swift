@@ -19,10 +19,25 @@ struct SourcesView: View {
 
                 SafetyCard {
                     VStack(alignment: .leading, spacing: 16) {
-                        sourceRow("AFAD", String(localized: "Disaster and Emergency Management Presidency of Türkiye"))
-                        sourceRow("FEMA", String(localized: "Federal Emergency Management Agency"))
+                        sourceRow("AFAD", String(localized: "Disaster and Emergency Management Presidency of Türkiye"), url: URL(string: "https://www.afad.gov.tr/deprem-aninda-neler-yapmalisiniz"))
+                        sourceRow("FEMA", String(localized: "Federal Emergency Management Agency"), url: URL(string: "https://www.ready.gov/earthquakes"))
                         sourceRow(String(localized: "American Red Cross"), String(localized: "Earthquake safety guidance"))
-                        sourceRow(String(localized: "Earthquake Country Alliance"), String(localized: "Drop, Cover, and Hold On"))
+                        sourceRow(String(localized: "Earthquake Country Alliance"), String(localized: "Drop, Cover, and Hold On"), url: URL(string: "https://www.earthquakecountry.org/step5/"))
+                    }
+                }
+
+                SafetyCard(title: String(localized: "About the illustrations"), systemImage: "figure.fall") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(String(localized: "The pictures of protective actions are drawn by SafeZone AR to match the official Drop, Cover, and Hold On graphics that the Earthquake Country Alliance publishes for the Great ShakeOut — including Lock, Cover, and Hold On for wheelchair and walker users. FEMA's Ready.gov teaches the same actions."))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let url = URL(string: "https://www.shakeout.org/dropcoverholdon/") {
+                            Link(destination: url) {
+                                Label(String(localized: "See the official graphics"), systemImage: "arrow.up.right.square")
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                        }
                     }
                 }
 
@@ -57,14 +72,34 @@ struct SourcesView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func sourceRow(_ title: String, _ detail: String) -> some View {
+    /// A source, linking to its earthquake guidance page when one is given.
+    @ViewBuilder
+    private func sourceRow(_ title: String, _ detail: String, url: URL? = nil) -> some View {
+        if let url {
+            Link(destination: url) {
+                sourceLabel(title, detail, isLink: true)
+            }
+        } else {
+            sourceLabel(title, detail, isLink: false)
+        }
+    }
+
+    private func sourceLabel(_ title: String, _ detail: String, isLink: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "book.closed.fill")
                 .foregroundStyle(Color.safeEmerald)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.semibold))
-                Text(detail).font(.caption).foregroundStyle(.secondary)
+                // Explicit gray: inside a Link, `.secondary` would be a faded tint.
+                Text(detail).font(.caption).foregroundStyle(Color.secondary)
+            }
+            .multilineTextAlignment(.leading)
+            if isLink {
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right.square")
+                    .font(.subheadline)
+                    .accessibilityHidden(true)
             }
         }
         .accessibilityElement(children: .combine)

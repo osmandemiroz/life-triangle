@@ -22,11 +22,11 @@ struct PracticeView: View {
             }
         }
 
-        var symbol: String {
+        var action: ProtectiveAction {
             switch self {
-            case .drop: return "figure.fall"
-            case .cover: return "shield.lefthalf.filled"
-            case .holdOn: return "hand.raised.fill"
+            case .drop: return .drop
+            case .cover: return .cover
+            case .holdOn: return .holdOn
             }
         }
 
@@ -103,25 +103,17 @@ struct PracticeView: View {
     private var intro: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Image(systemName: "figure.fall")
-                    .font(.system(size: 56))
-                    .foregroundStyle(Color.safeAmber)
-                    .frame(width: 96, height: 96)
-                    .background(Color.safeAmber.opacity(0.15), in: .rect(cornerRadius: 26, style: .continuous))
-                    .accessibilityHidden(true)
+                HStack(spacing: 8) {
+                    ForEach(DrillStep.allCases, id: \.self) { step in
+                        ProtectiveActionTile(action: step.action, caption: step.title, background: .cardBackground)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
                 Text(String(localized: "Practice Drop, Cover, Hold On"))
                     .font(.title.bold())
                 Text(String(localized: "Practicing makes the moves automatic, so you react quickly in a real earthquake instead of freezing or running."))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-
-                SafetyCard(title: String(localized: "How it works"), systemImage: "info.circle") {
-                    VStack(alignment: .leading, spacing: 12) {
-                        IconBulletRow(systemImage: "iphone.radiowaves.left.and.right", title: String(localized: "Follow the prompts on screen"), detail: String(localized: "Your iPhone vibrates at each step."))
-                        IconBulletRow(systemImage: "figure.fall", title: String(localized: "Really do it"), detail: String(localized: "Get down on the floor and under a table if one is close — that's how the habit forms."))
-                        IconBulletRow(systemImage: "person.3.fill", title: String(localized: "Practice together"), detail: String(localized: "Include everyone at home, in different rooms."))
-                    }
-                }
 
                 Picker(String(localized: "Drill length"), selection: $length) {
                     ForEach(Length.allCases) { length in
@@ -148,6 +140,14 @@ struct PracticeView: View {
                         .frame(maxWidth: .infinity)
                         .multilineTextAlignment(.center)
                 }
+
+                SafetyCard(title: String(localized: "How it works"), systemImage: "info.circle") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        IconBulletRow(systemImage: "iphone.radiowaves.left.and.right", title: String(localized: "Follow the prompts on screen"), detail: String(localized: "Your iPhone vibrates at each step."))
+                        IconBulletRow(systemImage: "figure.fall", title: String(localized: "Really do it"), detail: String(localized: "Get down on the floor and under a table if one is close — that's how the habit forms."))
+                        IconBulletRow(systemImage: "person.3.fill", title: String(localized: "Practice together"), detail: String(localized: "Include everyone at home, in different rooms."))
+                    }
+                }
             }
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -165,11 +165,11 @@ struct PracticeView: View {
                     .stroke(Color.safeEmerald, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.linear(duration: 1), value: remaining)
-                VStack(spacing: 6) {
-                    Image(systemName: step.symbol)
-                        .font(.system(size: 64))
-                        .foregroundStyle(Color.safeEmerald)
-                        .symbolEffect(.bounce, value: step)
+                VStack(spacing: 2) {
+                    ProtectiveActionPictogram(action: step.action)
+                        .frame(width: 130, height: 130)
+                        .id(step)
+                        .transition(.opacity.combined(with: .scale(scale: 0.85)))
                     Text(remaining, format: .number)
                         .font(.title2.bold().monospacedDigit())
                         .contentTransition(.numericText(countsDown: true))
@@ -177,6 +177,7 @@ struct PracticeView: View {
                 }
             }
             .frame(width: 230, height: 230)
+            .animation(.snappy, value: step)
             .accessibilityHidden(true)
 
             Text(step.title)

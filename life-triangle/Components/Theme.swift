@@ -1,0 +1,43 @@
+//
+//  Theme.swift
+//  life-triangle
+//
+//  Brand colors. Each has a darker light-mode variant so text and icons keep
+//  readable contrast on white backgrounds, and a brighter dark-mode variant
+//  for the holographic look over camera and dark surfaces (spec §30, §39).
+//
+
+import SwiftUI
+import UIKit
+
+extension Color {
+    static let safeEmerald = Color(light: UIColor(red: 0.02, green: 0.53, blue: 0.35, alpha: 1), dark: UIColor(red: 0.16, green: 0.78, blue: 0.55, alpha: 1))
+    static let safeAmber = Color(light: UIColor(red: 0.70, green: 0.42, blue: 0.00, alpha: 1), dark: UIColor(red: 0.95, green: 0.68, blue: 0.20, alpha: 1))
+    static let safeRed = Color(light: UIColor(red: 0.78, green: 0.15, blue: 0.12, alpha: 1), dark: UIColor(red: 0.96, green: 0.36, blue: 0.31, alpha: 1))
+    static let safeBlue = Color(light: UIColor(red: 0.05, green: 0.42, blue: 0.75, alpha: 1), dark: UIColor(red: 0.35, green: 0.70, blue: 1.00, alpha: 1))
+    static let appGraphite = Color(red: 0.09, green: 0.11, blue: 0.14)
+    static let appNavy = Color(red: 0.05, green: 0.08, blue: 0.14)
+
+    /// Fills for prominent buttons with white labels: dark enough for at least 4.5:1 contrast in
+    /// both light and dark appearance, unlike the brighter dark-mode accent variants.
+    static let actionGreen = Color(red: 0.02, green: 0.50, blue: 0.33)
+    static let actionAmber = Color(red: 0.64, green: 0.37, blue: 0.00)
+
+    /// Standard grouped-list backgrounds, so custom screens match Settings-style lists.
+    static let screenBackground = Color(uiColor: .systemGroupedBackground)
+    static let cardBackground = Color(uiColor: .secondarySystemGroupedBackground)
+
+    init(light: UIColor, dark: UIColor) {
+        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+    }
+}
+
+extension SafetyTier {
+    var tintColor: Color {
+        switch self {
+        case .recommended: return .safeEmerald
+        case .potential, .needsReview: return .safeAmber
+        case .avoid: return .safeRed
+        }
+    }
+}

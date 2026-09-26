@@ -8,24 +8,6 @@
 
 import SwiftUI
 
-extension Color {
-    static let safeEmerald = Color(red: 0.16, green: 0.78, blue: 0.55)
-    static let safeAmber = Color(red: 0.95, green: 0.68, blue: 0.20)
-    static let safeRed = Color(red: 0.90, green: 0.28, blue: 0.24)
-    static let appGraphite = Color(red: 0.09, green: 0.11, blue: 0.14)
-    static let appNavy = Color(red: 0.05, green: 0.08, blue: 0.14)
-}
-
-extension SafetyTier {
-    var tintColor: Color {
-        switch self {
-        case .recommended: return .safeEmerald
-        case .potential, .needsReview: return .safeAmber
-        case .avoid: return .safeRed
-        }
-    }
-}
-
 struct ZoneBadge: View {
     let tier: SafetyTier
 
@@ -35,7 +17,25 @@ struct ZoneBadge: View {
             .foregroundStyle(tier.tintColor)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
-            .background(tier.tintColor.opacity(0.15), in: Capsule())
+            .background(tier.tintColor.opacity(0.15), in: .capsule)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(tier.displayName)
+    }
+}
+
+/// A small numbered circle linking a spot on the floor plan to its row in a list.
+struct ZoneNumberBadge: View {
+    let number: Int
+    let tint: Color
+    var size: CGFloat = 26
+
+    var body: some View {
+        Text(number, format: .number)
+            .font(.system(size: size * 0.5, weight: .bold, design: .rounded))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(tint, in: .circle)
+            .overlay(Circle().stroke(.white.opacity(0.9), lineWidth: 1.5))
+            .accessibilityHidden(true)
     }
 }

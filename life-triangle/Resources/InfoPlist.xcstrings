@@ -1,6 +1,5 @@
 {
   "sourceLanguage" : "en",
-  "version" : "1.0",
   "strings" : {
     "CFBundleDisplayName" : {
       "comment" : "App name shown on the Home Screen",
@@ -16,6 +15,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SafeZone AR"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "life-triangle"
           }
         }
       }
@@ -38,5 +49,6 @@
         }
       }
     }
-  }
+  },
+  "version" : "1.0"
 }

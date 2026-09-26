@@ -6,36 +6,77 @@
 //  account system, no network dependency for core functionality (spec §1).
 //
 
-import SwiftUI
+import OSLog
 import SwiftData
+import SwiftUI
 
 @main
 struct life_triangleApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            ScannedSpace.self,
-            StoredSurface.self,
-            StoredObject.self,
-            UserVerification.self,
-            ProtectionZone.self,
-            HazardZone.self,
-            ManualHazard.self,
-            ManualProtectionPoint.self,
-            PreparednessItem.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State private var appState = AppState.shared
+    @State private var router = AppRouter()
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
+    /// Nil while hosting unit tests: they create their own in-memory containers, and SwiftData
+    /// doesn't support a second container for the same models in one process.
+    private let modelContainer: ModelContainer? = Self.isHostingUnitTests ? nil : Self.makeModelContainer()
+
+    init() {
+        #if DEBUG
+        // UI tests start from a first-launch state. (Passing preference values as launch arguments
+        // would pin them for the whole run, so onboarding could never be completed.)
+        if ProcessInfo.processInfo.arguments.contains(LaunchArgument.resetDefaults), let domain = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: domain)
         }
-    }()
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            if let modelContainer {
+                RootView()
+                    .environment(appState)
+                    .environment(router)
+                    .modelContainer(modelContainer)
+            }
         }
-        .modelContainer(sharedModelContainer)
     }
+
+    private static var isHostingUnitTests: Bool {
+        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    }
+
+    private static let schema = Schema([
+        ScannedSpace.self,
+        StoredSurface.self,
+        StoredObject.self,
+        UserVerification.self,
+        ProtectionZone.self,
+        HazardZone.self,
+        ManualHazard.self,
+        ManualProtectionPoint.self,
+        PreparednessItem.self,
+    ])
+
+    /// Earthquake Mode must work even if saved rooms can't be loaded, so a storage failure falls
+    /// back to a temporary in-memory store instead of crashing at launch.
+    private static func makeModelContainer() -> ModelContainer {
+        let inMemory = ProcessInfo.processInfo.arguments.contains(LaunchArgument.inMemoryStore)
+        do {
+            return try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)])
+        } catch {
+            AppLog.persistence.fault("Could not open the on-disk store, using a temporary one: \(error.localizedDescription, privacy: .public)")
+            do {
+                return try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)])
+            } catch {
+                fatalError("Could not create even an in-memory ModelContainer: \(error)")
+            }
+        }
+    }
+}
+
+/// Launch arguments used by UI tests and screenshot automation.
+enum LaunchArgument {
+    static let inMemoryStore = "-inMemoryStore"
+    static let sampleRoom = "-sampleRoom"
+    static let resetDefaults = "-resetDefaults"
 }

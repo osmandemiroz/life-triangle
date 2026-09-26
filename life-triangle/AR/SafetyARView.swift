@@ -2,10 +2,10 @@
 //  SafetyARView.swift
 //  life-triangle
 //
-//  RealityKit AR host for the Safety Map screen. Consumes a precomputed
+//  RealityKit AR host for the AR Safety Map. Consumes a precomputed
 //  `SafetyAssessmentResult` — never recomputes anything at camera frame rate
-//  (spec §37) — and only shows overlays once relocalization has succeeded
-//  (or there is nothing to relocalize against yet), per spec §28.
+//  (spec §37) — and only shows overlays once relocalization against the
+//  room's saved world map has succeeded (spec §28).
 //
 
 import ARKit
@@ -17,11 +17,28 @@ enum SafetyMapFilter: String, CaseIterable, Hashable, Sendable {
     case protection
     case hazards
     case all
+
+    var title: String {
+        switch self {
+        case .protection: return String(localized: "Protection")
+        case .hazards: return String(localized: "Hazards")
+        case .all: return String(localized: "All")
+        }
+    }
+
+    var showsProtection: Bool { self != .hazards }
+    var showsHazards: Bool { self != .protection }
 }
 
 enum SelectedZoneKind: Hashable, Sendable {
     case protection
     case hazard
+}
+
+/// The zone the user tapped, on the floor plan or in AR.
+struct ZoneSelection: Hashable, Identifiable, Sendable {
+    let id: UUID
+    let kind: SelectedZoneKind
 }
 
 struct SafetyZoneTag: Component {
@@ -32,23 +49,28 @@ struct SafetyZoneTag: Component {
 struct SafetyARView: UIViewRepresentable {
     let sessionManager: ARSessionManager
     let savedWorldMapData: Data?
+    /// Numbered in the same order as the room's protection list, so "1" means the same spot everywhere.
     var protectionZones: [ProtectionZoneResult]
     var hazardZones: [HazardZoneResult]
     var filter: SafetyMapFilter
-    @Binding var selection: (id: UUID, kind: SelectedZoneKind)?
+    @Binding var selection: ZoneSelection?
 
     func makeUIView(context: Context) -> ARView {
         let arView = ARView(frame: .zero)
         sessionManager.start(in: arView, savedWorldMapData: savedWorldMapData)
         context.coordinator.setup(arView: arView)
+        ARCoachingOverlayView.install(on: arView)
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
         arView.addGestureRecognizer(tap)
         return arView
     }
 
     func updateUIView(_ uiView: ARView, context: Context) {
-        let relocalizationOK = sessionManager.relocalizationState == .succeeded || sessionManager.relocalizationState == .noSavedMap
-        context.coordinator.update(protectionZones: protectionZones, hazardZones: hazardZones, filter: filter, showOverlays: relocalizationOK)
+        context.coordinator.selection = $selection
+        context.coordinator.update(
+            protectionZones: protectionZones, hazardZones: hazardZones,
+            filter: filter, showOverlays: sessionManager.isAligned
+        )
     }
 
     func makeCoordinator() -> Coordinator {
@@ -68,9 +90,9 @@ struct SafetyARView: UIViewRepresentable {
         private var hazardEntities: [UUID: Entity] = [:]
         private var updateSubscription: Cancellable?
         private var frameCounter = 0
-        private var selection: Binding<(id: UUID, kind: SelectedZoneKind)?>
+        var selection: Binding<ZoneSelection?>
 
-        init(selection: Binding<(id: UUID, kind: SelectedZoneKind)?>) {
+        init(selection: Binding<ZoneSelection?>) {
             self.selection = selection
         }
 
@@ -91,42 +113,41 @@ struct SafetyARView: UIViewRepresentable {
 
         func teardown() {
             updateSubscription?.cancel()
+            updateSubscription = nil
         }
 
         func update(protectionZones: [ProtectionZoneResult], hazardZones: [HazardZoneResult], filter: SafetyMapFilter, showOverlays: Bool) {
             guard let protectionAnchor, let hazardAnchor else { return }
 
             guard showOverlays else {
-                clear(protectionAnchor, entities: &protectionEntities)
-                clear(hazardAnchor, entities: &hazardEntities)
+                clear(entities: &protectionEntities)
+                clear(entities: &hazardEntities)
                 return
             }
 
-            let showProtection = filter == .protection || filter == .all
-            let showHazards = filter == .hazards || filter == .all
-
-            if showProtection {
+            if filter.showsProtection {
+                let numbers = Dictionary(uniqueKeysWithValues: protectionZones.enumerated().map { ($1.id, $0 + 1) })
                 sync(target: protectionAnchor, current: &protectionEntities, items: protectionZones, id: \.id) { zone in
-                    let entity = ProtectionZoneRenderer.makeEntity(for: zone)
+                    let entity = ProtectionZoneRenderer.makeEntity(for: zone, number: numbers[zone.id])
                     entity.components.set(SafetyZoneTag(id: zone.id, kind: .protection))
                     return entity
                 }
             } else {
-                clear(protectionAnchor, entities: &protectionEntities)
+                clear(entities: &protectionEntities)
             }
 
-            if showHazards {
+            if filter.showsHazards {
                 sync(target: hazardAnchor, current: &hazardEntities, items: hazardZones, id: \.id) { zone in
                     let entity = HazardZoneRenderer.makeEntity(for: zone)
                     entity.components.set(SafetyZoneTag(id: zone.id, kind: .hazard))
                     return entity
                 }
             } else {
-                clear(hazardAnchor, entities: &hazardEntities)
+                clear(entities: &hazardEntities)
             }
         }
 
-        private func clear(_ anchor: Entity, entities: inout [UUID: Entity]) {
+        private func clear(entities: inout [UUID: Entity]) {
             guard !entities.isEmpty else { return }
             for (_, entity) in entities { entity.removeFromParent() }
             entities.removeAll()
@@ -172,11 +193,25 @@ struct SafetyARView: UIViewRepresentable {
             var current: Entity? = hitEntity
             while let entity = current {
                 if let tag = entity.components[SafetyZoneTag.self] {
-                    selection.wrappedValue = (id: tag.id, kind: tag.kind)
+                    selection.wrappedValue = ZoneSelection(id: tag.id, kind: tag.kind)
                     return
                 }
                 current = entity.parent
             }
         }
+    }
+}
+
+extension ARCoachingOverlayView {
+    /// Adds ARKit's standard "move your iPhone" coaching, which also guides the user through
+    /// relocalizing against a saved room.
+    static func install(on arView: ARView) {
+        let coaching = ARCoachingOverlayView()
+        coaching.session = arView.session
+        coaching.goal = .tracking
+        coaching.activatesAutomatically = true
+        coaching.frame = arView.bounds
+        coaching.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        arView.addSubview(coaching)
     }
 }

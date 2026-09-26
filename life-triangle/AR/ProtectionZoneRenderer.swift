@@ -14,7 +14,7 @@ import simd
 
 enum ProtectionZoneRenderer {
 
-    static func makeEntity(for zone: ProtectionZoneResult) -> Entity {
+    static func makeEntity(for zone: ProtectionZoneResult, number: Int?) -> Entity {
         let root = Entity()
         root.name = "ProtectionZone"
 
@@ -35,8 +35,9 @@ enum ProtectionZoneRenderer {
             root.addChild(beam)
         }
 
+        let title = number.map { "\($0) · \(zone.type.displayName)" } ?? zone.type.displayName
         let label = ARLabelEntity.makeLabel(
-            title: zone.type.displayName,
+            title: title,
             subtitle: String(localized: "Drop · Cover · Hold On")
         )
         label.position = [0, beamHeight + 0.16, 0]
@@ -45,9 +46,7 @@ enum ProtectionZoneRenderer {
         root.transform.rotation = simd_quatf(angle: footprint.yaw, axis: [0, 1, 0])
         root.transform.translation = [footprint.centerX, footprint.minY, footprint.centerZ]
 
-        Task { @MainActor in
-            await pulse(floor)
-        }
+        startPulse(on: floor)
 
         return root
     }
@@ -83,18 +82,20 @@ enum ProtectionZoneRenderer {
         ]
     }
 
-    /// A slow, subtle scale pulse — deliberately calm rather than game-like (spec §18).
-    @MainActor
-    private static func pulse(_ entity: ModelEntity) async {
+    /// A slow, subtle scale pulse — deliberately calm rather than game-like (spec §18). Runs as a
+    /// RealityKit animation owned by the entity, so it stops when the entity is removed, and is
+    /// skipped entirely when Reduce Motion is on.
+    private static func startPulse(on entity: ModelEntity) {
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
         let base = entity.transform
         var expanded = base
         expanded.scale = base.scale * SIMD3<Float>(1.035, 1, 1.035)
-        while entity.parent != nil, !Task.isCancelled {
-            entity.move(to: expanded, relativeTo: entity.parent, duration: 1.8, timingFunction: .easeInOut)
-            try? await Task.sleep(for: .seconds(1.8))
-            guard entity.parent != nil else { break }
-            entity.move(to: base, relativeTo: entity.parent, duration: 1.8, timingFunction: .easeInOut)
-            try? await Task.sleep(for: .seconds(1.8))
+        let animation = FromToByAnimation<Transform>(
+            from: base, to: expanded, duration: 1.8,
+            timing: .easeInOut, bindTarget: .transform, repeatMode: .autoReverse
+        )
+        if let resource = try? AnimationResource.generate(with: animation) {
+            entity.playAnimation(resource)
         }
     }
 }

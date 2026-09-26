@@ -10,7 +10,7 @@
 
 import ARKit
 
-enum RelocalizationState: Equatable, Sendable {
+nonisolated enum RelocalizationState: Equatable, Sendable {
     case noSavedMap
     case notStarted
     case relocalizing
@@ -18,7 +18,7 @@ enum RelocalizationState: Equatable, Sendable {
     case failed
 }
 
-enum WorldRelocalizationManager {
+nonisolated enum WorldRelocalizationManager {
     static func archive(worldMap: ARWorldMap) -> Data? {
         try? NSKeyedArchiver.archivedData(withRootObject: worldMap, requiringSecureCoding: true)
     }

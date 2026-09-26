@@ -47,28 +47,16 @@ enum ARLabelEntity {
         return entity
     }
 
-    /// Rotates `label` (yaw only, so text stays upright) to face `cameraTransform`, and fades
-    /// it out beyond `SafetyHeuristics.labelFadeEndDistance`.
+    /// Rotates `label` (yaw only, so text stays upright) to face `cameraTransform`, and hides
+    /// it beyond `SafetyHeuristics.labelFadeEndDistance` to reduce clutter.
     static func updateFacing(_ label: Entity, cameraTransform: Transform, distance: Float) {
-        guard let parent = label.parent else { return }
         let labelWorldPosition = label.position(relativeTo: nil)
         let toCamera = SIMD2<Float>(cameraTransform.translation.x - labelWorldPosition.x, cameraTransform.translation.z - labelWorldPosition.z)
         if simd_length(toCamera) > 0.001 {
+            // Text meshes face +Z; rotating about world Y by this angle turns them toward the camera.
             let yaw = atan2(toCamera.x, toCamera.y)
-            let parentWorldYaw = parent.orientation(relativeTo: nil).angle * (parent.orientation(relativeTo: nil).axis.y >= 0 ? 1 : -1)
-            label.setOrientation(simd_quatf(angle: yaw - parentWorldYaw, axis: [0, 1, 0]), relativeTo: parent)
+            label.setOrientation(simd_quatf(angle: yaw, axis: [0, 1, 0]), relativeTo: nil)
         }
-
-        let start = SafetyHeuristics.labelFadeStartDistance
-        let end = SafetyHeuristics.labelFadeEndDistance
-        let visible: Bool
-        if distance <= start {
-            visible = true
-        } else if distance >= end {
-            visible = false
-        } else {
-            visible = true
-        }
-        label.isEnabled = visible
+        label.isEnabled = distance < SafetyHeuristics.labelFadeEndDistance
     }
 }

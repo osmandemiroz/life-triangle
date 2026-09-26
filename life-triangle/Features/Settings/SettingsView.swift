@@ -3,26 +3,108 @@
 //  life-triangle
 //
 
+import SwiftData
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(AppRouter.self) private var router
+    @AppStorage(HapticsService.enabledKey) private var hapticsEnabled = true
+    @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = true
+    @AppStorage(StorageKey.hideGettingStarted) private var hideGettingStarted = false
+    @Query private var spaces: [ScannedSpace]
+
+    @State private var isConfirmingChecklistReset = false
+    @State private var isConfirmingDeleteAll = false
+
     var body: some View {
         List {
-            Section {
-                NavigationLink(String(localized: "Privacy")) { PrivacyView() }
-                NavigationLink(String(localized: "Safety Guidance & Sources")) { SourcesView() }
+            Section(String(localized: "Help")) {
+                Button { router.push(.howToUse) } label: {
+                    Label(String(localized: "How to Use"), systemImage: "questionmark.circle")
+                }
+                Button { router.push(.lifeTriangleGuide) } label: {
+                    Label(String(localized: "Life Triangle or Drop, Cover, Hold On?"), systemImage: "triangle")
+                }
+                Button {
+                    hideGettingStarted = false
+                    router.popToRoot()
+                    hasCompletedOnboarding = false
+                } label: {
+                    Label(String(localized: "Show Introduction Again"), systemImage: "sparkles")
+                }
             }
+
+            Section {
+                Toggle(isOn: $hapticsEnabled) {
+                    Label(String(localized: "Haptic Feedback"), systemImage: "iphone.radiowaves.left.and.right")
+                }
+            } header: {
+                Text(String(localized: "Preferences"))
+            } footer: {
+                Text(String(localized: "Vibrations mark each step of the drill and the start of Earthquake Mode."))
+            }
+
+            Section(String(localized: "About")) {
+                Button { router.push(.sources) } label: {
+                    Label(String(localized: "Safety Guidance & Sources"), systemImage: "book.closed")
+                }
+                Button { router.push(.privacy) } label: {
+                    Label(String(localized: "Privacy"), systemImage: "lock.shield")
+                }
+                LabeledContent(String(localized: "Version"), value: appVersion)
+            }
+
+            Section {
+                Button(String(localized: "Reset Prepare Home Checklist")) {
+                    isConfirmingChecklistReset = true
+                }
+                Button(String(localized: "Delete All Rooms"), role: .destructive) {
+                    isConfirmingDeleteAll = true
+                }
+                .disabled(spaces.isEmpty)
+            } header: {
+                Text(String(localized: "Data"))
+            } footer: {
+                Text(String(localized: "Everything is stored only on this iPhone. Deleting the app also deletes all of it."))
+            }
+
             #if DEBUG
             Section(String(localized: "Developer")) {
-                NavigationLink(String(localized: "Spatial Debug Mode")) { DebugSpatialView() }
+                Button(String(localized: "Spatial Debug Mode")) { router.push(.debugSpatial) }
+                Button(String(localized: "Add Sample Room")) {
+                    SampleRoomFactory.insertSampleRoom(context: modelContext)
+                }
             }
             #endif
+
             Section {
                 Text(String(localized: "SafeZone AR evaluates visible room geometry and objects. It cannot assess a building's structural integrity or predict earthquake damage."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
         }
+        .foregroundStyle(.primary)
         .navigationTitle(String(localized: "Settings"))
+        .confirmationDialog(String(localized: "Reset the checklist?"), isPresented: $isConfirmingChecklistReset, titleVisibility: .visible) {
+            Button(String(localized: "Reset Checklist"), role: .destructive) {
+                PreparednessItem.resetAll(context: modelContext)
+            }
+        } message: {
+            Text(String(localized: "All steps will be marked as not done."))
+        }
+        .confirmationDialog(String(localized: "Delete all rooms?"), isPresented: $isConfirmingDeleteAll, titleVisibility: .visible) {
+            Button(String(localized: "Delete All Rooms"), role: .destructive) {
+                RoomPersistenceService.deleteAllScannedSpaces(context: modelContext)
+            }
+        } message: {
+            Text(String(localized: "Every saved room and its safety map will be removed from this iPhone. This can't be undone."))
+        }
+    }
+
+    private var appVersion: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "–"
+        return "\(version) (\(build))"
     }
 }

@@ -68,17 +68,7 @@ struct DebugSpatialView: View {
     }
 
     private func computeDebugResult(for space: ScannedSpace) -> SafetyAssessmentResult {
-        var verificationMap: VerificationMap = [:]
-        for verification in space.verifications {
-            verificationMap[verification.objectID, default: [:]][verification.questionKind] = verification.state
-        }
-        let manualHazards = space.manualHazards.map { ManualHazardInput(id: $0.id, kind: $0.kind, footprint: $0.footprint) }
-        let manualPoints = space.manualProtectionPoints.map { ManualProtectionPointInput(id: $0.id, footprint: $0.footprint) }
-        let input = SafetyAssessmentInput(
-            objects: space.runtimeObjects(), surfaces: space.runtimeSurfaces(),
-            manualHazards: manualHazards, manualProtectionPoints: manualPoints, verifications: verificationMap
-        )
-        return SafetyAssessmentEngine.assess(input)
+        SafetyAssessmentEngine.assess(space.assessmentInput())
     }
 }
 #endif

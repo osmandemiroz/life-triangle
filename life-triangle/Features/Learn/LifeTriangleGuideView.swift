@@ -29,6 +29,11 @@ struct LifeTriangleGuideView: View {
                 mistakes
                 howSafeZoneHelps
 
+                Text(String(localized: "Illustrations follow the official Drop, Cover, and Hold On graphics from the Earthquake Country Alliance (Great ShakeOut). FEMA's Ready.gov teaches the same actions."))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
                 Button {
                     router.push(.sources)
                 } label: {
@@ -59,9 +64,9 @@ struct LifeTriangleGuideView: View {
                 .font(.subheadline.weight(.medium))
                 .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .top, spacing: 10) {
-                step(symbol: "figure.fall", title: String(localized: "DROP"), detail: String(localized: "Get down on your hands and knees"))
-                step(symbol: "shield.lefthalf.filled", title: String(localized: "COVER"), detail: String(localized: "Protect your head and neck"))
-                step(symbol: "hand.raised.fill", title: String(localized: "HOLD ON"), detail: String(localized: "Hold on until the shaking stops"))
+                step(.drop, title: String(localized: "DROP"), detail: String(localized: "Get down on your hands and knees"))
+                step(.cover, title: String(localized: "COVER"), detail: String(localized: "Protect your head and neck"))
+                step(.holdOn, title: String(localized: "HOLD ON"), detail: String(localized: "Hold on until the shaking stops"))
             }
             // Equal-height tiles even when one description wraps to fewer lines.
             .fixedSize(horizontal: false, vertical: true)
@@ -70,12 +75,10 @@ struct LifeTriangleGuideView: View {
         .background(Color.safeEmerald.opacity(0.12), in: .rect(cornerRadius: 22, style: .continuous))
     }
 
-    private func step(symbol: String, title: String, detail: String) -> some View {
+    private func step(_ action: ProtectiveAction, title: String, detail: String) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(Color.safeEmerald)
-                .frame(height: 30)
+            ProtectiveActionPictogram(action: action)
+                .accessibilityHidden(true)
             Text(title)
                 .font(.caption.weight(.heavy))
                 .lineLimit(1)
@@ -86,7 +89,8 @@ struct LifeTriangleGuideView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.vertical, 12)
+        .padding(.top, 6)
+        .padding(.bottom, 12)
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Color.cardBackground, in: .rect(cornerRadius: 14, style: .continuous))
@@ -115,24 +119,25 @@ struct LifeTriangleGuideView: View {
 
     private var whereYouAre: some View {
         SafetyCard(title: String(localized: "What to do, wherever you are"), systemImage: "mappin.and.ellipse") {
-            VStack(alignment: .leading, spacing: 14) {
-                IconBulletRow(systemImage: "table.furniture", title: String(localized: "Indoors, near a sturdy table"), detail: String(localized: "Get under it, hold on to a leg, and cover your head and neck with your other arm."))
-                IconBulletRow(systemImage: "square.split.bottomrightquarter", title: String(localized: "Indoors, with no table nearby"), detail: String(localized: "Drop next to an interior wall, away from windows and tall furniture. Cover your head and neck with both arms."))
-                IconBulletRow(systemImage: "bed.double.fill", title: String(localized: "In bed"), detail: String(localized: "Stay there. Turn face down and cover your head and neck with a pillow."))
-                IconBulletRow(systemImage: "figure.roll", title: String(localized: "Using a wheelchair or walker"), detail: String(localized: "Lock your wheels, stay seated, bend forward, and cover your head and neck."))
-                IconBulletRow(systemImage: "tree.fill", title: String(localized: "Outdoors"), detail: String(localized: "Move away from buildings, trees, streetlights, and power lines if you can do so safely, then Drop, Cover, and Hold On."))
-                IconBulletRow(systemImage: "car.fill", title: String(localized: "Driving"), detail: String(localized: "Pull over away from bridges, overpasses, and power lines. Set the parking brake and stay inside until the shaking stops."))
-                IconBulletRow(systemImage: "water.waves", title: String(localized: "Near the coast"), detail: String(localized: "After strong shaking stops, move to higher ground right away — a tsunami may follow."))
+            VStack(alignment: .leading, spacing: 16) {
+                PictogramRow(action: .holdOn, title: String(localized: "Indoors, near a sturdy table"), detail: String(localized: "Get under it, hold on to a leg, and cover your head and neck with your other arm."))
+                PictogramRow(action: .coverByInteriorWall, title: String(localized: "Indoors, with no table nearby"), detail: String(localized: "Drop next to an interior wall, away from windows and tall furniture. Cover your head and neck with both arms."))
+                PictogramRow(action: .stayInBed, title: String(localized: "In bed"), detail: String(localized: "Stay there. Turn face down and cover your head and neck with a pillow."))
+                PictogramRow(action: .sitAndCover, title: String(localized: "If you can't get down to the floor"), detail: String(localized: "Sit on a chair or bed, bend forward, and cover your head and neck with both arms. Keep your cane within reach."))
+                PictogramRow(action: .coverInWheelchair, title: String(localized: "Using a wheelchair or walker"), detail: String(localized: "Lock your wheels. With a walker, carefully get as low as you can. Bend forward and cover your head and neck with your arms, a book, or a pillow."))
+                PictogramRow(action: .moveToOpenArea, title: String(localized: "Outdoors"), detail: String(localized: "Move away from buildings, trees, streetlights, and power lines if you can do so safely, then Drop, Cover, and Hold On."))
+                PictogramRow(action: .pullOverAndStop, title: String(localized: "Driving"), detail: String(localized: "Pull over away from bridges, overpasses, and power lines. Set the parking brake and stay inside until the shaking stops."))
+                PictogramRow(action: .moveToHigherGround, title: String(localized: "Near the coast"), detail: String(localized: "After strong shaking stops, move to higher ground right away — a tsunami may follow."))
             }
         }
     }
 
     private var mistakes: some View {
         SafetyCard(title: String(localized: "Common mistakes"), systemImage: "exclamationmark.triangle") {
-            VStack(alignment: .leading, spacing: 14) {
-                IconBulletRow(systemImage: "figure.run", title: String(localized: "Running outside during shaking"), detail: String(localized: "Falling glass and debris near the outside of buildings are especially dangerous."), tint: .safeRed)
-                IconBulletRow(systemImage: "door.left.hand.open", title: String(localized: "Standing in a doorway"), detail: String(localized: "In modern homes doorways aren't stronger than other places, and a swinging door can hit you."), tint: .safeRed)
-                IconBulletRow(systemImage: "arrow.up.arrow.down.square", title: String(localized: "Using stairs or elevators"), detail: String(localized: "Wait until the shaking stops. Never use an elevator after an earthquake."), tint: .safeRed)
+            VStack(alignment: .leading, spacing: 16) {
+                PictogramRow(action: .runningOutside, title: String(localized: "Running outside during shaking"), detail: String(localized: "Falling glass and debris near the outside of buildings are especially dangerous."))
+                PictogramRow(action: .doorway, title: String(localized: "Standing in a doorway"), detail: String(localized: "In modern homes doorways aren't stronger than other places, and a swinging door can hit you."))
+                PictogramRow(action: .elevator, title: String(localized: "Using stairs or elevators"), detail: String(localized: "Wait until the shaking stops. Never use an elevator after an earthquake."))
             }
         }
     }

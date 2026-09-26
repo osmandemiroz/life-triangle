@@ -117,11 +117,12 @@ private struct DuringShakingPage: View {
             message: String(localized: "Don't run and don't scan. Wherever you are:")
         ) {
             VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 12) {
-                    DCHOTile(symbol: "figure.fall", title: String(localized: "DROP"))
-                    DCHOTile(symbol: "shield.lefthalf.filled", title: String(localized: "COVER"))
-                    DCHOTile(symbol: "hand.raised.fill", title: String(localized: "HOLD ON"))
+                HStack(spacing: 10) {
+                    ProtectiveActionTile(action: .drop, caption: String(localized: "DROP"), background: .white.opacity(0.08))
+                    ProtectiveActionTile(action: .cover, caption: String(localized: "COVER"), background: .white.opacity(0.08))
+                    ProtectiveActionTile(action: .holdOn, caption: String(localized: "HOLD ON"), background: .white.opacity(0.08))
                 }
+                .fixedSize(horizontal: false, vertical: true)
                 IconBulletRow(
                     systemImage: "hand.tap.fill",
                     title: String(localized: "The red Earthquake button is always on the home screen."),
@@ -190,28 +191,6 @@ private struct OnboardingPage<Content: View>: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
-    }
-}
-
-private struct DCHOTile: View {
-    let symbol: String
-    let title: String
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: symbol)
-                .font(.title)
-                .foregroundStyle(Color.safeEmerald)
-                .frame(height: 34)
-            Text(title)
-                .font(.subheadline.weight(.heavy))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .background(.white.opacity(0.08), in: .rect(cornerRadius: 16, style: .continuous))
-        .accessibilityElement(children: .combine)
     }
 }
 

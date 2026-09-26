@@ -28,18 +28,7 @@ struct EarthquakeModeView: View {
                 VStack(spacing: 22) {
                     topBar
 
-                    VStack(spacing: 0) {
-                        Text(String(localized: "DROP"))
-                        Text(String(localized: "COVER"))
-                        Text(String(localized: "HOLD ON"))
-                    }
-                    .font(.system(size: 56, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityAddTraits(.isHeader)
+                    stepTiles
 
                     Text(situation.instruction)
                         .font(.title3.weight(.semibold))
@@ -130,6 +119,28 @@ struct EarthquakeModeView: View {
         }
         .foregroundStyle(.white)
         .padding(.top, 8)
+    }
+
+    /// The protective action as picture panels with big captions, like the official Drop, Cover, and
+    /// Hold On graphics — readable at a glance, and changing with the situation.
+    private var stepTiles: some View {
+        let isSingle = situation.steps.count == 1
+        return HStack(spacing: 8) {
+            ForEach(situation.steps) { step in
+                ProtectiveActionTile(
+                    action: step.action,
+                    caption: step.caption,
+                    background: .white.opacity(0.1),
+                    captionFont: .system(size: isSingle ? 34 : 26, weight: .heavy, design: .rounded),
+                    pictogramHeight: isSingle ? 190 : nil
+                )
+                .foregroundStyle(.white)
+                .transition(.opacity)
+            }
+        }
+        // Equal-height tiles even when one caption scales down.
+        .fixedSize(horizontal: false, vertical: true)
+        .animation(.easeInOut(duration: 0.2), value: situation)
     }
 
     private var situationPicker: some View {
@@ -233,6 +244,31 @@ private enum Situation: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Picture panels for this situation, in order: Drop, Cover, Hold On indoors, and Lock, Cover,
+    /// Hold On in a wheelchair, as in the Earthquake Country Alliance graphics.
+    var steps: [EmergencyStep] {
+        switch self {
+        case .indoors:
+            return [
+                EmergencyStep(action: .drop, caption: String(localized: "DROP")),
+                EmergencyStep(action: .cover, caption: String(localized: "COVER")),
+                EmergencyStep(action: .holdOn, caption: String(localized: "HOLD ON")),
+            ]
+        case .bed:
+            return [EmergencyStep(action: .stayInBed, caption: String(localized: "STAY IN BED"))]
+        case .wheelchair:
+            return [
+                EmergencyStep(action: .lockWheels, caption: String(localized: "LOCK")),
+                EmergencyStep(action: .coverInWheelchair, caption: String(localized: "COVER")),
+                EmergencyStep(action: .holdOnInWheelchair, caption: String(localized: "HOLD ON")),
+            ]
+        case .outdoors:
+            return [EmergencyStep(action: .moveToOpenArea, caption: String(localized: "MOVE AWAY, THEN DROP"))]
+        case .driving:
+            return [EmergencyStep(action: .pullOverAndStop, caption: String(localized: "PULL OVER & STOP"))]
+        }
+    }
+
     var instruction: String {
         switch self {
         case .indoors:
@@ -247,6 +283,13 @@ private enum Situation: String, CaseIterable, Identifiable {
             return String(localized: "Pull over away from bridges and power lines. Set the parking brake and stay inside.")
         }
     }
+}
+
+private struct EmergencyStep: Identifiable {
+    let action: ProtectiveAction
+    let caption: String
+
+    var id: ProtectiveAction { action }
 }
 
 // MARK: - After shaking

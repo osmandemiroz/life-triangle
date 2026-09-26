@@ -16,6 +16,7 @@ struct ObjectDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedCategory: RoomObjectCategory
 
+    /// Seeds the picker once from the object; later changes flow the other way, from picker to store.
     init(space: ScannedSpace, object: StoredObject) {
         self.space = space
         self.object = object
@@ -25,10 +26,18 @@ struct ObjectDetailView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(String(localized: "Category")) {
-                    Picker(String(localized: "Category"), selection: $selectedCategory) {
+                Section {
+                    FloorPlanView(content: FloorPlanContent(space: space), highlightedID: object.id, showsZones: false, showsLabels: false)
+                        .frame(height: 160)
+                        .listRowInsets(EdgeInsets())
+                } footer: {
+                    Text(String(localized: "Highlighted in blue on the floor plan."))
+                }
+
+                Section {
+                    Picker(String(localized: "Type"), selection: $selectedCategory) {
                         ForEach(RoomObjectCategory.allCases, id: \.self) { category in
-                            Text(category.displayName).tag(category)
+                            Label(category.displayName, systemImage: category.symbolName).tag(category)
                         }
                     }
                     .onChange(of: selectedCategory) { _, newValue in
@@ -39,6 +48,10 @@ struct ObjectDetailView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                } header: {
+                    Text(String(localized: "What is this?"))
+                } footer: {
+                    Text(String(localized: "If the scan recognized this object wrongly, choose the right type. The safety map updates automatically."))
                 }
 
                 Section(String(localized: "Dimensions")) {
@@ -47,12 +60,17 @@ struct ObjectDetailView: View {
                     LabeledContent(String(localized: "Height"), value: measurement(object.footprint.verticalExtent))
                 }
 
-                Section(String(localized: "Detection")) {
+                Section {
                     LabeledContent(String(localized: "Confidence"), value: object.confidence.displayName)
                     if object.confidence == .low {
-                        Label(String(localized: "Needs Verification"), systemImage: "questionmark.circle.fill")
+                        Label(String(localized: "The scan wasn't sure about this object. Check that the type is right."), systemImage: "questionmark.circle.fill")
+                            .font(.subheadline)
                             .foregroundStyle(Color.safeAmber)
                     }
+                } header: {
+                    Text(String(localized: "Detection"))
+                } footer: {
+                    Text(String(localized: "Detection confidence describes how sure the scan is about what this object is. It is not a safety score."))
                 }
             }
             .navigationTitle(object.category.displayName)
@@ -67,6 +85,6 @@ struct ObjectDetailView: View {
 
     private func measurement(_ meters: Float) -> String {
         Measurement(value: Double(meters), unit: UnitLength.meters)
-            .formatted(.measurement(width: .abbreviated))
+            .formatted(.measurement(width: .abbreviated, numberFormatStyle: .number.precision(.fractionLength(0...2))))
     }
 }

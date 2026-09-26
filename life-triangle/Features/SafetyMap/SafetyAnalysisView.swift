@@ -2,8 +2,10 @@
 //  SafetyAnalysisView.swift
 //  life-triangle
 //
-//  Spec §22 Screen 6. Calculation happens locally, immediately — no fake
-//  server delay (spec §17, §37).
+//  Spec §22 Screen 6 — a room's safety analysis: where to Drop, Cover, and
+//  Hold On, what to stay away from, and why. Calculation happens locally and
+//  immediately — no fake server delay (spec §17, §37). The 2D floor plan
+//  works anywhere; the AR view is an optional extra when standing in the room.
 //
 
 import SwiftData
@@ -12,77 +14,441 @@ import SwiftUI
 struct SafetyAnalysisView: View {
     @Bindable var space: ScannedSpace
     @Environment(\.modelContext) private var modelContext
-    @State private var didAnalyze = false
+    @Environment(AppRouter.self) private var router
+
+    @State private var filter: SafetyMapFilter = .all
+    @State private var selection: ZoneSelection?
+    @State private var markerSheet: MarkerSheet?
+    @State private var isRenaming = false
+    @State private var isConfirmingDelete = false
+    @State private var showsAR = false
+    @State private var didRefresh = false
 
     var body: some View {
+        let zones = space.sortedProtectionZones
+        let hazards = space.sortedHazardZones
+        let isInFlow = router.isInScanFlow(space)
+
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                if !didAnalyze {
-                    VStack(spacing: 12) {
-                        ProgressView()
-                        Text(String(localized: "Analyzing visible hazards…"))
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 80)
-                } else {
-                    if space.protectionZones.isEmpty {
-                        SafetyCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Label(String(localized: "No Recommended Protection Location"), systemImage: "questionmark.shield")
-                                    .font(.headline)
-                                    .foregroundStyle(Color.safeAmber)
-                                Text(String(localized: "No recommended protection location could be identified from this scan."))
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                Text(String(localized: "Drop · Cover · Hold On"))
-                                    .font(.subheadline.weight(.semibold))
-                            }
-                        }
-                    } else {
-                        ForEach(space.protectionZones) { zone in
-                            SafetyCard {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    ZoneBadge(tier: zone.type.tier)
-                                    Text(zone.type.displayName).font(.headline)
-                                    Text(zone.type.subtitle).font(.subheadline).foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                    }
+            VStack(alignment: .leading, spacing: 18) {
+                if isInFlow {
+                    FlowStepHeader(step: .results)
+                }
 
-                    if !space.hazardZones.isEmpty {
-                        Text(String(localized: "Hazards Identified"))
-                            .font(.headline)
-                            .padding(.top, 8)
-                        ForEach(space.hazardZones) { hazard in
-                            SafetyCard {
-                                Label(hazard.kind.displayName, systemImage: "exclamationmark.triangle.fill")
-                                    .foregroundStyle(Color.safeRed)
-                            }
-                        }
-                    }
+                VerdictCard(space: space, bestZone: zones.first)
 
-                    NavigationLink {
-                        SafetyMapView(space: space)
+                mapCard
+
+                if !zones.isEmpty {
+                    SectionTitle(title: String(localized: "Where to take cover"))
+                    ForEach(Array(zones.enumerated()), id: \.element.id) { index, zone in
+                        Button { selection = ZoneSelection(id: zone.id, kind: .protection) } label: {
+                            ProtectionZoneRow(number: index + 1, zone: zone)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                if !hazards.isEmpty {
+                    SectionTitle(title: String(localized: "Stay away from"))
+                    ForEach(hazards) { hazard in
+                        Button { selection = ZoneSelection(id: hazard.id, kind: .hazard) } label: {
+                            HazardRow(hazard: hazard)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                markersSection
+                improveSection
+                arSection
+
+                DisclaimerCard()
+
+                if isInFlow {
+                    Button {
+                        router.popToRoot()
                     } label: {
-                        Text(String(localized: "View AR Safety Map"))
+                        Text(String(localized: "Done"))
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(.safeEmerald)
+                    .tint(.actionGreen)
                     .controlSize(.large)
-                    .padding(.top, 8)
+                    .accessibilityIdentifier("results.done")
                 }
             }
             .padding(20)
+            .frame(maxWidth: 700)
+            .frame(maxWidth: .infinity)
         }
-        .navigationTitle(String(localized: "Safety Analysis"))
+        .background(Color.screenBackground)
+        .navigationTitle(space.name)
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            RoomPersistenceService.recomputeSafety(for: space, context: modelContext)
-            didAnalyze = true
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu(String(localized: "More"), systemImage: "ellipsis.circle") {
+                    Button(String(localized: "Rename Room"), systemImage: "pencil") { isRenaming = true }
+                    Button(String(localized: "Review Scanned Objects"), systemImage: "list.bullet") { router.push(.review(space)) }
+                    Button(String(localized: "Scan Again"), systemImage: "arrow.clockwise") { router.push(.scanSetup) }
+                    Divider()
+                    Button(String(localized: "Delete Room"), systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
+                }
+            }
         }
+        .task {
+            // Rooms saved by an earlier version are re-analyzed with the current rules once per visit.
+            guard !didRefresh else { return }
+            didRefresh = true
+            RoomPersistenceService.recomputeSafety(for: space, context: modelContext, touchesUpdatedAt: false)
+        }
+        .sheet(item: $selection) { selection in
+            if let content = explanation(for: selection) {
+                ExplainabilityView(content: content)
+            }
+        }
+        .sheet(item: $markerSheet) { sheet in
+            switch sheet {
+            case .hazard: AddManualHazardView(space: space, mode: .hazard)
+            case .safeSpot: AddManualHazardView(space: space, mode: .protectionPoint)
+            }
+        }
+        .sheet(isPresented: $isRenaming) {
+            RenameRoomSheet(space: space)
+        }
+        .fullScreenCover(isPresented: $showsAR) {
+            SafetyMapView(space: space)
+        }
+        .confirmationDialog(String(localized: "Delete this room?"), isPresented: $isConfirmingDelete, titleVisibility: .visible) {
+            Button(String(localized: "Delete Room"), role: .destructive) {
+                // Leave this screen first: it reads the room while animating out, and a deleted
+                // SwiftData model must not be read.
+                router.popToRoot()
+                let space = space
+                Task {
+                    try? await Task.sleep(for: .milliseconds(600))
+                    RoomPersistenceService.deleteScannedSpace(space, context: modelContext)
+                }
+            }
+        } message: {
+            Text(String(localized: "“\(space.name)” and its safety map will be removed from this iPhone."))
+        }
+    }
+
+    // MARK: Map
+
+    private var mapCard: some View {
+        SafetyCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Picker(String(localized: "Show"), selection: $filter) {
+                    ForEach(SafetyMapFilter.allCases, id: \.self) { filter in
+                        Text(filter.title).tag(filter)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                FloorPlanView(content: FloorPlanContent(space: space), filter: filter, selection: $selection)
+                    .frame(height: 320)
+                    .background(Color.screenBackground, in: .rect(cornerRadius: 16, style: .continuous))
+
+                FloorPlanLegend()
+                Text(String(localized: "Tap a colored area for details."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    // MARK: Manual markers
+
+    @ViewBuilder
+    private var markersSection: some View {
+        if !space.manualHazards.isEmpty || !space.manualProtectionPoints.isEmpty {
+            SectionTitle(title: String(localized: "Your markers"))
+            SafetyCard {
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(space.manualProtectionPoints.sorted { $0.createdAt < $1.createdAt }) { point in
+                        markerRow(
+                            title: String(localized: "Safe spot you marked"),
+                            detail: point.note, symbol: "mappin.and.ellipse", tint: .safeEmerald
+                        ) {
+                            RoomPersistenceService.removeManualProtectionPoint(point, from: space, context: modelContext)
+                        }
+                    }
+                    ForEach(space.manualHazards.sorted { $0.createdAt < $1.createdAt }) { hazard in
+                        markerRow(
+                            title: hazard.kind.displayName,
+                            detail: hazard.note, symbol: hazard.kind.symbolName, tint: .safeRed
+                        ) {
+                            RoomPersistenceService.removeManualHazard(hazard, from: space, context: modelContext)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func markerRow(title: String, detail: String, symbol: String, tint: Color, onRemove: @escaping () -> Void) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .foregroundStyle(tint)
+                .frame(width: 28)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.semibold))
+                if !detail.isEmpty {
+                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            Button(String(localized: "Remove"), systemImage: "trash", role: .destructive, action: onRemove)
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+        }
+    }
+
+    // MARK: Improve
+
+    @ViewBuilder
+    private var improveSection: some View {
+        SectionTitle(title: String(localized: "Improve this map"))
+        let unanswered = space.unansweredQuestionCount
+        VStack(spacing: 12) {
+            Button { router.showVerify(for: space) } label: {
+                DashboardCard(
+                    title: unanswered > 0 ? String(localized: "Answer \(unanswered) questions") : String(localized: "Review your answers"),
+                    subtitle: String(localized: "Confirm tables, anchored furniture, and interior walls"),
+                    symbol: "checklist", tint: unanswered > 0 ? .safeAmber : .safeEmerald
+                )
+            }
+            .buttonStyle(.plain)
+
+            if CompatibilityChecker.isWorldTrackingSupported && space.hasARAlignment {
+                Button { markerSheet = .safeSpot } label: {
+                    DashboardCard(
+                        title: String(localized: "Mark a Safe Spot Yourself"),
+                        subtitle: String(localized: "A place you know is clear of hazards"),
+                        symbol: "mappin.and.ellipse", tint: .safeEmerald
+                    )
+                }
+                .buttonStyle(.plain)
+                Button { markerSheet = .hazard } label: {
+                    DashboardCard(
+                        title: String(localized: "Add a Missing Hazard"),
+                        subtitle: String(localized: "Mirrors, glass furniture, hanging lamps, heavy frames"),
+                        symbol: "exclamationmark.triangle.fill", tint: .safeRed
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+
+            Button { router.push(.checklist) } label: {
+                DashboardCard(
+                    title: String(localized: "Make the room safer"),
+                    subtitle: String(localized: "Anchoring furniture removes hazards from this map"),
+                    symbol: "wrench.and.screwdriver.fill", tint: .indigo
+                )
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // MARK: AR
+
+    @ViewBuilder
+    private var arSection: some View {
+        if CompatibilityChecker.isWorldTrackingSupported {
+            if space.hasARAlignment {
+                Button { showsAR = true } label: {
+                    Label(String(localized: "See It in Your Room (AR)"), systemImage: "arkit")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(.safeEmerald)
+                .controlSize(.large)
+                Text(String(localized: "Stand in this room and look around — the spots appear on your real floor."))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } else {
+                TipCallout(text: String(localized: "The AR view isn't available for this room because it was scanned with an earlier version of the app. Scan it again to see the spots on your real floor."), systemImage: "arkit")
+            }
+        }
+    }
+
+    // MARK: Helpers
+
+    private func explanation(for selection: ZoneSelection) -> ExplainabilityView.Content? {
+        switch selection.kind {
+        case .protection:
+            let zones = space.sortedProtectionZones
+            guard let index = zones.firstIndex(where: { $0.id == selection.id }) else { return nil }
+            return .protection(zones[index], number: index + 1)
+        case .hazard:
+            guard let hazard = space.hazardZones.first(where: { $0.id == selection.id }) else { return nil }
+            return .hazard(hazard)
+        }
+    }
+
+    private enum MarkerSheet: String, Identifiable {
+        case hazard, safeSpot
+        var id: String { rawValue }
+    }
+}
+
+// MARK: - Verdict
+
+/// The one-glance answer to "where do I go?", written for someone who will only read one card.
+private struct VerdictCard: View {
+    let space: ScannedSpace
+    let bestZone: ProtectionZone?
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        let unanswered = space.unansweredQuestionCount
+
+        SafetyCard {
+            VStack(alignment: .leading, spacing: 12) {
+                if let bestZone, bestZone.type.tier == .recommended {
+                    Label(String(localized: "You have a protection spot"), systemImage: "checkmark.shield.fill")
+                        .font(.headline)
+                        .foregroundStyle(Color.safeEmerald)
+                    headline(number: 1, zone: bestZone)
+                    Text(bestZone.type.guidance)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if let bestZone, unanswered > 0 {
+                    Label(String(localized: "Almost there"), systemImage: "exclamationmark.shield.fill")
+                        .font(.headline)
+                        .foregroundStyle(Color.safeAmber)
+                    headline(number: 1, zone: bestZone)
+                    Text(String(localized: "Answer the remaining questions to confirm whether this spot is sturdy enough."))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    answerButton(unanswered)
+                } else if let bestZone {
+                    Label(String(localized: "Best available spot"), systemImage: "exclamationmark.shield.fill")
+                        .font(.headline)
+                        .foregroundStyle(Color.safeAmber)
+                    headline(number: 1, zone: bestZone)
+                    Text(bestZone.type.guidance)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Label(String(localized: "No protection spot found"), systemImage: "shield.slash")
+                        .font(.headline)
+                        .foregroundStyle(Color.safeAmber)
+                    Text(String(localized: "No recommended protection location could be identified from this scan."))
+                        .font(.subheadline.weight(.semibold))
+                    Text(String(localized: "In this room, Drop, Cover, and Hold On wherever you are: get down, protect your head and neck with your arms, and stay away from windows and tall furniture."))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if unanswered > 0 {
+                        answerButton(unanswered)
+                    } else {
+                        Text(String(localized: "Tip: confirming an interior wall on the Verify screen can reveal a lower-hazard area."))
+                            .font(.footnote)
+                            .foregroundStyle(Color.safeBlue)
+                    }
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private func headline(number: Int, zone: ProtectionZone) -> some View {
+        HStack(spacing: 10) {
+            ZoneNumberBadge(number: number, tint: zone.type.tier.tintColor, size: 30)
+            Text(zone.type.shortInstruction)
+                .font(.title3.bold())
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func answerButton(_ count: Int) -> some View {
+        Button {
+            router.showVerify(for: space)
+        } label: {
+            Text(String(localized: "Answer \(count) questions"))
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(.actionAmber)
+    }
+}
+
+// MARK: - Rows
+
+private struct ProtectionZoneRow: View {
+    let number: Int
+    let zone: ProtectionZone
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZoneNumberBadge(number: number, tint: zone.type.tier.tintColor, size: 30)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(zone.type.shortInstruction)
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 6) {
+                    Image(systemName: zone.type.tier.symbolName)
+                    Text(zone.type.displayName)
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(zone.type.tier.tintColor)
+                if !zone.warnings.isEmpty {
+                    Label(String(localized: "\(zone.warnings.count) things to keep in mind"), systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "info.circle")
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(14)
+        .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(String(localized: "Spot \(number): \(zone.type.shortInstruction), \(zone.type.displayName)"))
+        .accessibilityHint(String(localized: "Shows why this spot was chosen"))
+    }
+}
+
+private struct HazardRow: View {
+    let hazard: HazardZone
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: hazard.kind.symbolName)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(Color.safeRed, in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(hazard.kind.displayName)
+                    .font(.subheadline.weight(.semibold))
+                Text(hazard.kind.explanation)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "info.circle")
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(14)
+        .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(String(localized: "Shows how to make this safer"))
     }
 }

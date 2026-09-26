@@ -66,6 +66,45 @@ struct IconBulletRow: View {
     }
 }
 
+/// A protective-action pictogram beside an optional title and detail. Stacks vertically at
+/// accessibility text sizes so the text keeps the full width.
+struct PictogramRow: View {
+    let action: ProtectiveAction
+    var title: String?
+    var detail: String?
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
+
+        layout {
+            ProtectiveActionPictogram(action: action)
+                .frame(width: 76, height: 76)
+                .padding(4)
+                .background(Color.screenBackground, in: .rect(cornerRadius: 14, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                if let title {
+                    Text(title)
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let detail {
+                    Text(detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// A highlighted tip, e.g. "Tip: Turn on the lights before scanning."
 struct TipCallout: View {
     let text: String

@@ -15,6 +15,9 @@ extension Color {
     static let safeAmber = Color(light: UIColor(red: 0.70, green: 0.42, blue: 0.00, alpha: 1), dark: UIColor(red: 0.95, green: 0.68, blue: 0.20, alpha: 1))
     static let safeRed = Color(light: UIColor(red: 0.78, green: 0.15, blue: 0.12, alpha: 1), dark: UIColor(red: 0.96, green: 0.36, blue: 0.31, alpha: 1))
     static let safeBlue = Color(light: UIColor(red: 0.05, green: 0.42, blue: 0.75, alpha: 1), dark: UIColor(red: 0.35, green: 0.70, blue: 1.00, alpha: 1))
+    /// Protective-action pictograms: arrows and marks, and the neutral fill for walls, buildings, and hills.
+    static let pictogramInk = Color(light: UIColor(red: 0.11, green: 0.23, blue: 0.40, alpha: 1), dark: UIColor(red: 0.84, green: 0.89, blue: 0.96, alpha: 1))
+    static let pictogramStructure = Color(light: UIColor(red: 0.66, green: 0.70, blue: 0.76, alpha: 1), dark: UIColor(red: 0.40, green: 0.44, blue: 0.51, alpha: 1))
     static let appGraphite = Color(red: 0.09, green: 0.11, blue: 0.14)
     static let appNavy = Color(red: 0.05, green: 0.08, blue: 0.14)
 

@@ -2,95 +2,271 @@
 //  PracticeView.swift
 //  life-triangle
 //
-//  Drop · Cover · Hold On training drill (spec §3, §24, §25). Calm,
-//  three-step illustration with restrained haptic feedback (spec §30).
+//  Drop · Cover · Hold On training drill (spec §3, §24, §25). A timed,
+//  guided run-through like official earthquake drills, with restrained
+//  haptic and VoiceOver cues at each step (spec §30).
 //
 
 import SwiftUI
+import UIKit
 
 struct PracticeView: View {
-    private struct Step {
-        let title: String
-        let symbol: String
-        let detail: String
+    private enum DrillStep: Int, CaseIterable {
+        case drop, cover, holdOn
+
+        var title: String {
+            switch self {
+            case .drop: return String(localized: "DROP")
+            case .cover: return String(localized: "COVER")
+            case .holdOn: return String(localized: "HOLD ON")
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .drop: return "figure.fall"
+            case .cover: return "shield.lefthalf.filled"
+            case .holdOn: return "hand.raised.fill"
+            }
+        }
+
+        var detail: String {
+            switch self {
+            case .drop: return String(localized: "Drop to your hands and knees before shaking knocks you down.")
+            case .cover: return String(localized: "Cover your head and neck. Get under sturdy cover if it is within reach.")
+            case .holdOn: return String(localized: "Hold on to your shelter, or your head and neck, until shaking stops.")
+            }
+        }
+
+        func duration(holdSeconds: Int) -> Int {
+            switch self {
+            case .drop: return 3
+            case .cover: return 4
+            case .holdOn: return holdSeconds
+            }
+        }
     }
 
-    private let steps: [Step] = [
-        Step(
-            title: String(localized: "DROP"), symbol: "figure.fall",
-            detail: String(localized: "Drop to your hands and knees before shaking knocks you down.")
-        ),
-        Step(
-            title: String(localized: "COVER"), symbol: "shield.lefthalf.filled",
-            detail: String(localized: "Cover your head and neck. Get under sturdy cover if it is within reach.")
-        ),
-        Step(
-            title: String(localized: "HOLD ON"), symbol: "hand.raised.fill",
-            detail: String(localized: "Hold on to your shelter, or your head and neck, until shaking stops.")
-        ),
-    ]
+    private enum Length: Int, CaseIterable, Identifiable {
+        case quick = 20
+        case full = 60
+        var id: Int { rawValue }
 
-    @State private var currentStep = 0
-    @State private var isRunning = false
+        var title: String {
+            switch self {
+            case .quick: return String(localized: "Quick (20 s)")
+            case .full: return String(localized: "Full (60 s)")
+            }
+        }
+    }
+
+    private enum Stage: Equatable {
+        case intro
+        case running(DrillStep, remaining: Int, total: Int)
+        case finished
+    }
+
+    @State private var stage: Stage = .intro
+    @State private var length: Length = .full
+    /// Changing this starts (or, when nil, cancels) the drill task.
+    @State private var runID: UUID?
+
+    @AppStorage(StorageKey.lastDrillDate) private var lastDrillTimestamp: Double = 0
+    @AppStorage(StorageKey.drillCount) private var drillCount = 0
 
     var body: some View {
-        VStack(spacing: 32) {
+        VStack(spacing: 24) {
+            switch stage {
+            case .intro: intro
+            case .running(let step, let remaining, let total): running(step, remaining: remaining, total: total)
+            case .finished: finished
+            }
+        }
+        .padding(24)
+        .frame(maxWidth: 600)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.screenBackground)
+        .navigationTitle(String(localized: "Practice"))
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: runID) {
+            guard runID != nil else { return }
+            await runDrill()
+        }
+        .onDisappear {
+            runID = nil
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+    }
+
+    // MARK: Stages
+
+    private var intro: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Image(systemName: "figure.fall")
+                    .font(.system(size: 56))
+                    .foregroundStyle(Color.safeAmber)
+                    .frame(width: 96, height: 96)
+                    .background(Color.safeAmber.opacity(0.15), in: .rect(cornerRadius: 26, style: .continuous))
+                    .accessibilityHidden(true)
+                Text(String(localized: "Practice Drop, Cover, Hold On"))
+                    .font(.title.bold())
+                Text(String(localized: "Practicing makes the moves automatic, so you react quickly in a real earthquake instead of freezing or running."))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                SafetyCard(title: String(localized: "How it works"), systemImage: "info.circle") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        IconBulletRow(systemImage: "iphone.radiowaves.left.and.right", title: String(localized: "Follow the prompts on screen"), detail: String(localized: "Your iPhone vibrates at each step."))
+                        IconBulletRow(systemImage: "figure.fall", title: String(localized: "Really do it"), detail: String(localized: "Get down on the floor and under a table if one is close — that's how the habit forms."))
+                        IconBulletRow(systemImage: "person.3.fill", title: String(localized: "Practice together"), detail: String(localized: "Include everyone at home, in different rooms."))
+                    }
+                }
+
+                Picker(String(localized: "Drill length"), selection: $length) {
+                    ForEach(Length.allCases) { length in
+                        Text(length.title).tag(length)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                Button {
+                    runID = UUID()
+                } label: {
+                    Label(String(localized: "Start Drill"), systemImage: "play.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.actionGreen)
+                .controlSize(.large)
+
+                if lastDrillTimestamp > 0 {
+                    Text(String(localized: "Drills completed: \(drillCount). Last one \(Date(timeIntervalSinceReferenceDate: lastDrillTimestamp).formatted(.relative(presentation: .named)))."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .multilineTextAlignment(.center)
+                }
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private func running(_ step: DrillStep, remaining: Int, total: Int) -> some View {
+        VStack(spacing: 28) {
             Spacer()
 
             ZStack {
                 Circle()
-                    .fill(Color.safeEmerald.opacity(0.15))
-                    .frame(width: 220, height: 220)
-                Image(systemName: steps[currentStep].symbol)
-                    .font(.system(size: 84))
-                    .foregroundStyle(Color.safeEmerald)
-                    .symbolEffect(.bounce, value: currentStep)
-            }
-
-            Text(steps[currentStep].title)
-                .font(.system(size: 40, weight: .bold, design: .rounded))
-
-            Text(steps[currentStep].detail)
-                .font(.body)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 32)
-
-            HStack(spacing: 8) {
-                ForEach(steps.indices, id: \.self) { index in
-                    Capsule()
-                        .fill(index == currentStep ? Color.safeEmerald : Color.gray.opacity(0.3))
-                        .frame(width: index == currentStep ? 28 : 8, height: 8)
+                    .stroke(Color.safeEmerald.opacity(0.15), lineWidth: 14)
+                Circle()
+                    .trim(from: 0, to: CGFloat(remaining) / CGFloat(max(total, 1)))
+                    .stroke(Color.safeEmerald, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(.linear(duration: 1), value: remaining)
+                VStack(spacing: 6) {
+                    Image(systemName: step.symbol)
+                        .font(.system(size: 64))
+                        .foregroundStyle(Color.safeEmerald)
+                        .symbolEffect(.bounce, value: step)
+                    Text(remaining, format: .number)
+                        .font(.title2.bold().monospacedDigit())
+                        .contentTransition(.numericText(countsDown: true))
+                        .foregroundStyle(.secondary)
                 }
             }
+            .frame(width: 230, height: 230)
+            .accessibilityHidden(true)
+
+            Text(step.title)
+                .font(.system(size: 44, weight: .heavy, design: .rounded))
+                .accessibilityAddTraits(.isHeader)
+
+            Text(step.detail)
+                .font(.title3)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                ForEach(DrillStep.allCases, id: \.self) { item in
+                    Capsule()
+                        .fill(item.rawValue <= step.rawValue ? Color.safeEmerald : Color.gray.opacity(0.3))
+                        .frame(width: item == step ? 28 : 8, height: 8)
+                }
+            }
+            .accessibilityHidden(true)
 
             Spacer()
 
-            Button(isRunning ? String(localized: "Stop Drill") : String(localized: "Start Drill")) {
-                isRunning.toggle()
-                if isRunning { runDrill() }
+            Button(String(localized: "Stop Drill"), role: .cancel) {
+                runID = nil
+                stage = .intro
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.safeEmerald)
+            .buttonStyle(.bordered)
             .controlSize(.large)
         }
-        .padding(24)
-        .navigationTitle(String(localized: "Practice"))
-        .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func runDrill() {
-        currentStep = 0
-        HapticsService.shared.playCriticalPulse()
-        Task {
-            while isRunning, currentStep < steps.count - 1 {
-                try? await Task.sleep(for: .seconds(2.5))
-                guard isRunning else { return }
-                currentStep += 1
-                HapticsService.shared.playCriticalPulse()
+    private var finished: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 80))
+                .foregroundStyle(Color.safeEmerald)
+                .symbolEffect(.bounce, value: stage)
+                .accessibilityHidden(true)
+            Text(String(localized: "Drill complete!"))
+                .font(.largeTitle.bold())
+            Text(String(localized: "Well done. Next time, try it in a different room — or with the lights off, since earthquakes can happen at night."))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+            Button {
+                runID = UUID()
+            } label: {
+                Label(String(localized: "Practice Again"), systemImage: "arrow.clockwise")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
             }
-            try? await Task.sleep(for: .seconds(2.5))
-            isRunning = false
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            Button {
+                stage = .intro
+            } label: {
+                Text(String(localized: "Done"))
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.actionGreen)
+            .controlSize(.large)
         }
+    }
+
+    // MARK: Drill
+
+    private func runDrill() async {
+        UIApplication.shared.isIdleTimerDisabled = true
+        defer { UIApplication.shared.isIdleTimerDisabled = false }
+
+        for step in DrillStep.allCases {
+            let total = step.duration(holdSeconds: length.rawValue)
+            HapticsService.shared.playCriticalPulse()
+            AccessibilityNotification.Announcement(step.title).post()
+            for remaining in stride(from: total, to: 0, by: -1) {
+                stage = .running(step, remaining: remaining, total: total)
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled else { return }
+            }
+        }
+
+        HapticsService.shared.playCriticalPulse()
+        lastDrillTimestamp = Date.now.timeIntervalSinceReferenceDate
+        drillCount += 1
+        stage = .finished
+        runID = nil
     }
 }

@@ -100,7 +100,7 @@ nonisolated enum ProtectionCandidateGenerator {
 
     /// A shallow strip of floor along the room-facing side of a confirmed interior wall.
     private static func wallAdjacentStrip(for wallFootprint: OrientedRect2D, towardX: Float, towardZ: Float) -> OrientedRect2D {
-        let stripDepth: Float = 0.6
+        let stripDepth = SafetyHeuristics.wallStripDepth
         let normalAxis = wallFootprint.axes.z
         let toCenter = SIMD2(towardX - wallFootprint.centerX, towardZ - wallFootprint.centerZ)
         let sign: Float = simd_dot(toCenter, normalAxis) >= 0 ? 1 : -1

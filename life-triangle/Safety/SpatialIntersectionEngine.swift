@@ -33,6 +33,12 @@ nonisolated enum SpatialIntersectionEngine {
         return minDistance
     }
 
+    /// True if two footprints overlap on the ground plane, regardless of height. Used for hazards
+    /// that can fall or break downward onto whatever is beneath them.
+    static func footprintsOverlap(_ a: OrientedRect2D, _ b: OrientedRect2D) -> Bool {
+        satOverlap(a, b)
+    }
+
     /// True if `a` is within `clearance` meters of `b` (or overlapping it).
     static func isWithinClearance(_ a: OrientedRect2D, of b: OrientedRect2D, clearance: Float) -> Bool {
         horizontalDistance(a, b) < clearance

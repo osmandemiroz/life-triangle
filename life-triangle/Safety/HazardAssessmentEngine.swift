@@ -39,7 +39,8 @@ nonisolated enum HazardAssessmentEngine {
             let anchored = verifications[object.id]?[.furnitureAnchored] ?? .unknown
             // Anchoring reduces the app's conservative envelope but never removes it — the app
             // cannot confirm the anchoring is adequate for strong shaking (spec §14).
-            let margin = anchored == .confirmed ? SafetyHeuristics.tippingMargin / 2 : SafetyHeuristics.tippingMargin
+            let reach = tippingReach(forHeight: object.footprint.verticalExtent)
+            let margin = anchored == .confirmed ? reach / 2 : reach
             let kind: HazardKind = object.category == .storage ? .storageShelving : .tallFurnitureTipping
             hazards.append(GeneratedHazard(kind: kind, footprint: object.footprint.expanded(by: margin), relatedObjectID: object.id))
         }
@@ -73,5 +74,12 @@ nonisolated enum HazardAssessmentEngine {
         }
 
         return hazards
+    }
+
+    /// How far beyond its footprint a tip-prone object is treated as able to reach. Taller furniture
+    /// reaches further; the app cannot know which direction it would actually fall, so the envelope
+    /// is applied on every side.
+    static func tippingReach(forHeight height: Float) -> Float {
+        min(max(height * SafetyHeuristics.tippingHeightFactor, SafetyHeuristics.tippingMargin), SafetyHeuristics.maximumTippingReach)
     }
 }

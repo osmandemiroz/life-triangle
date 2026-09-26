@@ -20,6 +20,16 @@ nonisolated enum SafetyHeuristics {
     /// the app cannot know which direction a specific piece of furniture will actually tip.
     static let tippingMargin: Float = 0.6
 
+    /// Fraction of a tip-prone object's height used as its tip-over reach, so a 2 m wardrobe gets a
+    /// larger envelope than a 0.9 m washer. The envelope is never smaller than `tippingMargin` nor
+    /// larger than `maximumTippingReach`.
+    /// This is a conservative spatial-analysis heuristic, not an official safety distance.
+    static let tippingHeightFactor: Float = 0.75
+
+    /// Upper bound on the tip-over envelope so one wardrobe doesn't swallow an entire small room.
+    /// This is a conservative spatial-analysis heuristic, not an official safety distance.
+    static let maximumTippingReach: Float = 1.5
+
     /// General clearance kept clear of hazards for a location to be considered walkable/usable.
     /// This is a conservative spatial-analysis heuristic, not an official safety distance.
     static let walkingClearance: Float = 0.5
@@ -41,13 +51,15 @@ nonisolated enum SafetyHeuristics {
     /// This is a conservative spatial-analysis heuristic, not an official safety distance.
     static let minimumCoverHeadroom: Float = 0.35
 
-    /// In Earthquake Mode, a previously saved protection point is only ever surfaced if it is
-    /// within this horizontal distance of the device — otherwise the app instructs the user to
-    /// stay where they are rather than cross the room (spec §4, §21).
+    /// Length of the pieces an interior-wall strip is split into when only part of it is near a
+    /// hazard, so a window at one end doesn't disqualify the whole wall.
     /// This is a conservative spatial-analysis heuristic, not an official safety distance.
-    static let earthquakeModeReachDistance: Float = 2.0
+    static let wallSegmentLength: Float = 0.8
 
-    /// Distance beyond which floating AR labels fade out to reduce clutter (spec §20).
-    static let labelFadeStartDistance: Float = 3.0
+    /// Depth of the floor strip in front of a confirmed interior wall — roughly one crouching person.
+    /// This is a conservative spatial-analysis heuristic, not an official safety distance.
+    static let wallStripDepth: Float = 0.6
+
+    /// Distance beyond which floating AR labels are hidden to reduce clutter (spec §20).
     static let labelFadeEndDistance: Float = 6.0
 }

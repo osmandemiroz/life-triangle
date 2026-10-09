@@ -18,6 +18,8 @@ struct HomeView: View {
 
     @AppStorage(StorageKey.lastDrillDate) private var lastDrillTimestamp: Double = 0
     @AppStorage(StorageKey.hideGettingStarted) private var hideGettingStarted = false
+    @State private var isChoosingDemo = false
+    @State private var demoRoom: DemoRoom?
 
     var body: some View {
         @Bindable var router = router
@@ -60,6 +62,16 @@ struct HomeView: View {
                 }
             }
             .appRouteDestinations()
+        }
+        .confirmationDialog(String(localized: "Try the earthquake simulator"), isPresented: $isChoosingDemo, titleVisibility: .visible) {
+            ForEach(DemoRoom.allCases) { demo in
+                Button(demo.title) { demoRoom = demo }
+            }
+        } message: {
+            Text(String(localized: "Shake a demo room — no scan needed. Scan your own room to test your real furniture."))
+        }
+        .fullScreenCover(item: $demoRoom) { demo in
+            QuakeLabView(source: .demo(demo))
         }
     }
 
@@ -117,6 +129,18 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
 
+        if !fixItTasks.isEmpty {
+            Button { router.push(.fixItPlan) } label: {
+                DashboardCard(
+                    title: String(localized: "Fix-it Plan"),
+                    subtitle: String(localized: "\(fixItTasks.filter(\.isDone).count) of \(fixItTasks.count) fixes done"),
+                    symbol: "wrench.and.screwdriver.fill", tint: .safeOrange,
+                    progress: Double(fixItTasks.filter(\.isDone).count) / Double(fixItTasks.count)
+                )
+            }
+            .buttonStyle(.plain)
+        }
+
         Button { router.push(.checklist) } label: {
             DashboardCard(
                 title: String(localized: "Prepare Home"),
@@ -131,6 +155,16 @@ struct HomeView: View {
     @ViewBuilder
     private var learnSection: some View {
         SectionTitle(title: String(localized: "Learn"))
+
+        Button { isChoosingDemo = true } label: {
+            DashboardCard(
+                title: String(localized: "Earthquake Simulator Demo"),
+                subtitle: String(localized: "Watch a demo room shake and see what falls — no scan needed"),
+                symbol: "waveform.path", tint: .safeRed
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("home.quakeDemo")
 
         Button { router.push(.lifeTriangleGuide) } label: {
             DashboardCard(
@@ -161,6 +195,8 @@ struct HomeView: View {
     private var hasAnsweredQuestions: Bool {
         spaces.contains { $0.unansweredQuestionCount == 0 }
     }
+
+    private var fixItTasks: [FixItTask] { spaces.flatMap(\.fixItTasks) }
 
     private var completedChecklistCount: Int {
         checklistItems.filter(\.isDone).count
@@ -344,6 +380,17 @@ struct RoomCard: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                 statusLine
+                if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
+                    HStack(spacing: 4) {
+                        Image(systemName: "waveform.path")
+                            .accessibilityHidden(true)
+                        HazardBadge(band: band)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(String(localized: "Earthquake test: \(band.displayName)"))
+                }
                 Text(space.updatedAt.formatted(date: .abbreviated, time: .omitted))
                     .font(.caption)
                     .foregroundStyle(.tertiary)

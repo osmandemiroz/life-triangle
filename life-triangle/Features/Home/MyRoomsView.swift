@@ -90,8 +90,14 @@ private struct RoomRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(space.name).font(.headline)
                 Text(space.scanQuality.displayName).font(.caption).foregroundStyle(.secondary)
-                if let zone = space.bestProtectionZone {
-                    ZoneBadge(tier: zone.type.tier)
+                HStack(spacing: 6) {
+                    if let zone = space.bestProtectionZone {
+                        ZoneBadge(tier: zone.type.tier)
+                    }
+                    if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
+                        HazardBadge(band: band)
+                            .accessibilityLabel(String(localized: "Earthquake test: \(band.displayName)"))
+                    }
                 }
             }
         }

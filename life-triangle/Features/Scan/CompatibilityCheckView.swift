@@ -16,6 +16,7 @@ struct CompatibilityCheckView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var summary: DeviceCapabilitySummary?
     @State private var isRequestingPermission = false
+    @State private var demoRoom: DemoRoom?
 
     var body: some View {
         ScrollView {
@@ -155,6 +156,13 @@ struct CompatibilityCheckView: View {
                 DashboardCard(title: String(localized: "Practice"), subtitle: String(localized: "Drop · Cover · Hold On drill"), symbol: "figure.fall", tint: .safeAmber)
             }
             .buttonStyle(.plain)
+            Button { demoRoom = .bedroom } label: {
+                DashboardCard(title: String(localized: "Earthquake Simulator Demo"), subtitle: String(localized: "See what falls in a demo bedroom — the physics is real, only the room is made up"), symbol: "waveform.path", tint: .safeRed)
+            }
+            .buttonStyle(.plain)
+        }
+        .fullScreenCover(item: $demoRoom) { demo in
+            QuakeLabView(source: .demo(demo))
         }
     }
 

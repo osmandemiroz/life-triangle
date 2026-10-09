@@ -23,6 +23,8 @@ enum Route: Hashable {
     case settings
     case sources
     case privacy
+    case fixItPlan
+    case quakeMethod
     #if DEBUG
     case debugSpatial
     #endif
@@ -91,6 +93,8 @@ extension View {
             case .settings: SettingsView()
             case .sources: SourcesView()
             case .privacy: PrivacyView()
+            case .fixItPlan: FixItPlanView()
+            case .quakeMethod: QuakeMethodView()
             #if DEBUG
             case .debugSpatial: DebugSpatialView()
             #endif

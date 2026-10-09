@@ -42,12 +42,15 @@ struct SettingsView: View {
             } header: {
                 Text(String(localized: "Preferences"))
             } footer: {
-                Text(String(localized: "Vibrations mark each step of the drill and the start of Earthquake Mode."))
+                Text(String(localized: "Vibrations mark each step of the drill, the start of Earthquake Mode, and the shaking in the earthquake simulator."))
             }
 
             Section(String(localized: "About")) {
                 Button { router.push(.sources) } label: {
                     Label(String(localized: "Safety Guidance & Sources"), systemImage: "book.closed")
+                }
+                Button { router.push(.quakeMethod) } label: {
+                    Label(String(localized: "How the Earthquake Simulator Works"), systemImage: "waveform.path")
                 }
                 Button { router.push(.privacy) } label: {
                     Label(String(localized: "Privacy"), systemImage: "lock.shield")

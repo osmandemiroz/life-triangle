@@ -52,6 +52,17 @@ struct SourcesView: View {
                     }
                 }
 
+                SafetyCard(title: String(localized: "About the earthquake simulator"), systemImage: "waveform.path") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(String(localized: "The earthquake simulator's shaking, floor amplification, falling physics, and hazard scoring are based on published earthquake engineering — Worden et al. (2012), Joyner & Boore (1981), ASCE 7-22, Housner (1963), Newmark (1965) — and its fixes on FEMA E-74, FEMA P-530, and AFAD's advice to secure furniture. Its results are estimates, not a structural assessment."))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button(String(localized: "How the simulator works")) { router.push(.quakeMethod) }
+                            .font(.subheadline.weight(.semibold))
+                    }
+                }
+
                 SafetyCard(title: String(localized: "About the distances"), systemImage: "ruler") {
                     Text(String(localized: "Official guidance doesn't define exact safe distances from windows or furniture. The clearance areas on your safety map are cautious estimates made by the app, not official standards."))
                         .font(.subheadline)

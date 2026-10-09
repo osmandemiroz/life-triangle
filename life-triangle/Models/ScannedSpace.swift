@@ -44,6 +44,13 @@ final class ScannedSpace {
     /// Nil until a successful AR safety-map session has captured and saved one.
     var worldMapData: Data?
 
+    /// JSON-encoded `BuildingProfile`: the user's answers about the building, for the earthquake
+    /// simulator. Nil until they've answered.
+    var buildingProfileData: Data?
+
+    /// JSON-encoded `QuakeSummary` of the last earthquake simulation, so lists can show it.
+    var quakeSummaryData: Data?
+
     @Relationship(deleteRule: .cascade, inverse: \StoredSurface.scannedSpace)
     var surfaces: [StoredSurface] = []
 
@@ -64,6 +71,9 @@ final class ScannedSpace {
 
     @Relationship(deleteRule: .cascade, inverse: \HazardZone.scannedSpace)
     var hazardZones: [HazardZone] = []
+
+    @Relationship(deleteRule: .cascade, inverse: \FixItTask.scannedSpace)
+    var fixItTasks: [FixItTask] = []
 
     init(name: String, isLidarScan: Bool, scanQuality: ScanQuality) {
         self.id = UUID()
@@ -206,6 +216,9 @@ final class StoredObject {
     var footprint: OrientedRect2D
     var note: String
     var userCorrectedCategory: Bool
+    /// What the user said the object really is (e.g. a glass-door cabinet rather than a bookcase),
+    /// for the earthquake simulator. Raw `ObjectArchetype`; nil to use the app's own guess.
+    var archetypeOverrideRaw: String?
 
     var scannedSpace: ScannedSpace?
 

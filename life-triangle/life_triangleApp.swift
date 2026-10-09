@@ -55,6 +55,7 @@ struct life_triangleApp: App {
         ManualHazard.self,
         ManualProtectionPoint.self,
         PreparednessItem.self,
+        FixItTask.self,
     ])
 
     /// Earthquake Mode must work even if saved rooms can't be loaded, so a storage failure falls

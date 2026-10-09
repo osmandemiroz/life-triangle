@@ -23,6 +23,7 @@ struct SafetyAnalysisView: View {
     @State private var isConfirmingDelete = false
     @State private var showsAR = false
     @State private var didRefresh = false
+    @State private var quakeLab: QuakeLabEntry?
 
     var body: some View {
         let zones = space.sortedProtectionZones
@@ -36,6 +37,13 @@ struct SafetyAnalysisView: View {
                 }
 
                 VerdictCard(space: space, bestZone: zones.first)
+
+                QuakeTestCard(
+                    space: space,
+                    onSimulate: { quakeLab = .configure },
+                    onSeeResults: { quakeLab = .results },
+                    onOpenPlan: { router.push(.fixItPlan) }
+                )
 
                 mapCard
 
@@ -119,6 +127,11 @@ struct SafetyAnalysisView: View {
         }
         .fullScreenCover(isPresented: $showsAR) {
             SafetyMapView(space: space)
+        }
+        .fullScreenCover(item: $quakeLab) { entry in
+            QuakeLabView(source: .room(space), startsWithResults: entry == .results) {
+                router.push(.fixItPlan)
+            }
         }
         .confirmationDialog(String(localized: "Delete this room?"), isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button(String(localized: "Delete Room"), role: .destructive) {
@@ -293,6 +306,11 @@ struct SafetyAnalysisView: View {
 
     private enum MarkerSheet: String, Identifiable {
         case hazard, safeSpot
+        var id: String { rawValue }
+    }
+
+    private enum QuakeLabEntry: String, Identifiable {
+        case configure, results
         var id: String { rawValue }
     }
 }

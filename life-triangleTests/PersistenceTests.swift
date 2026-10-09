@@ -20,7 +20,7 @@ struct PersistenceTests {
     init() throws {
         let schema = Schema([
             ScannedSpace.self, StoredSurface.self, StoredObject.self, UserVerification.self,
-            ProtectionZone.self, HazardZone.self, ManualHazard.self, ManualProtectionPoint.self, PreparednessItem.self,
+            ProtectionZone.self, HazardZone.self, ManualHazard.self, ManualProtectionPoint.self, PreparednessItem.self, FixItTask.self,
         ])
         container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)])
     }

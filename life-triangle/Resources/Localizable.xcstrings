@@ -17,6 +17,119 @@
         }
       }
     },
+    "%@ — about %@ J of impact" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ — about %2$@ J of impact"
+          }
+        }
+      }
+    },
+    "%@ × taller than deep" : {
+
+    },
+    "%@ at the ground" : {
+
+    },
+    "%@ came off the wall — %@ s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ came off the wall — %2$@ s"
+          }
+        }
+      }
+    },
+    "%@ fell — %@ s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ fell — %2$@ s"
+          }
+        }
+      }
+    },
+    "%@ g" : {
+
+    },
+    "%@ hazard" : {
+
+    },
+    "%@ hazard, %lld out of 100" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ hazard, %2$lld out of 100"
+          }
+        }
+      }
+    },
+    "%@ km" : {
+
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ s" : {
+
+    },
+    "%@ toppled — %@ s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ toppled — %2$@ s"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld %%" : {
+
+    },
+    "%lld cm/s" : {
+
+    },
+    "%lld earthquakes" : {
+
+    },
+    "%lld hazards" : {
+
+    },
+    "%lld min" : {
+
+    },
     "%lld of %lld answered" : {
       "localizations" : {
         "en" : {
@@ -29,6 +142,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld yanıtlandı"
+          }
+        }
+      }
+    },
+    "%lld of %lld done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld done"
+          }
+        }
+      }
+    },
+    "%lld of %lld fixes done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld fixes done"
+          }
+        }
+      }
+    },
+    "%lld of %lld pts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld pts"
           }
         }
       }
@@ -105,6 +248,21 @@
         }
       }
     },
+    "×%lld" : {
+
+    },
+    "1. Where the shaking comes from" : {
+
+    },
+    "2 steel L-brackets or furniture straps" : {
+
+    },
+    "2. How your floor shakes" : {
+
+    },
+    "3. How weight and balance are estimated" : {
+
+    },
     "3D Model" : {
       "localizations" : {
         "en" : {
@@ -120,6 +278,24 @@
           }
         }
       }
+    },
+    "3D view of the room" : {
+
+    },
+    "4. How the simulator decides what falls" : {
+
+    },
+    "5. How hazards are scored" : {
+
+    },
+    "6. What the 3D view shows" : {
+
+    },
+    "7. What it can't know" : {
+
+    },
+    "A block starts rocking when the floor accelerates faster than g × b ÷ h, where b is half its depth and h the height of its centre of weight (Housner, 1963). Rocking alone isn't falling — energy is lost at every bump." : {
+
     },
     "A car stopped at the side of the road with the parking brake set." : {
       "localizations" : {
@@ -168,6 +344,9 @@
           }
         }
       }
+    },
+    "A pea-sized ball of museum putty or quake gel under each corner keeps small objects from sliding off. It only works for light items." : {
+
     },
     "A person crouched in an open area, away from a building and a power line." : {
       "localizations" : {
@@ -409,6 +588,12 @@
         }
       }
     },
+    "A tall bookcase beside the bed, a TV on a chest of drawers, a wardrobe" : {
+
+    },
+    "A wall right behind an object stops it tipping that way, so it can only fall into the room. Objects on furniture fall if they slide past the edge, or if the furniture under them falls. Wall-hung objects fall if the shaking pulls harder than their fixings hold." : {
+
+    },
     "About" : {
       "localizations" : {
         "en" : {
@@ -424,6 +609,21 @@
           }
         }
       }
+    },
+    "about %@" : {
+
+    },
+    "About %@ J if it falls. A bicycle helmet is tested to around 50 J." : {
+
+    },
+    "About %@ left" : {
+
+    },
+    "about %lld N" : {
+
+    },
+    "About intensity %@ at your building" : {
+
     },
     "About the \"Triangle of Life\"" : {
       "localizations" : {
@@ -457,6 +657,9 @@
         }
       }
     },
+    "About the earthquake simulator" : {
+
+    },
     "About the illustrations" : {
       "localizations" : {
         "en" : {
@@ -472,6 +675,9 @@
           }
         }
       }
+    },
+    "About This Room" : {
+
     },
     "Accepted Zones (green)" : {
       "localizations" : {
@@ -521,6 +727,9 @@
         }
       }
     },
+    "Add latches that stay shut" : {
+
+    },
     "Add Missing Hazard" : {
       "localizations" : {
         "en" : {
@@ -553,6 +762,9 @@
         }
       }
     },
+    "Add to Plan" : {
+
+    },
     "Adjacent to a confirmed interior wall" : {
       "localizations" : {
         "en" : {
@@ -568,6 +780,9 @@
           }
         }
       }
+    },
+    "Advanced" : {
+
     },
     "After Shaking Stops" : {
       "localizations" : {
@@ -600,6 +815,9 @@
           }
         }
       }
+    },
+    "After this fix:" : {
+
     },
     "Agree on a meeting point outside and an out-of-area contact everyone can message." : {
       "localizations" : {
@@ -664,6 +882,9 @@
           }
         }
       }
+    },
+    "All done. Re-test a room after you move furniture." : {
+
     },
     "All Rooms" : {
       "localizations" : {
@@ -825,6 +1046,9 @@
         }
       }
     },
+    "Anchor it to the wall" : {
+
+    },
     "Anchor the top of each bookshelf and add a lip or strap so books can't slide off." : {
       "localizations" : {
         "en" : {
@@ -840,6 +1064,12 @@
           }
         }
       }
+    },
+    "Anchored — held in place" : {
+
+    },
+    "Anchored: the chance it falls is cut by 95 % (fixings can still pull out of weak walls)." : {
+
     },
     "Anchoring furniture removes hazards from this map" : {
       "localizations" : {
@@ -949,6 +1179,9 @@
         }
       }
     },
+    "Appliance strap kit" : {
+
+    },
     "AR Marking Unavailable" : {
       "localizations" : {
         "en" : {
@@ -996,6 +1229,25 @@
           }
         }
       }
+    },
+    "At %@, nothing in this room falls." : {
+
+    },
+    "At %@: %lld hazards." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "At %1$@: %2$lld hazards."
+          }
+        }
+      }
+    },
+    "At this strength, everything in this room stays standing. Try a stronger earthquake to see where its limits are." : {
+
+    },
+    "at your floor" : {
+
     },
     "Available" : {
       "localizations" : {
@@ -1061,6 +1313,19 @@
         }
       }
     },
+    "Bands: Low below 20, Moderate 20–44, High 45–69, Severe 70 and above. The band is what matters; the number's precision isn't real." : {
+
+    },
+    "Based on %lld simulated earthquakes reaching %@ on your floor." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Based on %1$lld simulated earthquakes reaching %2$@ on your floor."
+          }
+        }
+      }
+    },
     "Based on visible room hazards only" : {
       "localizations" : {
         "en" : {
@@ -1076,6 +1341,9 @@
           }
         }
       }
+    },
+    "Basic tools" : {
+
     },
     "Bathtub" : {
       "localizations" : {
@@ -1140,6 +1408,9 @@
           }
         }
       }
+    },
+    "Bedroom: consequences count 10 % more, because people asleep can't react." : {
+
     },
     "Before You Begin" : {
       "localizations" : {
@@ -1221,6 +1492,18 @@
         }
       }
     },
+    "Blocks the way out" : {
+
+    },
+    "Bookcase" : {
+
+    },
+    "Brick or stone" : {
+
+    },
+    "Building" : {
+
+    },
     "Building your room model…" : {
       "localizations" : {
         "en" : {
@@ -1236,6 +1519,33 @@
           }
         }
       }
+    },
+    "Building: %@" : {
+
+    },
+    "Buildings sway, so upper floors shake harder than the ground. The simulator uses ASCE 7-22 §13.3.1: amplification = 1 + a₁·(z/h) + a₂·(z/h)¹⁰, with a₁ and a₂ set by the building's natural period (estimated from its height and what it's made of), z the height of your floor, and h the building's height. The floor's motion is the ground motion plus the building's own sway, scaled to that amplification." : {
+
+    },
+    "Built from" : {
+
+    },
+    "Built in — nothing to do" : {
+
+    },
+    "Built-in fixture" : {
+
+    },
+    "Built-in fixtures are fixed to the building, so the simulator doesn't move them." : {
+
+    },
+    "By intensity" : {
+
+    },
+    "By magnitude" : {
+
+    },
+    "Cabinet" : {
+
     },
     "Camera access is turned off" : {
       "localizations" : {
@@ -1269,6 +1579,12 @@
         }
       }
     },
+    "Carpet or rug" : {
+
+    },
+    "Castor cups" : {
+
+    },
     "Chair" : {
       "localizations" : {
         "en" : {
@@ -1284,6 +1600,18 @@
           }
         }
       }
+    },
+    "Change" : {
+
+    },
+    "Change Strength" : {
+
+    },
+    "Check the wall mount is fixed into the wall" : {
+
+    },
+    "Check these first" : {
+
     },
     "Check this" : {
       "localizations" : {
@@ -1333,6 +1661,18 @@
         }
       }
     },
+    "Chest of drawers" : {
+
+    },
+    "Child's room" : {
+
+    },
+    "Child's room: consequences count 25 % more." : {
+
+    },
+    "Choose by" : {
+
+    },
     "Choose Earthquake Mode to skip the home screen." : {
       "localizations" : {
         "en" : {
@@ -1348,6 +1688,9 @@
           }
         }
       }
+    },
+    "Choose screws and wall plugs rated for your wall — stud, brick, or concrete. Plasterboard plugs alone often aren't enough." : {
+
     },
     "Clear floor area" : {
       "localizations" : {
@@ -1381,6 +1724,12 @@
         }
       }
     },
+    "Clear safety film holds broken glass together. Apply it to the inside of the glass doors." : {
+
+    },
+    "Clear safety window film" : {
+
+    },
     "Close" : {
       "localizations" : {
         "en" : {
@@ -1397,6 +1746,12 @@
         }
       }
     },
+    "Coffee table" : {
+
+    },
+    "Comes off the wall" : {
+
+    },
     "Common mistakes" : {
       "localizations" : {
         "en" : {
@@ -1412,6 +1767,9 @@
           }
         }
       }
+    },
+    "Concrete" : {
+
     },
     "Confidence" : {
       "localizations" : {
@@ -1445,6 +1803,9 @@
         }
       }
     },
+    "Correct what kind of object this is" : {
+
+    },
     "Corrected by you" : {
       "localizations" : {
         "en" : {
@@ -1460,6 +1821,37 @@
           }
         }
       }
+    },
+    "could be %@–%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "could be %1$@–%2$@"
+          }
+        }
+      }
+    },
+    "Could pull off the wall" : {
+
+    },
+    "Could slide off and fall" : {
+
+    },
+    "Could topple across the doorway" : {
+
+    },
+    "Could topple onto a seat" : {
+
+    },
+    "Could topple onto the bed" : {
+
+    },
+    "Could topple onto the crib" : {
+
+    },
+    "Could topple over" : {
+
     },
     "Could work — confirm it first" : {
       "localizations" : {
@@ -1524,6 +1916,9 @@
           }
         }
       }
+    },
+    "Crib" : {
+
     },
     "Data" : {
       "localizations" : {
@@ -1637,6 +2032,15 @@
         }
       }
     },
+    "Demo bedroom" : {
+
+    },
+    "Demo living room" : {
+
+    },
+    "Demo room · drag to turn, pinch to zoom" : {
+
+    },
     "Depth" : {
       "localizations" : {
         "en" : {
@@ -1652,6 +2056,9 @@
           }
         }
       }
+    },
+    "Desk" : {
+
     },
     "Detected Objects" : {
       "localizations" : {
@@ -1765,6 +2172,9 @@
         }
       }
     },
+    "Dining table" : {
+
+    },
     "Disaster and Emergency Management Presidency of Türkiye" : {
       "localizations" : {
         "en" : {
@@ -1828,6 +2238,9 @@
           }
         }
       }
+    },
+    "Distance from the fault" : {
+
     },
     "Does a green spot mean I'll be safe?" : {
       "localizations" : {
@@ -1989,6 +2402,9 @@
         }
       }
     },
+    "Done — already counted in this result" : {
+
+    },
     "Door" : {
       "localizations" : {
         "en" : {
@@ -2005,6 +2421,12 @@
         }
       }
     },
+    "Doors fly open and contents spill" : {
+
+    },
+    "Double-tap to mark it done or not done" : {
+
+    },
     "Drag to rotate" : {
       "localizations" : {
         "en" : {
@@ -2020,6 +2442,12 @@
           }
         }
       }
+    },
+    "Drag to turn the room, pinch to zoom." : {
+
+    },
+    "Drag to turn, pinch to zoom" : {
+
     },
     "Drill complete!" : {
       "localizations" : {
@@ -2341,6 +2769,15 @@
         }
       }
     },
+    "Each object is treated as a rigid block. It slides when the floor's acceleration beats friction (Newmark, 1965), and rocks when it beats g × b ÷ h, where b is half its depth and h the height of its centre of weight. Rocking follows Housner's exact equation (1963), losing energy at every bump. It only topples if it rocks past its tipping angle while still moving outward — a brief jolt rarely does that, which is why the simulator doesn't flag everything taller than it is deep." : {
+
+    },
+    "Each one shakes every object with slightly different friction, weight, and timing." : {
+
+    },
+    "Each simulated earthquake is a synthetic ground-motion record: random waves filtered to the frequencies real ground carries (a Clough–Penzien filter), shaped to build up, peak, and fade, corrected so the ground ends where it started, and tuned to match both the peak acceleration and the peak velocity for that intensity. Records are generated from a fixed seed, so the same room and settings always give the same result." : {
+
+    },
     "Each step removes a hazard or gets you ready. Tap a step when it's done." : {
       "localizations" : {
         "en" : {
@@ -2437,6 +2874,27 @@
         }
       }
     },
+    "Earthquake Simulator Demo" : {
+
+    },
+    "Earthquake test" : {
+
+    },
+    "Earthquake Test" : {
+
+    },
+    "Earthquake test — %@" : {
+
+    },
+    "Earthquake test: %@" : {
+
+    },
+    "Estimated from its measured size and what it is, including typical contents — shelves and cabinets are assumed to be in use. If the type is wrong, correct it with the menu at the top." : {
+
+    },
+    "Every fix in %@ is done. Its earthquake test has been re-run with them." : {
+
+    },
     "Every saved room and its safety map will be removed from this iPhone. This can't be undone." : {
       "localizations" : {
         "en" : {
@@ -2452,6 +2910,12 @@
           }
         }
       }
+    },
+    "Everything else (%lld)" : {
+
+    },
+    "Everything in the room, worst first" : {
+
     },
     "Everything is stored only on this iPhone. Deleting the app also deletes all of it." : {
       "localizations" : {
@@ -2517,6 +2981,15 @@
         }
       }
     },
+    "Extreme" : {
+
+    },
+    "Extreme shaking. Most buildings are heavily damaged." : {
+
+    },
+    "Failed %@." : {
+
+    },
     "Fair Coverage" : {
       "localizations" : {
         "en" : {
@@ -2532,6 +3005,9 @@
           }
         }
       }
+    },
+    "fairly tall" : {
+
     },
     "Falling glass and debris near the outside of buildings are especially dangerous." : {
       "localizations" : {
@@ -2565,6 +3041,9 @@
         }
       }
     },
+    "Falls" : {
+
+    },
     "Federal Emergency Management Agency" : {
       "localizations" : {
         "en" : {
@@ -2580,6 +3059,21 @@
           }
         }
       }
+    },
+    "Felt by nearly everyone. Dishes rattle and unstable objects fall over." : {
+
+    },
+    "FEMA E-74 · FEMA P-530 · AFAD" : {
+
+    },
+    "FEMA E-74 · FEMA P-530 · plumbing codes" : {
+
+    },
+    "FEMA P-530 · AFAD" : {
+
+    },
+    "FEMA P-530 · stove maker's instructions" : {
+
     },
     "Filter" : {
       "localizations" : {
@@ -2661,6 +3155,36 @@
         }
       }
     },
+    "Firm soil (most homes)" : {
+
+    },
+    "Fit an anti-tip kit" : {
+
+    },
+    "Fit the stove's anti-tip bracket" : {
+
+    },
+    "Fix" : {
+
+    },
+    "Fix an appliance strap kit around the upper part of the appliance and into the wall behind it. Lock any wheels." : {
+
+    },
+    "Fix two L-brackets or furniture straps near the top corners into a wall stud, brick, or concrete — not into plasterboard alone. Use screws or wall plugs rated for your wall." : {
+
+    },
+    "Fix-it plan" : {
+
+    },
+    "Fix-it Plan" : {
+
+    },
+    "Fix: %@" : {
+
+    },
+    "Fixings hold" : {
+
+    },
     "Flashlight" : {
       "localizations" : {
         "en" : {
@@ -2677,6 +3201,9 @@
         }
       }
     },
+    "Flexible water connectors" : {
+
+    },
     "Floor" : {
       "localizations" : {
         "en" : {
@@ -2692,6 +3219,22 @@
           }
         }
       }
+    },
+    "Floor %lld" : {
+
+    },
+    "Floor %lld of %lld storeys" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Floor %1$lld of %2$lld storeys"
+          }
+        }
+      }
+    },
+    "Floor acceleration" : {
+
     },
     "Floor Plan" : {
       "localizations" : {
@@ -2741,6 +3284,9 @@
         }
       }
     },
+    "Floor surface" : {
+
+    },
     "Follow instructions from local emergency authorities." : {
       "localizations" : {
         "en" : {
@@ -2789,6 +3335,24 @@
         }
       }
     },
+    "Following FEMA E-74's approach, a score combines how likely an object is to fail with how bad it would be if it did:" : {
+
+    },
+    "Free" : {
+
+    },
+    "Freestanding stoves ship with an anti-tip bracket that locks a rear foot to the floor or wall. Fit it, and make sure a gas stove has a flexible gas connector, not a rigid pipe." : {
+
+    },
+    "Friction comes from engineering tables for each kind of base (wood, rubber feet, felt, castors) on your floor surface. Whether something is anchored comes only from you — it's never guessed." : {
+
+    },
+    "Friction from engineering tables for its base on your floor surface. If friction is lower than b ÷ h, it slides before it rocks — heavy, squat things tend to walk across the room instead of falling." : {
+
+    },
+    "From the earthquake shown in 3D, one of the %lld simulated." : {
+
+    },
     "Full (60 s)" : {
       "localizations" : {
         "en" : {
@@ -2821,6 +3385,9 @@
         }
       }
     },
+    "Furniture anti-tip strap kit" : {
+
+    },
     "Furniture sturdiness has not been confirmed" : {
       "localizations" : {
         "en" : {
@@ -2836,6 +3403,12 @@
           }
         }
       }
+    },
+    "Furniture that isn't anchored sways under whatever stands on it, so objects on top feel stronger shaking than the floor does." : {
+
+    },
+    "Gas, water, or electricity" : {
+
     },
     "Get down on the floor and under a table if one is close — that's how the habit forms." : {
       "localizations" : {
@@ -2933,6 +3506,9 @@
         }
       }
     },
+    "Glass" : {
+
+    },
     "Glass Furniture" : {
       "localizations" : {
         "en" : {
@@ -2981,6 +3557,9 @@
         }
       }
     },
+    "Glass-door cabinet" : {
+
+    },
     "Good Coverage" : {
       "localizations" : {
         "en" : {
@@ -3028,6 +3607,21 @@
           }
         }
       }
+    },
+    "Ground" : {
+
+    },
+    "Ground acceleration" : {
+
+    },
+    "Ground conditions" : {
+
+    },
+    "Ground floor" : {
+
+    },
+    "Ground floor of %lld storeys" : {
+
     },
     "Guidance around the popular \"Triangle of Life\" concept varies among safety organizations. SafeZone AR does not attempt to predict collapse voids or guarantee survival in any location. Its spatial analysis focuses only on observable indoor hazards — windows, tall furniture, and similar — and on established protective behaviors." : {
       "localizations" : {
@@ -3093,6 +3687,12 @@
         }
       }
     },
+    "Hard to stand. Unsecured shelves and tall furniture can topple." : {
+
+    },
+    "Hard to walk. Books fall off shelves and heavy furniture can move." : {
+
+    },
     "Hazard Type" : {
       "localizations" : {
         "en" : {
@@ -3140,6 +3740,12 @@
           }
         }
       }
+    },
+    "Hazards near beds count more, because someone asleep can't get out of the way." : {
+
+    },
+    "Heavy furniture overturns. Ordinary buildings can be badly damaged." : {
+
     },
     "Heavy Wall Decoration" : {
       "localizations" : {
@@ -3220,6 +3826,9 @@
           }
         }
       }
+    },
+    "Hide Results" : {
+
     },
     "High" : {
       "localizations" : {
@@ -3349,6 +3958,9 @@
         }
       }
     },
+    "How it's scored" : {
+
+    },
     "How SafeZone AR uses this" : {
       "localizations" : {
         "en" : {
@@ -3364,6 +3976,27 @@
           }
         }
       }
+    },
+    "How strong?" : {
+
+    },
+    "How the Earthquake Simulator Works" : {
+
+    },
+    "How the simulation works" : {
+
+    },
+    "How the simulator works" : {
+
+    },
+    "How the Simulator Works" : {
+
+    },
+    "How this works" : {
+
+    },
+    "How to fix it" : {
+
     },
     "How to make it safer" : {
       "localizations" : {
@@ -3541,6 +4174,12 @@
         }
       }
     },
+    "Impact energy" : {
+
+    },
+    "Impact energy is the weight times the height its centre falls: 10 J scores nothing, 100 J half, 1,000 J full. Bedrooms count 10 % more and children's rooms 25 % more. A few hazards have a minimum score whatever the simulation says: anything above a bed (Severe), an unstrapped water heater (High), and tall unanchored furniture in a child's room (High)." : {
+
+    },
     "Improve this map" : {
       "localizations" : {
         "en" : {
@@ -3553,6 +4192,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu haritayı iyileştirin"
+          }
+        }
+      }
+    },
+    "in %lld of %lld simulated earthquakes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "in %1$lld of %2$lld simulated earthquakes"
           }
         }
       }
@@ -3605,6 +4254,16 @@
         }
       }
     },
+    "In this earthquake each of two brackets must hold about %lld N (like %lld kg hanging from it). Screws into a stud, brick, or concrete manage that easily; plasterboard plugs alone may not." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "In this earthquake each of two brackets must hold about %1$lld N (like %2$lld kg hanging from it). Screws into a stud, brick, or concrete manage that easily; plasterboard plugs alone may not."
+          }
+        }
+      }
+    },
     "In this room, Drop, Cover, and Hold On wherever you are: get down, protect your head and neck with your arms, and stay away from windows and tall furniture." : {
       "localizations" : {
         "en" : {
@@ -3620,6 +4279,9 @@
           }
         }
       }
+    },
+    "In your plan" : {
+
     },
     "Include everyone at home, in different rooms." : {
       "localizations" : {
@@ -3681,6 +4343,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İç mekânda, yakında masa yoksa"
+          }
+        }
+      }
+    },
+    "Intensity" : {
+
+    },
+    "Intensity %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Intensity %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Intensity %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Intensity %1$@, %2$@"
           }
         }
       }
@@ -3797,6 +4482,18 @@
         }
       }
     },
+    "It can fall across a doorway." : {
+
+    },
+    "It can reach a place where people sit." : {
+
+    },
+    "It can reach the bed, where someone asleep can't get out of the way." : {
+
+    },
+    "It can reach the crib." : {
+
+    },
     "It can't judge whether your building is safe or predict how it will behave in an earthquake." : {
       "localizations" : {
         "en" : {
@@ -3812,6 +4509,12 @@
           }
         }
       }
+    },
+    "It can't reach a doorway." : {
+
+    },
+    "It has glass that can break." : {
+
     },
     "It keeps phone lines free for emergencies." : {
       "localizations" : {
@@ -3844,6 +4547,9 @@
           }
         }
       }
+    },
+    "It may be connected to gas. A broken gas line can start a fire." : {
+
     },
     "It takes 1–3 minutes" : {
       "localizations" : {
@@ -3892,6 +4598,18 @@
           }
         }
       }
+    },
+    "It's above a bed. Nothing heavy should hang or stand over a bed — a sleeping person can't get out of the way. This is the single most common piece of advice in earthquake hazard hunts." : {
+
+    },
+    "It's connected to water and can flood the room." : {
+
+    },
+    "It's plugged in and can damage wiring as it falls." : {
+
+    },
+    "Its top is %@ above the floor." : {
+
     },
     "Keep exits clear of obstructions" : {
       "localizations" : {
@@ -3988,6 +4706,9 @@
           }
         }
       }
+    },
+    "Keep it clear of the door" : {
+
     },
     "Keep scanning" : {
       "localizations" : {
@@ -4133,6 +4854,9 @@
         }
       }
     },
+    "Laminate or vinyl" : {
+
+    },
     "Large window nearby. Possible falling glass." : {
       "localizations" : {
         "en" : {
@@ -4245,6 +4969,15 @@
         }
       }
     },
+    "Light shelving" : {
+
+    },
+    "Likelihood is how often it failed across the simulated earthquakes. Consequence is how bad it would be if it did:" : {
+
+    },
+    "Likelihood is the share of simulated earthquakes in which it toppled, fell, or came off the wall (sliding far counts at 30 %). Anchoring cuts likelihood by 95 %. Consequence adds up six published factors:" : {
+
+    },
     "LIMITATIONS" : {
       "localizations" : {
         "en" : {
@@ -4325,6 +5058,9 @@
         }
       }
     },
+    "Living room" : {
+
+    },
     "Living Room" : {
       "localizations" : {
         "en" : {
@@ -4356,6 +5092,12 @@
           }
         }
       }
+    },
+    "Lock the wheels" : {
+
+    },
+    "Lock the wheels, or replace them with fixed feet or cups, so it can't roll across the room." : {
+
     },
     "Lock your wheels. Bend forward and cover your head and neck with your arms." : {
       "localizations" : {
@@ -4437,6 +5179,12 @@
         }
       }
     },
+    "low and wide" : {
+
+    },
+    "Low cost" : {
+
+    },
     "Lower-Hazard Area" : {
       "localizations" : {
         "en" : {
@@ -4452,6 +5200,25 @@
           }
         }
       }
+    },
+    "Made with SafeZone AR, on this iPhone. Nothing was uploaded." : {
+
+    },
+    "Magnitude" : {
+
+    },
+    "Magnitude %@, %@ km away" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Magnitude %1$@, %2$@ km away"
+          }
+        }
+      }
+    },
+    "Make a Fix-it Plan" : {
+
     },
     "Make sure tables, cabinets, and TVs were recognized correctly. Tap an item to fix it." : {
       "localizations" : {
@@ -4597,6 +5364,9 @@
         }
       }
     },
+    "Mark Done" : {
+
+    },
     "Marked Hazard" : {
       "localizations" : {
         "en" : {
@@ -4709,6 +5479,19 @@
         }
       }
     },
+    "Medium cost" : {
+
+    },
+    "Minimum score %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Minimum score %1$lld: %2$@"
+          }
+        }
+      }
+    },
     "Mirror" : {
       "localizations" : {
         "en" : {
@@ -4757,6 +5540,9 @@
         }
       }
     },
+    "Moderate" : {
+
+    },
     "More" : {
       "localizations" : {
         "en" : {
@@ -4772,6 +5558,12 @@
           }
         }
       }
+    },
+    "Most chests of drawers come with an anti-tip strap. Screw it into the back of the chest and into the wall, and keep heavy things in the lowest drawers." : {
+
+    },
+    "Mostly low, wide furniture — and one TV" : {
+
     },
     "Mount it to the wall or secure it to its stand with safety straps." : {
       "localizations" : {
@@ -4837,6 +5629,9 @@
         }
       }
     },
+    "Move books, files, and anything heavy to the lowest shelves and keep light things up high. A lower centre of weight makes it noticeably harder to tip." : {
+
+    },
     "Move closer to the wall" : {
       "localizations" : {
         "en" : {
@@ -4868,6 +5663,15 @@
           }
         }
       }
+    },
+    "Move it away from the bed" : {
+
+    },
+    "Move it so that if it falls, it can't block the door — you need a clear way out after the shaking stops." : {
+
+    },
+    "Move it so that if it falls, it can't reach the bed. Nothing heavy should hang or stand over a bed." : {
+
     },
     "Move more slowly" : {
       "localizations" : {
@@ -4949,6 +5753,9 @@
         }
       }
     },
+    "Museum putty or quake gel" : {
+
+    },
     "My iPhone can't scan rooms." : {
       "localizations" : {
         "en" : {
@@ -4996,6 +5803,9 @@
           }
         }
       }
+    },
+    "Needs a push of" : {
+
     },
     "Needs Review" : {
       "localizations" : {
@@ -5061,6 +5871,9 @@
         }
       }
     },
+    "Nightstand" : {
+
+    },
     "No" : {
       "localizations" : {
         "en" : {
@@ -5076,6 +5889,9 @@
           }
         }
       }
+    },
+    "No action needed." : {
+
     },
     "No analytics or advertising SDKs are included." : {
       "localizations" : {
@@ -5109,6 +5925,9 @@
         }
       }
     },
+    "No bed or seat in reach — but someone could be walking past." : {
+
+    },
     "No detected window immediately adjacent" : {
       "localizations" : {
         "en" : {
@@ -5140,6 +5959,9 @@
           }
         }
       }
+    },
+    "No glass." : {
+
     },
     "No one can predict where empty spaces will form" : {
       "localizations" : {
@@ -5253,6 +6075,9 @@
         }
       }
     },
+    "No tools" : {
+
+    },
     "No. Scans and answers stay on this iPhone. There's no account and no server." : {
       "localizations" : {
         "en" : {
@@ -5268,6 +6093,9 @@
           }
         }
       }
+    },
+    "Non-slip furniture pads" : {
+
     },
     "None" : {
       "localizations" : {
@@ -5349,6 +6177,9 @@
         }
       }
     },
+    "Not sure" : {
+
+    },
     "Not Sure" : {
       "localizations" : {
         "en" : {
@@ -5380,6 +6211,21 @@
           }
         }
       }
+    },
+    "Nothing else to worry about." : {
+
+    },
+    "Nothing falls" : {
+
+    },
+    "Nothing in Your Plan Yet" : {
+
+    },
+    "Nothing to fix at this strength." : {
+
+    },
+    "Now" : {
+
     },
     "Numbered green areas are where to take cover. Red areas are where to stay away from. Tap any area to see why." : {
       "localizations" : {
@@ -5429,6 +6275,9 @@
         }
       }
     },
+    "Objects standing on unanchored furniture are shaken 20–40 % harder again, because the furniture sways under them." : {
+
+    },
     "Off" : {
       "localizations" : {
         "en" : {
@@ -5460,6 +6309,9 @@
           }
         }
       }
+    },
+    "Office chair" : {
+
     },
     "Official guidance doesn't define exact safe distances from windows or furniture. The clearance areas on your safety map are cautious estimates made by the app, not official standards." : {
       "localizations" : {
@@ -5508,6 +6360,15 @@
           }
         }
       }
+    },
+    "on %@" : {
+
+    },
+    "on the surface it stands on" : {
+
+    },
+    "One simulated earthquake isn't a meaningful answer — whether a block overturns is famously sensitive to the exact motion. So each run is %lld earthquakes at the same strength, with every object's friction, weight, and balance varied within their uncertainty. The results say how many of them made each object fail." : {
+
     },
     "Only go to this spot if you can reach it in a few steps. During shaking, never cross the room — Drop, Cover, and Hold On where you are." : {
       "localizations" : {
@@ -5588,6 +6449,9 @@
           }
         }
       }
+    },
+    "Open Earthquake Test" : {
+
     },
     "Open Settings" : {
       "localizations" : {
@@ -5685,6 +6549,9 @@
         }
       }
     },
+    "Ordinary magnetic catches pop open in shaking. Fit childproof push latches, hook-and-eye latches, or positive-locking catches so doors stay shut." : {
+
+    },
     "Other Hazard" : {
       "localizations" : {
         "en" : {
@@ -5700,6 +6567,12 @@
           }
         }
       }
+    },
+    "Other room" : {
+
+    },
+    "out of 100" : {
+
     },
     "Outdoors" : {
       "localizations" : {
@@ -5765,6 +6638,15 @@
         }
       }
     },
+    "Pause" : {
+
+    },
+    "Play" : {
+
+    },
+    "Playback" : {
+
+    },
     "Point at a more detailed surface" : {
       "localizations" : {
         "en" : {
@@ -5796,6 +6678,9 @@
           }
         }
       }
+    },
+    "Positive-locking cabinet latches" : {
+
     },
     "Possible spot — verify it" : {
       "localizations" : {
@@ -6053,6 +6938,12 @@
         }
       }
     },
+    "Pro install" : {
+
+    },
+    "Professional" : {
+
+    },
     "Protect your head and neck" : {
       "localizations" : {
         "en" : {
@@ -6181,6 +7072,15 @@
         }
       }
     },
+    "Pulls off the wall" : {
+
+    },
+    "Put heavy things on the bottom shelves" : {
+
+    },
+    "Put non-slip pads under the feet" : {
+
+    },
     "Put on sturdy shoes before walking around." : {
       "localizations" : {
         "en" : {
@@ -6196,6 +7096,9 @@
           }
         }
       }
+    },
+    "Put safety film on the glass" : {
+
     },
     "Quality" : {
       "localizations" : {
@@ -6244,6 +7147,12 @@
           }
         }
       }
+    },
+    "Re-running the simulation with this fix…" : {
+
+    },
+    "Re-scoring" : {
+
     },
     "Read the full guide" : {
       "localizations" : {
@@ -6356,6 +7265,9 @@
           }
         }
       }
+    },
+    "Reinforced concrete" : {
+
     },
     "Rejected Candidates (yellow)" : {
       "localizations" : {
@@ -6485,6 +7397,9 @@
         }
       }
     },
+    "Results" : {
+
+    },
     "Results may miss hazards. For a better map, scan again and walk along every wall." : {
       "localizations" : {
         "en" : {
@@ -6548,6 +7463,15 @@
           }
         }
       }
+    },
+    "Rock or very firm ground" : {
+
+    },
+    "Rocks but stays standing" : {
+
+    },
+    "Room" : {
+
     },
     "Room name" : {
       "localizations" : {
@@ -6644,6 +7568,12 @@
           }
         }
       }
+    },
+    "Rubber or silicone pads under the feet stop it walking across the floor and into the room." : {
+
+    },
+    "Run an earthquake test on one of your rooms, then add the fixes it suggests." : {
+
     },
     "Run the drill with everyone at home, in different rooms, a few times a year." : {
       "localizations" : {
@@ -6853,6 +7783,9 @@
         }
       }
     },
+    "Save and Shake" : {
+
+    },
     "Scan a room" : {
       "localizations" : {
         "en" : {
@@ -6997,6 +7930,22 @@
         }
       }
     },
+    "Score = 100 × √likelihood × consequence" : {
+
+    },
+    "Score = 100 × √likelihood × consequence = 100 × √%@ × %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Score = 100 × √likelihood × consequence = 100 × √%1$@ × %2$@"
+          }
+        }
+      }
+    },
+    "Scores combine how often each object failed across the simulated earthquakes with how bad a failure would be (impact energy, who is in reach, exits, height, glass, gas or water). Weights are estimated within about ±30 % and friction within ±25 %. A Low result is not a guarantee. This is not a structural assessment of the building. During shaking: Drop, Cover, and Hold On." : {
+
+    },
     "Screw or bolt mirrors to the wall and avoid hanging them above beds or sofas." : {
       "localizations" : {
         "en" : {
@@ -7012,6 +7961,12 @@
           }
         }
       }
+    },
+    "Screws or anchors rated for your wall" : {
+
+    },
+    "Screws or wall plugs rated for your wall" : {
+
     },
     "Secondary Protection Area" : {
       "localizations" : {
@@ -7076,6 +8031,12 @@
           }
         }
       }
+    },
+    "Secure it before you sleep in this room again." : {
+
+    },
+    "Secure it. It's likely to fall and could hurt someone or block your way out." : {
+
     },
     "Secure or anchor televisions" : {
       "localizations" : {
@@ -7173,6 +8134,9 @@
         }
       }
     },
+    "See Results" : {
+
+    },
     "See the official graphics" : {
       "localizations" : {
         "en" : {
@@ -7188,6 +8152,9 @@
           }
         }
       }
+    },
+    "See what falls in a demo bedroom — the physics is real, only the room is made up" : {
+
     },
     "See your safety map" : {
       "localizations" : {
@@ -7221,6 +8188,21 @@
         }
       }
     },
+    "Severe" : {
+
+    },
+    "Shake a demo room — no scan needed. Scan your own room to test your real furniture." : {
+
+    },
+    "Shake Again" : {
+
+    },
+    "Shake It" : {
+
+    },
+    "Shaking" : {
+
+    },
     "Shaking Has Stopped" : {
       "localizations" : {
         "en" : {
@@ -7236,6 +8218,30 @@
           }
         }
       }
+    },
+    "Shaking starts" : {
+
+    },
+    "Shaking stops — still standing" : {
+
+    },
+    "Shape" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share Shopping List" : {
+
+    },
+    "Shifts a little" : {
+
+    },
+    "Shopping list" : {
+
+    },
+    "Short, sharp shaking." : {
+
     },
     "Show" : {
       "localizations" : {
@@ -7268,6 +8274,12 @@
           }
         }
       }
+    },
+    "Show Results" : {
+
+    },
+    "Showing 1 of the %lld simulated earthquakes — the one most typical of the results." : {
+
     },
     "Shown in blue on the plan" : {
       "localizations" : {
@@ -7333,6 +8345,21 @@
         }
       }
     },
+    "Shows why, and how to fix it" : {
+
+    },
+    "Simulate an Earthquake" : {
+
+    },
+    "Simulated" : {
+
+    },
+    "Simulating %lld earthquakes…" : {
+
+    },
+    "Single-storey building" : {
+
+    },
     "Sink" : {
       "localizations" : {
         "en" : {
@@ -7381,6 +8408,18 @@
         }
       }
     },
+    "Slides at" : {
+
+    },
+    "Slides off and falls" : {
+
+    },
+    "Slower, longer, rolling shaking — common near rivers, coasts, and reclaimed land." : {
+
+    },
+    "Smooth floors let furniture slide; carpet holds it but makes tall things tip more easily." : {
+
+    },
     "Sofa" : {
       "localizations" : {
         "en" : {
@@ -7397,6 +8436,12 @@
         }
       }
     },
+    "Soft soil or fill" : {
+
+    },
+    "Sources" : {
+
+    },
     "Spatial Debug Mode" : {
       "localizations" : {
         "en" : {
@@ -7412,6 +8457,9 @@
           }
         }
       }
+    },
+    "Speed" : {
+
     },
     "Spot %lld: %@, %@" : {
       "localizations" : {
@@ -7525,6 +8573,9 @@
         }
       }
     },
+    "Standing on furniture" : {
+
+    },
     "Start Drill" : {
       "localizations" : {
         "en" : {
@@ -7556,6 +8607,18 @@
           }
         }
       }
+    },
+    "Starting in %lld" : {
+
+    },
+    "Starts rocking" : {
+
+    },
+    "Starts sliding" : {
+
+    },
+    "Starts to rock at" : {
+
     },
     "Stay away from" : {
       "localizations" : {
@@ -7636,6 +8699,12 @@
           }
         }
       }
+    },
+    "Stays put" : {
+
+    },
+    "Steel frame" : {
+
     },
     "Step %lld of %lld" : {
       "localizations" : {
@@ -7765,6 +8834,9 @@
         }
       }
     },
+    "Storeys above ground" : {
+
+    },
     "Stove" : {
       "localizations" : {
         "en" : {
@@ -7781,6 +8853,9 @@
         }
       }
     },
+    "Stove anti-tip bracket" : {
+
+    },
     "Stove, Oven, or Fireplace" : {
       "localizations" : {
         "en" : {
@@ -7796,6 +8871,18 @@
           }
         }
       }
+    },
+    "Strap the appliance to the wall" : {
+
+    },
+    "Strap the TV down" : {
+
+    },
+    "Strap the water heater" : {
+
+    },
+    "Strong" : {
+
     },
     "Strong shaking can throw you to the ground. Crossing a room to reach a “triangle” puts you at risk of falling." : {
       "localizations" : {
@@ -7861,6 +8948,9 @@
         }
       }
     },
+    "tall and narrow" : {
+
+    },
     "Tall Furniture" : {
       "localizations" : {
         "en" : {
@@ -7893,6 +8983,9 @@
         }
       }
     },
+    "Tall furniture that isn't anchored is a known tip-over danger for children, even without an earthquake." : {
+
+    },
     "Tall Shelf" : {
       "localizations" : {
         "en" : {
@@ -7908,6 +9001,9 @@
           }
         }
       }
+    },
+    "Tall, narrow objects tip; low, wide ones slide. Its weight is assumed to sit %lld %% of the way up." : {
+
     },
     "Tap a colored area for details." : {
       "localizations" : {
@@ -7940,6 +9036,9 @@
           }
         }
       }
+    },
+    "Tap an object for details" : {
+
     },
     "Tap Earthquake Now on the home screen" : {
       "localizations" : {
@@ -8069,6 +9168,9 @@
         }
       }
     },
+    "Test %@" : {
+
+    },
     "Text instead of calling when you can." : {
       "localizations" : {
         "en" : {
@@ -8084,6 +9186,9 @@
           }
         }
       }
+    },
+    "The 3D view replays one of the simulated earthquakes — the one whose outcome best matches the overall result — so what you watch is the same physics you're told about, not a separate animation. The whole room moves with the floor's real simulated displacement. With Reduce Motion turned on, the room stays still and only the objects move." : {
+
     },
     "The app evaluates visible room hazards. It cannot evaluate structural integrity or predict building collapse." : {
       "localizations" : {
@@ -8149,6 +9254,15 @@
         }
       }
     },
+    "The building" : {
+
+    },
+    "The earthquake simulator is a preparation tool. It shakes a copy of your scanned room, shows what could slide, topple, or fall, ranks what's most likely to hurt someone, and tells you how to fix it — before an earthquake. It never changes what to do during one: Drop, Cover, and Hold On." : {
+
+    },
+    "The earthquake simulator's shaking, floor amplification, falling physics, and hazard scoring are based on published earthquake engineering — Worden et al. (2012), Joyner & Boore (1981), ASCE 7-22, Housner (1963), Newmark (1965) — and its fixes on FEMA E-74, FEMA P-530, and AFAD's advice to secure furniture. Its results are estimates, not a structural assessment." : {
+
+    },
     "The idea is that if a building collapses, the ceiling may leave empty spaces — “triangles” — beside large, solid objects like sofas or beds, so you should lie next to them instead of getting under a table." : {
       "localizations" : {
         "en" : {
@@ -8164,6 +9278,9 @@
           }
         }
       }
+    },
+    "The mount's screws should go into a stud, brick, or concrete. Check that nothing wobbles and that the bracket is rated for well over the TV's weight." : {
+
     },
     "The numbered green spots on your safety map are places to Drop, Cover, and Hold On — under a table you've confirmed is sturdy, or beside an interior wall away from windows and tall furniture." : {
       "localizations" : {
@@ -8229,6 +9346,9 @@
         }
       }
     },
+    "The scan measures each object's size to within a few centimetres. Its type (bookcase, wardrobe, chest of drawers…) is inferred from what RoomPlan recognized and its shape, and turns size into weight using typical densities including contents — a loaded bookcase weighs far more than an empty one. Every weight is shown with its range, and you can correct an object's type." : {
+
+    },
     "The scan wasn't sure about this object. Check that the type is right." : {
       "localizations" : {
         "en" : {
@@ -8277,6 +9397,12 @@
         }
       }
     },
+    "the shaking on top of furniture is stronger" : {
+
+    },
+    "the shaking pulls with about %lld N" : {
+
+    },
     "The short answer" : {
       "localizations" : {
         "en" : {
@@ -8292,6 +9418,9 @@
           }
         }
       }
+    },
+    "The simulator looks only at the room's contents. It cannot assess the building's structure or predict whether it will be damaged." : {
+
     },
     "The spot you marked" : {
       "localizations" : {
@@ -8309,6 +9438,9 @@
         }
       }
     },
+    "The typical case. Choose this if you're not sure." : {
+
+    },
     "There is no account system and no remote server." : {
       "localizations" : {
         "en" : {
@@ -8324,6 +9456,9 @@
           }
         }
       }
+    },
+    "These are estimates from your scan: weights within about ±30 %, friction within ±25 %. A Low result is not a guarantee, and this does not assess the building itself." : {
+
     },
     "They're chosen by avoiding hazards the camera can see, not by predicting where a collapsing building might leave space. SafeZone AR never shows “life triangles”." : {
       "localizations" : {
@@ -8405,6 +9540,15 @@
         }
       }
     },
+    "this earthquake delivers %@" : {
+
+    },
+    "this earthquake reaches %@" : {
+
+    },
+    "This is a demo room. Scan one of your own rooms to get a fix-it plan for it." : {
+
+    },
     "This mirror's mounting has not been confirmed." : {
       "localizations" : {
         "en" : {
@@ -8436,6 +9580,9 @@
           }
         }
       }
+    },
+    "This room is on" : {
+
     },
     "This scan captured only part of the room" : {
       "localizations" : {
@@ -8501,6 +9648,9 @@
         }
       }
     },
+    "Thread two TV safety straps through the mounting holes on the back of the TV and fix them to the stand or the wall. The stand itself should be anchored too." : {
+
+    },
     "Three simple steps" : {
       "localizations" : {
         "en" : {
@@ -8533,6 +9683,9 @@
         }
       }
     },
+    "Tile or stone" : {
+
+    },
     "Tip: confirming an interior wall on the Verify screen can reveal a lower-hazard area." : {
       "localizations" : {
         "en" : {
@@ -8548,6 +9701,9 @@
           }
         }
       }
+    },
+    "To go all the way over, the shaking also has to move fast enough to lift its centre of weight past the tipping edge. That's why a short, sharp jolt can leave something standing that a longer pulse knocks over." : {
+
     },
     "To scan a room, allow camera access for SafeZone AR in the Settings app." : {
       "localizations" : {
@@ -8581,6 +9737,24 @@
         }
       }
     },
+    "Topples" : {
+
+    },
+    "Topples across the doorway" : {
+
+    },
+    "Topples onto a seat" : {
+
+    },
+    "Topples onto the bed" : {
+
+    },
+    "Topples onto the crib" : {
+
+    },
+    "Topples over" : {
+
+    },
     "Try Again" : {
       "localizations" : {
         "en" : {
@@ -8596,6 +9770,12 @@
           }
         }
       }
+    },
+    "Try Stronger" : {
+
+    },
+    "Try the earthquake simulator" : {
+
     },
     "Turn on more lights" : {
       "localizations" : {
@@ -8628,6 +9808,15 @@
           }
         }
       }
+    },
+    "TV anti-tip safety straps (pair)" : {
+
+    },
+    "TV on a stand" : {
+
+    },
+    "TV unit or sideboard" : {
+
     },
     "Type" : {
       "localizations" : {
@@ -8677,6 +9866,15 @@
         }
       }
     },
+    "Unstrapped water heaters are a leading cause of fires and flooding after earthquakes, and many building codes require them to be strapped." : {
+
+    },
+    "Upper floors shake harder than the ground — on the top floor of a low building, often two to three times harder." : {
+
+    },
+    "Upright piano" : {
+
+    },
     "Use closed hooks for hanging lamps and plants, and keep them away from where people sit or sleep." : {
       "localizations" : {
         "en" : {
@@ -8692,6 +9890,9 @@
           }
         }
       }
+    },
+    "Use earthquake putty underneath" : {
+
     },
     "Use furniture straps or L-brackets screwed into a wall stud for wardrobes, dressers, and cabinets." : {
       "localizations" : {
@@ -8725,6 +9926,9 @@
         }
       }
     },
+    "Use the App's Guess" : {
+
+    },
     "Using a wheelchair or walker" : {
       "localizations" : {
         "en" : {
@@ -8756,6 +9960,9 @@
           }
         }
       }
+    },
+    "Velocity" : {
+
     },
     "Verified sturdy table" : {
       "localizations" : {
@@ -8837,7 +10044,11 @@
         }
       }
     },
+    "Very strong" : {
+
+    },
     "Vibrations mark each step of the drill and the start of Earthquake Mode." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8852,6 +10063,9 @@
           }
         }
       }
+    },
+    "Vibrations mark each step of the drill, the start of Earthquake Mode, and the shaking in the earthquake simulator." : {
+
     },
     "View" : {
       "localizations" : {
@@ -8868,6 +10082,12 @@
           }
         }
       }
+    },
+    "Violent" : {
+
+    },
+    "Violent shaking. Almost anything unsecured falls, and buildings are seriously damaged." : {
+
     },
     "Wait until the shaking stops. Never use an elevator after an earthquake." : {
       "localizations" : {
@@ -8917,6 +10137,9 @@
         }
       }
     },
+    "Walks across the floor" : {
+
+    },
     "Wall" : {
       "localizations" : {
         "en" : {
@@ -8949,6 +10172,9 @@
         }
       }
     },
+    "Wall cabinet" : {
+
+    },
     "Wall type" : {
       "localizations" : {
         "en" : {
@@ -8965,6 +10191,9 @@
         }
       }
     },
+    "Wall-hung things fall when the force of the shaking (weight × floor acceleration) is more than their fixings hold. Unless you've confirmed a secure mount, the simulator assumes light-duty fixings, which is the cautious choice." : {
+
+    },
     "Wall-mount TVs or strap them to their stand. Do the same for computer monitors." : {
       "localizations" : {
         "en" : {
@@ -8980,6 +10209,9 @@
           }
         }
       }
+    },
+    "Wall-mounted TV" : {
+
     },
     "Walls" : {
       "localizations" : {
@@ -9013,6 +10245,9 @@
         }
       }
     },
+    "Wardrobe" : {
+
+    },
     "Washer / Dryer" : {
       "localizations" : {
         "en" : {
@@ -9028,6 +10263,18 @@
           }
         }
       }
+    },
+    "Washing machine" : {
+
+    },
+    "Watch a demo room shake and see what falls — no scan needed" : {
+
+    },
+    "Watch a simulated earthquake shake this room's furniture. You'll see what slides, topples, or falls — and get a ranked list of what to secure first, with the fix for each." : {
+
+    },
+    "Watch Again" : {
+
     },
     "Watch for broken glass and fallen objects." : {
       "localizations" : {
@@ -9045,6 +10292,12 @@
         }
       }
     },
+    "Water heater" : {
+
+    },
+    "Water heater strap kit" : {
+
+    },
     "Water, non-perishable food, a first-aid kit, a whistle, a radio, spare batteries, medications, and copies of documents." : {
       "localizations" : {
         "en" : {
@@ -9060,6 +10313,15 @@
           }
         }
       }
+    },
+    "Weight" : {
+
+    },
+    "Weights are estimated within about ±30 % and friction within ±25 %. Scans are typically accurate to 1–3 cm but can be off by more. Real furniture flexes, doors swing open, and contents shift in ways a rigid block doesn't. A bigger earthquake can occasionally leave standing something a smaller one knocks over. So a Low result is not a guarantee." : {
+
+    },
+    "Weights are estimated within about ±30 %% and friction within ±25 %%. Overturning is genuinely sensitive to the exact shaking, which is why the simulator runs %lld earthquakes and reports how many made it fail." : {
+
     },
     "Well done. Next time, try it in a different room — or with the lights off, since earthquakes can happen at night." : {
       "localizations" : {
@@ -9077,6 +10339,9 @@
         }
       }
     },
+    "What happens" : {
+
+    },
     "What is the “life triangle”?" : {
       "localizations" : {
         "en" : {
@@ -9092,6 +10357,9 @@
           }
         }
       }
+    },
+    "What is this room?" : {
+
     },
     "What is this?" : {
       "localizations" : {
@@ -9285,6 +10553,9 @@
         }
       }
     },
+    "Which floor, what the building is made of, and the floor surface" : {
+
+    },
     "Which room is this?" : {
       "localizations" : {
         "en" : {
@@ -9316,6 +10587,12 @@
           }
         }
       }
+    },
+    "Who's in reach" : {
+
+    },
+    "Why" : {
+
     },
     "Why avoid it" : {
       "localizations" : {
@@ -9493,6 +10770,18 @@
         }
       }
     },
+    "With the plan done" : {
+
+    },
+    "Without its anchors it would fail %@." : {
+
+    },
+    "Wood frame" : {
+
+    },
+    "Wood or parquet" : {
+
+    },
     "Works offline" : {
       "localizations" : {
         "en" : {
@@ -9508,6 +10797,28 @@
           }
         }
       }
+    },
+    "Worst first" : {
+
+    },
+    "Worst hazard at %@" : {
+
+    },
+    "Worst hazard in this room: %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Worst hazard in this room: %1$@. %2$@"
+          }
+        }
+      }
+    },
+    "Worth a quick, cheap fix." : {
+
+    },
+    "Wrap two heavy-gauge metal straps around the tank, one in the upper third and one in the lower third, and fix them into a stud or masonry. Use flexible water and gas connectors." : {
+
     },
     "Yes" : {
       "localizations" : {
@@ -9573,6 +10884,9 @@
         }
       }
     },
+    "You choose a shaking intensity (the Modified Mercalli scale people experience) or a magnitude and distance. Intensity is converted to peak ground acceleration and velocity with Worden et al. (2012), the relation USGS ShakeMap uses. Magnitude and distance are converted with Joyner & Boore (1981)." : {
+
+    },
     "You have a protection spot" : {
       "localizations" : {
         "en" : {
@@ -9620,6 +10934,15 @@
           }
         }
       }
+    },
+    "You'll need" : {
+
+    },
+    "Your floor" : {
+
+    },
+    "Your floor shakes about %@ harder than the ground." : {
+
     },
     "Your iPhone vibrates at each step." : {
       "localizations" : {

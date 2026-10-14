@@ -22,17 +22,25 @@ final class QuakeStage {
     let camera = PerspectiveCamera()
 
     private(set) var bodies: [QuakeBody] = []
-    private var entities: [UUID: ModelEntity] = [:]
+    private var entities: [UUID: Entity] = [:]
+    private var paintedParts: [UUID: [RoomModelBuilder.PaintedPart]] = [:]
+    private var hazardGlows: [UUID: ModelEntity] = [:]
     private var restTransforms: [UUID: simd_float4x4] = [:]
     private var playOrder: [QuakeBody] = []
+    /// Walls with the horizontal direction they face away from the room, for the cutaway view.
+    private var walls: [(entity: Entity, outward: SIMD2<Float>, isFaded: Bool)] = []
     private(set) var center: SIMD3<Float> = .zero
     private(set) var radius: Float = 2.5
     /// Half the diagonal of the room's footprint, m.
     private(set) var diagonalRadius: Float = 3
     static let verticalFieldOfView: Float = 60
     private(set) var roomYaw: Float = 0
+    /// Fades the walls between the camera and the room, like a dollhouse. Off when the model is
+    /// drawn from a photo's own viewpoint inside the room.
+    var cutsAwayWalls = true
 
-    init(input: QuakeRoomInput) {
+    init(input: QuakeRoomInput, cutsAwayWalls: Bool = true) {
+        self.cutsAwayWalls = cutsAwayWalls
         root.addChild(room)
         camera.camera = PerspectiveCameraComponent(near: 0.05, far: 200, fieldOfViewInDegrees: Self.verticalFieldOfView)
         addLights()
@@ -44,52 +52,67 @@ final class QuakeStage {
     func rebuild(input: QuakeRoomInput) {
         room.children.removeAll()
         entities.removeAll()
+        paintedParts.removeAll()
+        hazardGlows.removeAll()
         restTransforms.removeAll()
+        walls.removeAll()
 
         bodies = QuakeBodyBuilder.bodies(for: input)
         let ids = Set(bodies.map(\.id))
         playOrder = bodies.filter { $0.hostID == nil || !ids.contains($0.hostID!) } + bodies.filter { $0.hostID != nil && ids.contains($0.hostID!) }
         let floorY = QuakeBodyBuilder.floorHeight(objects: input.objects, surfaces: input.surfaces)
 
-        let walls = input.surfaces.filter { if case .wall = $0.kind { return true } else { return false } }
+        let wallSurfaces = input.surfaces.filter { if case .wall = $0.kind { return true } else { return false } }
         computeBounds(input: input, floorY: floorY)
-        roomYaw = walls.max { $0.footprint.halfWidth < $1.footprint.halfWidth }?.footprint.yaw ?? 0
+        roomYaw = wallSurfaces.max { $0.footprint.halfWidth < $1.footprint.halfWidth }?.footprint.yaw ?? 0
 
         addFloor(input: input, floorY: floorY)
-        for surface in input.surfaces {
+
+        var placedHoles = Set<UUID>()
+        for wall in wallSurfaces {
+            let holes = RoomModelBuilder.holes(in: wall, among: input.surfaces).filter { !placedHoles.contains($0.id) }
+            placedHoles.formUnion(holes.map(\.id))
+            let entity = RoomModelBuilder.wall(wall, holes: holes)
+            room.addChild(entity)
+            let outward = -RoomAppearanceAnalyzer.inwardNormal(of: wall.footprint, roomCenter: SIMD2(center.x, center.z))
+            walls.append((entity, outward, false))
+        }
+        // Windows and doors RoomPlan didn't place in a wall.
+        for surface in input.surfaces where !placedHoles.contains(surface.id) {
             switch surface.kind {
-            case .wall:
-                room.addChild(box(surface.footprint, thickness: 0.06, color: UIColor(red: 0.80, green: 0.83, blue: 0.90, alpha: 0.30)))
-            case .window:
-                room.addChild(box(surface.footprint, thickness: 0.09, color: UIColor(red: 0.45, green: 0.80, blue: 1.0, alpha: 0.45)))
-            case .door, .opening:
-                room.addChild(box(surface.footprint, thickness: 0.08, color: UIColor(red: 0.55, green: 0.40, blue: 0.28, alpha: 0.85)))
-            case .floor, .other:
-                break
+            case .window: room.addChild(RoomModelBuilder.window(surface))
+            case .door(let isOpen) where !isOpen: room.addChild(RoomModelBuilder.door(surface))
+            default: break
             }
         }
 
+        let objects = Dictionary(uniqueKeysWithValues: input.objects.map { ($0.id, $0) })
+        let archetypes = Dictionary(uniqueKeysWithValues: bodies.map { ($0.id, $0.archetype) })
+        let arrangements = FurnitureOrientation.arrangements(objects: input.objects, surfaces: input.surfaces, archetypes: archetypes)
         for body in bodies {
-            let footprint = body.footprint
-            let size = SIMD3<Float>(max(footprint.halfWidth * 2, 0.03), max(footprint.verticalExtent, 0.03), max(footprint.halfDepth * 2, 0.03))
-            let entity = ModelEntity(
-                mesh: .generateBox(size: size, cornerRadius: min(0.015, size.min() * 0.2)),
-                materials: [Self.material(for: body.archetype, band: nil, selected: false)]
+            guard let object = objects[body.id] else { continue }
+            let furniture = RoomModelBuilder.furniture(
+                for: object, archetype: body.archetype,
+                arrangement: arrangements[body.id] ?? .init(facing: .positiveZ, cornerSide: -1)
             )
-            entity.name = body.id.uuidString
-            let rest = Transform(
-                rotation: simd_quatf(angle: footprint.yaw, axis: [0, 1, 0]),
-                translation: [footprint.centerX, (footprint.minY + footprint.maxY) / 2, footprint.centerZ]
-            ).matrix
-            entity.transform = Transform(matrix: rest)
-            entity.generateCollisionShapes(recursive: false)
-            entity.components.set(InputTargetComponent())
             if body.isSimulated && body.placement == .floor {
-                entity.components.set(GroundingShadowComponent(castsShadow: true))
+                for part in furniture.parts { part.entity.components.set(GroundingShadowComponent(castsShadow: true)) }
             }
-            entities[body.id] = entity
-            restTransforms[body.id] = rest
-            room.addChild(entity)
+            entities[body.id] = furniture.root
+            paintedParts[body.id] = furniture.parts
+            restTransforms[body.id] = furniture.root.transform.matrix
+            room.addChild(furniture.root)
+
+            // A glow on the floor where the object stands, shown when it's rated a hazard.
+            let footprint = body.footprint
+            let glow = ModelEntity(
+                mesh: .generatePlane(width: footprint.halfWidth * 2 + 0.16, depth: footprint.halfDepth * 2 + 0.16, cornerRadius: 0.08),
+                materials: [UnlitMaterial(color: .clear)]
+            )
+            glow.transform = Transform(rotation: simd_quatf(angle: footprint.yaw, axis: [0, 1, 0]), translation: [footprint.centerX, floorY + 0.006, footprint.centerZ])
+            glow.isEnabled = false
+            hazardGlows[body.id] = glow
+            room.addChild(glow)
         }
     }
 
@@ -105,88 +128,63 @@ final class QuakeStage {
 
     private func addFloor(input: QuakeRoomInput, floorY: Float) {
         let floors = input.surfaces.filter { if case .floor = $0.kind { return true } else { return false } }
-        let color = UIColor(red: 0.30, green: 0.32, blue: 0.38, alpha: 1)
         if floors.isEmpty {
-            let floor = ModelEntity(
-                mesh: .generateBox(size: [radius * 2, 0.04, radius * 2]),
-                materials: [SimpleMaterial(color: color, roughness: 0.9, isMetallic: false)]
-            )
-            floor.transform = Transform(rotation: simd_quatf(angle: roomYaw, axis: [0, 1, 0]), translation: [center.x, floorY - 0.02, center.z])
-            room.addChild(floor)
+            let footprint = OrientedRect2D(centerX: center.x, centerZ: center.z, halfWidth: radius, halfDepth: radius, yaw: roomYaw, minY: floorY - 0.01, maxY: floorY)
+            room.addChild(RoomModelBuilder.floor(footprint, color: nil, texture: input.floorTexture, tileSize: input.floorTextureTileSize))
         } else {
             for surface in floors {
-                let footprint = surface.footprint
-                let floor = ModelEntity(
-                    mesh: .generateBox(size: [footprint.halfWidth * 2, 0.04, footprint.halfDepth * 2]),
-                    materials: [SimpleMaterial(color: color, roughness: 0.9, isMetallic: false)]
-                )
-                floor.transform = Transform(rotation: simd_quatf(angle: footprint.yaw, axis: [0, 1, 0]), translation: [footprint.centerX, floorY - 0.02, footprint.centerZ])
-                room.addChild(floor)
+                var footprint = surface.footprint
+                footprint.maxY = floorY
+                room.addChild(RoomModelBuilder.floor(footprint, color: surface.color, texture: input.floorTexture, tileSize: input.floorTextureTileSize))
             }
         }
     }
 
-    private func box(_ footprint: OrientedRect2D, thickness: Float, color: UIColor) -> ModelEntity {
-        let entity = ModelEntity(
-            mesh: .generateBox(size: [max(footprint.halfWidth * 2, 0.02), max(footprint.verticalExtent, 0.02), thickness]),
-            materials: [SimpleMaterial(color: color, roughness: 0.8, isMetallic: false)]
-        )
-        entity.transform = Transform(
-            rotation: simd_quatf(angle: footprint.yaw, axis: [0, 1, 0]),
-            translation: [footprint.centerX, (footprint.minY + footprint.maxY) / 2, footprint.centerZ]
-        )
-        return entity
-    }
-
     private func addLights() {
         let key = DirectionalLight()
-        key.light.intensity = 2600
-        key.shadow = DirectionalLightComponent.Shadow(maximumDistance: 12, depthBias: 2)
+        key.light.intensity = 3200
+        key.light.color = UIColor(red: 1, green: 0.97, blue: 0.92, alpha: 1)
+        key.shadow = DirectionalLightComponent.Shadow(maximumDistance: 14, depthBias: 2)
         key.look(at: .zero, from: [2.5, 6, 3.5], relativeTo: nil)
         root.addChild(key)
 
         let fill = DirectionalLight()
-        fill.light.intensity = 900
+        fill.light.intensity = 1300
+        fill.light.color = UIColor(red: 0.9, green: 0.94, blue: 1, alpha: 1)
         fill.look(at: .zero, from: [-4, 3, -2], relativeTo: nil)
         root.addChild(fill)
+
+        let bounce = DirectionalLight()
+        bounce.light.intensity = 500
+        bounce.look(at: .zero, from: [1, -2, -4], relativeTo: nil)
+        root.addChild(bounce)
     }
 
     // MARK: Appearance
 
-    static func material(for archetype: ObjectArchetype, band: HazardBand?, selected: Bool) -> SimpleMaterial {
-        if let band, band.isHazard || selected {
-            let base = UIColor(band.tintColor).resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
-            return SimpleMaterial(color: selected ? base : base.withAlphaComponent(0.92), roughness: 0.55, isMetallic: false)
-        }
-        let color: UIColor
-        switch archetype {
-        case .bookcase, .lightShelf, .wardrobe, .dresser, .nightstand, .tvStand, .cabinet, .wallCabinet, .desk, .diningTable, .coffeeTable, .chair, .crib, .piano:
-            color = UIColor(red: 0.66, green: 0.49, blue: 0.34, alpha: 1)
-        case .displayCabinet:
-            color = UIColor(red: 0.62, green: 0.70, blue: 0.76, alpha: 1)
-        case .refrigerator, .range, .washer, .waterHeater:
-            color = UIColor(red: 0.88, green: 0.89, blue: 0.91, alpha: 1)
-        case .television, .wallTelevision:
-            color = UIColor(red: 0.10, green: 0.11, blue: 0.13, alpha: 1)
-        case .sofa, .officeChair:
-            color = UIColor(red: 0.42, green: 0.50, blue: 0.62, alpha: 1)
-        case .bed:
-            color = UIColor(red: 0.86, green: 0.84, blue: 0.80, alpha: 1)
-        case .builtIn:
-            color = UIColor(red: 0.62, green: 0.64, blue: 0.68, alpha: 1)
-        case .unknownObject:
-            color = UIColor(red: 0.30, green: 0.62, blue: 0.64, alpha: 1)
-        }
-        return SimpleMaterial(color: selected ? color.withAlphaComponent(1) : color, roughness: 0.7, isMetallic: false)
-    }
-
-    /// Colors hazards by band (after a run), or shows everything in its natural color.
+    /// Colors hazards by band (after a run) — keeping each object's own materials recognizable
+    /// underneath — or shows everything in its natural color.
     func tint(bands: [UUID: HazardBand]?, selected: UUID?) {
         selectedID = selected
         for body in bodies {
-            guard let entity = entities[body.id] else { continue }
-            entity.model?.materials = [Self.material(for: body.archetype, band: bands?[body.id], selected: body.id == selected)]
-            entity.scale = body.id == selected ? [1.04, 1.04, 1.04] : [1, 1, 1]
+            guard let entity = entities[body.id], let parts = paintedParts[body.id] else { continue }
+            let band = bands?[body.id]
+            let isSelected = body.id == selected
+            let showsBand = band.map { $0.isHazard || isSelected } ?? false
+            let bandColor = band.map { RGBColor(UIColor($0.tintColor).resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))) }
+            for part in parts {
+                part.entity.model?.materials = [RoomModelBuilder.material(
+                    part.finish, color: part.color, roughness: part.roughness,
+                    tint: showsBand ? bandColor : nil, tintAmount: isSelected ? 0.7 : 0.5
+                )]
+            }
+            if let glow = hazardGlows[body.id] {
+                glow.isEnabled = showsBand
+                if showsBand, let bandColor {
+                    glow.model?.materials = [UnlitMaterial(color: bandColor.uiColor.withAlphaComponent(isSelected ? 0.7 : 0.45))]
+                }
+            }
+            entity.scale = isSelected ? [1.04, 1.04, 1.04] : [1, 1, 1]
         }
     }
 
@@ -276,15 +274,38 @@ final class QuakeStage {
 
     func pointCamera(_ orbit: OrbitCamera) {
         camera.look(at: orbit.lookTarget, from: orbit.position, relativeTo: nil)
+        updateCutaway(cameraPosition: orbit.position)
+    }
+
+    /// Fades the walls standing between the camera and the middle of the room.
+    private func updateCutaway(cameraPosition: SIMD3<Float>) {
+        let toCamera = SIMD2(cameraPosition.x - center.x, cameraPosition.z - center.z)
+        let direction = simd_length(toCamera) > 0.01 ? simd_normalize(toCamera) : SIMD2<Float>(0, 1)
+        for index in walls.indices {
+            let shouldFade = cutsAwayWalls && simd_dot(walls[index].outward, direction) > 0.2
+            guard shouldFade != walls[index].isFaded else { continue }
+            walls[index].isFaded = shouldFade
+            walls[index].entity.components.set(OpacityComponent(opacity: shouldFade ? 0.1 : 1))
+        }
+    }
+
+    /// Places the camera exactly where a photo was taken, so the model lines up with it.
+    func pointCamera(at pose: CameraPose) {
+        camera.camera.fieldOfViewInDegrees = pose.portraitVerticalFieldOfViewDegrees
+        camera.transform = Transform(matrix: pose.portraitTransform)
+        updateCutaway(cameraPosition: pose.position)
     }
 
     /// A three-quarter view that fits the whole room across the screen's width (`aspect` = width ÷
     /// height), sitting in the upper part of the screen, clear of the panel.
-    func defaultCamera(aspect: Float) -> OrbitCamera {
+    func defaultCamera(aspect: Float, aimBelow: Float = 0.3, margin: Float = 1) -> OrbitCamera {
         let halfVertical = Self.verticalFieldOfView / 2 * .pi / 180
         let halfHorizontal = atan(tan(halfVertical) * max(aspect, 0.3))
-        let distance = diagonalRadius * 1.12 / tan(halfHorizontal)
-        return OrbitCamera(pivot: center + [0, 0.8, 0], yaw: roomYaw + .pi / 4, pitch: 0.8, distance: distance, aimBelow: 0.3)
+        // Wide views are limited by height instead.
+        let fitsWidth = diagonalRadius * 1.12 / tan(halfHorizontal)
+        let fitsHeight = diagonalRadius * 0.95 / tan(halfVertical)
+        let distance = (aspect > 1 ? max(fitsWidth, fitsHeight) : fitsWidth) * margin
+        return OrbitCamera(pivot: center + [0, 0.8, 0], yaw: roomYaw + .pi / 4, pitch: 0.8, distance: distance, aimBelow: aimBelow)
     }
 }
 
@@ -306,14 +327,28 @@ struct OrbitCamera: Equatable {
         let up = SIMD3(-sin(pitch) * sin(yaw), cos(pitch), -sin(pitch) * cos(yaw))
         return pivot - up * distance * tan(aimBelow)
     }
+
+    /// Part of the way from this camera to another.
+    func interpolated(to other: OrbitCamera, _ t: Float) -> OrbitCamera {
+        func mix(_ a: Float, _ b: Float) -> Float { a + (b - a) * t }
+        return OrbitCamera(
+            pivot: pivot + (other.pivot - pivot) * t,
+            yaw: mix(yaw, other.yaw), pitch: mix(pitch, other.pitch),
+            distance: mix(distance, other.distance), aimBelow: mix(aimBelow, other.aimBelow)
+        )
+    }
 }
 
 /// The RealityView that shows a `QuakeStage`, with drag-to-orbit, pinch-to-zoom, and tap-to-select.
 struct QuakeStageView: View {
     let stage: QuakeStage
+    /// How far below the room's centre the camera aims, rad: more leaves room for a panel underneath.
+    var aimBelow: Float = 0.36
+    /// Extra distance beyond a snug fit, so the room clears overlaid controls.
+    var margin: Float = 1.3
     /// Called once per rendered frame with the elapsed time, to drive playback.
-    var onFrame: (Double) -> Void
-    var onSelect: (UUID?) -> Void
+    var onFrame: (Double) -> Void = { _ in }
+    var onSelect: (UUID?) -> Void = { _ in }
 
     @State private var orbit: OrbitCamera?
     @State private var aspect: Float = 0.46
@@ -321,13 +356,15 @@ struct QuakeStageView: View {
     @State private var dragStart: OrbitCamera?
     @State private var zoomStart: Float?
     @State private var frameSubscription: EventSubscription?
+    @State private var cameraGlide: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         RealityView { content in
             // The camera must be a top-level entity for RealityView to render through it.
             content.add(stage.camera)
             content.add(stage.root)
-            let start = stage.defaultCamera(aspect: aspect)
+            let start = stage.defaultCamera(aspect: aspect, aimBelow: aimBelow, margin: margin)
             stage.pointCamera(start)
             orbit = start
             frameSubscription = content.subscribe(to: SceneEvents.Update.self, on: nil, componentType: nil) { event in
@@ -338,7 +375,7 @@ struct QuakeStageView: View {
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
             aspect = Float(size.width / max(size.height, 1))
-            if !hasUserMovedCamera { orbit = stage.defaultCamera(aspect: aspect) }
+            if !hasUserMovedCamera { orbit = stage.defaultCamera(aspect: aspect, aimBelow: aimBelow, margin: margin) }
         }
         .gesture(orbitGesture)
         .simultaneousGesture(zoomGesture)
@@ -347,13 +384,37 @@ struct QuakeStageView: View {
                 .targetedToAnyEntity()
                 .onEnded { value in onSelect(stage.bodyID(for: value.entity)) }
         )
+        .onChange(of: aimBelow) { reframe() }
+        .onChange(of: margin) { reframe() }
         .onDisappear {
             frameSubscription?.cancel()
             frameSubscription = nil
+            cameraGlide?.cancel()
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(String(localized: "3D view of the room"))
         .accessibilityHint(String(localized: "Drag to turn the room, pinch to zoom."))
+    }
+
+    /// Glides to the framing for the current panel, unless the user has placed the camera themselves.
+    private func reframe() {
+        guard !hasUserMovedCamera else { return }
+        let target = stage.defaultCamera(aspect: aspect, aimBelow: aimBelow, margin: margin)
+        cameraGlide?.cancel()
+        guard let start = orbit, !reduceMotion else {
+            orbit = target
+            return
+        }
+        cameraGlide = Task {
+            let steps = 30
+            for step in 1...steps {
+                try? await Task.sleep(for: .milliseconds(16))
+                guard !Task.isCancelled, !hasUserMovedCamera else { return }
+                let t = Float(step) / Float(steps)
+                let eased = t * t * (3 - 2 * t)
+                orbit = start.interpolated(to: target, eased)
+            }
+        }
     }
 
     private var orbitGesture: some Gesture {
@@ -363,6 +424,7 @@ struct QuakeStageView: View {
                 let start = dragStart ?? current
                 if dragStart == nil { dragStart = start }
                 hasUserMovedCamera = true
+                cameraGlide?.cancel()
                 var next = start
                 next.yaw = start.yaw - Float(value.translation.width) / 200
                 next.pitch = min(max(start.pitch + Float(value.translation.height) / 260, 0.15), 1.45)
@@ -383,5 +445,20 @@ struct QuakeStageView: View {
                 orbit = next
             }
             .onEnded { _ in zoomStart = nil }
+    }
+}
+
+/// The model drawn from exactly where a photo was taken, so the two can be compared.
+struct PosedStageView: View {
+    let stage: QuakeStage
+    let pose: CameraPose
+
+    var body: some View {
+        RealityView { content in
+            content.add(stage.camera)
+            content.add(stage.root)
+            stage.pointCamera(at: pose)
+        }
+        .accessibilityHidden(true)
     }
 }

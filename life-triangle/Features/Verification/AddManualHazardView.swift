@@ -42,8 +42,7 @@ struct AddManualHazardView: View {
                     )
                 }
             }
-            .navigationTitle(mode == .hazard ? String(localized: "Add Missing Hazard") : String(localized: "Mark a Safe Spot"))
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle(mode == .hazard ? String(localized: "Add Missing Hazard") : String(localized: "Mark a Safe Spot"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) { dismiss() }
@@ -91,6 +90,8 @@ struct AddManualHazardView: View {
             }
             .frame(height: mode == .hazard ? 230 : 150)
             .scrollBounceBehavior(.basedOnSize)
+            .scrollContentBackground(.hidden)
+            .background(Color.screenBackground)
         }
     }
 

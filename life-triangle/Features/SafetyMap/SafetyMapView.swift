@@ -131,12 +131,8 @@ struct SafetyMapView: View {
     }
 
     private var filterBar: some View {
-        Picker(String(localized: "Filter"), selection: $filter) {
-            ForEach(SafetyMapFilter.allCases, id: \.self) { filter in
-                Text(filter.title).tag(filter)
-            }
-        }
-        .pickerStyle(.segmented)
+        ChipPicker(options: SafetyMapFilter.allCases, selection: $filter, style: .segmented) { $0.title }
+            .accessibilityLabel(String(localized: "Filter"))
         .padding(10)
         .background(.ultraThinMaterial, in: .rect(cornerRadius: 14, style: .continuous))
     }
@@ -153,7 +149,7 @@ struct SafetyMapView: View {
                     }
                     ZoneBadge(tier: zone.type.tier)
                     Button(String(localized: "Why this location?")) { explanation = selection }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.pill(.secondary))
                 }
             } else if selection.kind == .hazard, let hazard = space.hazardZones.first(where: { $0.id == selection.id }) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -162,7 +158,7 @@ struct SafetyMapView: View {
                     Text(hazard.kind.displayName).font(.headline)
                     Text(hazard.kind.explanation).font(.subheadline).foregroundStyle(.secondary)
                     Button(String(localized: "Why avoid this area?")) { explanation = selection }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.pill(.secondary))
                 }
             }
         }

@@ -67,12 +67,9 @@ struct HowToUseView: View {
                     Label(String(localized: "Life Triangle or Drop, Cover, Hold On?"), systemImage: "triangle.fill")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
+                .buttonStyle(.pill(.secondary))
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
         .background(Color.screenBackground)
         .navigationTitle(String(localized: "How to Use"))
@@ -92,7 +89,7 @@ struct HowToUseView: View {
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
         }
-        .padding(16)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
+        .tint(.primary)
+        .cardSurface(radius: 22, padding: 16)
     }
 }

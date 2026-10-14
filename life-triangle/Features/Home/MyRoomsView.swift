@@ -13,50 +13,66 @@ struct MyRoomsView: View {
     @Environment(AppRouter.self) private var router
     @Query(sort: \ScannedSpace.updatedAt, order: .reverse) private var spaces: [ScannedSpace]
 
+    @State private var filter: RoomFilter = .all
     @State private var roomToRename: ScannedSpace?
     @State private var roomToDelete: ScannedSpace?
 
+    enum RoomFilter: Hashable, CaseIterable {
+        case all, needsAnswers, ready
+
+        var title: String {
+            switch self {
+            case .all: return String(localized: "All")
+            case .needsAnswers: return String(localized: "Needs answers")
+            case .ready: return String(localized: "Ready")
+            }
+        }
+
+        func includes(_ space: ScannedSpace) -> Bool {
+            switch self {
+            case .all: return true
+            case .needsAnswers: return space.unansweredQuestionCount > 0
+            case .ready: return space.unansweredQuestionCount == 0
+            }
+        }
+    }
+
     var body: some View {
-        Group {
-            if spaces.isEmpty {
-                ContentUnavailableView {
-                    Label(String(localized: "No Saved Rooms"), systemImage: "square.stack.3d.up.slash")
-                } description: {
-                    Text(String(localized: "Scan a room to save its safety map here."))
-                } actions: {
-                    Button(String(localized: "Scan a Room")) { router.push(.scanSetup) }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.actionGreen)
-                }
-            } else {
-                List {
-                    ForEach(spaces) { space in
-                        Button { router.push(.results(space)) } label: {
-                            RoomRow(space: space)
-                        }
-                        .foregroundStyle(.primary)
-                        .swipeActions {
-                            Button(String(localized: "Delete"), systemImage: "trash", role: .destructive) {
-                                roomToDelete = space
-                            }
-                            Button(String(localized: "Rename"), systemImage: "pencil") {
-                                roomToRename = space
-                            }
-                            .tint(.indigo)
-                        }
-                        .contextMenu {
-                            Button(String(localized: "Rename"), systemImage: "pencil") { roomToRename = space }
-                            Button(String(localized: "Delete"), systemImage: "trash", role: .destructive) { roomToDelete = space }
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                if spaces.isEmpty {
+                    emptyState
+                        .reveal(0)
+                } else {
+                    ChipPicker(options: RoomFilter.allCases, selection: $filter) { $0.title }
+                        .reveal(0)
+
+                    let shown = spaces.filter(filter.includes)
+                    if shown.isEmpty {
+                        Text(filter == .ready ? String(localized: "No room is ready yet — answer its questions to finish its safety map.") : String(localized: "Every room's questions are answered."))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 40)
+                            .transition(.opacity)
+                    }
+                    ForEach(Array(shown.enumerated()), id: \.element.id) { index, space in
+                        roomRow(space)
+                            .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 16)), removal: .opacity.combined(with: .scale(scale: 0.95))))
+                            .reveal(index + 1)
                     }
                 }
             }
+            .animation(.lively, value: filter)
+            .screenContent(bottomClearance: Metrics.dockClearance)
         }
-        .navigationTitle(String(localized: "My Rooms"))
+        .scrollIndicators(.hidden)
+        .background(Color.screenBackground)
+        .screenTitle(String(localized: "My Rooms"), subtitle: spaces.isEmpty ? String(localized: "Your scanned safety maps") : String(localized: "\(spaces.count) saved on this iPhone"))
         .toolbar {
             if !spaces.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(String(localized: "Scan a Room"), systemImage: "plus") { router.push(.scanSetup) }
+                    Button(String(localized: "Scan a Room"), systemImage: "plus") { router.startScan() }
                 }
             }
         }
@@ -70,39 +86,69 @@ struct MyRoomsView: View {
             presenting: roomToDelete
         ) { space in
             Button(String(localized: "Delete Room"), role: .destructive) {
-                RoomPersistenceService.deleteScannedSpace(space, context: modelContext)
+                withAnimation(.lively) { RoomPersistenceService.deleteScannedSpace(space, context: modelContext) }
             }
         } message: { space in
             Text(String(localized: "“\(space.name)” and its safety map will be removed from this iPhone."))
         }
     }
-}
 
-private struct RoomRow: View {
-    let space: ScannedSpace
-
-    var body: some View {
-        HStack(spacing: 12) {
-            FloorPlanView(content: FloorPlanContent(space: space), showsLabels: false)
-                .frame(width: 60, height: 60)
-                .background(Color.screenBackground, in: .rect(cornerRadius: 12, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(space.name).font(.headline)
-                Text(space.scanQuality.displayName).font(.caption).foregroundStyle(.secondary)
-                HStack(spacing: 6) {
-                    if let zone = space.bestProtectionZone {
-                        ZoneBadge(tier: zone.type.tier)
-                    }
-                    if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
-                        HazardBadge(band: band)
-                            .accessibilityLabel(String(localized: "Earthquake test: \(band.displayName)"))
-                    }
-                }
-            }
+    private func roomRow(_ space: ScannedSpace) -> some View {
+        Button { router.zoom(to: .results(space)) } label: {
+            RoomCard(space: space)
         }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
+        .buttonStyle(.card)
+        .zoomSource(for: .results(space))
+        .overlay(alignment: .topTrailing) {
+            Menu {
+                Button(String(localized: "Rename"), systemImage: "pencil") { roomToRename = space }
+                Button(String(localized: "Delete"), systemImage: "trash", role: .destructive) { roomToDelete = space }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 36, height: 36)
+                    .background(Color.surfaceMuted, in: .circle)
+            }
+            .tint(.primary)
+            .accessibilityLabel(String(localized: "More for \(space.name)"))
+            .padding(10)
+        }
+        .contextMenu {
+            Button(String(localized: "Rename"), systemImage: "pencil") { roomToRename = space }
+            Button(String(localized: "Delete"), systemImage: "trash", role: .destructive) { roomToDelete = space }
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 18) {
+            ZStack {
+                Circle().fill(Color.brandOrange.opacity(0.1)).frame(width: 140, height: 140)
+                Circle().fill(Color.brandOrange.opacity(0.14)).frame(width: 100, height: 100)
+                Image(systemName: "square.stack.3d.up")
+                    .font(.system(size: 40, weight: .semibold))
+                    .foregroundStyle(Color.brandOrange)
+                    .symbolEffect(.bounce, options: .nonRepeating)
+            }
+            .accessibilityHidden(true)
+            VStack(spacing: 6) {
+                Text(String(localized: "No Saved Rooms"))
+                    .font(.title3.weight(.bold))
+                Text(String(localized: "Scan a room to save its safety map here. Its 3D model takes the real colors of your furniture."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            Button { router.startScan() } label: {
+                Label(String(localized: "Scan a Room"), systemImage: "camera.viewfinder")
+            }
+            .buttonStyle(.pill(.primary))
+            .padding(.top, 4)
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .cardSurface(padding: 8)
+        .padding(.top, 24)
     }
 }
 
@@ -131,8 +177,9 @@ struct RenameRoomSheet: View {
                     RoomNameSuggestions(name: $name)
                 }
             }
-            .navigationTitle(String(localized: "Rename Room"))
-            .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.screenBackground)
+            .screenTitle(String(localized: "Rename Room"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) { dismiss() }
@@ -170,10 +217,8 @@ struct RoomNameSuggestions: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(suggestions, id: \.self) { suggestion in
-                    Button(suggestion) { name = suggestion }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                        .controlSize(.small)
+                    Button(suggestion) { withAnimation(.lively) { name = suggestion } }
+                        .buttonStyle(.pill(name == suggestion ? .primary : .secondary, compact: true))
                 }
             }
             .padding(.vertical, 6)

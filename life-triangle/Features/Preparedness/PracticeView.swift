@@ -77,17 +77,20 @@ struct PracticeView: View {
     var body: some View {
         VStack(spacing: 24) {
             switch stage {
-            case .intro: intro
-            case .running(let step, let remaining, let total): running(step, remaining: remaining, total: total)
-            case .finished: finished
+            case .intro:
+                intro.transition(.blurReplace)
+            case .running(let step, let remaining, let total):
+                running(step, remaining: remaining, total: total).transition(.blurReplace)
+            case .finished:
+                finished.transition(.blurReplace)
             }
         }
+        .animation(.lively, value: stageKind)
         .padding(24)
         .frame(maxWidth: 600)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "Practice"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Practice"), subtitle: String(localized: "Drop · Cover · Hold On"))
         .task(id: runID) {
             guard runID != nil else { return }
             await runDrill()
@@ -95,6 +98,15 @@ struct PracticeView: View {
         .onDisappear {
             runID = nil
             UIApplication.shared.isIdleTimerDisabled = false
+        }
+    }
+
+    /// Which stage is showing, ignoring the countdown, so only stage changes animate the swap.
+    private var stageKind: Int {
+        switch stage {
+        case .intro: return 0
+        case .running: return 1
+        case .finished: return 2
         }
     }
 
@@ -115,23 +127,15 @@ struct PracticeView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Picker(String(localized: "Drill length"), selection: $length) {
-                    ForEach(Length.allCases) { length in
-                        Text(length.title).tag(length)
-                    }
-                }
-                .pickerStyle(.segmented)
+                ChipPicker(options: Length.allCases, selection: $length, style: .segmented) { $0.title }
+                    .accessibilityLabel(String(localized: "Drill length"))
 
                 Button {
                     runID = UUID()
                 } label: {
                     Label(String(localized: "Start Drill"), systemImage: "play.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(.brand))
 
                 if lastDrillTimestamp > 0 {
                     Text(String(localized: "Drills completed: \(drillCount). Last one \(Date(timeIntervalSinceReferenceDate: lastDrillTimestamp).formatted(.relative(presentation: .named)))."))
@@ -159,10 +163,12 @@ struct PracticeView: View {
 
             ZStack {
                 Circle()
-                    .stroke(Color.safeEmerald.opacity(0.15), lineWidth: 14)
+                    .fill(Color.cardBackground)
+                Circle()
+                    .stroke(Color.surfaceMuted, lineWidth: 14)
                 Circle()
                     .trim(from: 0, to: CGFloat(remaining) / CGFloat(max(total, 1)))
-                    .stroke(Color.safeEmerald, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                    .stroke(Color.brandOrange, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.linear(duration: 1), value: remaining)
                 VStack(spacing: 2) {
@@ -193,10 +199,11 @@ struct PracticeView: View {
             HStack(spacing: 8) {
                 ForEach(DrillStep.allCases, id: \.self) { item in
                     Capsule()
-                        .fill(item.rawValue <= step.rawValue ? Color.safeEmerald : Color.gray.opacity(0.3))
+                        .fill(item.rawValue <= step.rawValue ? Color.brandOrange : Color.primary.opacity(0.15))
                         .frame(width: item == step ? 28 : 8, height: 8)
                 }
             }
+            .animation(.liquid, value: step)
             .accessibilityHidden(true)
 
             Spacer()
@@ -205,8 +212,7 @@ struct PracticeView: View {
                 runID = nil
                 stage = .intro
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .buttonStyle(.pill(.secondary))
         }
     }
 
@@ -229,21 +235,14 @@ struct PracticeView: View {
                 runID = UUID()
             } label: {
                 Label(String(localized: "Practice Again"), systemImage: "arrow.clockwise")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .buttonStyle(.pill(.secondary))
             Button {
                 stage = .intro
             } label: {
                 Text(String(localized: "Done"))
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.actionGreen)
-            .controlSize(.large)
+            .buttonStyle(.pill(.primary))
         }
     }
 

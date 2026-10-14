@@ -62,7 +62,7 @@ struct QuakeLabView: View {
             LinearGradient(colors: [.stageBackgroundTop, .stageBackgroundBottom], startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
 
-            QuakeStageView(stage: model.stage, onFrame: { model.tick($0) }, onSelect: select)
+            QuakeStageView(stage: model.stage, aimBelow: framing.aimBelow, margin: framing.margin, onFrame: { model.tick($0) }, onSelect: select)
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -82,16 +82,19 @@ struct QuakeLabView: View {
 
             if case .countdown(let count) = model.phase {
                 Text(count, format: .number)
-                    .font(.system(size: 96, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
-                    .shadow(radius: 12)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .font(.system(size: 84, weight: .heavy, design: .rounded))
+                    .foregroundStyle(.primary)
                     .contentTransition(.numericText(countsDown: true))
+                    .frame(width: 168, height: 168)
+                    .glassEffect(.regular, in: .circle)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .animation(.snappy, value: count)
                     .sensoryFeedback(.impact(weight: .heavy), trigger: count)
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
                     .accessibilityLabel(String(localized: "Starting in \(count)"))
             }
         }
+        .animation(reduceMotion ? nil : .lively, value: model.phase)
         .statusBarHidden(model.phase == .playing)
         .onAppear { model.reduceMotion = reduceMotion }
         .onChange(of: reduceMotion) { model.reduceMotion = reduceMotion }
@@ -137,36 +140,57 @@ struct QuakeLabView: View {
         }
     }
 
+    /// Keeps the room in the space the panel leaves free: the tall setup and results panels push it
+    /// up; the slim playback bar lets it fill the screen.
+    private var framing: (aimBelow: Float, margin: Float) {
+        switch model.phase {
+        case .configure: return (0.36, 1.3)
+        case .simulating, .countdown, .playing: return (0.14, 1.12)
+        case .results: return isPanelCollapsed ? (0.12, 1.12) : (0.34, 1.3)
+        }
+    }
+
     // MARK: Chrome
 
     private var topBar: some View {
-        HStack(spacing: 12) {
-            Button(String(localized: "Close"), systemImage: "xmark") { dismiss() }
-                .labelStyle(.iconOnly)
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(.white.opacity(0.14), in: .circle)
+        GlassEffectContainer(spacing: 10) {
+            HStack(spacing: 10) {
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark")
+                        .font(.headline)
+                        .frame(width: 46, height: 46)
+                        .contentShape(.circle)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(String(localized: "Close"))
                 .accessibilityIdentifier("quake.close")
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(model.input.name)
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                Text(model.isDemo ? String(localized: "Demo room · drag to turn, pinch to zoom") : String(localized: "Drag to turn, pinch to zoom"))
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.7))
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 0)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(model.input.name)
+                        .font(.headline)
+                        .lineLimit(1)
+                    Text(model.isDemo ? String(localized: "Demo room · drag to turn, pinch to zoom") : String(localized: "Drag to turn, pinch to zoom"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                .padding(.horizontal, 16)
+                .frame(height: 46)
+                .glassEffect(.regular, in: .capsule)
 
-            Button(String(localized: "How this works"), systemImage: "questionmark") { isShowingMethod = true }
-                .labelStyle(.iconOnly)
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(.white.opacity(0.14), in: .circle)
+                Spacer(minLength: 0)
+
+                Button { isShowingMethod = true } label: {
+                    Image(systemName: "questionmark")
+                        .font(.headline)
+                        .frame(width: 46, height: 46)
+                        .contentShape(.circle)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(String(localized: "How this works"))
+            }
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
@@ -178,10 +202,13 @@ struct QuakeLabView: View {
             switch model.phase {
             case .configure:
                 QuakeConfigurePanel(model: model, onEditBuilding: { buildingEdit = .edit }, onShake: shake)
+                    .transition(.blurReplace)
             case .simulating, .countdown:
                 SimulatingPanel()
+                    .transition(.blurReplace)
             case .playing:
                 PlaybackPanel(model: model)
+                    .transition(.blurReplace)
             case .results:
                 if let report = model.report {
                     QuakeResultsPanel(
@@ -200,12 +227,13 @@ struct QuakeLabView: View {
         }
         .padding(.horizontal, 20)
         .padding(.top, 20)
-        .padding(.bottom, 12)
+        .padding(.bottom, 14)
         .frame(maxWidth: 700)
-        .background(.regularMaterial, in: .rect(cornerRadius: 28, style: .continuous))
+        // One glass sheet that reshapes itself as the run moves from phase to phase.
+        .glassEffect(.regular, in: .rect(cornerRadius: 34, style: .continuous))
         .padding(.horizontal, 8)
         .padding(.bottom, 4)
-        .animation(reduceMotion ? nil : .snappy, value: model.phase)
+        .animation(reduceMotion ? nil : .lively, value: model.phase)
     }
 
     // MARK: Actions
@@ -281,10 +309,10 @@ private struct EventTicker: View {
             ForEach(events) { event in
                 Label(event.message, systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.safeRed)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
-                    .background(Color.black.opacity(0.55), in: .rect(cornerRadius: 12, style: .continuous))
+                    .glassEffect(.regular, in: .capsule)
                     .transition(.move(edge: .leading).combined(with: .opacity))
             }
         }
@@ -304,15 +332,17 @@ private struct LiveAccelerationMeter: View {
         VStack(spacing: 6) {
             Text(QuakeFormat.acceleration(Double(value)))
                 .font(.caption.weight(.bold).monospacedDigit())
-                .foregroundStyle(.white)
             ZStack(alignment: .bottom) {
-                Capsule().fill(.white.opacity(0.18))
+                Capsule().fill(Color.primary.opacity(0.12))
                 Capsule()
                     .fill(LinearGradient(colors: [.safeAmber, .safeRed], startPoint: .bottom, endPoint: .top))
                     .frame(height: 140 * CGFloat(min(value / peak, 1)))
             }
             .frame(width: 8, height: 140)
         }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 10)
+        .glassEffect(.regular, in: .capsule)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(String(localized: "Floor acceleration"))
         .accessibilityValue(QuakeFormat.acceleration(Double(value)))

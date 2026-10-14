@@ -88,7 +88,9 @@ struct SettingsView: View {
             }
         }
         .foregroundStyle(.primary)
-        .navigationTitle(String(localized: "Settings"))
+        .scrollContentBackground(.hidden)
+        .background(Color.screenBackground)
+        .screenTitle(String(localized: "Settings"), subtitle: String(localized: "SafeZone AR"))
         .confirmationDialog(String(localized: "Reset the checklist?"), isPresented: $isConfirmingChecklistReset, titleVisibility: .visible) {
             Button(String(localized: "Reset Checklist"), role: .destructive) {
                 PreparednessItem.resetAll(context: modelContext)

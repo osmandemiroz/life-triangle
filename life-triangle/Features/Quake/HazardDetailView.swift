@@ -40,13 +40,10 @@ struct HazardDetailView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(20)
-                .frame(maxWidth: 700)
-                .frame(maxWidth: .infinity)
+                .screenContent()
             }
             .background(Color.screenBackground)
-            .navigationTitle(hazard.name)
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle(hazard.name)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { dismiss() }
@@ -501,7 +498,7 @@ private struct FixCard: View {
                     HStack(spacing: 10) {
                         if task == nil {
                             Button(String(localized: "Add to Plan"), systemImage: "plus.circle", action: onAdd)
-                                .buttonStyle(.bordered)
+                                .buttonStyle(.pill(.secondary))
                         } else {
                             Label(String(localized: "In your plan"), systemImage: "checklist")
                                 .font(.subheadline)
@@ -509,7 +506,7 @@ private struct FixCard: View {
                         }
                         Spacer()
                         Button(task?.isDone == true ? String(localized: "Done") : String(localized: "Mark Done"), systemImage: task?.isDone == true ? "checkmark.circle.fill" : "circle", action: onToggleDone)
-                            .buttonStyle(.bordered)
+                            .buttonStyle(.pill(.secondary))
                             .tint(task?.isDone == true ? .safeEmerald : .accentColor)
                     }
                     .sensoryFeedback(.success, trigger: task?.isDone == true)

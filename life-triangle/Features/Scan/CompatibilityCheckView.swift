@@ -35,13 +35,11 @@ struct CompatibilityCheckView: View {
                         .padding(.top, 60)
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
+        .scrollIndicators(.hidden)
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "Scan a Room"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Scan a Room"), subtitle: String(localized: "About 1–3 minutes"))
         .task { refresh() }
         .onChange(of: scenePhase) { _, phase in
             // The user may have just granted camera access in the Settings app.
@@ -62,6 +60,7 @@ struct CompatibilityCheckView: View {
                 IconBulletRow(systemImage: "iphone.gen3", title: String(localized: "Hold your iPhone upright"), detail: String(localized: "Keep it at chest height with the screen facing you."))
                 IconBulletRow(systemImage: "figure.walk", title: String(localized: "Walk slowly along the walls"), detail: String(localized: "Point at every wall, window, and large piece of furniture. The outline fills in as you go."))
                 IconBulletRow(systemImage: "timer", title: String(localized: "It takes 1–3 minutes"), detail: String(localized: "Tap Finish when all the walls are outlined."))
+                IconBulletRow(systemImage: "paintpalette.fill", title: String(localized: "Look at every piece of furniture"), detail: String(localized: "The camera reads each one's color, so the 3D model looks like your room."), tint: .brandOrange)
             }
         }
     }
@@ -84,12 +83,8 @@ struct CompatibilityCheckView: View {
                 }
             } label: {
                 Label(String(localized: "Allow Camera & Start Scanning"), systemImage: "camera.viewfinder")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.actionGreen)
-            .controlSize(.large)
+            .buttonStyle(.pill(.primary))
             .disabled(isRequestingPermission)
 
         case .denied:
@@ -104,7 +99,7 @@ struct CompatibilityCheckView: View {
                     Button(String(localized: "Open Settings")) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.pill(.secondary))
                 }
             }
         }
@@ -115,12 +110,8 @@ struct CompatibilityCheckView: View {
             router.push(.scan)
         } label: {
             Label(String(localized: "Start Scanning"), systemImage: "camera.viewfinder")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(.actionGreen)
-        .controlSize(.large)
+        .buttonStyle(.pill(.brand))
         .accessibilityIdentifier("scanSetup.start")
     }
 
@@ -147,19 +138,19 @@ struct CompatibilityCheckView: View {
             Button { router.push(.lifeTriangleGuide) } label: {
                 DashboardCard(title: String(localized: "Where to take cover"), subtitle: String(localized: "Learn how to pick safe spots yourself"), symbol: "triangle.fill", tint: .safeBlue)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
             Button { router.push(.checklist) } label: {
                 DashboardCard(title: String(localized: "Prepare Home"), subtitle: String(localized: "Reduce hazards before an earthquake"), symbol: "checklist.checked", tint: .indigo)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
             Button { router.push(.practice) } label: {
                 DashboardCard(title: String(localized: "Practice"), subtitle: String(localized: "Drop · Cover · Hold On drill"), symbol: "figure.fall", tint: .safeAmber)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
             Button { demoRoom = .bedroom } label: {
                 DashboardCard(title: String(localized: "Earthquake Simulator Demo"), subtitle: String(localized: "See what falls in a demo bedroom — the physics is real, only the room is made up"), symbol: "waveform.path", tint: .safeRed)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
         }
         .fullScreenCover(item: $demoRoom) { demo in
             QuakeLabView(source: .demo(demo))

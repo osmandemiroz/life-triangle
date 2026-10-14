@@ -23,6 +23,10 @@ struct EarthquakeModeView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
+            // A faint red glow from the top: urgent, without reducing contrast where the text is.
+            RadialGradient(colors: [Color(red: 0.55, green: 0.06, blue: 0.06).opacity(0.55), .clear], center: .top, startRadius: 10, endRadius: 520)
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
 
             ScrollView {
                 VStack(spacing: 22) {
@@ -53,17 +57,17 @@ struct EarthquakeModeView: View {
                 Button {
                     showsAfterShaking = true
                 } label: {
-                    Text(String(localized: "Shaking Has Stopped"))
+                    Label(String(localized: "Shaking Has Stopped"), systemImage: "checkmark.circle.fill")
                         .font(.title3.bold())
                         .foregroundStyle(.black)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, minHeight: 62)
+                        .background(Color(red: 0.98, green: 0.72, blue: 0.22), in: .capsule)
+                        .contentShape(.capsule)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Color(red: 0.98, green: 0.72, blue: 0.22))
-                .controlSize(.large)
+                .buttonStyle(.card)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 12)
+                .padding(.top, 8)
                 .background(Color.black)
             }
         }
@@ -92,14 +96,19 @@ struct EarthquakeModeView: View {
                 Label(String(localized: "Close"), systemImage: "xmark")
                     .font(.headline)
                     .labelStyle(.iconOnly)
-                    .frame(width: 44, height: 44)
-                    .background(.white.opacity(0.15), in: .circle)
+                    .frame(width: 46, height: 46)
+                    .contentShape(.circle)
             }
+            .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: .circle)
             .accessibilityIdentifier("earthquake.close")
             Spacer()
             Label(String(localized: "Earthquake Mode"), systemImage: "exclamationmark.triangle.fill")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.safeRed)
+                .padding(.horizontal, 14)
+                .frame(height: 46)
+                .glassEffect(.regular, in: .capsule)
             Spacer()
             if TorchService.isAvailable {
                 Button {
@@ -108,9 +117,14 @@ struct EarthquakeModeView: View {
                 } label: {
                     Image(systemName: isTorchOn ? "flashlight.on.fill" : "flashlight.off.fill")
                         .font(.headline)
-                        .frame(width: 44, height: 44)
-                        .background(isTorchOn ? Color.safeAmber : .white.opacity(0.15), in: .circle)
+                        .foregroundStyle(isTorchOn ? .black : .white)
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: 46, height: 46)
+                        .background(isTorchOn ? Color.safeAmber : .clear, in: .circle)
+                        .contentShape(.circle)
                 }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
                 .accessibilityLabel(String(localized: "Flashlight"))
                 .accessibilityValue(isTorchOn ? String(localized: "On") : String(localized: "Off"))
             } else {
@@ -130,12 +144,12 @@ struct EarthquakeModeView: View {
                 ProtectiveActionTile(
                     action: step.action,
                     caption: step.caption,
-                    background: .white.opacity(0.1),
+                    background: .white.opacity(0.09),
                     captionFont: .system(size: isSingle ? 34 : 26, weight: .heavy, design: .rounded),
                     pictogramHeight: isSingle ? 190 : nil
                 )
                 .foregroundStyle(.white)
-                .transition(.opacity)
+                .transition(.blurReplace)
             }
         }
         // Equal-height tiles even when one caption scales down.
@@ -151,17 +165,17 @@ struct EarthquakeModeView: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
                 ForEach(Situation.allCases) { option in
                     Button {
-                        situation = option
+                        withAnimation(.lively) { situation = option }
                     } label: {
                         Label(option.title, systemImage: option.symbol)
                             .font(.subheadline.weight(.semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .frame(maxWidth: .infinity, minHeight: 48)
                             .foregroundStyle(situation == option ? .black : .white)
-                            .background(situation == option ? Color.white : Color.white.opacity(0.12), in: .rect(cornerRadius: 12, style: .continuous))
+                            .background(situation == option ? Color.white : Color.white.opacity(0.12), in: .capsule)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.card)
                     .accessibilityAddTraits(situation == option ? .isSelected : [])
                 }
             }
@@ -211,9 +225,9 @@ struct EarthquakeModeView: View {
                 .foregroundStyle(Color.safeAmber)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(16)
+        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white.opacity(0.08), in: .rect(cornerRadius: 18, style: .continuous))
+        .background(.white.opacity(0.08), in: .rect(cornerRadius: Metrics.cardRadius, style: .continuous))
     }
 }
 
@@ -318,8 +332,7 @@ private struct AfterShakingView: View {
                 }
                 .padding(20)
             }
-            .navigationTitle(String(localized: "After Shaking Stops"))
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle(String(localized: "After Shaking Stops"))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { dismiss() }

@@ -63,9 +63,7 @@ struct VerifyHazardsView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(.primary))
                 .padding(.top, 8)
                 .accessibilityIdentifier("verify.seeResults")
 
@@ -77,13 +75,10 @@ struct VerifyHazardsView: View {
                         .multilineTextAlignment(.center)
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "Verify Hazards"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Verify Hazards"), subtitle: String(localized: "A few quick questions"))
         .sheet(item: $markerSheet) { sheet in
             switch sheet {
             case .hazard: AddManualHazardView(space: space, mode: .hazard)
@@ -108,8 +103,7 @@ struct VerifyHazardsView: View {
                         .foregroundStyle(Color.safeEmerald)
                 }
             }
-            ProgressView(value: Double(answered), total: Double(max(total, 1)))
-                .tint(.safeEmerald)
+            ThinProgressBar(value: Double(answered) / Double(max(total, 1)), tint: answered == total ? .safeEmerald : .ink)
         }
         .accessibilityElement(children: .combine)
     }
@@ -143,8 +137,8 @@ struct VerifyHazardsView: View {
                 Label(String(localized: "Which walls are interior walls?"), systemImage: "square.split.bottomrightquarter")
                     .font(.subheadline.weight(.semibold))
             }
-            .padding(16)
-            .background(Color.cardBackground, in: .rect(cornerRadius: 20, style: .continuous))
+            .tint(.primary)
+            .cardSurface(padding: 16)
         }
     }
 
@@ -162,7 +156,7 @@ struct VerifyHazardsView: View {
                     symbol: "exclamationmark.triangle.fill", tint: .safeRed
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
             Button { markerSheet = .safeSpot } label: {
                 DashboardCard(
                     title: String(localized: "Mark a Safe Spot Yourself"),
@@ -170,7 +164,7 @@ struct VerifyHazardsView: View {
                     symbol: "mappin.and.ellipse", tint: .safeEmerald
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
         }
         .disabled(!isARAvailable)
         .opacity(isARAvailable ? 1 : 0.5)
@@ -201,7 +195,7 @@ private struct ObjectQuestionsCard: View {
                 HStack(alignment: .top, spacing: 12) {
                     FloorPlanView(content: planContent, highlightedID: object.id, showsZones: false, showsLabels: false)
                         .frame(width: 96, height: 96)
-                        .background(Color.screenBackground, in: .rect(cornerRadius: 12, style: .continuous))
+                        .background(Color.surfaceMuted, in: .rect(cornerRadius: 16, style: .continuous))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Label(object.category.displayName, systemImage: object.category.symbolName)
@@ -266,7 +260,7 @@ private struct WallCard: View {
         HStack(alignment: .top, spacing: 12) {
             FloorPlanView(content: planContent, highlightedID: wall.id, showsZones: false, showsLabels: false)
                 .frame(width: 84, height: 84)
-                .background(Color.screenBackground, in: .rect(cornerRadius: 12, style: .continuous))
+                .background(Color.surfaceMuted, in: .rect(cornerRadius: 16, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 8) {
                 Text(String(localized: "Wall \(number)"))
@@ -274,12 +268,14 @@ private struct WallCard: View {
                 Text(Measurement(value: Double(wall.footprint.halfWidth * 2), unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, numberFormatStyle: .number.precision(.fractionLength(1)))))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Picker(String(localized: "Wall type"), selection: Binding(get: { wall.interiorState }, set: onSelect)) {
-                    Text(String(localized: "Interior")).tag(InteriorWallState.confirmedInterior)
-                    Text(String(localized: "Exterior")).tag(InteriorWallState.confirmedExterior)
-                    Text(String(localized: "Not Sure")).tag(InteriorWallState.unknown)
+                ChipPicker(options: [InteriorWallState.confirmedInterior, .confirmedExterior, .unknown], selection: Binding(get: { wall.interiorState }, set: onSelect), style: .segmented) { state in
+                    switch state {
+                    case .confirmedInterior: String(localized: "Interior")
+                    case .confirmedExterior: String(localized: "Exterior")
+                    default: String(localized: "Not Sure")
+                    }
                 }
-                .pickerStyle(.segmented)
+                .accessibilityLabel(String(localized: "Wall type"))
             }
         }
         .accessibilityElement(children: .contain)

@@ -16,39 +16,46 @@ struct QuakeTestCard: View {
     var onOpenPlan: () -> Void
 
     var body: some View {
-        SafetyCard {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Label(String(localized: "Earthquake Test"), systemImage: "waveform.path")
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center) {
+                HStack(spacing: 10) {
+                    Image(systemName: "waveform.path")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 34, height: 34)
+                        .background(Color.actionRed, in: .circle)
+                        .accessibilityHidden(true)
+                    Text(String(localized: "Earthquake Test"))
                         .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
-                        HazardBadge(band: band)
-                    }
                 }
-
-                if let summary = space.quakeSummary {
-                    resultContent(summary)
-                } else {
-                    Text(String(localized: "Watch a simulated earthquake shake this room's furniture. You'll see what slides, topples, or falls — and get a ranked list of what to secure first, with the fix for each."))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Button(action: onSimulate) {
-                        Label(String(localized: "Simulate an Earthquake"), systemImage: "play.fill")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.actionRed)
-                    .controlSize(.large)
-                    .accessibilityIdentifier("results.simulateEarthquake")
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                Spacer()
+                if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
+                    HazardBadge(band: band)
                 }
+            }
 
-                if !space.fixItTasks.isEmpty {
-                    let done = space.fixItTasks.filter(\.isDone).count
-                    Button(action: onOpenPlan) {
+            if let summary = space.quakeSummary {
+                resultContent(summary)
+            } else {
+                Text(String(localized: "Watch a simulated earthquake shake this room's furniture. You'll see what slides, topples, or falls — and get a ranked list of what to secure first, with the fix for each."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                SeismographLine(color: Color.safeRed.opacity(0.7), lineWidth: 1.8)
+                    .frame(height: 36)
+                Button(action: onSimulate) {
+                    Label(String(localized: "Simulate an Earthquake"), systemImage: "play.fill")
+                }
+                .buttonStyle(.pill(.danger))
+                .accessibilityIdentifier("results.simulateEarthquake")
+            }
+
+            if !space.fixItTasks.isEmpty {
+                let done = space.fixItTasks.filter(\.isDone).count
+                Button(action: onOpenPlan) {
+                    VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Label(String(localized: "Fix-it plan"), systemImage: "wrench.and.screwdriver.fill")
                                 .font(.subheadline.weight(.semibold))
@@ -56,19 +63,21 @@ struct QuakeTestCard: View {
                             Text(String(localized: "\(done) of \(space.fixItTasks.count) done"))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right")
-                                .font(.caption.weight(.semibold))
+                            Image(systemName: "arrow.right")
+                                .font(.caption.weight(.bold))
                                 .foregroundStyle(.tertiary)
                                 .accessibilityHidden(true)
                         }
-                        .padding(12)
-                        .background(Color.screenBackground, in: .rect(cornerRadius: 14, style: .continuous))
-                        .contentShape(.rect)
+                        ThinProgressBar(value: Double(done) / Double(space.fixItTasks.count))
                     }
-                    .buttonStyle(.plain)
+                    .padding(12)
+                    .background(Color.surfaceMuted, in: .rect(cornerRadius: 16, style: .continuous))
+                    .contentShape(.rect)
                 }
+                .buttonStyle(.card)
             }
         }
+        .cardSurface()
     }
 
     @ViewBuilder
@@ -101,15 +110,13 @@ struct QuakeTestCard: View {
         HStack(spacing: 10) {
             Button(action: onSeeResults) {
                 Label(String(localized: "See Results"), systemImage: "list.number")
-                    .frame(maxWidth: .infinity)
             }
+            .buttonStyle(.pill(.primary))
             .accessibilityIdentifier("results.seeQuakeResults")
             Button(action: onSimulate) {
                 Label(String(localized: "Shake Again"), systemImage: "play.fill")
-                    .frame(maxWidth: .infinity)
             }
+            .buttonStyle(.pill(.tonal))
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
     }
 }

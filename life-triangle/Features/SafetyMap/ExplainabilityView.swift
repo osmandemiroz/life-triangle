@@ -43,8 +43,7 @@ struct ExplainabilityView: View {
                 }
                 .padding(20)
             }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle(title)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { dismiss() }

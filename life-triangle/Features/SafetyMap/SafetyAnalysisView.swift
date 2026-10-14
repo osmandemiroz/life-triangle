@@ -34,9 +34,13 @@ struct SafetyAnalysisView: View {
             VStack(alignment: .leading, spacing: 18) {
                 if isInFlow {
                     FlowStepHeader(step: .results)
+                } else if space.thumbnailData != nil {
+                    RoomHeroHeader(space: space)
+                        .reveal(0)
                 }
 
                 VerdictCard(space: space, bestZone: zones.first)
+                    .reveal(1)
 
                 QuakeTestCard(
                     space: space,
@@ -44,8 +48,10 @@ struct SafetyAnalysisView: View {
                     onSeeResults: { quakeLab = .results },
                     onOpenPlan: { router.push(.fixItPlan) }
                 )
+                .reveal(2)
 
                 mapCard
+                    .reveal(3)
 
                 if !zones.isEmpty {
                     SectionTitle(title: String(localized: "Where to take cover"))
@@ -53,7 +59,7 @@ struct SafetyAnalysisView: View {
                         Button { selection = ZoneSelection(id: zone.id, kind: .protection) } label: {
                             ProtectionZoneRow(number: index + 1, zone: zone)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.card)
                     }
                 }
 
@@ -63,7 +69,7 @@ struct SafetyAnalysisView: View {
                         Button { selection = ZoneSelection(id: hazard.id, kind: .hazard) } label: {
                             HazardRow(hazard: hazard)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.card)
                     }
                 }
 
@@ -78,25 +84,19 @@ struct SafetyAnalysisView: View {
                         router.popToRoot()
                     } label: {
                         Text(String(localized: "Done"))
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.actionGreen)
-                    .controlSize(.large)
+                    .buttonStyle(.pill(.primary))
                     .accessibilityIdentifier("results.done")
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
+        .scrollIndicators(.hidden)
         .background(Color.screenBackground)
-        .navigationTitle(space.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(space.name, subtitle: String(localized: "Safety map"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Menu(String(localized: "More"), systemImage: "ellipsis.circle") {
+                Menu(String(localized: "More"), systemImage: "ellipsis") {
                     Button(String(localized: "Rename Room"), systemImage: "pencil") { isRenaming = true }
                     Button(String(localized: "Review Scanned Objects"), systemImage: "list.bullet") { router.push(.review(space)) }
                     Button(String(localized: "Scan Again"), systemImage: "arrow.clockwise") { router.push(.scanSetup) }
@@ -154,16 +154,13 @@ struct SafetyAnalysisView: View {
     private var mapCard: some View {
         SafetyCard {
             VStack(alignment: .leading, spacing: 12) {
-                Picker(String(localized: "Show"), selection: $filter) {
-                    ForEach(SafetyMapFilter.allCases, id: \.self) { filter in
-                        Text(filter.title).tag(filter)
-                    }
-                }
-                .pickerStyle(.segmented)
+                ChipPicker(options: SafetyMapFilter.allCases, selection: $filter, style: .segmented) { $0.title }
+                    .accessibilityLabel(String(localized: "Show"))
 
                 FloorPlanView(content: FloorPlanContent(space: space), filter: filter, selection: $selection)
                     .frame(height: 320)
-                    .background(Color.screenBackground, in: .rect(cornerRadius: 16, style: .continuous))
+                    .background(Color.surfaceMuted, in: .rect(cornerRadius: Metrics.innerRadius, style: .continuous))
+                    .animation(.lively, value: filter)
 
                 FloorPlanLegend()
                 Text(String(localized: "Tap a colored area for details."))
@@ -235,7 +232,7 @@ struct SafetyAnalysisView: View {
                     symbol: "checklist", tint: unanswered > 0 ? .safeAmber : .safeEmerald
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
 
             if CompatibilityChecker.isWorldTrackingSupported && space.hasARAlignment {
                 Button { markerSheet = .safeSpot } label: {
@@ -245,7 +242,7 @@ struct SafetyAnalysisView: View {
                         symbol: "mappin.and.ellipse", tint: .safeEmerald
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.card)
                 Button { markerSheet = .hazard } label: {
                     DashboardCard(
                         title: String(localized: "Add a Missing Hazard"),
@@ -253,7 +250,7 @@ struct SafetyAnalysisView: View {
                         symbol: "exclamationmark.triangle.fill", tint: .safeRed
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.card)
             }
 
             Button { router.push(.checklist) } label: {
@@ -263,7 +260,7 @@ struct SafetyAnalysisView: View {
                     symbol: "wrench.and.screwdriver.fill", tint: .indigo
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
         }
     }
 
@@ -275,12 +272,8 @@ struct SafetyAnalysisView: View {
             if space.hasARAlignment {
                 Button { showsAR = true } label: {
                     Label(String(localized: "See It in Your Room (AR)"), systemImage: "arkit")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .tint(.safeEmerald)
-                .controlSize(.large)
+                .buttonStyle(.pill(.secondary))
                 Text(String(localized: "Stand in this room and look around — the spots appear on your real floor."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -325,48 +318,57 @@ private struct VerdictCard: View {
 
     var body: some View {
         let unanswered = space.unansweredQuestionCount
+        let tint: Color = bestZone?.type.tier == .recommended ? .safeEmerald : .safeAmber
 
-        SafetyCard {
-            VStack(alignment: .leading, spacing: 12) {
-                if let bestZone, bestZone.type.tier == .recommended {
-                    Label(String(localized: "You have a protection spot"), systemImage: "checkmark.shield.fill")
-                        .font(.headline)
-                        .foregroundStyle(Color.safeEmerald)
-                    headline(number: 1, zone: bestZone)
-                    guidance(for: bestZone.type)
-                } else if let bestZone, unanswered > 0 {
-                    Label(String(localized: "Almost there"), systemImage: "exclamationmark.shield.fill")
-                        .font(.headline)
-                        .foregroundStyle(Color.safeAmber)
-                    headline(number: 1, zone: bestZone)
-                    Text(String(localized: "Answer the remaining questions to confirm whether this spot is sturdy enough."))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 14) {
+            if let bestZone, bestZone.type.tier == .recommended {
+                status(String(localized: "You have a protection spot"), symbol: "checkmark.shield.fill", tint: .safeEmerald)
+                headline(number: 1, zone: bestZone)
+                guidance(for: bestZone.type)
+            } else if let bestZone, unanswered > 0 {
+                status(String(localized: "Almost there"), symbol: "exclamationmark.shield.fill", tint: .safeAmber)
+                headline(number: 1, zone: bestZone)
+                Text(String(localized: "Answer the remaining questions to confirm whether this spot is sturdy enough."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                answerButton(unanswered)
+            } else if let bestZone {
+                status(String(localized: "Best available spot"), symbol: "exclamationmark.shield.fill", tint: .safeAmber)
+                headline(number: 1, zone: bestZone)
+                guidance(for: bestZone.type)
+            } else {
+                status(String(localized: "No protection spot found"), symbol: "shield.slash", tint: .safeAmber)
+                Text(String(localized: "No recommended protection location could be identified from this scan."))
+                    .font(.headline)
+                PictogramRow(action: .coverByInteriorWall, detail: String(localized: "In this room, Drop, Cover, and Hold On wherever you are: get down, protect your head and neck with your arms, and stay away from windows and tall furniture."))
+                if unanswered > 0 {
                     answerButton(unanswered)
-                } else if let bestZone {
-                    Label(String(localized: "Best available spot"), systemImage: "exclamationmark.shield.fill")
-                        .font(.headline)
-                        .foregroundStyle(Color.safeAmber)
-                    headline(number: 1, zone: bestZone)
-                    guidance(for: bestZone.type)
                 } else {
-                    Label(String(localized: "No protection spot found"), systemImage: "shield.slash")
-                        .font(.headline)
-                        .foregroundStyle(Color.safeAmber)
-                    Text(String(localized: "No recommended protection location could be identified from this scan."))
-                        .font(.subheadline.weight(.semibold))
-                    PictogramRow(action: .coverByInteriorWall, detail: String(localized: "In this room, Drop, Cover, and Hold On wherever you are: get down, protect your head and neck with your arms, and stay away from windows and tall furniture."))
-                    if unanswered > 0 {
-                        answerButton(unanswered)
-                    } else {
-                        Text(String(localized: "Tip: confirming an interior wall on the Verify screen can reveal a lower-hazard area."))
-                            .font(.footnote)
-                            .foregroundStyle(Color.safeBlue)
-                    }
+                    TipCallout(text: String(localized: "Tip: confirming an interior wall on the Verify screen can reveal a lower-hazard area."), systemImage: "lightbulb.fill")
                 }
             }
         }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            ZStack(alignment: .top) {
+                Color.cardBackground
+                LinearGradient(colors: [tint.opacity(0.16), tint.opacity(0)], startPoint: .top, endPoint: .center)
+            }
+        }
+        .clipShape(.rect(cornerRadius: Metrics.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous).strokeBorder(Color.hairline, lineWidth: 0.5))
         .accessibilityElement(children: .contain)
+    }
+
+    private func status(_ text: String, symbol: String, tint: Color) -> some View {
+        Label(text, systemImage: symbol)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(tint)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(tint.opacity(0.14), in: .capsule)
+            .accessibilityAddTraits(.isHeader)
     }
 
     /// What to do at the spot, beside a picture of the posture when it has one.
@@ -383,10 +385,10 @@ private struct VerdictCard: View {
     }
 
     private func headline(number: Int, zone: ProtectionZone) -> some View {
-        HStack(spacing: 10) {
-            ZoneNumberBadge(number: number, tint: zone.type.tier.tintColor, size: 30)
+        HStack(alignment: .top, spacing: 12) {
+            ZoneNumberBadge(number: number, tint: zone.type.tier.tintColor, size: 34)
             Text(zone.type.shortInstruction)
-                .font(.title3.bold())
+                .font(.title2.weight(.bold))
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -396,11 +398,31 @@ private struct VerdictCard: View {
             router.showVerify(for: space)
         } label: {
             Text(String(localized: "Answer \(count) questions"))
-                .font(.headline)
-                .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(.actionAmber)
+        .buttonStyle(.pill(.primary))
+    }
+}
+
+/// The room's photo from its scan, with its name and coverage.
+private struct RoomHeroHeader: View {
+    let space: ScannedSpace
+
+    var body: some View {
+        RoomThumbnail(space: space, cornerRadius: Metrics.cardRadius)
+            .frame(height: 210)
+            .overlay(alignment: .bottomLeading) {
+                VStack(alignment: .leading, spacing: 6) {
+                    TagChip(text: space.scanQuality.displayName, tint: .white)
+                    Text(space.name)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(.white)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(LinearGradient(colors: [.black.opacity(0), .black.opacity(0.55)], startPoint: .top, endPoint: .bottom))
+                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: Metrics.cardRadius, bottomTrailingRadius: Metrics.cardRadius, style: .continuous))
+            }
+            .accessibilityHidden(true)
     }
 }
 
@@ -434,8 +456,7 @@ private struct ProtectionZoneRow: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-        .padding(14)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
+        .cardSurface(radius: 22, padding: 14)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(String(localized: "Spot \(number): \(zone.type.shortInstruction), \(zone.type.displayName)"))
@@ -467,8 +488,7 @@ private struct HazardRow: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-        .padding(14)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
+        .cardSurface(radius: 22, padding: 14)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint(String(localized: "Shows how to make this safer"))

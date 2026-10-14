@@ -14,15 +14,28 @@ struct RoomReviewView: View {
     @Bindable var space: ScannedSpace
     @Environment(AppRouter.self) private var router
     @State private var selectedObject: StoredObject?
-    @State private var viewMode: ViewMode = .plan
+    @State private var viewMode: ViewMode?
 
     private enum ViewMode: Hashable {
-        case plan, model
+        case compare, model, plan
+
+        var title: String {
+            switch self {
+            case .compare: return String(localized: "Photo vs 3D")
+            case .model: return String(localized: "3D Model")
+            case .plan: return String(localized: "Floor Plan")
+            }
+        }
     }
 
+    private var hasPhoto: Bool { space.coverPhotoData != nil && space.coverPhotoPose != nil }
+    private var modes: [ViewMode] { hasPhoto ? [.compare, .model, .plan] : [.model, .plan] }
+
     var body: some View {
+        let mode = viewMode ?? modes[0]
+
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 18) {
                 let intro = String(localized: "Make sure the furniture was recognized correctly. Tap anything that's wrong to fix it.")
                 if router.isInScanFlow(space) {
                     FlowStepHeader(step: .review, subtitle: intro)
@@ -37,109 +50,136 @@ struct RoomReviewView: View {
                     rescanCard
                 }
 
-                VStack(spacing: 10) {
-                    Picker(String(localized: "View"), selection: $viewMode) {
-                        Text(String(localized: "Floor Plan")).tag(ViewMode.plan)
-                        Text(String(localized: "3D Model")).tag(ViewMode.model)
-                    }
-                    .pickerStyle(.segmented)
+                VStack(spacing: 12) {
+                    ChipPicker(options: modes, selection: Binding(get: { mode }, set: { viewMode = $0 }), style: .segmented) { $0.title }
+                        .accessibilityLabel(String(localized: "View"))
 
                     Group {
-                        switch viewMode {
+                        switch mode {
+                        case .compare:
+                            if let photo = space.coverPhotoData, let pose = space.coverPhotoPose {
+                                RoomPhotoComparisonView(input: space.quakeInput(), photo: photo, pose: pose)
+                            }
                         case .plan:
                             FloorPlanView(content: FloorPlanContent(space: space), showsZones: false)
+                                .frame(height: 300)
+                                .background(Color.surfaceMuted, in: .rect(cornerRadius: Metrics.innerRadius, style: .continuous))
                         case .model:
-                            RoomDollhouseView(surfaces: space.runtimeSurfaces(), objects: space.runtimeObjects())
+                            RoomDollhouseView(input: space.quakeInput())
+                                .frame(height: 320)
+                                .background(
+                                    LinearGradient(colors: [.stageBackgroundTop, .stageBackgroundBottom], startPoint: .top, endPoint: .bottom),
+                                    in: .rect(cornerRadius: Metrics.innerRadius, style: .continuous)
+                                )
+                                .clipShape(.rect(cornerRadius: Metrics.innerRadius, style: .continuous))
                                 .overlay(alignment: .bottom) {
                                     Label(String(localized: "Drag to rotate"), systemImage: "hand.draw")
-                                        .font(.caption)
-                                        .padding(8)
-                                        .background(.thinMaterial, in: .capsule)
-                                        .padding(8)
+                                        .font(.caption.weight(.semibold))
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 7)
+                                        .glassEffect(.regular, in: .capsule)
+                                        .padding(10)
                                 }
                         }
                     }
-                    .frame(height: 280)
-                    .background(Color.cardBackground, in: .rect(cornerRadius: 20, style: .continuous))
-                    .clipShape(.rect(cornerRadius: 20, style: .continuous))
+                    .id(mode)
+                    .transition(.blurReplace)
                 }
+                .animation(.lively, value: mode)
+                .cardSurface(padding: 10)
 
-                SafetyCard(title: String(localized: "Scan Summary")) {
-                    HStack {
-                        summaryStat(String(localized: "Quality"), space.scanQuality.displayName)
-                        Divider()
-                        summaryStat(String(localized: "Walls"), space.sortedWalls.count.formatted())
-                        Divider()
-                        summaryStat(String(localized: "Objects"), space.objects.count.formatted())
-                    }
+                MeasuredColorsCard(space: space)
+
+                HStack(spacing: 10) {
+                    summaryStat(String(localized: "Quality"), space.scanQuality.displayName, symbol: "checkmark.seal")
+                    summaryStat(String(localized: "Walls"), space.sortedWalls.count.formatted(), symbol: "square.split.2x1")
+                    summaryStat(String(localized: "Objects"), space.objects.count.formatted(), symbol: "sofa")
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(String(localized: "Scan Summary"))
 
-                SectionTitle(title: String(localized: "Detected Objects"))
+                SectionTitle(title: String(localized: "Detected Objects"), trailing: space.objects.isEmpty ? nil : space.objects.count.formatted())
 
                 if space.objects.isEmpty {
                     Text(String(localized: "No furniture was recognized. That's fine for an empty room — otherwise, try scanning again more slowly."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
-                    ForEach(space.objects.sorted { $0.category.displayName < $1.category.displayName }) { object in
+                    ForEach(Array(space.objects.sorted { $0.category.displayName < $1.category.displayName }.enumerated()), id: \.element.id) { index, object in
                         Button {
                             selectedObject = object
                         } label: {
                             ObjectRow(object: object)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.card)
+                        .reveal(index)
                     }
                 }
 
                 Button {
                     router.showVerify(for: space)
                 } label: {
-                    Text(String(localized: "Looks Right — Continue"))
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
+                    Label(String(localized: "Looks Right — Continue"), systemImage: "arrow.right")
+                        .labelStyle(TrailingIconLabelStyle())
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(.primary))
                 .padding(.top, 8)
                 .accessibilityIdentifier("review.continue")
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
+        .scrollIndicators(.hidden)
         .background(Color.screenBackground)
-        .navigationTitle(space.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(space.name, subtitle: String(localized: "Review the scan"))
         .sheet(item: $selectedObject) { object in
             ObjectDetailView(space: space, object: object)
         }
     }
 
     private var rescanCard: some View {
-        SafetyCard {
-            VStack(alignment: .leading, spacing: 10) {
-                Label(String(localized: "This scan captured only part of the room"), systemImage: "exclamationmark.triangle.fill")
-                    .font(.headline)
-                    .foregroundStyle(Color.safeAmber)
-                Text(String(localized: "Results may miss hazards. For a better map, scan again and walk along every wall."))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Button(String(localized: "Scan Again")) {
-                    router.path = [.scanSetup]
-                }
-                .buttonStyle(.bordered)
+        VStack(alignment: .leading, spacing: 12) {
+            Label(String(localized: "This scan captured only part of the room"), systemImage: "exclamationmark.triangle.fill")
+                .font(.headline)
+                .foregroundStyle(Color.safeAmber)
+            Text(String(localized: "Results may miss hazards. For a better map, scan again and walk along every wall."))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Button(String(localized: "Scan Again")) {
+                router.path = [.scanSetup]
             }
+            .buttonStyle(.pill(.secondary, compact: true))
         }
+        .cardSurface()
     }
 
-    private func summaryStat(_ title: String, _ value: String) -> some View {
-        VStack(spacing: 2) {
-            Text(value).font(.headline).multilineTextAlignment(.center)
-            Text(title).font(.caption).foregroundStyle(.secondary)
+    private func summaryStat(_ title: String, _ value: String, symbol: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: symbol)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.brandOrange)
+                .accessibilityHidden(true)
+            Text(value)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
+        .cardSurface(radius: 22, padding: 14)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Title first, icon after — for "Continue →" buttons.
+struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 8) {
+            configuration.title
+            configuration.icon
+        }
     }
 }
 
@@ -148,12 +188,17 @@ private struct ObjectRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: object.category.symbolName)
-                .font(.title3)
-                .frame(width: 36, height: 36)
-                .foregroundStyle(Color.safeBlue)
-                .background(Color.safeBlue.opacity(0.12), in: .rect(cornerRadius: 10, style: .continuous))
-                .accessibilityHidden(true)
+            ZStack(alignment: .bottomTrailing) {
+                IconWell(symbol: object.category.symbolName, tint: .ink, size: 46)
+                if let color = object.appearance.flatMap({ $0.body ?? $0.top ?? $0.soft ?? $0.front }) {
+                    Circle()
+                        .fill(color.color)
+                        .frame(width: 16, height: 16)
+                        .overlay(Circle().stroke(Color.cardBackground, lineWidth: 2.5))
+                        .offset(x: 3, y: 3)
+                        .accessibilityHidden(true)
+                }
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(object.category.displayName).font(.subheadline.weight(.semibold))
                 Text(object.sizeDescription)
@@ -175,8 +220,7 @@ private struct ObjectRow: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-        .padding(12)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 16, style: .continuous))
+        .cardSurface(radius: 22, padding: 12)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint(String(localized: "Opens details where you can change the type"))

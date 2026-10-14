@@ -7,6 +7,7 @@
 //
 
 import RoomPlan
+import SwiftData
 import SwiftUI
 import UIKit
 
@@ -63,7 +64,7 @@ struct RoomScanView: View {
             if newValue == .completed { isNaming = true }
         }
         .sheet(isPresented: $isNaming) {
-            NameRoomSheet(onSave: saveScan)
+            NameRoomSheet(suggestedName: manager?.suggestedRoomName, onSave: saveScan)
                 .interactiveDismissDisabled()
         }
         .confirmationDialog(String(localized: "Stop scanning?"), isPresented: $isConfirmingCancel, titleVisibility: .visible) {
@@ -89,16 +90,36 @@ struct RoomScanView: View {
     }
 
     private func instructionBar(_ manager: RoomScanManager) -> some View {
-        Label {
-            Text(manager.latestInstructionText ?? String(localized: "Move slowly and capture all walls, windows, and furniture"))
-                .font(.subheadline.weight(.medium))
-                .frame(maxWidth: .infinity, alignment: .leading)
-        } icon: {
-            Image(systemName: "viewfinder")
+        VStack(spacing: 8) {
+            HStack(spacing: 12) {
+                Image(systemName: "viewfinder")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(Color.brandOrange, in: .circle)
+                    .symbolEffect(.pulse, options: .repeat(.continuous))
+                    .accessibilityHidden(true)
+                Text(manager.latestInstructionText ?? String(localized: "Move slowly and capture all walls, windows, and furniture"))
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentTransition(.opacity)
+                    .animation(.smooth, value: manager.latestInstructionText)
+            }
+            .padding(10)
+            .glassEffect(.regular, in: .rect(cornerRadius: 24, style: .continuous))
+
+            if manager.frameRecorder.keyframeCount > 0 {
+                Label(String(localized: "Capturing colors · \(manager.frameRecorder.keyframeCount) views"), systemImage: "eyedropper.halffull")
+                    .font(.caption.weight(.semibold))
+                    .contentTransition(.numericText())
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .glassEffect(.regular, in: .capsule)
+                    .transition(.scale.combined(with: .opacity))
+            }
         }
-        .foregroundStyle(.white)
-        .padding(14)
-        .background(.black.opacity(0.55), in: .rect(cornerRadius: 16, style: .continuous))
+        .animation(.lively, value: manager.frameRecorder.keyframeCount > 0)
+        .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)
     }
 
@@ -121,21 +142,21 @@ struct RoomScanView: View {
                     manager.finishSession()
                 } label: {
                     Label(String(localized: "Finish Scan"), systemImage: "checkmark")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(.brand))
                 .disabled(manager.wallCount == 0 && manager.objectCount == 0)
 
             case .processing:
-                ProgressView {
+                VStack(spacing: 10) {
+                    SeismographLine(color: .brandOrange, lineWidth: 2)
+                        .frame(height: 34)
                     Text(String(localized: "Building your room model…"))
-                        .foregroundStyle(.white)
+                        .font(.headline)
+                    Text(String(localized: "Shapes from the scan, colors from the camera."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
-                .tint(.white)
-                .padding(.vertical, 8)
+                .padding(.vertical, 6)
 
             case .failed(let message):
                 Label(String(localized: "The scan didn't finish"), systemImage: "exclamationmark.triangle.fill")
@@ -149,30 +170,31 @@ struct RoomScanView: View {
                     manager.startSession()
                 } label: {
                     Label(String(localized: "Try Again"), systemImage: "arrow.clockwise")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(.brand))
 
             case .completed, .idle:
                 EmptyView()
             }
         }
         .padding(16)
-        .background(.black.opacity(0.55), in: .rect(cornerRadius: 22, style: .continuous))
+        .glassEffect(.regular, in: .rect(cornerRadius: 30, style: .continuous))
         .environment(\.colorScheme, .dark)
+        .animation(.lively, value: manager.scanState)
     }
 
     private func statPill(_ title: String, _ count: Int, symbol: String) -> some View {
         VStack(spacing: 2) {
-            Image(systemName: symbol).font(.caption)
-            Text(count, format: .number).font(.title3.bold().monospacedDigit())
-            Text(title).font(.caption2)
+            Image(systemName: symbol).font(.caption).foregroundStyle(Color.brandOrange)
+            Text(count, format: .number)
+                .font(.title3.bold().monospacedDigit())
+                .contentTransition(.numericText(value: Double(count)))
+                .animation(.lively, value: count)
+            Text(title).font(.caption2).foregroundStyle(.secondary)
         }
-        .foregroundStyle(.white)
         .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(.white.opacity(0.08), in: .rect(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -181,10 +203,12 @@ struct RoomScanView: View {
         dismiss()
     }
 
-    private func saveScan(named name: String) {
+    private func saveScan(named name: String) async {
         guard let manager, let room = manager.capturedRoom else { return }
+        // Usually done by now: the colors are read while the user names the room.
+        let appearance = await manager.appearance()
         let space = RoomPersistenceService.createScannedSpace(
-            from: room, name: name, isLidarScan: true, worldMapData: manager.worldMapData, context: modelContext
+            from: room, name: name, isLidarScan: true, worldMapData: manager.worldMapData, appearance: appearance, context: modelContext
         )
         isNaming = false
         router.showNewScan(space)
@@ -193,8 +217,10 @@ struct RoomScanView: View {
 
 /// Asked right after scanning, while the user still knows which room they're in.
 private struct NameRoomSheet: View {
-    var onSave: (String) -> Void
+    var suggestedName: String?
+    var onSave: (String) async -> Void
     @State private var name = ""
+    @State private var isSaving = false
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -211,21 +237,30 @@ private struct NameRoomSheet: View {
                     RoomNameSuggestions(name: $name)
                 }
             }
-            .navigationTitle(String(localized: "Scan Complete"))
-            .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .screenTitle(String(localized: "Scan Complete"))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Save"), action: save)
+                    if isSaving {
+                        ProgressView()
+                    } else {
+                        Button(String(localized: "Save"), action: save)
+                    }
                 }
             }
-            .onAppear { isFocused = true }
+            .onAppear {
+                if name.isEmpty, let suggestedName { name = suggestedName }
+                isFocused = true
+            }
         }
         .presentationDetents([.medium])
     }
 
     private func save() {
+        guard !isSaving else { return }
+        isSaving = true
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        onSave(trimmed.isEmpty ? String(localized: "New Room") : trimmed)
+        Task { await onSave(trimmed.isEmpty ? String(localized: "New Room") : trimmed) }
     }
 }
 

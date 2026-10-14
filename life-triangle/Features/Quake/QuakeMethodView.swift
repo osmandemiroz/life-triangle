@@ -82,13 +82,10 @@ struct QuakeMethodView: View {
                     }
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "How the Simulator Works"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "How the Simulator Works"), subtitle: String(localized: "The physics, in plain words"))
     }
 
     static let sources: [String] = [

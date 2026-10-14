@@ -74,13 +74,10 @@ struct SourcesView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "Safety Guidance & Sources"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Safety Guidance & Sources"), subtitle: String(localized: "Where the guidance comes from"))
     }
 
     /// A source, linking to its earthquake guidance page when one is given.

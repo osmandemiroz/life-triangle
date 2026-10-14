@@ -22,17 +22,28 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
+                HStack(spacing: 8) {
+                    Image(systemName: "waveform.path")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 28, height: 28)
+                        .background(Color.brandOrange, in: .circle)
+                    Text(verbatim: "SafeZone AR")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .accessibilityHidden(true)
                 Spacer()
                 if page != .limits {
                     Button(String(localized: "Skip")) {
-                        withAnimation { page = .limits }
+                        withAnimation(.lively) { page = .limits }
                     }
-                    .foregroundStyle(.white.opacity(0.8))
-                    .padding(.horizontal, 20)
-                    .padding(.top, 8)
+                    .buttonStyle(.pill(.secondary, compact: true))
+                    .transition(.opacity)
                 }
             }
-            .frame(height: 44)
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .frame(height: 52)
 
             TabView(selection: $page) {
                 WelcomePage().tag(Page.welcome)
@@ -47,29 +58,23 @@ struct OnboardingView: View {
 
                 Button {
                     if let next = Page(rawValue: page.rawValue + 1) {
-                        withAnimation { page = next }
+                        withAnimation(.lively) { page = next }
                     } else {
                         onFinish()
                     }
                 } label: {
                     Text(page == .limits ? String(localized: "I Understand — Get Started") : String(localized: "Next"))
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
+                        .contentTransition(.interpolate)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(page == .limits ? .brand : .primary))
+                .animation(.lively, value: page)
                 .accessibilityIdentifier("onboarding.primaryButton")
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
         }
-        .background(
-            LinearGradient(colors: [Color.appNavy, Color.appGraphite], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-        )
-        .environment(\.colorScheme, .dark)
+        .background(Color.screenBackground.ignoresSafeArea())
+        .animation(.lively, value: page)
     }
 }
 
@@ -85,6 +90,7 @@ private struct WelcomePage: View {
         ) {
             VStack(alignment: .leading, spacing: 14) {
                 IconBulletRow(systemImage: "lock.shield.fill", title: String(localized: "Private by design"), detail: String(localized: "Everything stays on your iPhone. No account, no uploads."))
+                IconBulletRow(systemImage: "cube.transparent.fill", title: String(localized: "Your room, in 3D"), detail: String(localized: "A model of your room with its real furniture shapes and colors, shaken by a physics simulation."), tint: .brandOrange)
                 IconBulletRow(systemImage: "wifi.slash", title: String(localized: "Works offline"), detail: String(localized: "Earthquake guidance never needs an internet connection."))
             }
         }
@@ -118,9 +124,9 @@ private struct DuringShakingPage: View {
         ) {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(spacing: 10) {
-                    ProtectiveActionTile(action: .drop, caption: String(localized: "DROP"), background: .white.opacity(0.08))
-                    ProtectiveActionTile(action: .cover, caption: String(localized: "COVER"), background: .white.opacity(0.08))
-                    ProtectiveActionTile(action: .holdOn, caption: String(localized: "HOLD ON"), background: .white.opacity(0.08))
+                    ProtectiveActionTile(action: .drop, caption: String(localized: "DROP"), background: .surfaceMuted)
+                    ProtectiveActionTile(action: .cover, caption: String(localized: "COVER"), background: .surfaceMuted)
+                    ProtectiveActionTile(action: .holdOn, caption: String(localized: "HOLD ON"), background: .surfaceMuted)
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 IconBulletRow(
@@ -162,17 +168,12 @@ private struct OnboardingPage<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Image(systemName: symbol)
-                    .font(.system(size: 52, weight: .semibold))
-                    .foregroundStyle(symbolTint)
-                    .frame(width: 88, height: 88)
-                    .background(symbolTint.opacity(0.16), in: .rect(cornerRadius: 24, style: .continuous))
-                    .accessibilityHidden(true)
-                    .padding(.top, 12)
+            VStack(alignment: .leading, spacing: 18) {
+                OnboardingHero(symbol: symbol, tint: symbolTint)
+                    .padding(.top, 8)
 
                 Text(title)
-                    .font(.largeTitle.bold())
+                    .font(.largeTitle.weight(.bold))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
 
@@ -182,15 +183,16 @@ private struct OnboardingPage<Content: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 content
-                    .padding(.top, 8)
+                    .cardSurface()
+                    .padding(.top, 4)
             }
-            .foregroundStyle(.white)
             .padding(.horizontal, 24)
             .padding(.bottom, 24)
             .frame(maxWidth: 560, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
     }
 }
 
@@ -202,12 +204,45 @@ private struct PageDots: View {
         HStack(spacing: 8) {
             ForEach(0..<count, id: \.self) { index in
                 Capsule()
-                    .fill(index == current ? Color.safeEmerald : Color.white.opacity(0.3))
-                    .frame(width: index == current ? 24 : 8, height: 8)
+                    .fill(index == current ? Color.brandOrange : Color.primary.opacity(0.18))
+                    .frame(width: index == current ? 26 : 8, height: 8)
             }
         }
         .animation(.snappy, value: current)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(String(localized: "Page \(current + 1) of \(count)"))
+    }
+}
+
+/// A big symbol in soft concentric rings, with a seismograph trace running behind it.
+private struct OnboardingHero: View {
+    let symbol: String
+    let tint: Color
+
+    @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            SeismographLine(color: tint.opacity(0.35), lineWidth: 2, amplitude: 0.7)
+                .frame(height: 80)
+            Circle().fill(tint.opacity(0.08)).frame(width: 168, height: 168)
+            Circle().fill(tint.opacity(0.12)).frame(width: 124, height: 124)
+            Image(systemName: symbol)
+                .font(.system(size: 46, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 88, height: 88)
+                .background(tint.gradient, in: .circle)
+                .shadow(color: tint.opacity(0.35), radius: 14, y: 6)
+                .symbolEffect(.bounce, value: appeared)
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 190)
+        .background(Color.cardBackground, in: .rect(cornerRadius: Metrics.cardRadius, style: .continuous))
+        .accessibilityHidden(true)
+        .onAppear {
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.6)) { appeared = true }
+        }
     }
 }

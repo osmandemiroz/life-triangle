@@ -34,7 +34,9 @@ struct PrepareHomeChecklistView: View {
                 }
             }
         }
-        .navigationTitle(String(localized: "Prepare Home"))
+        .scrollContentBackground(.hidden)
+        .background(Color.screenBackground)
+        .screenTitle(String(localized: "Prepare Home"), subtitle: String(localized: "Reduce hazards before an earthquake"))
         .sensoryFeedback(.success, trigger: completedCount) { old, new in new > old && new == items.count }
         .task { PreparednessItem.seedIfNeeded(context: modelContext) }
     }
@@ -50,7 +52,7 @@ struct PrepareHomeChecklistView: View {
                     .font(.headline)
             }
             .gaugeStyle(.accessoryCircularCapacity)
-            .tint(.safeEmerald)
+            .tint(Color.brandOrange)
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
@@ -101,7 +103,7 @@ private struct ChecklistRow: View {
             .padding(.vertical, 4)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isDone ? .isSelected : [])
         .accessibilityHint(isDone ? String(localized: "Marks this step as not done") : String(localized: "Marks this step as done"))

@@ -49,7 +49,9 @@ struct DebugSpatialView: View {
                 Text(String(localized: "No scanned rooms available."))
             }
         }
-        .navigationTitle(String(localized: "Spatial Debug Mode"))
+        .scrollContentBackground(.hidden)
+        .background(Color.screenBackground)
+        .screenTitle(String(localized: "Spatial Debug Mode"))
     }
 
     private func row(_ title: String, _ footprint: OrientedRect2D, color: Color) -> some View {

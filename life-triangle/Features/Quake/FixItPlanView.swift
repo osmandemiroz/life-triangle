@@ -33,8 +33,7 @@ struct FixItPlanView: View {
                 } actions: {
                     if let room = spaces.first {
                         Button(String(localized: "Test \(room.name)")) { labRoom = room }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.actionRed)
+                            .buttonStyle(.pill(.danger))
                     }
                 }
             } else {
@@ -81,7 +80,9 @@ struct FixItPlanView: View {
                 }
             }
         }
-        .navigationTitle(String(localized: "Fix-it Plan"))
+        .scrollContentBackground(.hidden)
+        .background(Color.screenBackground)
+        .screenTitle(String(localized: "Fix-it Plan"), subtitle: String(localized: "Secure what would fall first"))
         .sensoryFeedback(.success, trigger: completedRoomName)
         .task { await refreshProjections() }
         .fullScreenCover(item: $labRoom) { room in
@@ -173,7 +174,7 @@ private struct PlanSummaryCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 20, style: .continuous))
+        .background(Color.cardBackground, in: .rect(cornerRadius: Metrics.cardRadius, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -257,7 +258,7 @@ private struct FixTaskRow: View {
             }
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(task.fix?.title ?? ""), \(objectName.name)")
         .accessibilityValue(task.isDone ? String(localized: "Done") : String(localized: "Not done"))

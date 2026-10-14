@@ -9,6 +9,7 @@
 
 import SwiftData
 import SwiftUI
+import UIKit
 
 struct HomeView: View {
     @Environment(AppRouter.self) private var router
@@ -19,56 +20,82 @@ struct HomeView: View {
     @AppStorage(StorageKey.lastDrillDate) private var lastDrillTimestamp: Double = 0
     @AppStorage(StorageKey.hideGettingStarted) private var hideGettingStarted = false
     @State private var isChoosingDemo = false
+    @State private var pendingDemo: DemoRoom?
     @State private var demoRoom: DemoRoom?
+    @Namespace private var sheetNamespace
 
     var body: some View {
-        @Bindable var router = router
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                EarthquakeHeroCard { appState.openEarthquakeMode() }
+                    .reveal(0)
 
-        NavigationStack(path: $router.path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    EarthquakeButton { appState.openEarthquakeMode() }
+                if showsGettingStarted {
+                    GettingStartedCard(
+                        roomToVerify: spaces.first { $0.unansweredQuestionCount > 0 } ?? spaces.first,
+                        hasAnsweredQuestions: hasAnsweredQuestions,
+                        hasPracticed: lastDrillTimestamp > 0,
+                        onDismiss: { withAnimation(.lively) { hideGettingStarted = true } }
+                    )
+                    .transition(.blurReplace.combined(with: ScaleTransition(0.96)))
+                    .reveal(1)
+                }
 
-                    if showsGettingStarted {
-                        GettingStartedCard(
-                            roomToVerify: spaces.first { $0.unansweredQuestionCount > 0 } ?? spaces.first,
-                            hasAnsweredQuestions: hasAnsweredQuestions,
-                            hasPracticed: lastDrillTimestamp > 0,
-                            onDismiss: { withAnimation { hideGettingStarted = true } }
+                HStack(spacing: 12) {
+                    Button { router.startScan() } label: {
+                        ActionTile(
+                            title: String(localized: "Scan Room"),
+                            subtitle: String(localized: "Walk around with your camera"),
+                            symbol: "camera.viewfinder", tint: .brandOrange
                         )
                     }
+                    .buttonStyle(.card)
+                    .accessibilityIdentifier("home.scanFirstRoom")
 
-                    roomsSection
-                    prepareSection
-                    learnSection
-                }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
-                .frame(maxWidth: 700)
-                .frame(maxWidth: .infinity)
-            }
-            .background(Color.screenBackground)
-            .navigationTitle(String(localized: "SafeZone AR"))
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(String(localized: "How to Use"), systemImage: "questionmark.circle") {
-                        router.push(.howToUse)
+                    Button { isChoosingDemo = true } label: {
+                        ActionTile(
+                            title: String(localized: "Shake Test"),
+                            subtitle: String(localized: "Watch a demo room shake"),
+                            symbol: "waveform.path", tint: .safeRed
+                        )
                     }
+                    .buttonStyle(.card)
+                    .matchedTransitionSource(id: "demoPicker", in: sheetNamespace)
+                    .accessibilityIdentifier("home.quakeDemo")
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(String(localized: "Settings"), systemImage: "gearshape") {
-                        router.push(.settings)
-                    }
-                }
+                .reveal(2)
+
+                roomsSection
+                prepareSection
+                learnSection
             }
-            .appRouteDestinations()
+            .screenContent(bottomClearance: Metrics.dockClearance)
+            .animation(.lively, value: showsGettingStarted)
         }
-        .confirmationDialog(String(localized: "Try the earthquake simulator"), isPresented: $isChoosingDemo, titleVisibility: .visible) {
-            ForEach(DemoRoom.allCases) { demo in
-                Button(demo.title) { demoRoom = demo }
+        .scrollIndicators(.hidden)
+        .background(Color.screenBackground)
+        .screenTitle(String(localized: "SafeZone AR"), subtitle: String(localized: "Be ready before it shakes"))
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button(String(localized: "How to Use"), systemImage: "questionmark") {
+                    router.push(.howToUse)
+                }
             }
-        } message: {
-            Text(String(localized: "Shake a demo room — no scan needed. Scan your own room to test your real furniture."))
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(String(localized: "Settings"), systemImage: "gearshape") {
+                    router.push(.settings)
+                }
+            }
+        }
+        .sheet(isPresented: $isChoosingDemo, onDismiss: {
+            demoRoom = pendingDemo
+            pendingDemo = nil
+        }) {
+            DemoPickerSheet { demo in
+                pendingDemo = demo
+                isChoosingDemo = false
+            }
+            .navigationTransition(.zoom(sourceID: "demoPicker", in: sheetNamespace))
         }
         .fullScreenCover(item: $demoRoom) { demo in
             QuakeLabView(source: .demo(demo))
@@ -79,58 +106,55 @@ struct HomeView: View {
 
     @ViewBuilder
     private var roomsSection: some View {
-        SectionTitle(title: String(localized: "My Rooms"), trailing: spaces.isEmpty ? nil : spaces.count.formatted())
+        if !spaces.isEmpty {
+            SectionTitle(title: String(localized: "My Rooms"), actionTitle: String(localized: "See all")) {
+                router.selectedTab = .rooms
+            }
+            .reveal(3)
 
-        if spaces.isEmpty {
-            Button { router.push(.scanSetup) } label: {
-                DashboardCard(
-                    title: String(localized: "Scan your first room"),
-                    subtitle: String(localized: "Find where to take cover and what to avoid. Takes about 5 minutes."),
-                    symbol: "viewfinder", tint: .safeEmerald
-                )
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("home.scanFirstRoom")
-        } else {
-            ForEach(spaces.prefix(3)) { space in
-                Button { router.push(.results(space)) } label: {
-                    RoomCard(space: space)
-                }
-                .buttonStyle(.plain)
-            }
-            HStack(spacing: 12) {
-                Button { router.push(.scanSetup) } label: {
-                    Label(String(localized: "Scan a Room"), systemImage: "plus.viewfinder")
-                        .frame(maxWidth: .infinity)
-                }
-                .accessibilityIdentifier("home.scanRoom")
-                if spaces.count > 3 {
-                    Button { router.push(.rooms) } label: {
-                        Label(String(localized: "All Rooms"), systemImage: "square.stack.3d.up")
-                            .frame(maxWidth: .infinity)
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 12) {
+                    ForEach(spaces.prefix(6)) { space in
+                        Button { router.zoom(to: .results(space)) } label: {
+                            RoomTile(space: space)
+                        }
+                        .buttonStyle(.card)
+                        .zoomSource(for: .results(space))
+                        .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                            content
+                                .scaleEffect(phase.isIdentity ? 1 : 0.94)
+                                .opacity(phase.isIdentity ? 1 : 0.75)
+                        }
                     }
                 }
+                .scrollTargetLayout()
+                .padding(.horizontal, Metrics.screenPadding)
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .scrollTargetBehavior(.viewAligned)
+            .scrollIndicators(.hidden)
+            .padding(.horizontal, -Metrics.screenPadding)
+            .reveal(4)
         }
     }
 
     @ViewBuilder
     private var prepareSection: some View {
         SectionTitle(title: String(localized: "Be Prepared"))
+            .reveal(5)
 
-        Button { router.push(.practice) } label: {
+        Button { router.zoom(to: .practice) } label: {
             DashboardCard(
                 title: String(localized: "Practice"),
                 subtitle: practiceSubtitle,
-                symbol: "figure.fall", tint: .safeAmber
+                symbol: "figure.fall", tint: .brandOrange
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
+        .zoomSource(for: .practice)
+        .reveal(6)
 
         if !fixItTasks.isEmpty {
-            Button { router.push(.fixItPlan) } label: {
+            Button { router.zoom(to: .fixItPlan) } label: {
                 DashboardCard(
                     title: String(localized: "Fix-it Plan"),
                     subtitle: String(localized: "\(fixItTasks.filter(\.isDone).count) of \(fixItTasks.count) fixes done"),
@@ -138,10 +162,11 @@ struct HomeView: View {
                     progress: Double(fixItTasks.filter(\.isDone).count) / Double(fixItTasks.count)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.card)
+            .zoomSource(for: .fixItPlan)
         }
 
-        Button { router.push(.checklist) } label: {
+        Button { router.zoom(to: .checklist) } label: {
             DashboardCard(
                 title: String(localized: "Prepare Home"),
                 subtitle: String(localized: "\(completedChecklistCount) of \(checklistItems.count) steps done"),
@@ -149,40 +174,34 @@ struct HomeView: View {
                 progress: checklistItems.isEmpty ? nil : Double(completedChecklistCount) / Double(checklistItems.count)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
+        .zoomSource(for: .checklist)
+        .reveal(7)
     }
 
     @ViewBuilder
     private var learnSection: some View {
         SectionTitle(title: String(localized: "Learn"))
 
-        Button { isChoosingDemo = true } label: {
-            DashboardCard(
-                title: String(localized: "Earthquake Simulator Demo"),
-                subtitle: String(localized: "Watch a demo room shake and see what falls — no scan needed"),
-                symbol: "waveform.path", tint: .safeRed
-            )
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("home.quakeDemo")
-
-        Button { router.push(.lifeTriangleGuide) } label: {
+        Button { router.zoom(to: .lifeTriangleGuide) } label: {
             DashboardCard(
                 title: String(localized: "Life Triangle or Drop, Cover, Hold On?"),
                 subtitle: String(localized: "What to do during shaking, and why"),
                 symbol: "triangle.fill", tint: .safeBlue
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
+        .zoomSource(for: .lifeTriangleGuide)
 
-        Button { router.push(.howToUse) } label: {
+        Button { router.zoom(to: .howToUse) } label: {
             DashboardCard(
                 title: String(localized: "How to Use SafeZone AR"),
                 subtitle: String(localized: "A step-by-step guide"),
                 symbol: "book.fill", tint: .teal
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
+        .zoomSource(for: .howToUse)
     }
 
     // MARK: Derived state
@@ -209,39 +228,62 @@ struct HomeView: View {
     }
 }
 
-// MARK: - Earthquake button
+// MARK: - Earthquake hero
 
-private struct EarthquakeButton: View {
+/// The one-tap way into Earthquake Mode: big, red, and alive with a seismograph trace.
+private struct EarthquakeHeroCard: View {
     var action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 16) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.system(size: 30, weight: .bold))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(String(localized: "Earthquake Now"))
-                        .font(.title2.weight(.heavy))
-                    Text(String(localized: "Tap for immediate guidance — works offline"))
-                        .font(.subheadline)
-                        .opacity(0.9)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .top) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .symbolEffect(.breathe, options: .repeat(.continuous))
+                        .frame(width: 48, height: 48)
+                        .background(.white.opacity(0.18), in: .circle)
+                        .accessibilityHidden(true)
+                    Spacer()
+                    Text(String(localized: "Works offline"))
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.white.opacity(0.18), in: .capsule)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.headline)
-                    .opacity(0.7)
-                    .accessibilityHidden(true)
+                Spacer(minLength: 18)
+                HStack(alignment: .bottom) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(String(localized: "Earthquake Now"))
+                            .font(.title.weight(.bold))
+                        Text(String(localized: "Drop, Cover, Hold On guidance in one tap"))
+                            .font(.subheadline)
+                            .opacity(0.88)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "arrow.up.right")
+                        .font(.headline.weight(.bold))
+                        .foregroundStyle(Color(red: 0.70, green: 0.12, blue: 0.10))
+                        .frame(width: 44, height: 44)
+                        .background(.white, in: .circle)
+                        .accessibilityHidden(true)
+                }
             }
             .foregroundStyle(.white)
             .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                LinearGradient(colors: [Color(red: 0.86, green: 0.2, blue: 0.16), Color(red: 0.66, green: 0.1, blue: 0.1)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                in: .rect(cornerRadius: 22, style: .continuous)
-            )
+            .frame(maxWidth: .infinity, minHeight: 196, alignment: .leading)
+            .background {
+                ZStack(alignment: .center) {
+                    LinearGradient(colors: [Color(red: 0.88, green: 0.24, blue: 0.16), Color(red: 0.62, green: 0.08, blue: 0.09)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    SeismographLine(color: .white.opacity(0.22), lineWidth: 2.5)
+                        .frame(height: 70)
+                        .offset(y: -6)
+                }
+            }
+            .clipShape(.rect(cornerRadius: 30, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
         .accessibilityElement(children: .combine)
         .accessibilityHint(String(localized: "Opens Drop, Cover, Hold On guidance"))
         .accessibilityIdentifier("home.earthquakeButton")
@@ -259,32 +301,49 @@ private struct GettingStartedCard: View {
 
     @Environment(AppRouter.self) private var router
 
+    private var doneCount: Int { [roomToVerify != nil, hasAnsweredQuestions, hasPracticed].filter { $0 }.count }
+
     var body: some View {
-        SafetyCard {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .firstTextBaseline) {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
+                ZStack {
+                    Circle().stroke(Color.surfaceMuted, lineWidth: 5)
+                    Circle()
+                        .trim(from: 0, to: CGFloat(doneCount) / 3)
+                        .stroke(Color.brandOrange, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                    Text(verbatim: "\(doneCount)/3")
+                        .font(.caption.weight(.bold).monospacedDigit())
+                }
+                .frame(width: 44, height: 44)
+                .animation(.lively, value: doneCount)
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
                     Text(String(localized: "Getting Started"))
                         .font(.headline)
                         .accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    Button(String(localized: "Hide"), action: onDismiss)
-                        .font(.subheadline)
+                    Text(String(localized: "Three steps to be ready. Tap a step to begin."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
-                Text(String(localized: "Three steps to be ready. Tap a step to begin."))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+                Button(String(localized: "Hide"), action: onDismiss)
+                    .buttonStyle(.pill(.tonal, compact: true))
+            }
 
-                step(1, String(localized: "Scan a room"), isDone: roomToVerify != nil) { router.push(.scanSetup) }
+            VStack(spacing: 8) {
+                step(1, String(localized: "Scan a room"), isDone: roomToVerify != nil) { router.startScan() }
                 step(2, String(localized: "Answer the safety questions"), isDone: hasAnsweredQuestions) {
                     if let roomToVerify {
                         router.push(.verify(roomToVerify))
                     } else {
-                        router.push(.scanSetup)
+                        router.startScan()
                     }
                 }
                 step(3, String(localized: "Practice Drop, Cover, Hold On"), isDone: hasPracticed) { router.push(.practice) }
             }
         }
+        .cardSurface()
     }
 
     private func step(_ number: Int, _ title: String, isDone: Bool, action: @escaping () -> Void) -> some View {
@@ -292,10 +351,12 @@ private struct GettingStartedCard: View {
             HStack(spacing: 12) {
                 ZStack {
                     Circle()
-                        .fill(isDone ? Color.safeEmerald : Color.secondary.opacity(0.15))
-                        .frame(width: 28, height: 28)
+                        .fill(isDone ? Color.ink : Color.cardBackground)
+                        .overlay(Circle().strokeBorder(isDone ? Color.clear : Color.hairline, lineWidth: 1))
+                        .frame(width: 30, height: 30)
                     if isDone {
-                        Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(.white)
+                        Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(Color.onInk)
+                            .transition(.scale.combined(with: .opacity))
                     } else {
                         Text(number, format: .number).font(.subheadline.bold()).foregroundStyle(.secondary)
                     }
@@ -306,15 +367,50 @@ private struct GettingStartedCard: View {
                     .foregroundStyle(isDone ? .secondary : .primary)
                 Spacer()
                 if !isDone {
-                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                    Image(systemName: "arrow.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
                 }
             }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(Color.surfaceMuted.opacity(isDone ? 0.5 : 1), in: .rect(cornerRadius: 16, style: .continuous))
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(isDone ? String(localized: "Done") : String(localized: "Not done"))
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: - Demo picker
+
+/// Choose a demo room for the earthquake simulator; grows out of the Shake Test tile.
+struct DemoPickerSheet: View {
+    var onPick: (DemoRoom) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(String(localized: "Try the earthquake simulator"))
+                    .font(.title3.weight(.bold))
+                Text(String(localized: "Shake a demo room — no scan needed. Scan your own room to test your real furniture."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 12) {
+                ForEach(DemoRoom.allCases) { demo in
+                    Button { onPick(demo) } label: {
+                        ActionTile(title: demo.title, subtitle: demo.subtitle, symbol: demo.symbolName, tint: .brandOrange)
+                    }
+                    .buttonStyle(.card)
+                }
+            }
+        }
+        .padding(20)
+        .presentationDetents([.height(340), .medium])
+        .presentationDragIndicator(.visible)
     }
 }
 
@@ -328,13 +424,8 @@ struct DashboardCard: View {
     var progress: Double?
 
     var body: some View {
-        HStack(spacing: 16) {
-            Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(tint)
-                .frame(width: 52, height: 52)
-                .background(tint.opacity(0.15), in: .rect(cornerRadius: 14, style: .continuous))
-                .accessibilityHidden(true)
+        HStack(spacing: 14) {
+            IconWell(symbol: symbol, tint: tint)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.headline)
@@ -345,83 +436,134 @@ struct DashboardCard: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let progress {
-                    ProgressView(value: progress)
-                        .tint(tint)
-                        .accessibilityHidden(true)
+                    ThinProgressBar(value: progress, tint: .ink)
+                        .padding(.top, 4)
                 }
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
+            OpenArrow()
         }
-        .padding(16)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 20, style: .continuous))
+        .cardSurface(padding: 14)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }
 
-/// A saved room with a mini floor plan and its status at a glance.
+/// A saved room in a carousel: its photo (or floor plan) above its name and status.
+struct RoomTile: View {
+    let space: ScannedSpace
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            RoomThumbnail(space: space, cornerRadius: 20)
+                .frame(width: 216, height: 150)
+                .overlay(alignment: .topLeading) {
+                    TagChip(text: space.scanQuality.displayName)
+                        .background(.regularMaterial, in: .capsule)
+                        .padding(10)
+                }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(space.name)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                RoomStatusLine(space: space)
+            }
+            .padding(.horizontal, 4)
+            .padding(.bottom, 4)
+        }
+        .padding(8)
+        .frame(width: 232, alignment: .leading)
+        .background(Color.cardBackground, in: .rect(cornerRadius: Metrics.cardRadius, style: .continuous))
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A saved room in a list: thumbnail, tag, name, status, and how many questions are answered.
 struct RoomCard: View {
     let space: ScannedSpace
 
     var body: some View {
         HStack(spacing: 14) {
-            FloorPlanView(content: FloorPlanContent(space: space), showsLabels: false)
-                .frame(width: 84, height: 84)
-                .background(Color.screenBackground, in: .rect(cornerRadius: 14, style: .continuous))
-                .accessibilityHidden(true)
-
+            RoomThumbnail(space: space, cornerRadius: 18)
+                .frame(width: 104, height: 104)
             VStack(alignment: .leading, spacing: 6) {
+                TagChip(text: space.scanQuality.displayName)
                 Text(space.name)
                     .font(.headline)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                statusLine
-                if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
-                    HStack(spacing: 4) {
-                        Image(systemName: "waveform.path")
-                            .accessibilityHidden(true)
-                        HazardBadge(band: band)
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel(String(localized: "Earthquake test: \(band.displayName)"))
+                RoomStatusLine(space: space)
+                if space.totalQuestionCount > 0 {
+                    let answered = space.totalQuestionCount - space.unansweredQuestionCount
+                    ThinProgressBar(value: Double(answered) / Double(space.totalQuestionCount))
+                    Text(String(localized: "\(answered) of \(space.totalQuestionCount) answered"))
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                } else {
+                    Text(space.updatedAt.formatted(date: .abbreviated, time: .omitted))
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
                 }
-                Text(space.updatedAt.formatted(date: .abbreviated, time: .omitted))
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
             }
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
         }
-        .padding(14)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 20, style: .continuous))
+        .cardSurface(padding: 10)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
+}
 
-    @ViewBuilder
-    private var statusLine: some View {
+/// What a room needs next, or what it has.
+struct RoomStatusLine: View {
+    let space: ScannedSpace
+
+    var body: some View {
         let unanswered = space.unansweredQuestionCount
-        if unanswered > 0 {
-            Label(String(localized: "\(unanswered) questions to answer"), systemImage: "questionmark.circle.fill")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.safeAmber)
-        } else if let zone = space.bestProtectionZone {
-            Label(zone.type.tier == .recommended ? String(localized: "Protection spot found") : String(localized: "Possible spot — verify it"), systemImage: zone.type.tier.symbolName)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(zone.type.tier.tintColor)
-        } else {
-            Label(String(localized: "No protection spot found"), systemImage: "shield.slash")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+        Group {
+            if unanswered > 0 {
+                Label(String(localized: "\(unanswered) questions to answer"), systemImage: "questionmark.circle.fill")
+                    .foregroundStyle(Color.safeAmber)
+            } else if let zone = space.bestProtectionZone {
+                Label(zone.type.tier == .recommended ? String(localized: "Protection spot found") : String(localized: "Possible spot — verify it"), systemImage: zone.type.tier.symbolName)
+                    .foregroundStyle(zone.type.tier.tintColor)
+            } else {
+                Label(String(localized: "No protection spot found"), systemImage: "shield.slash")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .font(.caption.weight(.semibold))
+        .lineLimit(1)
+    }
+}
+
+/// The room's photo from the scan, or — for rooms without one — its floor plan.
+struct RoomThumbnail: View {
+    let space: ScannedSpace
+    var cornerRadius: CGFloat = 18
+
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack {
+            Color.surfaceMuted
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .transition(.opacity)
+            } else {
+                FloorPlanView(content: FloorPlanContent(space: space), showsLabels: false)
+                    .padding(10)
+            }
+        }
+        .clipShape(.rect(cornerRadius: cornerRadius, style: .continuous))
+        .accessibilityHidden(true)
+        .task(id: space.thumbnailData?.count) {
+            guard let data = space.thumbnailData else { return }
+            let decoded = await Task.detached(priority: .userInitiated) { RoomPhoto.image(from: data, maxPixelSize: 600) }.value
+            withAnimation(.smooth) { image = decoded }
         }
     }
 }

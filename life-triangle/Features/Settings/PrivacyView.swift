@@ -25,13 +25,10 @@ struct PrivacyView: View {
                     }
                 }
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "Privacy"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Privacy"), subtitle: String(localized: "Everything stays on your iPhone"))
     }
 
     private func privacyPoint(_ text: String, symbol: String) -> some View {

@@ -40,16 +40,12 @@ struct LifeTriangleGuideView: View {
                     Label(String(localized: "Safety Guidance & Sources"), systemImage: "book.closed")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
+                .buttonStyle(.pill(.secondary))
             }
-            .padding(20)
-            .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .screenContent()
         }
         .background(Color.screenBackground)
-        .navigationTitle(String(localized: "Life Triangle"))
-        .navigationBarTitleDisplayMode(.large)
+        .screenTitle(String(localized: "Life Triangle"), subtitle: String(localized: "Or Drop, Cover, Hold On?"))
     }
 
     // MARK: Sections
@@ -93,7 +89,7 @@ struct LifeTriangleGuideView: View {
         .padding(.bottom, 12)
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 14, style: .continuous))
+        .background(Color.cardBackground, in: .rect(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 

@@ -62,12 +62,8 @@ struct QuakeConfigurePanel: View {
                 .font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
 
-            Picker(String(localized: "Choose by"), selection: $model.mode) {
-                ForEach(QuakeLabModel.ScenarioMode.allCases) { mode in
-                    Text(mode.title).tag(mode)
-                }
-            }
-            .pickerStyle(.segmented)
+            ChipPicker(options: QuakeLabModel.ScenarioMode.allCases, selection: $model.mode, style: .segmented) { $0.title }
+                .accessibilityLabel(String(localized: "Choose by"))
 
             switch model.mode {
             case .intensity: intensityPicker
@@ -82,9 +78,7 @@ struct QuakeConfigurePanel: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.actionRed)
-            .controlSize(.large)
+            .buttonStyle(.pill(.danger))
             .accessibilityIdentifier("quake.shake")
         }
     }
@@ -105,10 +99,16 @@ struct QuakeConfigurePanel: View {
                         }
                         .foregroundStyle(isSelected ? .white : intensity.tintColor)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
-                        .background(isSelected ? intensity.tintColor : intensity.tintColor.opacity(0.12), in: .rect(cornerRadius: 12, style: .continuous))
+                        .padding(.vertical, 10)
+                        .background(isSelected ? intensity.tintColor : Color.cardBackground, in: .rect(cornerRadius: 16, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(isSelected ? Color.clear : intensity.tintColor.opacity(0.25), lineWidth: 1)
+                        }
+                        .scaleEffect(isSelected ? 1.03 : 1)
+                        .animation(.lively, value: isSelected)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.card)
                     .accessibilityLabel(String(localized: "Intensity \(intensity.romanNumeral), \(intensity.title)"))
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
@@ -181,11 +181,7 @@ struct QuakeConfigurePanel: View {
     private var buildingRow: some View {
         Button(action: onEditBuilding) {
             HStack(spacing: 12) {
-                Image(systemName: model.building.structure.symbolName)
-                    .font(.title3)
-                    .foregroundStyle(Color.safeBlue)
-                    .frame(width: 32)
-                    .accessibilityHidden(true)
+                IconWell(symbol: model.building.structure.symbolName, tint: .safeBlue, size: 42)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(model.building.floorDescription)
                         .font(.subheadline.weight(.semibold))
@@ -200,14 +196,15 @@ struct QuakeConfigurePanel: View {
                 }
                 Spacer(minLength: 0)
                 Text(String(localized: "Change"))
-                    .font(.subheadline)
-                    .foregroundStyle(.tint)
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.surfaceMuted, in: .capsule)
             }
-            .padding(12)
-            .background(Color.cardBackground, in: .rect(cornerRadius: 14, style: .continuous))
+            .cardSurface(radius: 20, padding: 12)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.card)
         .accessibilityHint(String(localized: "Which floor, what the building is made of, and the floor surface"))
     }
 }
@@ -217,8 +214,8 @@ struct QuakeConfigurePanel: View {
 struct SimulatingPanel: View {
     var body: some View {
         HStack(spacing: 14) {
-            ProgressView()
-                .controlSize(.large)
+            SeismographLine(color: .safeRed, lineWidth: 2)
+                .frame(width: 64, height: 40)
             VStack(alignment: .leading, spacing: 4) {
                 Text(String(localized: "Simulating \(QuakeEngine.realisations) earthquakes…"))
                     .font(.headline)
@@ -250,20 +247,20 @@ struct PlaybackPanel: View {
                 }
                 .labelStyle(.iconOnly)
                 .font(.title3)
-                .frame(width: 44, height: 44)
-                .background(Color.cardBackground, in: .circle)
+                .foregroundStyle(Color.onInk)
+                .frame(width: 46, height: 46)
+                .background(Color.ink, in: .circle)
+                .contentShape(.circle)
+                .contentTransition(.symbolEffect(.replace))
 
-                Picker(String(localized: "Speed"), selection: $model.rate) {
-                    Text(verbatim: "0.5×").tag(0.5)
-                    Text(verbatim: "1×").tag(1.0)
-                }
-                .pickerStyle(.segmented)
+                ChipPicker(options: [0.5, 1.0], selection: $model.rate, style: .segmented) { $0 == 1 ? "1×" : "0.5×" }
+                    .accessibilityLabel(String(localized: "Speed"))
                 .frame(maxWidth: 140)
 
                 Spacer(minLength: 0)
 
                 Button(String(localized: "Skip"), systemImage: "forward.end.fill", action: model.skipToEnd)
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.pill(.secondary, compact: true))
                     .accessibilityIdentifier("quake.skip")
             }
             Text(String(localized: "Showing 1 of the \(QuakeEngine.realisations) simulated earthquakes — the one most typical of the results."))
@@ -280,8 +277,7 @@ private struct PlaybackProgress: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            ProgressView(value: model.progress)
-                .tint(.safeRed)
+            ThinProgressBar(value: model.progress, tint: .safeRed)
             HStack {
                 Text(QuakeFormat.seconds(model.time))
                 Spacer()
@@ -368,7 +364,7 @@ struct QuakeResultsPanel: View {
                 Button { onSelect(hazard.id) } label: {
                     QuakeHazardRow(hazard: hazard, realisations: report.realisations)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.card)
             }
         }
         let safe = report.safeObjects
@@ -379,7 +375,7 @@ struct QuakeResultsPanel: View {
                         Button { onSelect(hazard.id) } label: {
                             QuakeHazardRow(hazard: hazard, realisations: report.realisations)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.card)
                     }
                 }
                 .padding(.top, 8)
@@ -389,8 +385,7 @@ struct QuakeResultsPanel: View {
                     .foregroundStyle(Color.primary)
             }
             .tint(.secondary)
-            .padding(12)
-            .background(Color.cardBackground, in: .rect(cornerRadius: 16, style: .continuous))
+            .cardSurface(radius: 20, padding: 12)
         }
     }
 
@@ -417,9 +412,7 @@ struct QuakeResultsPanel: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.actionGreen)
-                .controlSize(.large)
+                .buttonStyle(.pill(.primary))
                 .accessibilityIdentifier("quake.makePlan")
             } else if isDemo {
                 Text(String(localized: "This is a demo room. Scan one of your own rooms to get a fix-it plan for it."))
@@ -438,8 +431,7 @@ struct QuakeResultsPanel: View {
                 }
                 .accessibilityIdentifier("quake.changeStrength")
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
+            .buttonStyle(.pill(.secondary))
         }
         .padding(.top, 4)
     }
@@ -479,7 +471,7 @@ struct QuakeVerdictCard: View {
                 .foregroundStyle(.secondary)
         }
         .padding(16)
-        .background((hasHazards ? band.tintColor : Color.safeEmerald).opacity(0.12), in: .rect(cornerRadius: 20, style: .continuous))
+        .background((hasHazards ? band.tintColor : Color.safeEmerald).opacity(0.12), in: .rect(cornerRadius: 24, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -541,8 +533,7 @@ struct QuakeHazardRow: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
-        .padding(12)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 16, style: .continuous))
+        .cardSurface(radius: 20, padding: 12)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint(String(localized: "Shows why, and how to fix it"))

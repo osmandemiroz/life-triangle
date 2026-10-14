@@ -73,8 +73,9 @@ struct ObjectDetailView: View {
                     Text(String(localized: "Detection confidence describes how sure the scan is about what this object is. It is not a safety score."))
                 }
             }
-            .navigationTitle(object.category.displayName)
-            .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.screenBackground)
+            .screenTitle(object.category.displayName)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { dismiss() }

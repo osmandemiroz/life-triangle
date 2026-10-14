@@ -88,8 +88,9 @@ struct BuildingProfileEditor: View {
                     Text(String(localized: "Advanced"))
                 }
             }
-            .navigationTitle(String(localized: "About This Room"))
-            .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(Color.screenBackground)
+            .screenTitle(String(localized: "About This Room"), subtitle: String(localized: "For the earthquake simulator"))
             .onChange(of: profile.storeys) { profile = profile.normalized() }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

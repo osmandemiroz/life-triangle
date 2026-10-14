@@ -156,6 +156,22 @@
         }
       }
     },
+    "%lld of %lld fixes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld fixes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld düzeltme"
+          }
+        }
+      }
+    },
     "%lld of %lld fixes done" : {
       "localizations" : {
         "en" : {
@@ -176,6 +192,22 @@
         }
       }
     },
+    "%lld of %lld steps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld steps"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld adım"
+          }
+        }
+      }
+    },
     "%lld of %lld steps done" : {
       "localizations" : {
         "en" : {
@@ -188,6 +220,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld / %lld adım tamamlandı"
+          }
+        }
+      }
+    },
+    "%lld percent photo" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüzde %lld fotoğraf"
           }
         }
       }
@@ -216,6 +258,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yanıtlanacak %lld soru"
+          }
+        }
+      }
+    },
+    "%lld saved on this iPhone" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu iPhone'da %lld kayıtlı"
           }
         }
       }
@@ -263,6 +315,16 @@
     "3. How weight and balance are estimated" : {
 
     },
+    "3D model" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3B model"
+          }
+        }
+      }
+    },
     "3D Model" : {
       "localizations" : {
         "en" : {
@@ -294,6 +356,16 @@
     "7. What it can't know" : {
 
     },
+    "A 60-second run-through builds the reflex. You haven't practiced yet." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "60 saniyelik bir prova refleks kazandırır. Henüz tatbikat yapmadınız."
+          }
+        }
+      }
+    },
     "A block starts rocking when the floor accelerates faster than g × b ÷ h, where b is half its depth and h the height of its centre of weight (Housner, 1963). Rocking alone isn't falling — energy is lost at every bump." : {
 
     },
@@ -313,6 +385,16 @@
         }
       }
     },
+    "A few quick questions" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birkaç kısa soru"
+          }
+        }
+      }
+    },
     "A hanging object may fall during strong shaking." : {
       "localizations" : {
         "en" : {
@@ -325,6 +407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Asılı bir nesne şiddetli sarsıntı sırasında düşebilir."
+          }
+        }
+      }
+    },
+    "A model of your room with its real furniture shapes and colors, shaken by a physics simulation." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanızın gerçek mobilya biçimleri ve renkleriyle bir modeli; fizik simülasyonuyla sarsılır."
           }
         }
       }
@@ -622,6 +714,16 @@
     "about %lld N" : {
 
     },
+    "About 1–3 minutes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık 1–3 dakika"
+          }
+        }
+      }
+    },
     "About intensity %@ at your building" : {
 
     },
@@ -783,6 +885,16 @@
     },
     "Advanced" : {
 
+    },
+    "AFAD, FEMA, the Red Cross, and the Earthquake Country Alliance" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AFAD, FEMA, Kızılhaç ve Earthquake Country Alliance"
+          }
+        }
+      }
     },
     "After Shaking Stops" : {
       "localizations" : {
@@ -1230,6 +1342,16 @@
         }
       }
     },
+    "Ask Siri" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri'ye sorun"
+          }
+        }
+      }
+    },
     "At %@, nothing in this room falls." : {
 
     },
@@ -1345,6 +1467,16 @@
     "Basic tools" : {
 
     },
+    "Bathroom" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banyo"
+          }
+        }
+      }
+    },
     "Bathtub" : {
       "localizations" : {
         "en" : {
@@ -1373,6 +1505,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hazırlıklı Olun"
+          }
+        }
+      }
+    },
+    "Be ready before it shakes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallanmadan önce hazır olun"
           }
         }
       }
@@ -1579,6 +1721,16 @@
         }
       }
     },
+    "Capturing colors · %lld views" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renkler alınıyor · %lld görünüm"
+          }
+        }
+      }
+    },
     "Carpet or rug" : {
 
     },
@@ -1748,6 +1900,16 @@
     },
     "Coffee table" : {
 
+    },
+    "Colors from your scan" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taramanızdaki renkler"
+          }
+        }
+      }
     },
     "Comes off the wall" : {
 
@@ -2721,6 +2883,16 @@
         }
       }
     },
+    "Drop, Cover, Hold On guidance in one tap" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek dokunuşla Çök, Kapan, Tutun rehberi"
+          }
+        }
+      }
+    },
     "e.g. Corner by the bookshelf" : {
       "localizations" : {
         "en" : {
@@ -2874,6 +3046,16 @@
         }
       }
     },
+    "Earthquake simulator" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörü"
+          }
+        }
+      }
+    },
     "Earthquake Simulator Demo" : {
 
     },
@@ -2894,6 +3076,16 @@
     },
     "Every fix in %@ is done. Its earthquake test has been re-run with them." : {
 
+    },
+    "Every room's questions are answered." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm odaların soruları yanıtlandı."
+          }
+        }
+      }
     },
     "Every saved room and its safety map will be removed from this iPhone. This can't be undone." : {
       "localizations" : {
@@ -2929,6 +3121,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Her şey yalnızca bu iPhone'da saklanır. Uygulamayı silmek tüm verileri de siler."
+          }
+        }
+      }
+    },
+    "Everything stays on your iPhone" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her şey iPhone'unuzda kalır"
           }
         }
       }
@@ -3338,6 +3540,16 @@
     "Following FEMA E-74's approach, a score combines how likely an object is to fail with how bad it would be if it did:" : {
 
     },
+    "For the earthquake simulator" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörü için"
+          }
+        }
+      }
+    },
     "Free" : {
 
     },
@@ -3639,6 +3851,16 @@
         }
       }
     },
+    "Guides" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rehberler"
+          }
+        }
+      }
+    },
     "Hallways, doors, and stairs should be free of furniture and clutter so you can leave safely after shaking." : {
       "localizations" : {
         "en" : {
@@ -3922,6 +4144,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone'unuzu dik tutun"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Sayfa"
           }
         }
       }
@@ -4822,6 +5054,16 @@
         }
       }
     },
+    "Know what to do, and why" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne yapacağınızı ve nedenini bilin"
+          }
+        }
+      }
+    },
     "Know where to protect yourself." : {
       "localizations" : {
         "en" : {
@@ -5127,6 +5369,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tekerlekleri kilitleyin. Yürüteç kullanıyorsanız dikkatlice olabildiğince alçalın. Öne eğilin ve başınızı ve boynunuzu kollarınızla, bir kitapla veya bir yastıkla koruyun."
+          }
+        }
+      }
+    },
+    "Look at every piece of furniture" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her mobilyaya bakın"
           }
         }
       }
@@ -5559,6 +5811,16 @@
         }
       }
     },
+    "More for %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ için diğer seçenekler"
+          }
+        }
+      }
+    },
     "Most chests of drawers come with an anti-tip strap. Screw it into the back of the chest and into the wall, and keep heavy things in the lowest drawers." : {
 
     },
@@ -5807,6 +6069,16 @@
     "Needs a push of" : {
 
     },
+    "Needs answers" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt bekliyor"
+          }
+        }
+      }
+    },
     "Needs Review" : {
       "localizations" : {
         "en" : {
@@ -6023,6 +6295,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu taramadan önerilen bir korunma konumu belirlenemedi."
+          }
+        }
+      }
+    },
+    "No room is ready yet — answer its questions to finish its safety map." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz hazır oda yok — güvenlik haritasını tamamlamak için sorularını yanıtlayın."
           }
         }
       }
@@ -6517,6 +6799,16 @@
         }
       }
     },
+    "Or Drop, Cover, Hold On?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoksa Çök, Kapan, Tutun mu?"
+          }
+        }
+      }
+    },
     "Or press and hold the app icon" : {
       "localizations" : {
         "en" : {
@@ -6640,6 +6932,36 @@
     },
     "Pause" : {
 
+    },
+    "Photo" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraf"
+          }
+        }
+      }
+    },
+    "Photo of the room compared with its 3D model" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanın fotoğrafı ile 3B modelinin karşılaştırması"
+          }
+        }
+      }
+    },
+    "Photo vs 3D" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraf ve 3B"
+          }
+        }
+      }
     },
     "Play" : {
 
@@ -6778,6 +7100,16 @@
         }
       }
     },
+    "Practice and secure your home" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tatbikat yapın ve evinizi güvene alın"
+          }
+        }
+      }
+    },
     "Practice Drop, Cover, Hold On" : {
       "localizations" : {
         "en" : {
@@ -6838,6 +7170,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tercihler"
+          }
+        }
+      }
+    },
+    "Prepare" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazırlan"
           }
         }
       }
@@ -7154,6 +7496,16 @@
     "Re-scoring" : {
 
     },
+    "Read from the camera, so the 3D room looks like yours." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameradan okunur; böylece 3B oda sizinkine benzer."
+          }
+        }
+      }
+    },
     "Read the full guide" : {
       "localizations" : {
         "en" : {
@@ -7182,6 +7534,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güvenlik haritanızı okuyun"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazır"
           }
         }
       }
@@ -7432,6 +7794,16 @@
         }
       }
     },
+    "Review the scan" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taramayı gözden geçirin"
+          }
+        }
+      }
+    },
     "Review your answers" : {
       "localizations" : {
         "en" : {
@@ -7569,8 +7941,28 @@
         }
       }
     },
+    "Rooms" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odalar"
+          }
+        }
+      }
+    },
     "Rubber or silicone pads under the feet stop it walking across the floor and into the room." : {
 
+    },
+    "Run an earthquake test first" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce bir deprem testi yapın"
+          }
+        }
+      }
     },
     "Run an earthquake test on one of your rooms, then add the fixes it suggests." : {
 
@@ -7651,6 +8043,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güvenlik Rehberi ve Kaynaklar"
+          }
+        }
+      }
+    },
+    "Safety map" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenlik haritası"
           }
         }
       }
@@ -7786,6 +8188,16 @@
     "Save and Shake" : {
 
     },
+    "Say “Open Earthquake Mode in SafeZone AR” — or set it on the Action button." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“SafeZone AR Deprem Modunu aç” deyin — ya da Eylem düğmesine atayın."
+          }
+        }
+      }
+    },
     "Scan a room" : {
       "localizations" : {
         "en" : {
@@ -7834,6 +8246,16 @@
         }
       }
     },
+    "Scan a room to save its safety map here. Its 3D model takes the real colors of your furniture." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenlik haritasını buraya kaydetmek için bir oda tarayın. 3B modeli mobilyalarınızın gerçek renklerini alır."
+          }
+        }
+      }
+    },
     "Scan Again" : {
       "localizations" : {
         "en" : {
@@ -7878,6 +8300,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herkesin nerede Çök, Kapan, Tutun yapacağını bilmesi için her odayı SafeZone AR ile tarayın."
+          }
+        }
+      }
+    },
+    "Scan Room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odayı Tara"
           }
         }
       }
@@ -8086,6 +8518,16 @@
         }
       }
     },
+    "Secure what would fall first" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce düşecek olanları sabitleyin"
+          }
+        }
+      }
+    },
     "Secure Your Home" : {
       "localizations" : {
         "en" : {
@@ -8098,6 +8540,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Evinizi Güvenli Hâle Getirin"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü gör"
           }
         }
       }
@@ -8153,6 +8605,16 @@
         }
       }
     },
+    "See what falls before it happens" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olmadan önce neyin düşeceğini görün"
+          }
+        }
+      }
+    },
     "See what falls in a demo bedroom — the physics is real, only the room is made up" : {
 
     },
@@ -8194,11 +8656,31 @@
     "Shake a demo room — no scan needed. Scan your own room to test your real furniture." : {
 
     },
+    "Shake a room in 3D at the strength you choose. Every object slides, rocks, or topples by real physics — then you get a ranked list of what to secure first." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir odayı seçtiğiniz şiddette 3B olarak sarsın. Her nesne gerçek fizikle kayar, sallanır ya da devrilir — ardından önce neyi sabitlemeniz gerektiğini gösteren sıralı bir liste alırsınız."
+          }
+        }
+      }
+    },
     "Shake Again" : {
 
     },
     "Shake It" : {
 
+    },
+    "Shake Test" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsıntı Testi"
+          }
+        }
+      }
     },
     "Shaking" : {
 
@@ -8227,6 +8709,16 @@
     },
     "Shape" : {
 
+    },
+    "Shapes from the scan, colors from the camera." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biçimler taramadan, renkler kameradan."
+          }
+        }
+      }
     },
     "Share" : {
 
@@ -8440,7 +8932,14 @@
 
     },
     "Sources" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynaklar"
+          }
+        }
+      }
     },
     "Spatial Debug Mode" : {
       "localizations" : {
@@ -8610,6 +9109,16 @@
     },
     "Starting in %lld" : {
 
+    },
+    "Starts a timed drill" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süreli bir tatbikat başlatır"
+          }
+        }
+      }
     },
     "Starts rocking" : {
 
@@ -9257,6 +9766,16 @@
     "The building" : {
 
     },
+    "The camera reads each one's color, so the 3D model looks like your room." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera her birinin rengini okur; böylece 3B model odanıza benzer."
+          }
+        }
+      }
+    },
     "The earthquake simulator is a preparation tool. It shakes a copy of your scanned room, shows what could slide, topple, or fall, ranks what's most likely to hurt someone, and tells you how to fix it — before an earthquake. It never changes what to do during one: Drop, Cover, and Hold On." : {
 
     },
@@ -9294,6 +9813,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güvenlik haritanızdaki numaralı yeşil noktalar Çök, Kapan, Tutun yapacağınız yerlerdir — sağlam olduğunu onayladığınız bir masanın altı veya pencerelerden ve yüksek mobilyalardan uzak bir iç duvarın yanı."
+          }
+        }
+      }
+    },
+    "The physics behind the earthquake test" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem testinin arkasındaki fizik"
+          }
+        }
+      }
+    },
+    "The physics, in plain words" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fizik, sade bir dille"
           }
         }
       }
@@ -10105,6 +10644,16 @@
         }
       }
     },
+    "Walk around with your camera" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameranızla odada dolaşın"
+          }
+        }
+      }
+    },
     "Walk slowly along the walls" : {
       "localizations" : {
         "en" : {
@@ -10266,6 +10815,16 @@
     },
     "Washing machine" : {
 
+    },
+    "Watch a demo room shake" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek bir odanın sallanışını izleyin"
+          }
+        }
+      }
     },
     "Watch a demo room shake and see what falls — no scan needed" : {
 
@@ -10501,6 +11060,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neredesiniz?"
+          }
+        }
+      }
+    },
+    "Where the guidance comes from" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rehberliğin kaynağı"
           }
         }
       }
@@ -11040,6 +11609,16 @@
         }
       }
     },
+    "Your room, in 3D" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanız, 3B olarak"
+          }
+        }
+      }
+    },
     "Your safety map" : {
       "localizations" : {
         "en" : {
@@ -11068,6 +11647,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kayıtlı noktalarınız"
+          }
+        }
+      }
+    },
+    "Your scanned safety maps" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taradığınız güvenlik haritaları"
           }
         }
       }

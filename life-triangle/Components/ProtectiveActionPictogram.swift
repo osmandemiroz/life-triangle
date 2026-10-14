@@ -116,7 +116,7 @@ struct ProtectiveActionTile: View {
         .padding(8)
         .padding(.bottom, 4)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(background, in: .rect(cornerRadius: 18, style: .continuous))
+        .background(background, in: .rect(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(caption)
         .accessibilityValue(action.accessibilityDescription)

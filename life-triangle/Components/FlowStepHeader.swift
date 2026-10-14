@@ -28,21 +28,30 @@ struct FlowStepHeader: View {
     let step: ScanFlowStep
     var subtitle: String?
 
+    /// Fills in up to the current step once the screen is on screen, so moving forward feels like progress.
+    @State private var shownStep = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
                 ForEach(ScanFlowStep.allCases, id: \.self) { item in
                     Capsule()
-                        .fill(item.rawValue <= step.rawValue ? Color.safeEmerald : Color.secondary.opacity(0.25))
+                        .fill(Color.surfaceMuted)
+                        .overlay(alignment: .leading) {
+                            GeometryReader { proxy in
+                                Capsule()
+                                    .fill(item.rawValue == step.rawValue ? Color.brandOrange : Color.ink)
+                                    .frame(width: item.rawValue <= shownStep ? proxy.size.width : 0)
+                            }
+                        }
+                        .clipShape(.capsule)
                         .frame(height: 5)
                 }
             }
-            Text(String(localized: "Step \(step.rawValue) of \(ScanFlowStep.allCases.count)"))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.safeEmerald)
-                .textCase(.uppercase)
+            TagChip(text: String(localized: "Step \(step.rawValue) of \(ScanFlowStep.allCases.count)"), tint: .brandOrange)
             Text(step.title)
-                .font(.title2.bold())
+                .font(.title2.weight(.bold))
             if let subtitle {
                 Text(subtitle)
                     .font(.subheadline)
@@ -51,5 +60,13 @@ struct FlowStepHeader: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .onAppear {
+            if reduceMotion {
+                shownStep = step.rawValue
+            } else {
+                shownStep = step.rawValue - 1
+                withAnimation(.spring(response: 0.7, dampingFraction: 0.85).delay(0.15)) { shownStep = step.rawValue }
+            }
+        }
     }
 }

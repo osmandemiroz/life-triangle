@@ -18,10 +18,10 @@ struct NumberedStepRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             Text(number, format: .number)
-                .font(.headline.monospacedDigit())
-                .foregroundStyle(.white)
+                .font(.subheadline.weight(.bold).monospacedDigit())
+                .foregroundStyle(tint == .safeEmerald ? Color.onInk : .white)
                 .frame(width: 30, height: 30)
-                .background(tint, in: .circle)
+                .background(tint == .safeEmerald ? Color.ink : tint, in: .circle)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.headline)
@@ -45,9 +45,10 @@ struct IconBulletRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: systemImage)
-                .font(.title3)
+                .font(.body.weight(.semibold))
                 .foregroundStyle(tint)
-                .frame(width: 30)
+                .frame(width: 36, height: 36)
+                .background(tint.opacity(0.12), in: .rect(cornerRadius: 11, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
@@ -83,8 +84,8 @@ struct PictogramRow: View {
         layout {
             ProtectiveActionPictogram(action: action)
                 .frame(width: 76, height: 76)
-                .padding(4)
-                .background(Color.screenBackground, in: .rect(cornerRadius: 14, style: .continuous))
+                .padding(6)
+                .background(Color.surfaceMuted, in: .rect(cornerRadius: 18, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 if let title {
@@ -112,16 +113,21 @@ struct TipCallout: View {
     var tint: Color = .safeBlue
 
     var body: some View {
-        Label {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(tint)
+                .frame(width: 30, height: 30)
+                .background(tint.opacity(0.14), in: .circle)
+                .accessibilityHidden(true)
             Text(text)
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: systemImage)
-                .foregroundStyle(tint)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 5)
         }
         .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(tint.opacity(0.12), in: .rect(cornerRadius: 16, style: .continuous))
+        .background(tint.opacity(0.08), in: .rect(cornerRadius: Metrics.innerRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 }

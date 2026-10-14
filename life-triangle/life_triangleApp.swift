@@ -80,4 +80,6 @@ enum LaunchArgument {
     static let inMemoryStore = "-inMemoryStore"
     static let sampleRoom = "-sampleRoom"
     static let resetDefaults = "-resetDefaults"
+    /// DEBUG: opens a demo room in the earthquake simulator at launch (value: `bedroom` or `livingRoom`).
+    static let debugQuakeDemo = "debugQuakeDemo"
 }

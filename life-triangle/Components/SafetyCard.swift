@@ -16,41 +16,59 @@ struct SafetyCard<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let title {
-                Group {
+                HStack(spacing: 10) {
                     if let systemImage {
-                        Label(title, systemImage: systemImage)
-                    } else {
-                        Text(title)
+                        Image(systemName: systemImage)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.brandOrange)
+                            .frame(width: 30, height: 30)
+                            .background(Color.brandOrange.opacity(0.12), in: .circle)
+                            .accessibilityHidden(true)
                     }
+                    Text(title)
+                        .font(.headline)
                 }
-                .font(.headline)
+                .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
             }
             content
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.cardBackground, in: .rect(cornerRadius: 22, style: .continuous))
+        .cardSurface()
     }
 }
 
-/// A section title above a group of cards, matching the size of grouped-list headers.
+/// A section title above a group of cards, with an optional count or "See all" link.
 struct SectionTitle: View {
     let title: String
     var trailing: String?
+    var actionTitle: String?
+    var action: (() -> Void)?
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
-                .font(.title3.bold())
+                .font(.title3.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             Spacer()
-            if let trailing {
-                Text(trailing)
-                    .font(.subheadline)
+            if let actionTitle, let action {
+                Button(action: action) {
+                    HStack(spacing: 3) {
+                        Text(actionTitle)
+                        Image(systemName: "arrow.right").font(.caption.weight(.bold))
+                    }
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            } else if let trailing {
+                Text(trailing)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 3)
+                    .background(Color.surfaceMuted, in: .capsule)
             }
         }
-        .padding(.top, 8)
+        .padding(.top, 10)
     }
 }

@@ -43,6 +43,13 @@ Most earthquake-preparedness content is static — a checklist, a poster, a para
 - **Explicit user verification** for every judgment computer vision can't make on its own: *is this table sturdy? is it solid, not glass or folding? is this cabinet anchored? is this TV wall-mounted? which walls are interior?* Each object gets its own card with a mini-plan showing which one is meant, and a "How do I check?" explanation. Nothing is silently treated as confirmed.
 - **Manual AR markers** for hazards RoomPlan and LiDAR are unreliable around (mirrors, glass furniture, hanging decor) and for safe spots you've judged yourself — placed only after the AR session has aligned with the scanned room.
 
+### A 3D room that looks like yours
+- **Real colors, read from the camera.** While RoomPlan scans, a recorder keeps a few dozen small camera keyframes (pose, intrinsics, a downsampled image, and LiDAR depth when available — never the `ARFrame`s themselves). When the scan finishes, every object is laid out as furniture parts and points on each part's visible faces are projected into the frames that saw them; a pixel only counts when the depth sensor (or, without depth, the other scanned boxes) confirms it shows that surface. Pixels are grouped with a weighted k-means in CIE Lab so the dominant color wins over highlights and clutter — separately for a piece's body, top, fronts, legs, and upholstery, plus a palette for book spines. Walls, doors, and the floor are measured the same way.
+- **Real shapes, from RoomPlan's attributes.** Round vs rectangular vs L-shaped tables, dining chairs vs stools vs swivel chairs (with or without arms and backs), rectangular vs L-shaped sofas, and cabinets vs open shelving become procedural furniture — legs, seats, backs, cushions, headboards, doors, drawers, shelves with books, appliance details — always kept inside the measured box, and turned the way a person would place them (backs against walls, headboards at the wall, chairs facing their table, sofas facing the TV).
+- **A real floor.** An open patch of floor seen straight-on is rectified into a seamless, lighting-flattened texture and tiled across the floor.
+- **Photo vs 3D.** The best frame is kept as the room's photo, with its camera pose, so the Review screen can draw the model from exactly that viewpoint behind a draggable before/after divider.
+- Walls are cut around their windows and doors (with glass and frames), and the walls between the camera and the room fade away dollhouse-style as you orbit. The same model is shaken by the earthquake simulator; hazards are tinted by band while keeping their own materials.
+
 ### Safety Map
 - **Plain-language verdict first:** "You have a protection spot — under the sturdy table", "Almost there — answer 3 questions", or an honest "No protection spot found" with what to do instead.
 - **Interactive 2D floor plan** that works anywhere (no AR, no LiDAR, not even being in the room): numbered protection spots, hazard envelopes clipped to the room outline, windows, doors, a scale bar, and a legend. It auto-rotates so walls are square to the screen.
@@ -84,7 +91,7 @@ Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) p
 ## Privacy
 
 - All camera, LiDAR, and AR processing happens on-device.
-- Room scans, dimensions, and photos are never uploaded — there is no server to upload them to.
+- Room scans, dimensions, and photos are never uploaded — there is no server to upload them to. A scan keeps one photo of the room (and a small floor texture) on the device for its 3D model; the camera keyframes used to read colors are discarded once the scan is saved.
 - No account system, no analytics SDK, no ad SDK, no tracking.
 - The codebase contains zero networking calls (`grep -r "URLSession"` returns nothing) — this isn't a policy, it's a fact you can verify by reading the code.
 - Ships a `PrivacyInfo.xcprivacy` manifest declaring no tracking and no collected data (only the required-reason entry for `UserDefaults`).
@@ -93,10 +100,11 @@ Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) p
 
 | Layer | Frameworks |
 |---|---|
-| UI | SwiftUI, Swift Charts-free custom components, `@Observable` |
+| UI | SwiftUI with a small design system (warm canvas, rounded cards, ink pill buttons, safety-orange accents), Liquid Glass dock and panels, zoom navigation transitions, `@Observable` |
+| Room appearance | Camera keyframes from the RoomPlan session, projective color sampling with depth/occlusion checks, CIE Lab k-means, procedural RealityKit furniture |
 | Room understanding | RoomPlan (`RoomCaptureSession`, `RoomCaptureView`) |
 | Spatial tracking & reconstruction | ARKit (scene reconstruction, world maps, raycasting) |
-| Rendering | RealityKit (`ARView`, holographic overlays, `RealityView`-free dollhouse renderer) |
+| Rendering | RealityKit (`ARView` holographic overlays; `RealityView` for the 3D room, the simulator, and the photo comparison) |
 | Persistence | SwiftData (local-only, no CloudKit sync) |
 | Haptics | Core Haptics |
 | Concurrency | Swift structured concurrency, `@MainActor` by default (Swift 6 approachable concurrency) |
@@ -132,9 +140,10 @@ life-triangle/
 ├── Services/              RoomScanManager, ARSessionManager, RoomPersistenceService, CompatibilityChecker,
 │                          haptics, flashlight, logging
 ├── AR/                   RealityKit renderers, AR views, world relocalization
+├── RoomModel/            Furniture layout and orientation, color analysis, and the RealityKit room builder
 ├── Features/              One folder per area: Onboarding, Home, Scan, Review, Verification,
 │                          SafetyMap (results, floor plan, AR), Learn, Preparedness, Emergency, Settings
-├── Components/            Shared SwiftUI building blocks and theme
+├── Components/            Design system, shared SwiftUI building blocks, and theme
 └── Resources/             String catalogs for the app, Info.plist, and Siri phrases (English + Turkish)
 ```
 
@@ -170,6 +179,8 @@ xcodebuild test \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:life-triangleTests
 ```
+
+The room-model tests check that every furniture part stays inside its measured box for every archetype and shape hint, that pieces face the right way, that colors come only from pixels that really show a surface (depth and occlusion), that the YCbCr frame conversion keeps its orientation, and that the photo-vs-model camera lines up with the photo.
 
 UI tests (XCTest) walk the first-run path — onboarding → home → Earthquake Mode — plus the guides and, in Debug, the sample-room results flow. Each launch uses an in-memory store and reset preferences:
 

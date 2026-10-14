@@ -51,6 +51,17 @@ final class ScannedSpace {
     /// JSON-encoded `QuakeSummary` of the last earthquake simulation, so lists can show it.
     var quakeSummaryData: Data?
 
+    /// A photo of the room taken from the scan's camera (JPEG, portrait), shown on room cards and
+    /// beside the 3D model. Nil for rooms scanned before photos were kept, and for sample rooms.
+    @Attribute(.externalStorage) var coverPhotoData: Data?
+    /// JSON-encoded `CameraPose` the cover photo was taken from, so the model can be drawn from
+    /// the same viewpoint.
+    var coverPhotoPoseData: Data?
+    /// A small, seamless floor texture (PNG) cut from the scan's camera images, for the 3D model.
+    @Attribute(.externalStorage) var floorTextureData: Data?
+    /// The real-world size of one tile of `floorTextureData`, m.
+    var floorTextureTileSize: Double?
+
     @Relationship(deleteRule: .cascade, inverse: \StoredSurface.scannedSpace)
     var surfaces: [StoredSurface] = []
 
@@ -202,8 +213,16 @@ final class StoredSurface {
         (try? JSONDecoder().decode(RoomSurfaceKind.self, from: kindRaw)) ?? .other
     }
 
+    /// JSON-encoded `RGBColor` measured from the camera; nil when it wasn't seen well enough.
+    var colorData: Data?
+
+    var color: RGBColor? {
+        get { colorData.flatMap { try? JSONDecoder().decode(RGBColor.self, from: $0) } }
+        set { colorData = newValue.flatMap { try? JSONEncoder().encode($0) } }
+    }
+
     var runtime: DetectedSurface {
-        DetectedSurface(id: id, kind: kind, confidence: confidence, footprint: footprint, interiorState: interiorState)
+        DetectedSurface(id: id, kind: kind, confidence: confidence, footprint: footprint, interiorState: interiorState, color: color)
     }
 }
 
@@ -231,7 +250,22 @@ final class StoredObject {
         self.userCorrectedCategory = false
     }
 
+    /// JSON-encoded `ObjectShapeHints` from RoomPlan.
+    var shapeHintsData: Data?
+    /// JSON-encoded `ObjectAppearance` measured from the camera.
+    var appearanceData: Data?
+
+    var shapeHints: ObjectShapeHints? {
+        get { shapeHintsData.flatMap { try? JSONDecoder().decode(ObjectShapeHints.self, from: $0) } }
+        set { shapeHintsData = newValue.flatMap { try? JSONEncoder().encode($0) } }
+    }
+
+    var appearance: ObjectAppearance? {
+        get { appearanceData.flatMap { try? JSONDecoder().decode(ObjectAppearance.self, from: $0) } }
+        set { appearanceData = newValue.flatMap { try? JSONEncoder().encode($0) } }
+    }
+
     var runtime: DetectedRoomObject {
-        DetectedRoomObject(id: id, category: category, confidence: confidence, footprint: footprint, note: note)
+        DetectedRoomObject(id: id, category: category, confidence: confidence, footprint: footprint, note: note, shapeHints: shapeHints, appearance: appearance)
     }
 }

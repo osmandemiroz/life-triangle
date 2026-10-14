@@ -279,7 +279,9 @@ nonisolated enum ArchetypeClassifier {
     /// The most likely archetype for a scanned object, from its RoomPlan category and its shape.
     /// `baseAboveFloor` is how high its bottom sits, and `hasSupportBelow` whether another scanned
     /// object is directly under it.
-    static func classify(category: RoomObjectCategory, footprint: OrientedRect2D, baseAboveFloor: Float, hasSupportBelow: Bool, roomUse: RoomUse) -> ObjectArchetype {
+    /// RoomPlan's shape `hints`, when present, settle what the size alone can't: a swivel chair is
+    /// an office chair, a coffee table is a coffee table, tall open shelving is a bookcase.
+    static func classify(category: RoomObjectCategory, footprint: OrientedRect2D, baseAboveFloor: Float, hasSupportBelow: Bool, roomUse: RoomUse, hints: ObjectShapeHints? = nil) -> ObjectArchetype {
         let height = footprint.verticalExtent
         let thin = min(footprint.halfWidth, footprint.halfDepth) * 2
         let area = footprint.footprintAreaSquareMeters
@@ -287,6 +289,7 @@ nonisolated enum ArchetypeClassifier {
         switch category {
         case .storage:
             if baseAboveFloor > 0.4 && !hasSupportBelow { return .wallCabinet }
+            if height >= 1.4 && hints?.storageKind == .shelf { return .bookcase }
             if height >= 1.4 { return thin <= 0.45 ? .bookcase : .wardrobe }
             if height >= 0.75 {
                 if thin < 0.38 { return .bookcase }
@@ -304,8 +307,10 @@ nonisolated enum ArchetypeClassifier {
         case .television:
             return baseAboveFloor > 0.5 && !hasSupportBelow ? .wallTelevision : .television
         case .table:
+            if hints?.tableKind == .coffee { return .coffeeTable }
             return height < 0.55 ? .coffeeTable : .diningTable
         case .chair:
+            if hints?.chairKind == .swivel || hints?.chairHasStarBase == true { return .officeChair }
             return .chair
         case .sofa:
             return .sofa

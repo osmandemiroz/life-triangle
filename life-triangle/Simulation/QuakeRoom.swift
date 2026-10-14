@@ -22,6 +22,10 @@ nonisolated struct QuakeRoomInput: Sendable {
     var building: BuildingProfile = .default
     /// Fixes the user has marked done, per object.
     var completedFixes: [UUID: Set<FixKind>] = [:]
+    /// A seamless floor texture (PNG) cut from the scan's camera images, for the 3D model only.
+    var floorTexture: Data?
+    /// The real-world size of one tile of `floorTexture`, m.
+    var floorTextureTileSize: Float = 0.8
 }
 
 nonisolated struct QuakeBody: Identifiable, Sendable {
@@ -180,7 +184,8 @@ nonisolated enum QuakeBodyBuilder {
                 footprint: object.footprint,
                 baseAboveFloor: object.footprint.minY - floorY,
                 hasSupportBelow: host != nil,
-                roomUse: input.building.roomUse
+                roomUse: input.building.roomUse,
+                hints: object.shapeHints
             )
         }
 

@@ -152,13 +152,20 @@ nonisolated struct DetectedRoomObject: Identifiable, Codable, Hashable, Sendable
     var confidence: ScanConfidence
     var footprint: OrientedRect2D
     var note: String
+    /// RoomPlan's shape details (round table, swivel chair…), for the 3D model and the simulator's
+    /// guess of what the object is. Never used by the safety engine.
+    var shapeHints: ObjectShapeHints?
+    /// Colors measured from the camera, for the 3D model only.
+    var appearance: ObjectAppearance?
 
-    init(id: UUID = UUID(), category: RoomObjectCategory, confidence: ScanConfidence, footprint: OrientedRect2D, note: String = "") {
+    init(id: UUID = UUID(), category: RoomObjectCategory, confidence: ScanConfidence, footprint: OrientedRect2D, note: String = "", shapeHints: ObjectShapeHints? = nil, appearance: ObjectAppearance? = nil) {
         self.id = id
         self.category = category
         self.confidence = confidence
         self.footprint = footprint
         self.note = note
+        self.shapeHints = shapeHints
+        self.appearance = appearance
     }
 }
 
@@ -169,12 +176,15 @@ nonisolated struct DetectedSurface: Identifiable, Codable, Hashable, Sendable {
     var confidence: ScanConfidence
     var footprint: OrientedRect2D
     var interiorState: InteriorWallState
+    /// The paint, door, or floor color measured from the camera, for the 3D model only.
+    var color: RGBColor?
 
-    init(id: UUID = UUID(), kind: RoomSurfaceKind, confidence: ScanConfidence, footprint: OrientedRect2D, interiorState: InteriorWallState = .unknown) {
+    init(id: UUID = UUID(), kind: RoomSurfaceKind, confidence: ScanConfidence, footprint: OrientedRect2D, interiorState: InteriorWallState = .unknown, color: RGBColor? = nil) {
         self.id = id
         self.kind = kind
         self.confidence = confidence
         self.footprint = footprint
         self.interiorState = interiorState
+        self.color = color
     }
 }

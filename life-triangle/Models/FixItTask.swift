@@ -100,8 +100,16 @@ extension ScannedSpace {
             verifications: verificationMap(),
             archetypeOverrides: overrides,
             building: effectiveBuildingProfile,
-            completedFixes: fixes(done: true)
+            completedFixes: fixes(done: true),
+            floorTexture: floorTextureData,
+            floorTextureTileSize: Float(floorTextureTileSize ?? 0.8)
         )
+    }
+
+    /// Where the cover photo was taken from, for drawing the model from the same viewpoint.
+    var coverPhotoPose: CameraPose? {
+        get { coverPhotoPoseData.flatMap { try? JSONDecoder().decode(CameraPose.self, from: $0) } }
+        set { coverPhotoPoseData = newValue.flatMap { try? JSONEncoder().encode($0) } }
     }
 }
 

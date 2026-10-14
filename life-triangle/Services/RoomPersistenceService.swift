@@ -17,10 +17,23 @@ import SwiftData
 @MainActor
 enum RoomPersistenceService {
 
-    static func createScannedSpace(from room: CapturedRoom, name: String, isLidarScan: Bool, worldMapData: Data?, context: ModelContext) -> ScannedSpace {
-        let surfaces = RoomPlanMapper.mapSurfaces(room)
-        let objects = RoomPlanMapper.mapObjects(room)
-        return insertScannedSpace(name: name, surfaces: surfaces, objects: objects, isLidarScan: isLidarScan, worldMapData: worldMapData, context: context)
+    static func createScannedSpace(from room: CapturedRoom, name: String, isLidarScan: Bool, worldMapData: Data?, appearance: RoomAppearanceAnalyzer.Result?, context: ModelContext) -> ScannedSpace {
+        var surfaces = RoomPlanMapper.mapSurfaces(room)
+        var objects = RoomPlanMapper.mapObjects(room)
+        if let appearance {
+            for index in objects.indices { objects[index].appearance = appearance.objects[objects[index].id] }
+            for index in surfaces.indices { surfaces[index].color = appearance.surfaces[surfaces[index].id] }
+        }
+        let space = insertScannedSpace(name: name, surfaces: surfaces, objects: objects, isLidarScan: isLidarScan, worldMapData: worldMapData, context: context)
+        if let appearance {
+            space.floorTextureData = appearance.floorTexture
+            space.floorTextureTileSize = appearance.floorTexture == nil ? nil : Double(appearance.floorTextureTileSize)
+            space.coverPhotoData = appearance.coverPhoto
+            space.coverPhotoPose = appearance.coverPose
+            space.thumbnailData = appearance.coverPhoto.flatMap { RoomPhoto.thumbnail(from: $0, maxPixelSize: 480) }
+            save(context)
+        }
+        return space
     }
 
     /// Persists already-mapped geometry. Separated from `createScannedSpace(from:)` so rooms can be
@@ -36,11 +49,14 @@ enum RoomPersistenceService {
 
         for surface in surfaces {
             let stored = StoredSurface(kind: surface.kind, confidence: surface.confidence, footprint: surface.footprint, interiorState: surface.interiorState)
+            stored.color = surface.color
             context.insert(stored)
             space.surfaces.append(stored)
         }
         for object in objects {
             let stored = StoredObject(id: object.id, category: object.category, confidence: object.confidence, footprint: object.footprint, note: object.note)
+            stored.shapeHints = object.shapeHints
+            stored.appearance = object.appearance
             context.insert(stored)
             space.objects.append(stored)
         }
@@ -189,19 +205,71 @@ enum RoomPersistenceService {
 }
 
 /// Converts RoomPlan's `CapturedRoom` into the app's own plain, engine-facing value types.
-/// This is the only place in the app that reads RoomPlan's category/confidence enums directly.
-private enum RoomPlanMapper {
+/// This is the only place in the app that reads RoomPlan's category/confidence/attribute enums directly.
+enum RoomPlanMapper {
 
     static func mapObjects(_ room: CapturedRoom) -> [DetectedRoomObject] {
         room.objects.map { object in
             let transform = Transform3D(object.transform)
+            let hints = mapShapeHints(object)
             return DetectedRoomObject(
                 id: object.identifier,
                 category: mapObjectCategory(object.category),
                 confidence: mapConfidence(object.confidence),
-                footprint: OrientedRect2D(center: transform.translation, dimensions: Dimensions3D(object.dimensions), yaw: transform.yaw)
+                footprint: OrientedRect2D(center: transform.translation, dimensions: Dimensions3D(object.dimensions), yaw: transform.yaw),
+                shapeHints: hints.isEmpty ? nil : hints
             )
         }
+    }
+
+    /// RoomPlan's attributes for an object (iOS 17+): table shape, chair type, sofa layout, storage type.
+    private static func mapShapeHints(_ object: CapturedRoom.Object) -> ObjectShapeHints {
+        var hints = ObjectShapeHints()
+        switch object.attribute(of: TableShapeType.self) {
+        case .rectangular: hints.tableShape = .rectangular
+        case .circularElliptic: hints.tableShape = .round
+        case .lShaped: hints.tableShape = .lShaped
+        default: break
+        }
+        switch object.attribute(of: TableType.self) {
+        case .coffee: hints.tableKind = .coffee
+        case .dining: hints.tableKind = .dining
+        default: break
+        }
+        switch object.attribute(of: ChairType.self) {
+        case .dining: hints.chairKind = .dining
+        case .stool: hints.chairKind = .stool
+        case .swivel: hints.chairKind = .swivel
+        default: break
+        }
+        switch object.attribute(of: ChairArmType.self) {
+        case .existing: hints.chairHasArms = true
+        case .missing: hints.chairHasArms = false
+        default: break
+        }
+        switch object.attribute(of: ChairBackType.self) {
+        case .existing: hints.chairHasBack = true
+        case .missing: hints.chairHasBack = false
+        default: break
+        }
+        switch object.attribute(of: ChairLegType.self) {
+        case .star: hints.chairHasStarBase = true
+        case .four: hints.chairHasStarBase = false
+        default: break
+        }
+        switch object.attribute(of: SofaType.self) {
+        case .rectangular: hints.sofaKind = .rectangular
+        case .lShaped: hints.sofaKind = .lShaped
+        case .lShapedExtension: hints.sofaKind = .lShapedExtension
+        case .singleSeat: hints.sofaKind = .singleSeat
+        default: break
+        }
+        switch object.attribute(of: StorageType.self) {
+        case .cabinet: hints.storageKind = .cabinet
+        case .shelf: hints.storageKind = .shelf
+        default: break
+        }
+        return hints
     }
 
     static func mapSurfaces(_ room: CapturedRoom) -> [DetectedSurface] {

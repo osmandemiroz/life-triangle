@@ -40,6 +40,11 @@ final class RoomScanManager: NSObject {
     /// Archived `ARWorldMap` for the finished scan, or nil if ARKit couldn't provide one.
     private(set) var worldMapData: Data?
 
+    /// Keeps camera frames during the scan, so the 3D model can take the room's real colors.
+    let frameRecorder = RoomFrameRecorder()
+    /// Reads colors from the recorded frames once the scan is processed, while the user names the room.
+    private var appearanceTask: Task<RoomAppearanceAnalyzer.Result, Never>?
+
     /// Set when the user abandons a scan, so a late RoomPlan result can't resurrect it.
     private var isCancelled = false
 
@@ -67,8 +72,16 @@ final class RoomScanManager: NSObject {
         windowCount = 0
         objectCount = 0
         latestInstructionText = nil
+        appearanceTask?.cancel()
+        appearanceTask = nil
         scanState = .scanning
         captureView.captureSession.run(configuration: RoomCaptureSession.Configuration())
+        let session = captureView.captureSession.arSession
+        Task {
+            await frameRecorder.reset()
+            guard scanState == .scanning else { return }
+            frameRecorder.start(session: session)
+        }
     }
 
     /// Ends live capture. The world map is captured first, while the AR session is still running;
@@ -76,6 +89,7 @@ final class RoomScanManager: NSObject {
     func finishSession() {
         guard scanState == .scanning else { return }
         scanState = .processing
+        frameRecorder.stop()
         Task {
             worldMapData = await captureWorldMap()
             if worldMapData == nil {
@@ -88,10 +102,44 @@ final class RoomScanManager: NSObject {
 
     func cancelSession() {
         isCancelled = true
+        frameRecorder.stop()
+        appearanceTask?.cancel()
+        appearanceTask = nil
         if scanState == .scanning || scanState == .processing {
             captureView.captureSession.stop()
         }
         scanState = .idle
+    }
+
+    /// The room's measured colors, floor texture, and cover photo; waits for the analysis if it is
+    /// still running. Nil if no scan has finished.
+    func appearance() async -> RoomAppearanceAnalyzer.Result? {
+        await appearanceTask?.value
+    }
+
+    /// A room name from RoomPlan's own guess of what kind of room this is, if it made one.
+    var suggestedRoomName: String? {
+        guard let label = capturedRoom?.sections.first?.label else { return nil }
+        switch label {
+        case .livingRoom: return String(localized: "Living Room")
+        case .bedroom: return String(localized: "Bedroom")
+        case .bathroom: return String(localized: "Bathroom")
+        case .kitchen: return String(localized: "Kitchen")
+        case .diningRoom: return String(localized: "Dining Room")
+        default: return nil
+        }
+    }
+
+    private func startAppearanceAnalysis(for room: CapturedRoom) {
+        let objects = RoomPlanMapper.mapObjects(room)
+        let surfaces = RoomPlanMapper.mapSurfaces(room)
+        let recorder = frameRecorder
+        appearanceTask = Task {
+            let keyframes = await recorder.keyframes()
+            let result = await RoomAppearanceAnalyzer.analyze(objects: objects, surfaces: surfaces, keyframes: keyframes)
+            AppLog.scan.info("Measured colors for \(result.objects.count, privacy: .public) of \(objects.count, privacy: .public) objects from \(keyframes.count, privacy: .public) frames.")
+            return result
+        }
     }
 
     private func captureWorldMap() async -> Data? {
@@ -158,6 +206,7 @@ extension RoomScanManager: RoomCaptureViewDelegate {
                 self.scanState = .failed(message)
             } else {
                 self.capturedRoom = processedResult
+                self.startAppearanceAnalysis(for: processedResult)
                 self.scanState = .completed
             }
         }

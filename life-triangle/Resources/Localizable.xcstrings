@@ -782,6 +782,7 @@
 
     },
     "Accepted Zones (green)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -849,6 +850,7 @@
       }
     },
     "Add Sample Room" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -999,6 +1001,7 @@
 
     },
     "All Rooms" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2287,6 +2290,7 @@
       }
     },
     "Developer" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3068,9 +3072,6 @@
     "Earthquake test — %@" : {
 
     },
-    "Earthquake test: %@" : {
-
-    },
     "Estimated from its measured size and what it is, including typical contents — shelves and cabinets are assumed to be in use. If the type is wrong, correct it with the menu at the top." : {
 
     },
@@ -3310,6 +3311,7 @@
       }
     },
     "Find where to take cover and what to avoid. Takes about 5 minutes." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3932,6 +3934,7 @@
       }
     },
     "Hazard Zones (red)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6326,6 +6329,7 @@
       }
     },
     "No scanned rooms available." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6380,6 +6384,7 @@
 
     },
     "None" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7632,6 +7637,7 @@
 
     },
     "Rejected Candidates (yellow)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7910,6 +7916,7 @@
       }
     },
     "RoomPlan Objects (blue)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8231,6 +8238,7 @@
       }
     },
     "Scan a room to save its safety map here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8347,6 +8355,7 @@
       }
     },
     "Scan your first room" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8942,6 +8951,7 @@
       }
     },
     "Spatial Debug Mode" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9582,6 +9592,7 @@
       }
     },
     "Tap for immediate guidance — works offline" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10825,9 +10836,6 @@
           }
         }
       }
-    },
-    "Watch a demo room shake and see what falls — no scan needed" : {
-
     },
     "Watch a simulated earthquake shake this room's furniture. You'll see what slides, topples, or falls — and get a ranked list of what to secure first, with the fix for each." : {
 

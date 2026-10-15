@@ -3,8 +3,8 @@
 //  life-triangleTests
 //
 //  The app's own scanner: the embedded detector, image orientation, lifting
-//  detections into 3D with depth, fusing them across frames, box fitting, and
-//  the room-shell estimate from ARKit planes.
+//  detections into 3D with depth, fusing them across frames, box fitting, the
+//  room-shell estimate from ARKit planes, and stairs found from their treads.
 //
 //  DetectorFixtureRoom.jpg is "The living room that needs houseplants"
 //  (Wikimedia Commons, CC0), downscaled.
@@ -390,6 +390,164 @@ struct RoomLayoutEstimatorTests {
         let layout = RoomLayoutEstimator.estimate(planes: [], viewpoints: [[0, 1.5, 0], [1, 1.4, 0]])
         #expect(abs(layout.floorY - (1.4 - 1.35)) < 1e-4)
         #expect(layout.walls.isEmpty)
+    }
+}
+
+// MARK: - Stairs
+
+struct StairEstimatorTests {
+    /// A horizontal rectangle `width` across and `depth` along `ascent`, centered at `center`.
+    static func tread(_ kind: PlaneSnapshot.Kind, center: SIMD2<Float>, height: Float, ascent: SIMD2<Float>, width: Float, depth: Float) -> PlaneSnapshot {
+        let across = SIMD2(-ascent.y, ascent.x)
+        let corners: [SIMD2<Float>] = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+        return PlaneSnapshot(kind: kind, isVertical: false, normal: [0, 1, 0], boundary: corners.map { corner in
+            let point = center + across * (corner.x * width / 2) + ascent * (corner.y * depth / 2)
+            return [point.x, height, point.y]
+        })
+    }
+
+    /// A straight flight's treads: the bottom riser at `start`, climbing along `ascent` from `floorY`.
+    /// ARKit classifies treads inconsistently, so their kinds vary.
+    static func flight(count: Int = 6, start: SIMD2<Float>, ascent: SIMD2<Float>, floorY: Float, rise: Float = 0.18, going: Float = 0.27, width: Float = 0.9, kind: PlaneSnapshot.Kind? = nil, skipping: Set<Int> = []) -> [PlaneSnapshot] {
+        let kinds: [PlaneSnapshot.Kind] = [.floor, .other, .seat, .other, .table, .floor]
+        let ascent = simd_normalize(ascent)
+        return (0..<count).filter { !skipping.contains($0) }.map { step in
+            tread(
+                kind ?? kinds[step % kinds.count], center: start + ascent * (going * (Float(step) + 0.5)),
+                height: floorY + rise * Float(step + 1), ascent: ascent, width: width, depth: going - 0.01
+            )
+        }
+    }
+
+    @Test func findsAStraightFlightFromItsTreads() throws {
+        let planes = Self.flight(start: [0, 1], ascent: [0, -1], floorY: 0) + [RoomLayoutEstimatorTests.floor(width: 4, depth: 4, y: 0)]
+        let runs = StairEstimator.estimate(planes: planes, floorY: 0, dominantYaw: 0)
+        #expect(runs.count == 1)
+        let run = try #require(runs.first)
+        #expect(run.stepCount == 6)
+        #expect(run.treadCount == 6)
+        #expect(abs(run.rise - 0.18) < 0.005)
+        #expect(abs(run.going - 0.27) < 0.005)
+        #expect(simd_distance(run.ascent, [0, -1]) < 1e-3)
+        let box = run.footprint
+        #expect(abs(box.halfWidth * 2 - 0.9) < 0.02)
+        // From the bottom riser at z = 1 to the back of the sixth tread.
+        #expect(abs(box.halfDepth * 2 - 6 * 0.27) < 0.02)
+        #expect(abs(box.centerZ - (1 - 3 * 0.27)) < 0.02)
+        #expect(abs(box.centerX) < 0.01)
+        #expect(box.minY == 0)
+        #expect(abs(box.maxY - 6 * 0.18) < 0.01)
+        // Local +Z points down the flight, toward the bottom step.
+        #expect(simd_dot(BoxFitter.axes(yaw: box.yaw).z, run.ascent) < -0.99)
+        #expect(run.roomObject().category == .stairs)
+        #expect(run.roomObject().confidence == .high)
+    }
+
+    @Test func followsAFlightTurnedAwayFromTheWalls() throws {
+        let angle: Float = 30 * .pi / 180
+        let ascent = SIMD2(sin(angle), cos(angle))
+        let planes = Self.flight(count: 5, start: [1, -2], ascent: ascent, floorY: -1.2, rise: 0.16, going: 0.3, width: 1.1)
+        // The walls run along the world axes; the treads themselves show the flight's direction.
+        let run = try #require(StairEstimator.estimate(planes: planes, floorY: -1.2, dominantYaw: 0).first)
+        #expect(simd_dot(run.ascent, ascent) > 0.999)
+        #expect(run.stepCount == 5)
+        #expect(abs(run.rise - 0.16) < 0.005)
+        #expect(abs(run.going - 0.3) < 0.005)
+        #expect(abs(run.footprint.halfWidth * 2 - 1.1) < 0.02)
+        #expect(abs(run.footprint.halfDepth * 2 - 1.5) < 0.02)
+        let middle = SIMD2<Float>(1, -2) + ascent * 0.75
+        #expect(simd_distance(SIMD2(run.footprint.centerX, run.footprint.centerZ), middle) < 0.02)
+        #expect(run.footprint.minY == -1.2)
+    }
+
+    @Test func bridgesTreadsTheScanMissed() throws {
+        // Seven steps; ARKit missed the bottom tread and the fourth.
+        let planes = Self.flight(count: 7, start: [0, 0], ascent: [1, 0], floorY: 0, skipping: [0, 3])
+        let run = try #require(StairEstimator.estimate(planes: planes, floorY: 0, dominantYaw: nil).first)
+        #expect(run.treadCount == 5)
+        #expect(run.stepCount == 7)
+        #expect(run.footprint.minY == 0)
+        #expect(abs(run.footprint.maxY - 7 * 0.18) < 0.01)
+        #expect(abs(run.footprint.halfDepth * 2 - 7 * 0.27) < 0.02)
+        #expect(abs(run.footprint.centerX - 3.5 * 0.27) < 0.02)
+        #expect(run.roomObject().confidence == .high)
+    }
+
+    @Test func treadsSeenInPiecesStayOneFlight() throws {
+        var planes = Self.flight(count: 4, start: [0, 0], ascent: [0, 1], floorY: 0, width: 1.0, skipping: [1])
+        // The second tread was found as two separate halves.
+        planes += [-0.27, 0.23].map { x in
+            Self.tread(.other, center: [x, 0.27 * 1.5], height: 0.36, ascent: [0, 1], width: 0.46, depth: 0.26)
+        }
+        let runs = StairEstimator.estimate(planes: planes, floorY: 0, dominantYaw: 0)
+        #expect(runs.count == 1)
+        #expect(runs.first?.treadCount == 4)
+        #expect(runs.first?.stepCount == 4)
+        #expect(runs.first?.roomObject().confidence == .medium)
+    }
+
+    @Test func stairsDownFromTheFloorDontLowerIt() throws {
+        // A stairwell in the room going down to the floor below; its wide treads are classified as floor.
+        let lowerFloor: Float = -1.4 - 6 * 0.18
+        let down = Self.flight(count: 5, start: [1, 0], ascent: [0, -1], floorY: lowerFloor, width: 1.2, kind: .floor)
+        let layout = RoomLayoutEstimator.estimate(planes: RoomLayoutEstimatorTests.room() + down, viewpoints: [[0, 0, 0]])
+        #expect(abs(layout.floorY + 1.4) < 1e-4)
+        #expect(layout.walls.count == 4)
+        #expect(layout.stairs.count == 1)
+        let box = try #require(layout.stairs.first?.footprint)
+        #expect(abs(box.minY - lowerFloor) < 0.01)
+        #expect(abs(box.maxY - (lowerFloor + 5 * 0.18)) < 0.01)
+    }
+
+    @Test func shelvesStackedStraightUpAreNotStairs() {
+        let shelves = (1...5).map { level in
+            Self.tread(.other, center: [0, 0], height: Float(level) * 0.2, ascent: [0, 1], width: 0.8, depth: 0.3)
+        }
+        #expect(StairEstimator.estimate(planes: shelves, floorY: 0, dominantYaw: 0).isEmpty)
+    }
+
+    @Test func furnitureTopsInARowAreNotStairs() {
+        // A footstool, a bench, a side table, and a desk, each a little higher and further than the
+        // last. At most two of them are a step apart, and a flight needs three treads.
+        let tops = [(z: Float(0), height: Float(0.4)), (0.3, 0.48), (0.55, 0.62), (1.0, 0.75)].map { top in
+            Self.tread(.table, center: [0, top.z], height: top.height, ascent: [0, 1], width: 0.6, depth: 0.2)
+        }
+        #expect(StairEstimator.estimate(planes: tops, floorY: 0, dominantYaw: 0).isEmpty)
+    }
+
+    @Test func twoStepsOrALadderAreNotAFlight() {
+        let twoSteps = Self.flight(count: 2, start: [0, 0], ascent: [0, 1], floorY: 0)
+        #expect(StairEstimator.estimate(planes: twoSteps, floorY: 0, dominantYaw: 0).isEmpty)
+        let ladder = Self.flight(count: 5, start: [0, 0], ascent: [0, 1], floorY: 0, rise: 0.28, going: 0.12, width: 0.45)
+        #expect(StairEstimator.estimate(planes: ladder, floorY: 0, dominantYaw: 0).isEmpty)
+    }
+
+    @Test func stairsComeOutOfTheFinishedScan() async throws {
+        let processor = try SpatialScanProcessor()
+        // Along the 4 × 3 m room's west wall, climbing north from the south wall.
+        let stairs = Self.flight(start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4, width: 0.8)
+        _ = await processor.updateLayout(planes: RoomLayoutEstimatorTests.room() + stairs, viewpoint: [0, 0, 0])
+        let output = await processor.finish()
+        let found = output.objects.filter { $0.category == .stairs }
+        #expect(found.count == 1)
+        let flight = try #require(found.first)
+        #expect(abs(flight.footprint.centerX + 1.5) < 0.02)
+        #expect(abs(flight.footprint.halfDepth * 2 - 6 * 0.27) < 0.03)
+        #expect(abs(flight.footprint.minY + 1.4) < 1e-4)
+        // The safety engine never offers them as a protection area.
+        let hazards = HazardAssessmentEngine.generateHazards(objects: output.objects, surfaces: output.surfaces, manualHazards: [], verifications: [:])
+        #expect(hazards.contains { $0.kind == .stairs && $0.relatedObjectID == flight.id })
+    }
+
+    @Test func stairsKeepTheirIDAsMoreTreadsAreFound() async throws {
+        let processor = try SpatialScanProcessor()
+        let room = RoomLayoutEstimatorTests.room()
+        _ = await processor.updateLayout(planes: room + Self.flight(count: 4, start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4), viewpoint: [0, 0, 0])
+        let early = try #require(await processor.finish().objects.first(where: { $0.category == .stairs }))
+        _ = await processor.updateLayout(planes: room + Self.flight(count: 6, start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4), viewpoint: [0.5, 0, 0])
+        let later = try #require(await processor.finish().objects.first(where: { $0.category == .stairs }))
+        #expect(later.id == early.id)
+        #expect(later.footprint.halfDepth > early.footprint.halfDepth)
     }
 }
 

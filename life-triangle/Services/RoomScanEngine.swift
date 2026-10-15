@@ -32,8 +32,8 @@ enum ScanEngineKind: String, CaseIterable, Identifiable, Sendable {
 
     var summary: String {
         switch self {
-        case .safeZone: return String(localized: "Also finds lamps, mirrors, pictures, ceiling lights and fans, and pianos.")
-        case .roomPlan: return String(localized: "Apple's room scanner. Finds furniture, appliances, stairs, and fireplaces.")
+        case .safeZone: return String(localized: "Also finds lamps, mirrors, pictures, ceiling lights and fans, pianos, and stairs. It can't recognize fireplaces, so Apple RoomPlan is recommended for rooms with one.")
+        case .roomPlan: return String(localized: "Apple's room scanner. Finds furniture, appliances, stairs, and fireplaces. Recommended for rooms with a fireplace.")
         }
     }
 

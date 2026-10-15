@@ -12,6 +12,7 @@ struct SettingsView: View {
     @AppStorage(HapticsService.enabledKey) private var hapticsEnabled = true
     @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = true
     @AppStorage(StorageKey.hideGettingStarted) private var hideGettingStarted = false
+    @AppStorage(ScanEngineKind.storageKey) private var scanEngine = ScanEngineKind.safeZone
     @Query private var spaces: [ScannedSpace]
 
     @State private var isConfirmingChecklistReset = false
@@ -43,6 +44,20 @@ struct SettingsView: View {
                 Text(String(localized: "Preferences"))
             } footer: {
                 Text(String(localized: "Vibrations mark each step of the drill, the start of Earthquake Mode, and the shaking in the earthquake simulator."))
+            }
+
+            Section {
+                Picker(selection: $scanEngine) {
+                    ForEach(ScanEngineKind.allCases) { kind in
+                        Text(kind.displayName).tag(kind)
+                    }
+                } label: {
+                    Label(String(localized: "Scanner"), systemImage: "camera.metering.matrix")
+                }
+            } header: {
+                Text(String(localized: "Room Scanning"))
+            } footer: {
+                Text(scanEngine.summary + " " + String(localized: "Both run entirely on this iPhone."))
             }
 
             Section(String(localized: "About")) {

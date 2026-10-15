@@ -1065,6 +1065,22 @@
         }
       }
     },
+    "Also finds lamps, mirrors, pictures, ceiling lights and fans, and pianos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also finds lamps, mirrors, pictures, ceiling lights and fans, and pianos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lambaları, aynaları, tabloları, tavan lambalarını, vantilatörleri ve piyanoları da bulur."
+          }
+        }
+      }
+    },
     "Always follow instructions from local emergency authorities." : {
       "localizations" : {
         "en" : {
@@ -1290,6 +1306,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taramanın gözden kaçırdığı bir şey var mı?"
+          }
+        }
+      }
+    },
+    "Apple RoomPlan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple RoomPlan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple RoomPlan"
+          }
+        }
+      }
+    },
+    "Apple's room scanner. Finds furniture, appliances, stairs, and fireplaces." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple's room scanner. Finds furniture, appliances, stairs, and fireplaces."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple'ın oda tarayıcısı. Mobilyaları, ev aletlerini, merdivenleri ve şömineleri bulur."
           }
         }
       }
@@ -1643,6 +1691,22 @@
     "Bookcase" : {
 
     },
+    "Both run entirely on this iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both run entirely on this iPhone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İkisi de tamamen bu iPhone'da çalışır."
+          }
+        }
+      }
+    },
     "Brick or stone" : {
 
     },
@@ -1739,6 +1803,22 @@
     },
     "Castor cups" : {
 
+    },
+    "Ceiling Light or Fan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceiling Light or Fan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavan Lambası veya Vantilatör"
+          }
+        }
+      }
     },
     "Chair" : {
       "localizations" : {
@@ -5102,6 +5182,22 @@
     "Laminate or vinyl" : {
 
     },
+    "Lamp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lamp"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lamba"
+          }
+        }
+      }
+    },
     "Large window nearby. Possible falling glass." : {
       "localizations" : {
         "en" : {
@@ -5162,6 +5258,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Güvenli noktaları kendiniz nasıl seçeceğinizi öğrenin"
+          }
+        }
+      }
+    },
+    "LiDAR depth" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiDAR depth"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiDAR derinliği"
           }
         }
       }
@@ -5998,6 +6110,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yavaşça hareket edin; tüm duvarları, pencereleri ve mobilyaları tarayın"
+          }
+        }
+      }
+    },
+    "Move your phone slowly to get started" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move your phone slowly to get started"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlamak için telefonunuzu yavaşça hareket ettirin"
           }
         }
       }
@@ -6968,6 +7096,22 @@
         }
       }
     },
+    "Piano" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piano"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piyano"
+          }
+        }
+      }
+    },
     "Play" : {
 
     },
@@ -7002,6 +7146,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Her duvara, pencereye ve büyük mobilyaya doğrultun. Siz ilerledikçe çizim tamamlanır."
+          }
+        }
+      }
+    },
+    "Point at furniture, lamps, mirrors, and pictures" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point at furniture, lamps, mirrors, and pictures"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobilyalara, lambalara, aynalara ve tablolara doğrultun"
+          }
+        }
+      }
+    },
+    "Point the camera at each wall in turn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point the camera at each wall in turn"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamerayı sırayla her duvara doğrultun"
           }
         }
       }
@@ -7569,6 +7745,22 @@
         }
       }
     },
+    "Recognized: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognized: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanınanlar: %@"
+          }
+        }
+      }
+    },
     "Recommended" : {
       "localizations" : {
         "en" : {
@@ -7867,6 +8059,22 @@
         }
       }
     },
+    "Room Scanning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Room Scanning"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oda Tarama"
+          }
+        }
+      }
+    },
     "Room scanning needs a LiDAR scanner, found on iPhone Pro models and recent iPad Pro models. Without one, you can still use Earthquake Mode, the drill, the checklist, and the guides." : {
       "localizations" : {
         "en" : {
@@ -7933,6 +8141,7 @@
       }
     },
     "RoomPlan support" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8176,6 +8385,22 @@
         }
       }
     },
+    "SafeZone Detector" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Detector"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Algılayıcı"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "en" : {
@@ -8367,6 +8592,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İlk odanızı tarayın"
+          }
+        }
+      }
+    },
+    "Scanner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarayıcı"
           }
         }
       }
@@ -9828,6 +10069,22 @@
         }
       }
     },
+    "The on-device object detector couldn't be loaded." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The on-device object detector couldn't be loaded."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihazdaki nesne algılayıcı yüklenemedi."
+          }
+        }
+      }
+    },
     "The physics behind the earthquake test" : {
       "localizations" : {
         "tr" : {
@@ -9892,6 +10149,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarama tamamlanamadı"
+          }
+        }
+      }
+    },
+    "The scan ended before anything was measured." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The scan ended before anything was measured."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarama, hiçbir şey ölçülmeden sona erdi."
           }
         }
       }
@@ -10086,6 +10359,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu cihaz RoomPlan taramasını desteklemiyor."
+          }
+        }
+      }
+    },
+    "This device doesn't have the LiDAR scanner room scanning needs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device doesn't have the LiDAR scanner room scanning needs."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazda oda taraması için gereken LiDAR tarayıcı yok."
           }
         }
       }
@@ -10655,6 +10944,22 @@
         }
       }
     },
+    "Walk around large furniture to measure its full size" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk around large furniture to measure its full size"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyük mobilyaların tam boyutunu ölçmek için etraflarında dolaşın"
+          }
+        }
+      }
+    },
     "Walk around with your camera" : {
       "localizations" : {
         "tr" : {
@@ -10766,6 +11071,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Televizyonları duvara monte edin veya sehpalarına kayışla bağlayın. Aynısını bilgisayar monitörleri için de yapın."
+          }
+        }
+      }
+    },
+    "Wall-Mounted Item" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wall-Mounted Item"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvara Asılı Eşya"
           }
         }
       }

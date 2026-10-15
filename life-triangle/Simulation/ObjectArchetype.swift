@@ -127,7 +127,9 @@ nonisolated enum ObjectArchetype: String, Codable, CaseIterable, Hashable, Senda
         case .chair: return [.chair, .officeChair]
         case .sofa: return [.sofa]
         case .bed: return [.bed, .crib]
-        case .sink, .toilet, .bathtub, .dishwasher, .fireplace, .stairs: return [.builtIn]
+        case .piano: return [.piano]
+        case .lamp: return [.unknownObject]
+        case .sink, .toilet, .bathtub, .dishwasher, .fireplace, .stairs, .ceilingFixture, .mirror, .wallMounted: return [.builtIn]
         case .other: return [.unknownObject, .bookcase, .cabinet, .waterHeater, .piano, .television]
         }
     }
@@ -308,6 +310,7 @@ nonisolated enum ArchetypeClassifier {
             return baseAboveFloor > 0.5 && !hasSupportBelow ? .wallTelevision : .television
         case .table:
             if hints?.tableKind == .coffee { return .coffeeTable }
+            if hints?.tableKind == .desk { return .desk }
             return height < 0.55 ? .coffeeTable : .diningTable
         case .chair:
             if hints?.chairKind == .swivel || hints?.chairHasStarBase == true { return .officeChair }
@@ -316,9 +319,13 @@ nonisolated enum ArchetypeClassifier {
             return .sofa
         case .bed:
             return roomUse == .childRoom && area < 1.0 ? .crib : .bed
-        case .sink, .toilet, .bathtub, .dishwasher, .fireplace, .stairs:
+        case .piano:
+            return .piano
+        // Wall and ceiling fixtures don't slide or rock on the floor; their hazard is falling,
+        // which the safety map covers.
+        case .sink, .toilet, .bathtub, .dishwasher, .fireplace, .stairs, .ceilingFixture, .mirror, .wallMounted:
             return .builtIn
-        case .other:
+        case .lamp, .other:
             return .unknownObject
         }
     }

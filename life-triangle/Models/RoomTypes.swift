@@ -2,16 +2,17 @@
 //  RoomTypes.swift
 //  life-triangle
 //
-//  App-owned mirrors of RoomPlan's category/confidence types, plus the plain
-//  value structs the Safety engine consumes. Keeping these separate from
-//  `RoomPlan.CapturedRoom` insulates the rest of the app (and the unit tests)
-//  from the framework's exact enum case list and makes the engine testable
-//  without importing RoomPlan at all.
+//  The app's own object/surface/confidence types, plus the plain value structs
+//  the Safety engine consumes. Both scanners (the bundled detector and Apple's
+//  RoomPlan) map into these, which insulates the rest of the app (and the
+//  unit tests) from either one and keeps the engine testable without ARKit.
 //
 
 import Foundation
 
-/// Mirrors `CapturedRoom.Object.Category`. Unknown/future RoomPlan categories map to `.other`.
+/// What a scanned object is. The first group mirrors `CapturedRoom.Object.Category`; the rest are
+/// hazards only the bundled detector finds (RoomPlan has no category for them). Unknown/future
+/// categories map to `.other`.
 nonisolated enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Sendable {
     case storage
     case refrigerator
@@ -29,6 +30,14 @@ nonisolated enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Se
     case fireplace
     case television
     case stairs
+    /// A floor or table lamp.
+    case lamp
+    /// A pendant light, chandelier, or ceiling fan.
+    case ceilingFixture
+    case mirror
+    /// A framed picture, wall clock, board, or wall-mounted air conditioner.
+    case wallMounted
+    case piano
     case other
 
     var displayName: String {
@@ -49,6 +58,11 @@ nonisolated enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Se
         case .fireplace: return String(localized: "Fireplace")
         case .television: return String(localized: "Television")
         case .stairs: return String(localized: "Stairs")
+        case .lamp: return String(localized: "Lamp")
+        case .ceilingFixture: return String(localized: "Ceiling Light or Fan")
+        case .mirror: return String(localized: "Mirror")
+        case .wallMounted: return String(localized: "Wall-Mounted Item")
+        case .piano: return String(localized: "Piano")
         case .other: return String(localized: "Object")
         }
     }
@@ -69,7 +83,20 @@ nonisolated enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Se
         case .fireplace: return "fireplace"
         case .television: return "tv"
         case .stairs: return "figure.stairs"
+        case .lamp: return "lamp.floor"
+        case .ceilingFixture: return "lamp.ceiling"
+        case .mirror: return "mirror.side.left"
+        case .wallMounted: return "photo.artframe"
+        case .piano: return "pianokeys"
         case .other: return "cube"
+        }
+    }
+
+    /// Fixed to a wall or ceiling rather than standing on the floor or furniture.
+    var isWallOrCeilingMounted: Bool {
+        switch self {
+        case .ceilingFixture, .mirror, .wallMounted: return true
+        default: return false
         }
     }
 
@@ -92,7 +119,7 @@ nonisolated enum RoomObjectCategory: String, Codable, CaseIterable, Hashable, Se
     /// Objects treated as tall/tip-prone by default, pending anchoring confirmation.
     var isPotentialTippingHazard: Bool {
         switch self {
-        case .storage, .refrigerator, .washerDryer: return true
+        case .storage, .refrigerator, .washerDryer, .piano: return true
         default: return false
         }
     }

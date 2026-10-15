@@ -89,10 +89,11 @@ nonisolated struct RGBColor: Codable, Hashable, Sendable {
     func distance(to other: RGBColor) -> Float { simd_distance(lab, other.lab) }
 }
 
-/// RoomPlan's description of an object's shape, mirrored so the rest of the app doesn't import RoomPlan.
+/// What a scanner could tell about an object's shape (RoomPlan's attributes, or the bundled
+/// detector's finer label), so the rest of the app doesn't depend on either.
 nonisolated struct ObjectShapeHints: Codable, Hashable, Sendable {
     enum TableShape: String, Codable, Sendable { case rectangular, round, lShaped }
-    enum TableKind: String, Codable, Sendable { case dining, coffee }
+    enum TableKind: String, Codable, Sendable { case dining, coffee, desk }
     enum ChairKind: String, Codable, Sendable { case dining, stool, swivel }
     enum SofaKind: String, Codable, Sendable { case rectangular, lShaped, lShapedExtension, singleSeat }
     enum StorageKind: String, Codable, Sendable { case cabinet, shelf }

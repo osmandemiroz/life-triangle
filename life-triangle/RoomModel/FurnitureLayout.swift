@@ -215,7 +215,11 @@ nonisolated struct FurnitureLayout: Sendable {
         case .builtIn:
             builder.builtIn(category: category)
         case .unknownObject:
-            builder.plainBlock()
+            if category == .lamp {
+                builder.lamp()
+            } else {
+                builder.plainBlock()
+            }
         }
         return FurnitureLayout(size: size, parts: builder.parts)
     }
@@ -807,9 +811,35 @@ nonisolated private struct PartBuilder {
             box(-w / 2 + 0.07, w / 2 - 0.07, h - 0.12, h - 0.1, d / 2 - 0.004, d / 2, .chrome)
         case .washerDryer:
             washer()
+        case .mirror:
+            let frame = min(0.04, min(w, h) * 0.08)
+            box(-w / 2, w / 2, 0, h, -d / 2, d / 2 - 0.004, .body, radius: 0.004)
+            box(-w / 2 + frame, w / 2 - frame, frame, h - frame, d / 2 - 0.004, d / 2, .glass)
+        case .wallMounted:
+            let frame = min(0.035, min(w, h) * 0.08)
+            box(-w / 2, w / 2, 0, h, -d / 2, d / 2 - 0.003, .body, radius: 0.003)
+            box(-w / 2 + frame, w / 2 - frame, frame, h - frame, d / 2 - 0.003, d / 2, .front)
+        case .ceilingFixture:
+            // A canopy at the ceiling, a drop rod, and a shade or fan body at the bottom of the box.
+            let shadeHeight = min(h * 0.45, 0.35)
+            let canopy = min(w, d) * 0.25
+            box(-canopy / 2, canopy / 2, h - 0.03, h, -canopy / 2, canopy / 2, .metal, radius: 0.01)
+            box(-0.008, 0.008, shadeHeight, h - 0.03, -0.008, 0.008, .metal)
+            cylinder(.y, -w / 2, w / 2, 0, shadeHeight, -d / 2, d / 2, .body)
         default:
             plainBlock()
         }
+    }
+
+    /// A floor lamp (tall: weighted base, pole, shade) or a table lamp (short: base and shade).
+    mutating func lamp() {
+        let shadeHeight = min(h * (h > 0.9 ? 0.25 : 0.45), 0.4)
+        let shadeWidth = min(w, d)
+        let baseWidth = shadeWidth * (h > 0.9 ? 0.7 : 0.55)
+        let baseHeight = min(0.04, h * 0.1)
+        cylinder(.y, -baseWidth / 2, baseWidth / 2, 0, baseHeight, -baseWidth / 2, baseWidth / 2, .accent)
+        box(-0.012, 0.012, baseHeight, h - shadeHeight * 0.6, -0.012, 0.012, .metal)
+        cylinder(.y, -shadeWidth / 2, shadeWidth / 2, h - shadeHeight, h, -shadeWidth / 2, shadeWidth / 2, .linen)
     }
 
     mutating func plainBlock() {

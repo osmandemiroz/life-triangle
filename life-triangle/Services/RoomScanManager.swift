@@ -2,9 +2,10 @@
 //  RoomScanManager.swift
 //  life-triangle
 //
-//  Thin, observable wrapper around RoomPlan's `RoomCaptureView`/`RoomCaptureSession`.
-//  Owns the live scan lifecycle only — safety analysis happens later, entirely
-//  offline, in `SafetyAssessmentEngine` (spec §6, §22 Screen 3).
+//  Thin, observable wrapper around RoomPlan's `RoomCaptureView`/`RoomCaptureSession`,
+//  the alternative scanner (Settings → Scanner). Owns the live scan lifecycle
+//  only — safety analysis happens later, entirely offline, in
+//  `SafetyAssessmentEngine` (spec §6, §22 Screen 3).
 //
 //  When a scan finishes, the manager also captures the scan's `ARWorldMap`.
 //  RoomPlan reports geometry in that AR session's world coordinates, so the
@@ -28,9 +29,12 @@ enum RoomScanState: Equatable, Sendable {
 
 @MainActor
 @Observable
-final class RoomScanManager: NSObject {
+final class RoomScanManager: NSObject, RoomScanEngine {
 
     let captureView: RoomCaptureView
+    var cameraView: UIView { captureView }
+    /// RoomPlan doesn't say what it recognized until the scan is processed.
+    let recentFinds: [RoomObjectCategory] = []
     private(set) var scanState: RoomScanState = .idle
     private(set) var latestInstructionText: String?
     private(set) var wallCount: Int = 0
@@ -115,6 +119,12 @@ final class RoomScanManager: NSObject {
     /// still running. Nil if no scan has finished.
     func appearance() async -> RoomAppearanceAnalyzer.Result? {
         await appearanceTask?.value
+    }
+
+    /// The processed room as the app's surfaces and objects.
+    var output: RoomScanOutput? {
+        guard let capturedRoom else { return nil }
+        return RoomScanOutput(surfaces: RoomPlanMapper.mapSurfaces(capturedRoom), objects: RoomPlanMapper.mapObjects(capturedRoom), suggestedRoomName: suggestedRoomName)
     }
 
     /// A room name from RoomPlan's own guess of what kind of room this is, if it made one.

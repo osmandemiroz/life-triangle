@@ -34,6 +34,19 @@ nonisolated enum SafetyHeuristics {
     /// This is a conservative spatial-analysis heuristic, not an official safety distance.
     static let walkingClearance: Float = 0.5
 
+    /// How far beyond a mirror, wall-mounted item, or ceiling fixture its fall or broken glass is
+    /// treated as able to reach. The envelope also extends down to the floor beneath it.
+    /// This is a conservative spatial-analysis heuristic, not an official safety distance.
+    static let fallingObjectClearance: Float = 0.6
+
+    /// Wall-mounted items with a smaller face than this (m², roughly a 40 × 30 cm frame) aren't
+    /// treated as a hazard.
+    /// This is a conservative spatial-analysis heuristic, not an official safety distance.
+    static let minimumWallItemArea: Float = 0.12
+
+    /// Lamps at least this tall (m) can reach someone when they topple; table lamps can't.
+    static let tallLampHeight: Float = 1.2
+
     /// Radius of localized risk around a stove, oven, or fireplace.
     /// This is a conservative spatial-analysis heuristic, not an official safety distance.
     static let stoveFireplaceClearance: Float = 1.0

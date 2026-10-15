@@ -3,8 +3,8 @@
 //  life-triangle
 //
 //  Generates hazard volumes (not just labels) from windows, tall/tip-prone
-//  furniture, TVs, stoves/ovens/fireplaces, stairs, and manually marked
-//  hazards (spec §14).
+//  furniture, TVs, mirrors, wall-mounted items, ceiling fixtures, tall lamps,
+//  stoves/ovens/fireplaces, stairs, and manually marked hazards (spec §14).
 //
 
 import Foundation
@@ -55,6 +55,36 @@ nonisolated enum HazardAssessmentEngine {
             ))
         }
 
+        // Mirrors, wall-mounted items, and ceiling fixtures fall down and out, so their envelope
+        // reaches the floor below them, where a person would crouch.
+        let floorY = floorLevel(objects: objects, surfaces: surfaces)
+        for object in objects {
+            let kind: HazardKind
+            switch object.category {
+            case .mirror:
+                kind = .manualMirror
+            case .wallMounted:
+                let faceWidth = max(object.footprint.halfWidth, object.footprint.halfDepth) * 2
+                guard faceWidth * object.footprint.verticalExtent >= SafetyHeuristics.minimumWallItemArea else { continue }
+                kind = .manualHeavyDecor
+            case .ceilingFixture:
+                kind = .manualHangingObject
+            default:
+                continue
+            }
+            var footprint = object.footprint.expanded(by: SafetyHeuristics.fallingObjectClearance)
+            footprint.minY = min(footprint.minY, floorY)
+            hazards.append(GeneratedHazard(kind: kind, footprint: footprint, relatedObjectID: object.id))
+        }
+
+        for object in objects where object.category == .lamp && object.footprint.verticalExtent >= SafetyHeuristics.tallLampHeight {
+            hazards.append(GeneratedHazard(
+                kind: .tallFurnitureTipping,
+                footprint: object.footprint.expanded(by: tippingReach(forHeight: object.footprint.verticalExtent)),
+                relatedObjectID: object.id
+            ))
+        }
+
         for object in objects where [RoomObjectCategory.stove, .oven, .fireplace].contains(object.category) {
             hazards.append(GeneratedHazard(
                 kind: .stoveOvenFireplace,
@@ -74,6 +104,18 @@ nonisolated enum HazardAssessmentEngine {
         }
 
         return hazards
+    }
+
+    /// The room's floor height: the bottom of its walls and floor, else of its lowest object.
+    static func floorLevel(objects: [DetectedRoomObject], surfaces: [DetectedSurface]) -> Float {
+        let structural = surfaces.filter {
+            switch $0.kind {
+            case .wall, .floor: return true
+            default: return false
+            }
+        }
+        if let lowest = structural.map(\.footprint.minY).min() { return lowest }
+        return objects.map(\.footprint.minY).min() ?? 0
     }
 
     /// How far beyond its footprint a tip-prone object is treated as able to reach. Taller furniture

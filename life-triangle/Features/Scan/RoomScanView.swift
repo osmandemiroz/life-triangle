@@ -2,11 +2,12 @@
 //  RoomScanView.swift
 //  life-triangle
 //
-//  Spec §22 Screen 3 — live RoomPlan capture, with plain-language coaching,
+//  Spec §22 Screen 3 — live room capture, with plain-language coaching,
 //  a way out at any time, and a naming step so saved rooms are easy to find.
+//  Works with either scanner (Settings → Scanner); the app's own detector
+//  is the default, and also names what it recognizes as it goes.
 //
 
-import RoomPlan
 import SwiftData
 import SwiftUI
 import UIKit
@@ -15,10 +16,11 @@ struct RoomScanView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
+    @AppStorage(ScanEngineKind.storageKey) private var engineKind = ScanEngineKind.safeZone
 
     /// Created on appear rather than as a `@State` default: SwiftUI evaluates that default on every
-    /// init of this view, and each evaluation would build a new `RoomCaptureView` and AR session.
-    @State private var manager: RoomScanManager?
+    /// init of this view, and each evaluation would build a new camera view and AR session.
+    @State private var manager: (any RoomScanEngine)?
     @State private var isNaming = false
     @State private var isConfirmingCancel = false
 
@@ -26,7 +28,7 @@ struct RoomScanView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if let manager {
-                RoomCaptureRepresentable(captureView: manager.captureView)
+                CameraViewRepresentable(view: manager.cameraView)
                     .ignoresSafeArea()
                 overlay(for: manager)
             }
@@ -48,7 +50,7 @@ struct RoomScanView: View {
         .persistentSystemOverlays(.hidden)
         .onAppear {
             guard manager == nil else { return }
-            let manager = RoomScanManager()
+            let manager = engineKind.makeEngine()
             self.manager = manager
             manager.startSession()
         }
@@ -64,7 +66,7 @@ struct RoomScanView: View {
             if newValue == .completed { isNaming = true }
         }
         .sheet(isPresented: $isNaming) {
-            NameRoomSheet(suggestedName: manager?.suggestedRoomName, onSave: saveScan)
+            NameRoomSheet(suggestedName: manager?.output?.suggestedRoomName, onSave: saveScan)
                 .interactiveDismissDisabled()
         }
         .confirmationDialog(String(localized: "Stop scanning?"), isPresented: $isConfirmingCancel, titleVisibility: .visible) {
@@ -76,7 +78,7 @@ struct RoomScanView: View {
     }
 
     @ViewBuilder
-    private func overlay(for manager: RoomScanManager) -> some View {
+    private func overlay(for manager: any RoomScanEngine) -> some View {
         VStack(spacing: 12) {
             if manager.scanState == .scanning {
                 instructionBar(manager)
@@ -89,7 +91,7 @@ struct RoomScanView: View {
         .padding()
     }
 
-    private func instructionBar(_ manager: RoomScanManager) -> some View {
+    private func instructionBar(_ manager: any RoomScanEngine) -> some View {
         VStack(spacing: 8) {
             HStack(spacing: 12) {
                 Image(systemName: "viewfinder")
@@ -108,6 +110,11 @@ struct RoomScanView: View {
             .padding(10)
             .glassEffect(.regular, in: .rect(cornerRadius: 24, style: .continuous))
 
+            if !manager.recentFinds.isEmpty {
+                RecentFindsRow(categories: manager.recentFinds)
+                    .transition(.opacity)
+            }
+
             if manager.frameRecorder.keyframeCount > 0 {
                 Label(String(localized: "Capturing colors · \(manager.frameRecorder.keyframeCount) views"), systemImage: "eyedropper.halffull")
                     .font(.caption.weight(.semibold))
@@ -119,12 +126,13 @@ struct RoomScanView: View {
             }
         }
         .animation(.lively, value: manager.frameRecorder.keyframeCount > 0)
+        .animation(.lively, value: manager.recentFinds)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)
     }
 
     @ViewBuilder
-    private func controls(_ manager: RoomScanManager) -> some View {
+    private func controls(_ manager: any RoomScanEngine) -> some View {
         VStack(spacing: 14) {
             switch manager.scanState {
             case .scanning:
@@ -204,11 +212,11 @@ struct RoomScanView: View {
     }
 
     private func saveScan(named name: String) async {
-        guard let manager, let room = manager.capturedRoom else { return }
+        guard let manager, let output = manager.output else { return }
         // Usually done by now: the colors are read while the user names the room.
         let appearance = await manager.appearance()
         let space = RoomPersistenceService.createScannedSpace(
-            from: room, name: name, isLidarScan: true, worldMapData: manager.worldMapData, appearance: appearance, context: modelContext
+            from: output, name: name, isLidarScan: true, worldMapData: manager.worldMapData, appearance: appearance, context: modelContext
         )
         isNaming = false
         router.showNewScan(space)
@@ -264,8 +272,30 @@ private struct NameRoomSheet: View {
     }
 }
 
-private struct RoomCaptureRepresentable: UIViewRepresentable {
-    let captureView: RoomCaptureView
-    func makeUIView(context: Context) -> RoomCaptureView { captureView }
-    func updateUIView(_ uiView: RoomCaptureView, context: Context) {}
+/// What the scanner has recognized so far, newest first, so it's clear it is working.
+private struct RecentFindsRow: View {
+    let categories: [RoomObjectCategory]
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(categories, id: \.self) { category in
+                Label(category.displayName, systemImage: category.symbolName)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .glassEffect(.regular, in: .capsule)
+                    .transition(.scale.combined(with: .opacity))
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(String(localized: "Recognized: \(categories.map(\.displayName).formatted(.list(type: .and)))"))
+    }
+}
+
+private struct CameraViewRepresentable: UIViewRepresentable {
+    let view: UIView
+    func makeUIView(context: Context) -> UIView { view }
+    func updateUIView(_ uiView: UIView, context: Context) {}
 }

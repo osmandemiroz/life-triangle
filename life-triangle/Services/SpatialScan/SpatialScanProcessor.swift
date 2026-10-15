@@ -4,8 +4,9 @@
 //
 //  Does the scan's heavy work off the main thread: runs the detector on a
 //  camera frame, places each detection in the room with the depth map, fuses
-//  it into the tracked objects, and keeps the room layout up to date as ARKit
-//  finds more planes. One frame at a time; the engine skips frames while busy.
+//  it into the tracked objects, and keeps the room layout (and any stairs in
+//  it) up to date as ARKit finds more planes. One frame at a time; the engine
+//  skips frames while busy.
 //
 
 import ARKit
@@ -32,6 +33,8 @@ actor SpatialScanProcessor {
     private var planes: [PlaneSnapshot] = []
     private var viewpoints: [SIMD3<Float>] = []
     private(set) var layout = RoomLayout.empty
+    /// The layout's stairs as room objects, keeping their ids from one layout update to the next.
+    private var stairs: [DetectedRoomObject] = []
     private var processedFrames = 0
     private var detectionTime: Duration = .zero
 
@@ -46,6 +49,7 @@ actor SpatialScanProcessor {
             viewpoints.append(viewpoint)
         }
         layout = RoomLayoutEstimator.estimate(planes: planes, viewpoints: viewpoints)
+        stairs = Self.stairObjects(for: layout.stairs, previous: stairs)
         return layout
     }
 
@@ -68,13 +72,13 @@ actor SpatialScanProcessor {
             ObjectLifter.lift($0, in: input.depth, walls: room.walls, floorY: hasFloor ? room.floorY : nil)
         }
         tracker.integrate(observations, room: room)
-        return ScanProgress(layout: layout, objects: tracker.roomObjects(room: room))
+        return ScanProgress(layout: layout, objects: tracker.roomObjects(room: room) + stairs)
     }
 
     /// The finished room: its shell, and the objects inside it.
     func finish() -> RoomScanOutput {
         let room = layout.roomFrame
-        let objects = Self.insideRoom(tracker.roomObjects(room: room), floor: layout.floor)
+        let objects = Self.insideRoom(tracker.roomObjects(room: room) + stairs, floor: layout.floor)
         if processedFrames > 0 {
             let average = detectionTime / processedFrames
             AppLog.scan.info("Scan finished: \(self.processedFrames, privacy: .public) frames analyzed (detector average \(average.formatted(.units(allowed: [.milliseconds])), privacy: .public)), \(self.layout.walls.count, privacy: .public) walls, \(objects.count, privacy: .public) objects.")
@@ -84,6 +88,16 @@ actor SpatialScanProcessor {
             objects: objects,
             suggestedRoomName: RoomScanOutput.suggestedName(for: objects.map(\.category))
         )
+    }
+
+    /// Stairs as room objects. Each keeps the id of the flight it overlaps from the last update, so
+    /// the live overlay moves its box instead of counting it as a new find.
+    static func stairObjects(for runs: [StairRun], previous: [DetectedRoomObject]) -> [DetectedRoomObject] {
+        var unmatched = previous
+        return runs.map { run in
+            let match = unmatched.firstIndex { BoxFitter.overlapRatio($0.footprint, run.footprint) > 0.25 }
+            return run.roomObject(id: match.map { unmatched.remove(at: $0).id } ?? UUID())
+        }
     }
 
     /// Drops objects seen through a doorway, well outside the room's walls.

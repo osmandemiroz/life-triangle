@@ -8,7 +8,9 @@
 //  squared to the room's dominant direction (most rooms are rectangular, and
 //  ARKit's plane normals wobble by a few degrees), wall ends are extended or
 //  trimmed to meet at corners, and doors and windows are snapped into the
-//  wall they sit in. Pure geometry: no ARKit types, so it is unit-tested.
+//  wall they sit in. Flights of stairs are found from their treads
+//  (`StairEstimator`), and those treads are kept out of the floor estimate.
+//  Pure geometry: no ARKit types, so it is unit-tested.
 //
 
 import Foundation
@@ -70,6 +72,7 @@ nonisolated struct RoomLayout: Sendable {
     var walls: [WallSegment]
     var openings: [WallOpening]
     var floor: OrientedRect2D?
+    var stairs: [StairRun] = []
 
     static let empty = RoomLayout(floorY: 0, ceilingY: nil, dominantYaw: nil, walls: [], openings: [], floor: nil)
 
@@ -127,8 +130,6 @@ nonisolated enum RoomLayoutEstimator {
     /// Estimates the room shell. `viewpoints` are camera positions during the scan; they tell which
     /// side of each wall is inside the room, and where the floor is if ARKit didn't find one.
     static func estimate(planes: [PlaneSnapshot], viewpoints: [SIMD3<Float>]) -> RoomLayout {
-        let floorY = floorLevel(planes: planes, viewpoints: viewpoints)
-        let ceilingY = ceilingLevel(planes: planes, floorY: floorY)
         let inside = viewpoints.isEmpty ? nil : viewpoints.reduce(.zero, +) / Float(viewpoints.count)
 
         var walls = planes.filter(isWallCandidate).compactMap { wallPatch(from: $0, inside: inside) }
@@ -139,6 +140,12 @@ nonisolated enum RoomLayoutEstimator {
         walls = merge(walls)
         walls = walls.filter { $0.length >= minimumWallLength }
         walls = joinCorners(walls)
+
+        // ARKit can classify a stair tread as floor; one below this floor mustn't become the floor.
+        let flights = StairEstimator.flights(in: planes, dominantYaw: dominantYaw)
+        let treads = Set(flights.flatMap(\.treadIndices))
+        let floorY = floorLevel(planes: planes.indices.filter { !treads.contains($0) }.map { planes[$0] }, viewpoints: viewpoints)
+        let ceilingY = ceilingLevel(planes: planes, floorY: floorY)
 
         let top = ceilingY ?? max(walls.map(\.maxY).max() ?? 0, floorY + defaultRoomHeight)
         walls = walls.map { wall in
@@ -155,7 +162,8 @@ nonisolated enum RoomLayoutEstimator {
         return RoomLayout(
             floorY: floorY, ceilingY: ceilingY, dominantYaw: dominantYaw,
             walls: walls, openings: deduplicated(openings),
-            floor: floorRect(walls: walls, planes: planes, floorY: floorY, yaw: dominantYaw)
+            floor: floorRect(walls: walls, planes: planes, floorY: floorY, yaw: dominantYaw),
+            stairs: flights.map { StairEstimator.run(from: $0, floorY: floorY) }
         )
     }
 

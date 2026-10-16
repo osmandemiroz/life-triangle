@@ -3,11 +3,13 @@
 //  life-triangle
 //
 //  The app's own room scanner, used instead of RoomPlan by default. ARKit
-//  provides the camera pose, the LiDAR depth, and classified planes; the
-//  bundled detector recognizes what is in the room. A few times a second the
-//  current frame goes to `SpatialScanProcessor`, which places each detection
-//  in 3D and fuses it with earlier views; the walls are re-estimated from the
-//  planes about once a second. The overlay shows both as they're found.
+//  provides the camera pose, LiDAR depth, classified planes, and a fused,
+//  classified LiDAR mesh of the room; the bundled detector recognizes what
+//  is in it. A few times a second the current frame goes to
+//  `SpatialScanProcessor`, whose detections vote on the mesh; about once a
+//  second the mesh and planes go too, and the room shell and the objects in
+//  the mesh are re-estimated. The overlay shows objects once they're
+//  established, refining their boxes as more of them is seen.
 //
 //  Like the RoomPlan scanner, it captures the session's `ARWorldMap` at the
 //  end (overlays later line up with the real room) and records keyframes so
@@ -50,11 +52,13 @@ final class SpatialScanEngine: RoomScanEngine {
     @ObservationIgnored private var latestObjects: [DetectedRoomObject] = []
     @ObservationIgnored private var latestWalls: [WallSegment] = []
     @ObservationIgnored private var seenObjectIDs: Set<UUID> = []
+    /// Each LiDAR mesh chunk's last-sent signature, so only changed chunks are copied.
+    @ObservationIgnored private var meshSignatures: [UUID: Int] = [:]
 
     /// How often the loop looks at the camera.
     private static let tick: Duration = .milliseconds(200)
-    /// How often the walls are re-estimated.
-    private static let layoutInterval: Duration = .milliseconds(800)
+    /// How often the mesh and walls are re-analyzed.
+    private static let layoutInterval: Duration = .milliseconds(1000)
     /// A frame is analyzed when the camera moved or turned this much since the last one…
     private static let minimumMove: Float = 0.06
     private static let minimumTurn: Float = 5 * .pi / 180
@@ -90,6 +94,7 @@ final class SpatialScanEngine: RoomScanEngine {
         lastAnalyzedTransform = nil
         lastAnalyzedTime = nil
         lastLayoutTime = nil
+        meshSignatures = [:]
         appearanceTask?.cancel()
         appearanceTask = nil
         loop?.cancel()
@@ -100,6 +105,9 @@ final class SpatialScanEngine: RoomScanEngine {
 
         let configuration = ARWorldTrackingConfiguration()
         configuration.planeDetection = [.horizontal, .vertical]
+        if ARWorldTrackingConfiguration.supportsSceneReconstruction(.meshWithClassification) {
+            configuration.sceneReconstruction = .meshWithClassification
+        }
         configuration.frameSemantics.insert(.sceneDepth)
         if ARWorldTrackingConfiguration.supportsFrameSemantics(.smoothedSceneDepth) {
             configuration.frameSemantics.insert(.smoothedSceneDepth)
@@ -138,11 +146,11 @@ final class SpatialScanEngine: RoomScanEngine {
         loop?.cancel()
         loop = nil
         frameRecorder.stop()
-        // The last planes ARKit found, copied out before any await so the frame isn't held.
-        let finalPlanes = arView.session.currentFrame.map { (ScanFrameCapture.planes(in: $0), Self.position(of: $0.camera.transform)) }
+        // The last planes and mesh ARKit has, copied out before any await so the frame isn't held.
+        let finalGeometry = captureGeometry()
         Task {
-            if let processor, let (planes, position) = finalPlanes {
-                _ = await processor.updateLayout(planes: planes, viewpoint: position)
+            if let processor, let geometry = finalGeometry {
+                _ = await processor.updateGeometry(planes: geometry.planes, mesh: geometry.mesh, liveMeshIDs: geometry.liveMeshIDs, viewpoint: geometry.position)
             }
             worldMapData = await captureWorldMap()
             if worldMapData == nil {
@@ -156,6 +164,12 @@ final class SpatialScanEngine: RoomScanEngine {
             }
             let output = await processor.finish()
             guard !isCancelled else { return }
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: ScanCapture.enabledKey) {
+                let capture = await processor.capture(output: output)
+                Task.detached(priority: .utility) { capture.save() }
+            }
+            #endif
             self.output = output
             overlay?.update(objects: output.objects, walls: [])
             startAppearanceAnalysis(for: output)
@@ -193,11 +207,12 @@ final class SpatialScanEngine: RoomScanEngine {
             guard let snapshot = captureSnapshot(at: now) else { continue }
             latestInstructionText = snapshot.instruction
 
-            if let planes = snapshot.planes {
+            if let geometry = snapshot.geometry {
                 lastLayoutTime = now
-                let layout = await processor.updateLayout(planes: planes, viewpoint: snapshot.position)
+                let progress = await processor.updateGeometry(planes: geometry.planes, mesh: geometry.mesh, liveMeshIDs: geometry.liveMeshIDs, viewpoint: snapshot.position)
                 guard scanState == .scanning else { return }
-                apply(layout)
+                apply(progress.layout)
+                apply(progress)
             }
             if let input = snapshot.input {
                 lastAnalyzedTime = now
@@ -212,8 +227,22 @@ final class SpatialScanEngine: RoomScanEngine {
     private struct Snapshot {
         var position: SIMD3<Float>
         var instruction: String
-        var planes: [PlaneSnapshot]?
+        var geometry: Geometry?
         var input: ScanFrameInput?
+    }
+
+    private struct Geometry {
+        var planes: [PlaneSnapshot]
+        var mesh: [MeshChunk]
+        var liveMeshIDs: Set<UUID>
+        var position: SIMD3<Float>
+    }
+
+    /// The current planes and the mesh chunks that changed since last time.
+    private func captureGeometry() -> Geometry? {
+        guard let frame = arView.session.currentFrame else { return nil }
+        let mesh = ScanFrameCapture.meshChunks(in: frame, signatures: &meshSignatures)
+        return Geometry(planes: ScanFrameCapture.planes(in: frame), mesh: mesh.changed, liveMeshIDs: mesh.live, position: Self.position(of: frame.camera.transform))
     }
 
     private func captureSnapshot(at now: ContinuousClock.Instant) -> Snapshot? {
@@ -221,7 +250,8 @@ final class SpatialScanEngine: RoomScanEngine {
         let transform = frame.camera.transform
         var snapshot = Snapshot(position: Self.position(of: transform), instruction: instruction(for: frame))
         if lastLayoutTime.map({ now - $0 >= Self.layoutInterval }) ?? true {
-            snapshot.planes = ScanFrameCapture.planes(in: frame)
+            let mesh = ScanFrameCapture.meshChunks(in: frame, signatures: &meshSignatures)
+            snapshot.geometry = Geometry(planes: ScanFrameCapture.planes(in: frame), mesh: mesh.changed, liveMeshIDs: mesh.live, position: snapshot.position)
         }
         if shouldAnalyze(transform, at: now) {
             snapshot.input = ScanFrameCapture.input(from: frame)

@@ -2,11 +2,18 @@
 //  SpatialScanProcessor.swift
 //  life-triangle
 //
-//  Does the scan's heavy work off the main thread: runs the detector on a
-//  camera frame, places each detection in the room with the depth map, fuses
-//  it into the tracked objects, and keeps the room layout (and any stairs in
-//  it) up to date as ARKit finds more planes. One frame at a time; the engine
-//  skips frames while busy.
+//  Does the scan's heavy work off the main thread, in two rhythms:
+//
+//  - A few times a second, a camera frame goes through the detector, and its
+//    boxes vote on the fused mesh voxels the depth sensor confirms are
+//    visible (`MeshMap.vote`). Flat wall items and ceiling fixtures, which
+//    blend into the wall and ceiling mesh, are placed from the image instead
+//    (`ObjectLifter` + `ObjectTracker`).
+//  - About once a second, the latest LiDAR mesh and planes come in: the room
+//    shell (and any stairs) is re-estimated, the mesh is segmented into named
+//    objects (`ObjectSegmenter`), each is fitted with a box against the walls
+//    (`BoxFitter.meshBox`), and the boxes refine the tracked objects
+//    (`SceneObjectTracker`), which only shows an object once it's established.
 //
 
 import ARKit
@@ -29,31 +36,39 @@ nonisolated struct ScanProgress: Sendable {
 
 actor SpatialScanProcessor {
     private let detector: RoomObjectDetector
-    private var tracker = ObjectTracker()
-    private var planes: [PlaneSnapshot] = []
-    private var viewpoints: [SIMD3<Float>] = []
+    /// Flat wall items, ceiling fixtures, and wall-mounted TVs, placed from the image.
+    private var imageTracker = ObjectTracker()
+    /// Everything else, found in the mesh.
+    private var sceneTracker = SceneObjectTracker()
+    private(set) var meshMap = MeshMap()
+    private(set) var planes: [PlaneSnapshot] = []
+    private(set) var viewpoints: [SIMD3<Float>] = []
     private(set) var layout = RoomLayout.empty
     /// The layout's stairs as room objects, keeping their ids from one layout update to the next.
     private var stairs: [DetectedRoomObject] = []
     private var processedFrames = 0
     private var detectionTime: Duration = .zero
+    private var segmentationTime: Duration = .zero
+    private var segmentations = 0
 
     init() throws {
         detector = try RoomObjectDetector()
     }
 
-    /// Replaces the planes ARKit has found and re-estimates the room shell.
-    func updateLayout(planes: [PlaneSnapshot], viewpoint: SIMD3<Float>) -> RoomLayout {
+    /// Takes the latest planes and mesh, re-estimates the room shell, and re-finds the objects in the mesh.
+    func updateGeometry(planes: [PlaneSnapshot], mesh: [MeshChunk], liveMeshIDs: Set<UUID>, viewpoint: SIMD3<Float>) -> ScanProgress {
         self.planes = planes
         if viewpoints.last.map({ simd_distance($0, viewpoint) > 0.25 }) ?? true {
             viewpoints.append(viewpoint)
         }
         layout = RoomLayoutEstimator.estimate(planes: planes, viewpoints: viewpoints)
         stairs = Self.stairObjects(for: layout.stairs, previous: stairs)
-        return layout
+        meshMap.update(mesh, keeping: liveMeshIDs)
+        refreshSceneObjects(final: false)
+        return ScanProgress(layout: layout, objects: currentObjects())
     }
 
-    /// Detects, places, and fuses the objects in one frame.
+    /// Detects the objects in one frame and lets it vote on the mesh.
     func process(_ input: ScanFrameInput) -> ScanProgress {
         let start = ContinuousClock.now
         let detections: [ImageDetection]
@@ -68,26 +83,64 @@ actor SpatialScanProcessor {
 
         let room = layout.roomFrame
         let hasFloor = !planes.filter { $0.kind == .floor }.isEmpty
-        let observations = detections.compactMap {
+        meshMap.vote(detections, frame: input.depth, orientation: input.orientation, floorY: hasFloor ? room.floorY : nil)
+
+        let fromImage = detections.filter { detection in
+            guard let detectionClass = detection.detectionClass else { return false }
+            return !detectionClass.isMeasuredFromMesh || detectionClass.category == .television
+        }
+        let observations = fromImage.compactMap {
             ObjectLifter.lift($0, in: input.depth, walls: room.walls, floorY: hasFloor ? room.floorY : nil)
         }
-        tracker.integrate(observations, room: room)
-        return ScanProgress(layout: layout, objects: tracker.roomObjects(room: room) + stairs)
+        imageTracker.integrate(observations, room: room)
+        return ScanProgress(layout: layout, objects: currentObjects())
     }
 
     /// The finished room: its shell, and the objects inside it.
     func finish() -> RoomScanOutput {
-        let room = layout.roomFrame
-        let objects = Self.insideRoom(tracker.roomObjects(room: room) + stairs, floor: layout.floor)
+        refreshSceneObjects(final: true)
+        let objects = Self.insideRoom(currentObjects(), floor: layout.floor)
         if processedFrames > 0 {
-            let average = detectionTime / processedFrames
-            AppLog.scan.info("Scan finished: \(self.processedFrames, privacy: .public) frames analyzed (detector average \(average.formatted(.units(allowed: [.milliseconds])), privacy: .public)), \(self.layout.walls.count, privacy: .public) walls, \(objects.count, privacy: .public) objects.")
+            let detection = detectionTime / processedFrames
+            let segmentation = segmentations > 0 ? segmentationTime / segmentations : .zero
+            AppLog.scan.info("Scan finished: \(self.processedFrames, privacy: .public) frames analyzed (detector \(detection.formatted(.units(allowed: [.milliseconds])), privacy: .public) avg), \(self.meshMap.voxels.count, privacy: .public) mesh voxels (segmentation \(segmentation.formatted(.units(allowed: [.milliseconds])), privacy: .public) avg), \(self.layout.walls.count, privacy: .public) walls, \(objects.count, privacy: .public) objects.")
         }
         return RoomScanOutput(
             surfaces: layout.surfaces(),
             objects: objects,
             suggestedRoomName: RoomScanOutput.suggestedName(for: objects.map(\.category))
         )
+    }
+
+    /// Everything needed to replay this scan's object finding offline.
+    func capture(output: RoomScanOutput) -> ScanCapture {
+        ScanCapture(map: meshMap, planes: planes, viewpoints: viewpoints, output: output)
+    }
+
+    private func refreshSceneObjects(final: Bool) {
+        guard !meshMap.isEmpty else { return }
+        let start = ContinuousClock.now
+        let inside = viewpoints.isEmpty ? nil : viewpoints.reduce(.zero, +) / Float(viewpoints.count)
+        sceneTracker.update(SceneMeasurer.measure(meshMap, layout: layout, inside: inside), final: final)
+        segmentationTime += ContinuousClock.now - start
+        segmentations += 1
+    }
+
+    /// What the scan has established so far: objects from the mesh, wall and ceiling items from the
+    /// image, a wall-mounted TV from the image only when the mesh didn't find one there, and stairs.
+    private func currentObjects() -> [DetectedRoomObject] {
+        let scene = sceneTracker.confirmed.map { track in
+            DetectedRoomObject(
+                id: track.id, category: track.category,
+                confidence: track.labeledFrames >= 6 && track.labelShare >= 0.6 ? .high : (track.labeledFrames >= 4 ? .medium : .low),
+                footprint: track.box, shapeHints: DetectionTaxonomy.classes[track.classID]?.hints
+            )
+        }
+        let image = imageTracker.roomObjects(room: layout.roomFrame).filter { object in
+            guard object.category == .television else { return true }
+            return !scene.contains { $0.category == .television && BoxFitter.overlapRatio($0.footprint, object.footprint.expanded(by: 0.2)) > 0.1 }
+        }
+        return scene + image + stairs
     }
 
     /// Stairs as room objects. Each keeps the id of the flight it overlaps from the last update, so
@@ -147,6 +200,60 @@ nonisolated enum ScanFrameCapture {
                 boundary: boundary
             )
         }
+    }
+
+    /// The LiDAR mesh chunks whose geometry changed since `signatures` (updated in place), and the
+    /// ids of every chunk ARKit still has.
+    static func meshChunks(in frame: ARFrame, signatures: inout [UUID: Int]) -> (changed: [MeshChunk], live: Set<UUID>) {
+        var changed: [MeshChunk] = []
+        var live = Set<UUID>()
+        for case let anchor as ARMeshAnchor in frame.anchors {
+            live.insert(anchor.identifier)
+            let geometry = anchor.geometry
+            let t = anchor.transform.columns.3
+            var hasher = Hasher()
+            hasher.combine(geometry.vertices.count)
+            hasher.combine(geometry.faces.count)
+            hasher.combine(Int(t.x * 1000))
+            hasher.combine(Int(t.y * 1000))
+            hasher.combine(Int(t.z * 1000))
+            let signature = hasher.finalize()
+            guard signatures[anchor.identifier] != signature else { continue }
+            signatures[anchor.identifier] = signature
+            changed.append(meshChunk(from: anchor, signature: signature))
+        }
+        for id in signatures.keys where !live.contains(id) { signatures[id] = nil }
+        return (changed, live)
+    }
+
+    static func meshChunk(from anchor: ARMeshAnchor, signature: Int) -> MeshChunk {
+        let geometry = anchor.geometry
+        let source = geometry.vertices
+        var vertices = [SIMD3<Float>](repeating: .zero, count: source.count)
+        let base = source.buffer.contents().advanced(by: source.offset)
+        for index in 0..<source.count {
+            let pointer = base.advanced(by: index * source.stride).assumingMemoryBound(to: Float.self)
+            vertices[index] = SIMD3(pointer[0], pointer[1], pointer[2])
+        }
+        // Each face's classification, given to its three vertices.
+        var classes = [UInt8](repeating: 0, count: source.count)
+        if let classification = geometry.classification, geometry.faces.indexCountPerPrimitive == 3 {
+            let faces = geometry.faces
+            let classBase = classification.buffer.contents().advanced(by: classification.offset)
+            let indexBase = faces.buffer.contents()
+            for face in 0..<faces.count {
+                let meshClass = classBase.advanced(by: face * classification.stride).assumingMemoryBound(to: UInt8.self).pointee
+                guard meshClass != 0 else { continue }
+                for corner in 0..<3 {
+                    let offset = (face * 3 + corner) * faces.bytesPerIndex
+                    let index = faces.bytesPerIndex == 4
+                        ? Int(indexBase.advanced(by: offset).assumingMemoryBound(to: UInt32.self).pointee)
+                        : Int(indexBase.advanced(by: offset).assumingMemoryBound(to: UInt16.self).pointee)
+                    if index < classes.count { classes[index] = meshClass }
+                }
+            }
+        }
+        return MeshChunk(id: anchor.identifier, signature: signature, transform: anchor.transform, vertices: vertices, vertexClasses: classes)
     }
 
     static func kind(of classification: ARPlaneAnchor.Classification) -> PlaneSnapshot.Kind {

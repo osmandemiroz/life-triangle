@@ -35,6 +35,24 @@ nonisolated struct DetectionClass: Sendable {
     let widthRange: ClosedRange<Float>
     /// Typical front-to-back depth, m, used when the camera only saw the front face.
     let typicalDepth: Float
+
+    /// Usually stands against a wall, so an unseen back is completed to the wall behind it.
+    var standsAgainstWall: Bool {
+        switch category {
+        case .chair, .lamp, .table: return id == DetectionTaxonomy.Objects365.desk
+        default: return mounting == .floor || mounting == .floorOrFurniture
+        }
+    }
+
+    /// Measured from the fused LiDAR mesh (furniture, appliances, standing lamps). Flat wall items
+    /// and ceiling fixtures blend into the wall and ceiling mesh, so they're placed from the image.
+    var isMeasuredFromMesh: Bool {
+        switch mounting {
+        case .floor, .floorOrFurniture: return true
+        case .ceilingOrFloor: return category == .lamp
+        case .wall: return false
+        }
+    }
 }
 
 nonisolated enum DetectionTaxonomy {

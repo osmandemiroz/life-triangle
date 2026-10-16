@@ -12,7 +12,8 @@ struct SettingsView: View {
     @AppStorage(HapticsService.enabledKey) private var hapticsEnabled = true
     @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = true
     @AppStorage(StorageKey.hideGettingStarted) private var hideGettingStarted = false
-    @AppStorage(ScanEngineKind.storageKey) private var scanEngine = ScanEngineKind.safeZone
+    @AppStorage(ScanEngineKind.storageKey) private var scanEngine = ScanEngineKind.roomPlan
+    @AppStorage(ScanCapture.enabledKey) private var savesScanCaptures = false
     @Query private var spaces: [ScannedSpace]
 
     @State private var isConfirmingChecklistReset = false
@@ -46,20 +47,6 @@ struct SettingsView: View {
                 Text(String(localized: "Vibrations mark each step of the drill, the start of Earthquake Mode, and the shaking in the earthquake simulator."))
             }
 
-            Section {
-                Picker(selection: $scanEngine) {
-                    ForEach(ScanEngineKind.allCases) { kind in
-                        Text(kind.displayName).tag(kind)
-                    }
-                } label: {
-                    Label(String(localized: "Scanner"), systemImage: "camera.metering.matrix")
-                }
-            } header: {
-                Text(String(localized: "Room Scanning"))
-            } footer: {
-                Text(scanEngine.summary + " " + String(localized: "Both run entirely on this iPhone."))
-            }
-
             Section(String(localized: "About")) {
                 Button { router.push(.sources) } label: {
                     Label(String(localized: "Safety Guidance & Sources"), systemImage: "book.closed")
@@ -88,11 +75,28 @@ struct SettingsView: View {
             }
 
             #if DEBUG
-            Section(String(localized: "Developer")) {
+            Section {
                 Button(String(localized: "Spatial Debug Mode")) { router.push(.debugSpatial) }
                 Button(String(localized: "Add Sample Room")) {
                     SampleRoomFactory.insertSampleRoom(context: modelContext)
                 }
+                Picker(String(localized: "Scanner"), selection: $scanEngine) {
+                    ForEach(ScanEngineKind.allCases) { kind in
+                        Text(kind.displayName).tag(kind)
+                    }
+                }
+                if scanEngine == .safeZone {
+                    Toggle(String(localized: "Save Scan Data"), isOn: $savesScanCaptures)
+                    if let capture = ScanCapture.latestFile {
+                        ShareLink(item: capture) {
+                            Label(String(localized: "Share Last Scan Data"), systemImage: "square.and.arrow.up")
+                        }
+                    }
+                }
+            } header: {
+                Text(String(localized: "Developer"))
+            } footer: {
+                Text(scanEngine.summary)
             }
             #endif
 

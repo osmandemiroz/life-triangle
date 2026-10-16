@@ -310,13 +310,20 @@ struct HazardDetailView: View {
     // MARK: Actions
 
     private func computeAfterFixes() async {
-        var results: [FixKind: HazardAssessment] = [:]
-        for fix in hazard.fixes where !body_.appliedFixes.contains(fix) {
-            if let after = await Self.assessment(of: hazard.id, in: report, applying: [fix]) {
-                results[fix] = after
+        let id = hazard.id
+        let report = report
+        let fixes = hazard.fixes.filter { !body_.appliedFixes.contains($0) }
+        // Each fix shakes the whole room again; they don't depend on each other, so they run side by side.
+        afterFix = await withTaskGroup(of: (FixKind, HazardAssessment?).self) { group in
+            for fix in fixes {
+                group.addTask { (fix, await Self.assessment(of: id, in: report, applying: [fix])) }
             }
+            var results: [FixKind: HazardAssessment] = [:]
+            for await (fix, after) in group {
+                if let after { results[fix] = after }
+            }
+            return results
         }
-        afterFix = results
     }
 
     @concurrent

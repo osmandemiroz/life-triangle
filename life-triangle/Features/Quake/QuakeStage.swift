@@ -58,8 +58,7 @@ final class QuakeStage {
         walls.removeAll()
 
         bodies = QuakeBodyBuilder.bodies(for: input)
-        let ids = Set(bodies.map(\.id))
-        playOrder = bodies.filter { $0.hostID == nil || !ids.contains($0.hostID!) } + bodies.filter { $0.hostID != nil && ids.contains($0.hostID!) }
+        playOrder = QuakeEngine.hostFirstOrder(bodies)
         let floorY = QuakeBodyBuilder.floorHeight(objects: input.objects, surfaces: input.surfaces)
 
         let wallSurfaces = input.surfaces.filter { if case .wall = $0.kind { return true } else { return false } }
@@ -72,10 +71,10 @@ final class QuakeStage {
         for wall in wallSurfaces {
             let holes = RoomModelBuilder.holes(in: wall, among: input.surfaces).filter { !placedHoles.contains($0.id) }
             placedHoles.formUnion(holes.map(\.id))
-            let entity = RoomModelBuilder.wall(wall, holes: holes)
+            let inward = RoomAppearanceAnalyzer.inwardNormal(of: wall.footprint, roomCenter: SIMD2(center.x, center.z))
+            let entity = RoomModelBuilder.wall(wall, holes: holes, inward: inward)
             room.addChild(entity)
-            let outward = -RoomAppearanceAnalyzer.inwardNormal(of: wall.footprint, roomCenter: SIMD2(center.x, center.z))
-            walls.append((entity, outward, false))
+            walls.append((entity, -inward, false))
         }
         // Windows and doors RoomPlan didn't place in a wall.
         for surface in input.surfaces where !placedHoles.contains(surface.id) {
@@ -214,14 +213,16 @@ final class QuakeStage {
         for body in playOrder {
             guard let entity = entities[body.id], let rest = restTransforms[body.id] else { continue }
             var matrix = rest
-            if let track = playback.tracks[body.id], index + 1 < track.tilt.count {
+            let track = playback.tracks[body.id]
+            if let track, index + 1 < track.tilt.count {
                 let slide = mix(track.slide[index], track.slide[index + 1], t: fraction)
                 let tilt = track.tilt[index] + (track.tilt[index + 1] - track.tilt[index]) * fraction
                 let drop = track.drop[index] + (track.drop[index + 1] - track.drop[index]) * fraction
-                matrix = rest * localMotion(for: body, slide: slide, tilt: tilt, drop: drop)
+                matrix = rest * body.motionMatrix(slide: slide, tilt: tilt, drop: drop)
             }
-            // Whatever stands on another object rides along with it.
-            if let hostID = body.hostID, let hostNow = current[hostID], let hostRest = restTransforms[hostID] {
+            // Whatever stands on another object rides along with it, until it falls off.
+            let fellOff = track?.detachIndex.map { index >= $0 } ?? false
+            if !fellOff, let hostID = body.hostID, let hostNow = current[hostID], let hostRest = restTransforms[hostID] {
                 matrix = hostNow * hostRest.inverse * matrix
             }
             current[body.id] = matrix
@@ -240,32 +241,6 @@ final class QuakeStage {
                 entity.transform = Transform(matrix: rest)
             }
         }
-    }
-
-    /// Slide, then rock about whichever bottom edge it is pivoting on, then drop.
-    private func localMotion(for body: QuakeBody, slide: SIMD2<Float>, tilt: Float, drop: Float) -> simd_float4x4 {
-        let footprint = body.footprint
-        let halfHeight = footprint.verticalExtent / 2
-        let side: Float = tilt >= 0 ? 1 : -1
-        let translation: SIMD3<Float>
-        let pivot: SIMD3<Float>
-        let rotation: simd_quatf
-        if body.tipsAlongLocalX {
-            translation = [slide.x, -drop, slide.y]
-            pivot = [side * footprint.halfWidth, -halfHeight, 0]
-            rotation = simd_quatf(angle: -tilt, axis: [0, 0, 1])
-        } else {
-            translation = [slide.y, -drop, slide.x]
-            pivot = [0, -halfHeight, side * footprint.halfDepth]
-            rotation = simd_quatf(angle: tilt, axis: [1, 0, 0])
-        }
-        return Self.translation(translation) * Self.translation(pivot) * simd_float4x4(rotation) * Self.translation(-pivot)
-    }
-
-    private static func translation(_ v: SIMD3<Float>) -> simd_float4x4 {
-        var matrix = matrix_identity_float4x4
-        matrix.columns.3 = SIMD4(v.x, v.y, v.z, 1)
-        return matrix
     }
 
     private func mix(_ a: SIMD2<Float>, _ b: SIMD2<Float>, t: Float) -> SIMD2<Float> { a + (b - a) * t }

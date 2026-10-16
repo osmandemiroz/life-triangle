@@ -271,7 +271,10 @@ enum RoomModelBuilder {
     static let defaultFloorColor = RGBColor(hex: 0xC8B49A)
 
     /// A wall with holes left where its windows, doors, and openings are, plus what fills them.
-    static func wall(_ wall: DetectedSurface, holes: [DetectedSurface]) -> Entity {
+    /// - Parameter inward: the direction the wall faces into the room. The scan measures the
+    ///   wall's surface, so the wall is drawn behind it: its face is where the room really ends,
+    ///   and furniture standing against it doesn't sink into it.
+    static func wall(_ wall: DetectedSurface, holes: [DetectedSurface], inward: SIMD2<Float>) -> Entity {
         let footprint = wall.footprint
         let group = Entity()
         let color = wall.color ?? defaultWallColor
@@ -323,6 +326,8 @@ enum RoomModelBuilder {
             default: break
             }
         }
+        let behind = -inward * (thickness / 2)
+        group.position = [behind.x, 0, behind.y]
         return group
     }
 

@@ -18,16 +18,13 @@ enum CameraPermissionState: Sendable {
 }
 
 struct DeviceCapabilitySummary: Sendable {
-    /// LiDAR depth for the app's own scanner.
-    var isDepthScanSupported: Bool
     var isRoomPlanSupported: Bool
     var isLidarAvailable: Bool
     var cameraPermission: CameraPermissionState
 
-    /// The hardware can scan a room with at least one scanner; camera permission may still need to
-    /// be granted.
+    /// The hardware can scan a room; camera permission may still need to be granted.
     var isHardwareCapable: Bool {
-        isLidarAvailable && (isDepthScanSupported || isRoomPlanSupported)
+        isRoomPlanSupported && isLidarAvailable
     }
 
     var isFullSpatialScanAvailable: Bool {
@@ -40,7 +37,6 @@ enum CompatibilityChecker {
     @MainActor
     static func currentSummary() -> DeviceCapabilitySummary {
         DeviceCapabilitySummary(
-            isDepthScanSupported: SpatialScanEngine.isSupported,
             isRoomPlanSupported: RoomCaptureSession.isSupported,
             isLidarAvailable: ARWorldTrackingConfiguration.supportsSceneReconstruction(.meshWithClassification),
             cameraPermission: cameraPermissionState()

@@ -129,7 +129,7 @@ struct CompatibilityCheckView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     checkRow(String(localized: "LiDAR sensor"), summary.isLidarAvailable)
-                    checkRow(String(localized: "LiDAR depth"), summary.isDepthScanSupported)
+                    checkRow(String(localized: "RoomPlan support"), summary.isRoomPlanSupported)
                 }
             }
 

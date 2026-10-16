@@ -3,9 +3,10 @@
 //  life-triangle
 //
 //  The scan screen's view of a room scanner. Two implementations:
-//  `SpatialScanEngine` (the default: the app's own bundled detector on top
-//  of ARKit's LiDAR depth and planes) and `RoomScanManager` (Apple's
-//  RoomPlan), selectable in Settings. Both produce the same plain surfaces
+//  `RoomScanManager` (Apple's RoomPlan, the scanner the app uses) and
+//  `SpatialScanEngine` (the experimental scanner built on the bundled
+//  detector, ARKit's LiDAR mesh, depth, and planes), which Debug builds can
+//  switch to in Settings → Developer. Both produce the same plain surfaces
 //  and objects, so everything after the scan is the same.
 //
 
@@ -14,14 +15,25 @@ import UIKit
 
 /// Which scanner builds the room model.
 enum ScanEngineKind: String, CaseIterable, Identifiable, Sendable {
-    /// The bundled on-device detector, ARKit depth, and plane geometry.
+    /// Experimental: the bundled on-device detector on ARKit's LiDAR mesh, depth, and planes.
     case safeZone
     /// Apple's RoomPlan.
     case roomPlan
 
     var id: String { rawValue }
 
-    static let storageKey = "scanEngine"
+    /// The Debug-only developer choice. A new key, so a choice saved by earlier test builds (when
+    /// the experimental scanner was the default) doesn't carry over.
+    static let storageKey = "developerScanEngine"
+
+    /// The scanner to use: RoomPlan, unless a Debug build's developer settings chose otherwise.
+    static var selected: ScanEngineKind {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: storageKey).flatMap(ScanEngineKind.init(rawValue:)) ?? .roomPlan
+        #else
+        .roomPlan
+        #endif
+    }
 
     var displayName: String {
         switch self {

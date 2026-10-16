@@ -2,10 +2,11 @@
 //  ManualHazard.swift
 //  life-triangle
 //
-//  Hazards the user marks by hand in AR (spec §8, §14): glass furniture, and
-//  any mirror, hanging, or heavy object the scan missed. The bundled detector
-//  finds most mirrors, wall-mounted items, and ceiling fixtures itself; these
-//  markers are never created automatically.
+//  Hazards RoomPlan cannot reliably classify on its own — mirrors, glass
+//  furniture, and hanging/heavy objects — are placed manually by the user in
+//  AR (spec §8, §14). Never inferred automatically. (The experimental scanner,
+//  Debug builds only, detects mirrors, wall items, and ceiling fixtures as
+//  room objects instead.)
 //
 
 import Foundation

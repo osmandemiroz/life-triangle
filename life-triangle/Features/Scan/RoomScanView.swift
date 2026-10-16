@@ -4,8 +4,8 @@
 //
 //  Spec §22 Screen 3 — live room capture, with plain-language coaching,
 //  a way out at any time, and a naming step so saved rooms are easy to find.
-//  Works with either scanner (Settings → Scanner); the app's own detector
-//  is the default, and also names what it recognizes as it goes.
+//  Uses Apple's RoomPlan; Debug builds can switch to the experimental
+//  scanner (Settings → Developer), which also names what it recognizes.
 //
 
 import SwiftData
@@ -16,7 +16,6 @@ struct RoomScanView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
-    @AppStorage(ScanEngineKind.storageKey) private var engineKind = ScanEngineKind.safeZone
 
     /// Created on appear rather than as a `@State` default: SwiftUI evaluates that default on every
     /// init of this view, and each evaluation would build a new camera view and AR session.
@@ -50,7 +49,7 @@ struct RoomScanView: View {
         .persistentSystemOverlays(.hidden)
         .onAppear {
             guard manager == nil else { return }
-            let manager = engineKind.makeEngine()
+            let manager = ScanEngineKind.selected.makeEngine()
             self.manager = manager
             manager.startSession()
         }

@@ -167,7 +167,7 @@ nonisolated struct QuakePlayback: Sendable {
     }
 }
 
-/// The ensemble's floor motions, kept so single objects can be re-run with a fix applied.
+/// The ensemble's floor motions, kept so the room can be re-run with a fix applied.
 nonisolated struct QuakeEnsemble: Sendable {
     let groundMotions: [GroundMotion]
     let floorMotions: [GroundMotion]
@@ -243,36 +243,24 @@ nonisolated enum QuakeEngine {
         let bodies = QuakeBodyBuilder.bodies(for: input)
         let context = HazardContext(bodies: bodies, surfaces: input.surfaces, building: building)
 
-        // Hosts are solved before what stands on them, so a TV falls with the dresser it's on.
-        var failures: [UUID: [Bool]] = [:]
-        var outcomes: [UUID: EnsembleOutcome] = [:]
-        var responses: [UUID: [BlockResponse]] = [:]
-        var blocks: [UUID: [RigidBlock?]] = [:]
-        for body in hostFirstOrder(bodies) {
-            let hostFailures = body.hostID.flatMap { failures[$0] }
-            let result = simulate(body, floorMotions: ensemble.floorMotions, hostFailures: hostFailures, seed: scenario.seed)
-            outcomes[body.id] = result.outcome
-            responses[body.id] = result.responses
-            failures[body.id] = result.failures
-            blocks[body.id] = result.blocks
-        }
+        let run = runEnsemble(bodies, floorMotions: ensemble.floorMotions, seed: scenario.seed)
 
         var assessments: [UUID: HazardAssessment] = [:]
         for body in bodies {
-            assessments[body.id] = HazardScorer.assess(body, outcome: outcomes[body.id] ?? .none(realisations: realisations), context: context)
+            assessments[body.id] = HazardScorer.assess(body, outcome: run.outcomes[body.id] ?? .none(realisations: realisations), context: context)
         }
 
-        let shownIndex = representativeRealisation(bodies: bodies, failures: failures, assessments: assessments)
-        let playback = makePlayback(bodies: bodies, responses: responses, blocks: blocks, index: shownIndex, floor: ensemble.floorMotions[shownIndex])
+        let shownIndex = representativeRealisation(bodies: bodies, failures: run.failures, assessments: assessments)
+        let playback = makePlayback(bodies: bodies, run: run, index: shownIndex, floor: ensemble.floorMotions[shownIndex])
 
         let hazards = bodies.map { body -> ObjectHazard in
             let assessment = assessments[body.id] ?? .notSimulated
             return ObjectHazard(
                 body: body,
-                outcome: outcomes[body.id] ?? .none(realisations: realisations),
+                outcome: run.outcomes[body.id] ?? .none(realisations: realisations),
                 assessment: assessment,
                 fixes: FixCatalog.fixes(for: body, assessment: assessment),
-                shown: responses[body.id]?[safe: shownIndex]
+                shown: run.responses[body.id]?[safe: shownIndex]
             )
         }
         .sorted {
@@ -293,21 +281,21 @@ nonisolated enum QuakeEngine {
             floorAmplification: FloorAmplification.factor(for: building),
             hazards: hazards,
             playback: playback,
-            ensemble: QuakeEnsemble(groundMotions: ensemble.groundMotions, floorMotions: ensemble.floorMotions, failures: failures),
+            ensemble: QuakeEnsemble(groundMotions: ensemble.groundMotions, floorMotions: ensemble.floorMotions, failures: run.failures),
             input: input
         )
     }
 
     /// The same room at the same shaking, with extra fixes applied — the honest "after this fix".
+    /// The whole room is shaken again, since a fixed object can change what it bumps into.
     static func assessment(of objectID: UUID, in report: QuakeReport, applying fixes: Set<FixKind>) -> HazardAssessment? {
         var input = report.input
         input.completedFixes[objectID, default: []].formUnion(fixes)
         let bodies = QuakeBodyBuilder.bodies(for: input)
         guard let body = bodies.first(where: { $0.id == objectID }) else { return nil }
-        let hostFailures = body.hostID.flatMap { report.ensemble.failures[$0] }
-        let result = simulate(body, floorMotions: report.ensemble.floorMotions, hostFailures: hostFailures, seed: report.scenario.seed)
+        let run = runEnsemble(bodies, floorMotions: report.ensemble.floorMotions, seed: report.scenario.seed)
         let context = HazardContext(bodies: bodies, surfaces: input.surfaces, building: report.building)
-        return HazardScorer.assess(body, outcome: result.outcome, context: context)
+        return HazardScorer.assess(body, outcome: run.outcomes[objectID] ?? .none(realisations: realisations), context: context)
     }
 
     /// The worst band in the room once every listed fix is done.
@@ -343,60 +331,91 @@ nonisolated enum QuakeEngine {
         return Motions(groundMotions: ground, floorMotions: floor)
     }
 
-    // MARK: - One object
+    // MARK: - The ensemble
 
-    private struct BodyResult {
-        let outcome: EnsembleOutcome
-        let responses: [BlockResponse]
-        let failures: [Bool]
-        /// The exact (perturbed) block each realisation solved, so playback can replay one.
-        let blocks: [RigidBlock?]
+    private struct EnsembleRun {
+        var outcomes: [UUID: EnsembleOutcome] = [:]
+        /// Per object, per realisation.
+        var responses: [UUID: [BlockResponse]] = [:]
+        var failures: [UUID: [Bool]] = [:]
+        /// Per realisation, the exact (perturbed) blocks it shook, so playback can replay one.
+        var blocks: [[UUID: RigidBlock]] = []
+        /// Per realisation, when each wall-hung object came off the wall.
+        var releases: [[UUID: Double]] = []
     }
 
-    private static func simulate(_ body: QuakeBody, floorMotions: [GroundMotion], hostFailures: [Bool]?, seed: UInt64) -> BodyResult {
-        var outcome = EnsembleOutcome(realisations: floorMotions.count)
-        guard body.isSimulated else {
-            return BodyResult(outcome: outcome, responses: [], failures: Array(repeating: false, count: floorMotions.count), blocks: [])
+    /// Every earthquake shakes the whole room at once, so the furniture runs into the walls and
+    /// into itself instead of passing through.
+    private static func runEnsemble(_ bodies: [QuakeBody], floorMotions: [GroundMotion], seed: UInt64) -> EnsembleRun {
+        var run = EnsembleRun()
+        let order = hostFirstOrder(bodies)
+        for (index, motion) in floorMotions.enumerated() {
+            var blocks: [UUID: RigidBlock] = [:]
+            var excitations: [UUID: BlockExcitation] = [:]
+            var mounts: [UUID: BlockResponse] = [:]
+            var releases: [UUID: Double] = [:]
+            for body in order where body.isSimulated {
+                var rng = SeededGenerator(seed: SeedMixer.realisationSeed(base: seed ^ SeedMixer.fingerprint(body.id), index: index))
+                // Realisation 0 is unperturbed; the rest sample the uncertainty in friction, mass, and balance.
+                if body.placement == .wallMounted {
+                    let mount = mountResponse(body, motion: motion, rng: &rng, perturb: index > 0)
+                    mounts[body.id] = mount
+                    // It hangs in the room with everything else, so where it falls it meets what's there.
+                    blocks[body.id] = body.rigidBlock
+                    if mount.failed, let time = mount.failureTime { releases[body.id] = time }
+                } else {
+                    blocks[body.id] = perturbedBlock(body, rng: &rng, perturb: index > 0)
+                }
+                excitations[body.id] = excitation(for: body, motion: motion)
+            }
+            let room = RoomSimulation.run(bodies, blocks: blocks, excitations: excitations, releases: releases, count: motion.sampleCount, dt: motion.dt)
+            for body in order where body.isSimulated {
+                guard var response = mounts[body.id] ?? room.responses[body.id] else { continue }
+                // Whatever stands on a falling host falls with it.
+                if let hostID = body.hostID, let host = run.responses[hostID]?[safe: index], host.failed, !response.failed {
+                    response.outcome = .fellOff
+                    response.failureTime = response.failureTime ?? host.failureTime ?? 0
+                }
+                run.responses[body.id, default: []].append(response)
+            }
+            run.blocks.append(blocks)
+            run.releases.append(releases)
         }
+        for body in bodies {
+            let responses = run.responses[body.id] ?? []
+            run.outcomes[body.id] = aggregate(body, responses: responses, floorMotions: floorMotions)
+            run.failures[body.id] = body.isSimulated ? responses.map(\.failed) : Array(repeating: false, count: floorMotions.count)
+        }
+        return run
+    }
 
-        var responses: [BlockResponse] = []
-        var failures: [Bool] = []
-        var blocks: [RigidBlock?] = []
+    /// The object's block, with its friction, mass, and balance drawn from their uncertainty.
+    private static func perturbedBlock(_ body: QuakeBody, rng: inout SeededGenerator, perturb: Bool) -> RigidBlock {
+        var block = body.rigidBlock
+        guard perturb else { return block }
+        block.staticFriction = rng.lognormal(median: block.staticFriction, sigma: 0.22)
+        block.kineticFriction = block.staticFriction * 0.8
+        block.mass = rng.lognormal(median: block.mass, sigma: body.mass.logSigma)
+        block.comHeight = max(block.comHeight * (1 + 0.05 * rng.gaussian()), 0.02)
+        block.halfWidth = max(block.halfWidth * (1 + 0.03 * rng.gaussian()), 0.01)
+        block.restitutionFactor = (block.restitutionFactor + (rng.unit() - 0.5) * 0.1).clamped(0.3, 1)
+        return block
+    }
+
+    /// How one object fared across the ensemble.
+    private static func aggregate(_ body: QuakeBody, responses: [BlockResponse], floorMotions: [GroundMotion]) -> EnsembleOutcome {
+        var outcome = EnsembleOutcome(realisations: floorMotions.count)
+        guard body.isSimulated else { return outcome }
         var slides: [Double] = []
         var tipRatios: [Double] = []
         var failureTimes: [Double] = []
         var peaks: [Double] = []
         var velocities: [Double] = []
-        let objectSeed = seed ^ SeedMixer.fingerprint(body.id)
-
-        for (index, motion) in floorMotions.enumerated() {
-            var rng = SeededGenerator(seed: SeedMixer.realisationSeed(base: objectSeed, index: index))
-            // Realisation 0 is unperturbed; the rest sample the uncertainty in friction, mass, and balance.
-            let perturb = index > 0
-            var response: BlockResponse
-
+        for (response, motion) in zip(responses, floorMotions) {
             if body.placement == .wallMounted {
-                response = mountResponse(body, motion: motion, rng: &rng, perturb: perturb)
-                blocks.append(nil)
                 if response.failed { outcome.mountFailed += 1 }
                 if response.slidePath > 0 { outcome.spilled += 1 }
             } else {
-                var block = body.rigidBlock
-                if perturb {
-                    block.staticFriction = rng.lognormal(median: block.staticFriction, sigma: 0.22)
-                    block.kineticFriction = block.staticFriction * 0.8
-                    block.mass = rng.lognormal(median: block.mass, sigma: body.mass.logSigma)
-                    block.comHeight = max(block.comHeight * (1 + 0.05 * rng.gaussian()), 0.02)
-                    block.halfWidth = max(block.halfWidth * (1 + 0.03 * rng.gaussian()), 0.01)
-                    block.restitutionFactor = (block.restitutionFactor + (rng.unit() - 0.5) * 0.1).clamped(0.3, 1)
-                }
-                blocks.append(block)
-                response = RigidBlockSolver.solve(block, excitation: excitation(for: body, motion: motion))
-                // Whatever stands on a falling host falls with it.
-                if let hostFailures, hostFailures[safe: index] == true, !response.failed {
-                    response.outcome = .fellOff
-                    response.failureTime = response.failureTime ?? 0
-                }
                 switch response.outcome {
                 case .toppled: outcome.toppled += 1
                 case .fellOff: outcome.fellOff += 1
@@ -411,16 +430,13 @@ nonisolated enum QuakeEngine {
             if let time = response.failureTime { failureTimes.append(time) }
             peaks.append(motion.peakHorizontalInG * body.supportAmplification)
             velocities.append(motion.peakHorizontalVelocity * body.supportAmplification)
-            failures.append(response.failed)
-            responses.append(response)
         }
-
         outcome.medianSlide = slides.median
         outcome.medianTipRatio = tipRatios.median
         outcome.medianFailureTime = failureTimes.isEmpty ? nil : failureTimes.median
         outcome.peakAccelerationG = peaks.median
         outcome.peakVelocity = velocities.median
-        return BodyResult(outcome: outcome, responses: responses, failures: failures, blocks: blocks)
+        return outcome
     }
 
     /// The floor motion resolved onto an object's own axes, amplified by what it stands on.
@@ -469,10 +485,21 @@ nonisolated enum QuakeEngine {
 
     // MARK: - Playback
 
-    /// Supports first, then whatever stands on them.
-    private static func hostFirstOrder(_ bodies: [QuakeBody]) -> [QuakeBody] {
-        let ids = Set(bodies.map(\.id))
-        return bodies.filter { $0.hostID == nil || !ids.contains($0.hostID!) } + bodies.filter { $0.hostID != nil && ids.contains($0.hostID!) }
+    /// Supports first, then whatever stands on them, then whatever stands on those.
+    static func hostFirstOrder(_ bodies: [QuakeBody]) -> [QuakeBody] {
+        let byID = Dictionary(uniqueKeysWithValues: bodies.map { ($0.id, $0) })
+        func depth(_ body: QuakeBody) -> Int {
+            var depth = 0
+            var current = body
+            while let hostID = current.hostID, let host = byID[hostID], depth < bodies.count {
+                depth += 1
+                current = host
+            }
+            return depth
+        }
+        return bodies.enumerated()
+            .sorted { (depth($0.element), $0.offset) < (depth($1.element), $1.offset) }
+            .map(\.element)
     }
 
     /// The realisation whose outcomes best match the ensemble's majority, weighted toward the
@@ -496,26 +523,28 @@ nonisolated enum QuakeEngine {
         return bestIndex
     }
 
-    private static func makePlayback(bodies: [QuakeBody], responses: [UUID: [BlockResponse]], blocks: [UUID: [RigidBlock?]], index: Int, floor: GroundMotion) -> QuakePlayback {
+    private static func makePlayback(bodies: [QuakeBody], run: EnsembleRun, index: Int, floor: GroundMotion) -> QuakePlayback {
         let interval = playbackInterval
         let acceleration = floor.accelerationTrackInG(interval: interval)
         let count = acceleration.count
         var tracks: [UUID: MotionTrack] = [:]
         var events: [PlaybackEvent] = []
 
+        // Replays exactly the run the report counted, recording it this time. Objects that went
+        // down with their host are carried by the host's own motion in the 3D view.
+        let blocks = run.blocks[safe: index] ?? [:]
+        var excitations: [UUID: BlockExcitation] = [:]
+        for body in bodies where blocks[body.id] != nil { excitations[body.id] = excitation(for: body, motion: floor) }
+        let recorded = RoomSimulation.run(bodies, blocks: blocks, excitations: excitations, releases: run.releases[safe: index] ?? [:], count: floor.sampleCount, dt: floor.dt, trackInterval: interval)
+
         for body in bodies {
-            guard body.isSimulated, let shown = responses[body.id]?[safe: index], !(body.isAnchored && body.placement != .wallMounted) else {
+            guard body.isSimulated, let shown = run.responses[body.id]?[safe: index], !(body.isAnchored && body.placement != .wallMounted) else {
                 tracks[body.id] = .still(interval: interval, count: count)
                 continue
             }
 
-            if body.placement == .wallMounted {
-                tracks[body.id] = fallingTrack(from: shown.failureTime, height: body.baseHeight, interval: interval, count: count)
-            } else if let block = blocks[body.id]?[safe: index] ?? nil {
-                // Replays exactly the run the report counted. Objects that went down with their host
-                // are carried by the host's own motion in the 3D view.
-                let recorded = RigidBlockSolver.solve(block, excitation: excitation(for: body, motion: floor), trackInterval: interval)
-                tracks[body.id] = recorded.track ?? .still(interval: interval, count: count)
+            if let track = recorded.tracks[body.id] {
+                tracks[body.id] = track
             } else {
                 tracks[body.id] = .still(interval: interval, count: count)
             }
@@ -539,21 +568,6 @@ nonisolated enum QuakeEngine {
             tracks: tracks,
             events: events.sorted { $0.time < $1.time }
         )
-    }
-
-    /// A wall-hung object coming off at `time`: it drops to the floor and tips over as it lands.
-    private static func fallingTrack(from time: Double?, height: Double, interval: Double, count: Int) -> MotionTrack {
-        var track = MotionTrack.still(interval: interval, count: count)
-        guard let time else { return track }
-        let fallDuration = (2 * max(height, 0.1) / Seismic.g).squareRoot()
-        for i in 0..<count {
-            let t = Double(i) * interval - time
-            guard t > 0 else { continue }
-            let progress = min(t / fallDuration, 1)
-            track.drop[i] = Float(min(0.5 * Seismic.g * t * t, height))
-            track.tilt[i] = Float(progress * .pi / 2)
-        }
-        return track
     }
 }
 

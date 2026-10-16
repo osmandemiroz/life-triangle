@@ -62,11 +62,19 @@ nonisolated struct QuakeBody: Identifiable, Sendable {
     var restitutionFactor: Double
     /// How high its base sits above the floor, m.
     let baseHeight: Double
+    /// How far it can slide before passing the edge of something the scan didn't capture, m.
     let edgeDistance: Double?
+    /// The top of the furniture it stands on, in its own frame: it falls once its centre slides past it.
+    let supportOutline: [SIMD2<Double>]?
     /// How much harder an object standing on furniture is shaken than the floor itself.
     let supportAmplification: Double
+    /// A wall stops it before it can tip past its tipping point toward this side of its tipping axis.
     let blockedPositive: Bool
     let blockedNegative: Bool
+    /// The walls and furniture around it, and the shape that can touch them.
+    let contact: ContactShape
+    /// How far down the floor is from its base, m — it may land on something on the way.
+    let dropHeight: Double
     var isAnchored: Bool
     /// Pull-out capacity of a wall mounting, newtons.
     let mountCapacity: Double?
@@ -99,11 +107,24 @@ nonisolated struct QuakeBody: Identifiable, Sendable {
             staticFriction: staticFriction,
             kineticFriction: staticFriction * 0.8,
             restitutionFactor: restitutionFactor,
-            blockedPositive: blockedPositive,
-            blockedNegative: blockedNegative,
             edgeDistance: edgeDistance,
-            dropHeight: baseHeight
+            support: supportOutline,
+            dropHeight: dropHeight,
+            contact: contact
         )
+    }
+
+    /// A point on the floor plan in its own frame: (along its tipping axis, across it) from its centre.
+    func localPoint(_ point: SIMD2<Float>) -> SIMD2<Double> {
+        localDirection(point - SIMD2(footprint.centerX, footprint.centerZ))
+    }
+
+    func localDirection(_ vector: SIMD2<Float>) -> SIMD2<Double> {
+        SIMD2(Double(simd_dot(vector, tippingAxis)), Double(simd_dot(vector, crossAxis)))
+    }
+
+    func worldDirection(_ vector: SIMD2<Double>) -> SIMD2<Float> {
+        tippingAxis * Float(vector.x) + crossAxis * Float(vector.y)
     }
 
     /// Height-to-depth ratio, the plainest measure of how tippy something is.
@@ -155,12 +176,48 @@ nonisolated struct QuakeBody: Identifiable, Sendable {
             return zones
         }
     }
+
+    // MARK: Pose
+
+    /// How the 3D view places it at rest: centred on its scanned box, turned to its heading.
+    var restMatrix: simd_float4x4 {
+        var matrix = simd_float4x4(simd_quatf(angle: footprint.yaw, axis: [0, 1, 0]))
+        matrix.columns.3 = SIMD4(footprint.centerX, (footprint.minY + footprint.maxY) / 2, footprint.centerZ, 1)
+        return matrix
+    }
+
+    /// Its motion from rest, in its own frame: slide, then rock about whichever bottom edge it is
+    /// pivoting on, then drop. The 3D view and the tests that check it share this.
+    func motionMatrix(slide: SIMD2<Float>, tilt: Float, drop: Float) -> simd_float4x4 {
+        let halfHeight = footprint.verticalExtent / 2
+        let side: Float = tilt >= 0 ? 1 : -1
+        let translation: SIMD3<Float>
+        let pivot: SIMD3<Float>
+        let rotation: simd_quatf
+        if tipsAlongLocalX {
+            translation = [slide.x, -drop, slide.y]
+            pivot = [side * footprint.halfWidth, -halfHeight, 0]
+            rotation = simd_quatf(angle: -tilt, axis: [0, 0, 1])
+        } else {
+            translation = [slide.y, -drop, slide.x]
+            pivot = [0, -halfHeight, side * footprint.halfDepth]
+            rotation = simd_quatf(angle: tilt, axis: [1, 0, 0])
+        }
+        return Self.translation(translation) * Self.translation(pivot) * simd_float4x4(rotation) * Self.translation(-pivot)
+    }
+
+    private static func translation(_ v: SIMD3<Float>) -> simd_float4x4 {
+        var matrix = matrix_identity_float4x4
+        matrix.columns.3 = SIMD4(v.x, v.y, v.z, 1)
+        return matrix
+    }
 }
 
 nonisolated enum QuakeBodyBuilder {
 
-    /// Objects closer than this to a wall can't tip toward it.
-    static let wallContactDistance: Float = 0.12
+    /// How far past a wall's scanned ends it still counts as being in the way, m — scanned walls
+    /// rarely meet exactly at the corners.
+    static let wallEndMargin: Float = 0.15
 
     static func floorHeight(objects: [DetectedRoomObject], surfaces: [DetectedSurface]) -> Float {
         let floors = surfaces.filter { if case .floor = $0.kind { return true } else { return false } }
@@ -195,6 +252,15 @@ nonisolated enum QuakeBodyBuilder {
             return !(input.completedFixes[object.id] ?? []).isDisjoint(with: FixKind.anchoringFixes)
         }
 
+        // Where each one stands, so furniture can account for what stands on it.
+        var placements: [UUID: QuakeBody.Placement] = [:]
+        var standing: [UUID: [DetectedRoomObject]] = [:]
+        for object in input.objects {
+            let placement = placement(of: object, archetype: archetypes[object.id] ?? .unknownObject, host: hosts[object.id], floorY: floorY)
+            placements[object.id] = placement
+            if case .onFurniture(let hostID) = placement { standing[hostID, default: []].append(object) }
+        }
+
         return input.objects.map { object in
             let archetype = archetypes[object.id] ?? .unknownObject
             let traits = archetype.traits
@@ -203,19 +269,7 @@ nonisolated enum QuakeBodyBuilder {
             let host = hosts[object.id]
             let fixes = input.completedFixes[object.id] ?? []
             let isAnchored = anchored(object, archetype: archetype)
-
-            let placement: QuakeBody.Placement
-            if archetype.isBuiltIn {
-                placement = .builtIn
-            } else if archetype == .wallTelevision || archetype == .wallCabinet {
-                placement = .wallMounted
-            } else if let host {
-                placement = .onFurniture(hostID: host.id)
-            } else if baseAboveFloor > 0.15 {
-                placement = .raised
-            } else {
-                placement = .floor
-            }
+            let placement = placements[object.id] ?? .floor
 
             let tipsAlongX = footprint.halfWidth <= footprint.halfDepth
             let thinHalf = Double(min(footprint.halfWidth, footprint.halfDepth))
@@ -244,8 +298,17 @@ nonisolated enum QuakeBodyBuilder {
             }
 
             var edgeDistance: Double?
+            var supportOutline: [SIMD2<Double>]?
             var amplification = 1.0
             if let host {
+                // It goes over the edge in whichever direction it slides off, not after as far as
+                // the nearest edge is.
+                let axes = footprint.axes
+                let along = tipsAlongX ? axes.x : axes.z, across = tipsAlongX ? axes.z : axes.x
+                supportOutline = host.footprint.corners.map { point in
+                    let offset = point - SIMD2(footprint.centerX, footprint.centerZ)
+                    return SIMD2(Double(simd_dot(offset, along)), Double(simd_dot(offset, across)))
+                }
                 edgeDistance = distanceToEdge(of: host.footprint, from: footprint)
                 let hostArchetype = archetypes[host.id] ?? .unknownObject
                 let hostAnchored = anchored(host, archetype: hostArchetype)
@@ -261,9 +324,27 @@ nonisolated enum QuakeBodyBuilder {
                 amplification = 1.1
             }
 
-            let (blockedPositive, blockedNegative) = placement == .floor || placement == .raised
-                ? backingWalls(footprint: footprint, tipsAlongLocalX: tipsAlongX, halfWidth: Float(halfWidth), walls: walls)
-                : (false, false)
+            let carrying = standing[object.id] ?? []
+            let carriedIDs = Set(carrying.map(\.id))
+            // Built-in and anchored things stay put; everything else can be shoved.
+            let around = input.objects.filter { $0.id != object.id && $0.id != host?.id && !carriedIDs.contains($0.id) }
+            let isFixed = { (other: DetectedRoomObject) -> Bool in
+                let otherArchetype = archetypes[other.id] ?? .unknownObject
+                return otherArchetype.isBuiltIn || anchored(other, archetype: otherArchetype)
+            }
+            let contact = placement == .builtIn ? ContactShape.free : contactShape(
+                for: object, tipsAlongLocalX: tipsAlongX, carrying: carrying, walls: walls,
+                obstacles: around.filter { !isFixed($0) }, barriers: around.filter(isFixed)
+            )
+            // A wall, or something fixed, that it would reach before its tipping point stops it
+            // overturning that way.
+            let tippingAngle = atan(halfWidth / max(Double(footprint.verticalExtent) * comFraction, 1e-4))
+            let canBeBlocked = placement != .builtIn && placement != .wallMounted
+            let blockedPositive = canBeBlocked && contact.roomToTip(side: 1) <= tippingAngle
+            let blockedNegative = canBeBlocked && contact.roomToTip(side: -1) <= tippingAngle
+
+            // How far down the floor is; what it lands on on the way is found as it falls.
+            let dropHeight = placement == .floor ? 0 : baseAboveFloor
 
             var mountCapacity: Double?
             if placement == .wallMounted {
@@ -293,9 +374,12 @@ nonisolated enum QuakeBodyBuilder {
                 restitutionFactor: restitution,
                 baseHeight: placement == .floor ? 0 : baseAboveFloor,
                 edgeDistance: edgeDistance,
+                supportOutline: supportOutline,
                 supportAmplification: amplification,
                 blockedPositive: blockedPositive,
                 blockedNegative: blockedNegative,
+                contact: contact,
+                dropHeight: dropHeight,
                 isAnchored: isAnchored,
                 mountCapacity: mountCapacity,
                 appliedFixes: fixes
@@ -327,25 +411,78 @@ nonisolated enum QuakeBodyBuilder {
         return Double(max(min(support.halfWidth - abs(localX), support.halfDepth - abs(localZ)), 0.01))
     }
 
-    /// Which faces along the tipping axis sit against a wall.
-    static func backingWalls(footprint: OrientedRect2D, tipsAlongLocalX: Bool, halfWidth: Float, walls: [DetectedSurface]) -> (positive: Bool, negative: Bool) {
+    static func placement(of object: DetectedRoomObject, archetype: ObjectArchetype, host: DetectedRoomObject?, floorY: Float) -> QuakeBody.Placement {
+        if archetype.isBuiltIn { return .builtIn }
+        if archetype == .wallTelevision || archetype == .wallCabinet { return .wallMounted }
+        if let host { return .onFurniture(hostID: host.id) }
+        return object.footprint.minY - floorY > 0.15 ? .raised : .floor
+    }
+
+    /// The object's shape — with whatever stands on it, which goes wherever it goes — and the walls
+    /// and furniture around it, all in its own frame.
+    ///
+    /// A wall's footprint is centred on the surface the scan measured, so that surface, not the
+    /// footprint's nominal thickness, is what the object must stay in front of.
+    static func contactShape(for object: DetectedRoomObject, tipsAlongLocalX: Bool, carrying: [DetectedRoomObject], walls: [DetectedSurface], obstacles: [DetectedRoomObject], barriers: [DetectedRoomObject] = []) -> ContactShape {
+        let footprint = object.footprint
         let axes = footprint.axes
-        let axis = tipsAlongLocalX ? axes.x : axes.z
-        let halfLength = tipsAlongLocalX ? footprint.halfDepth : footprint.halfWidth
-        func probe(_ side: Float) -> OrientedRect2D {
-            let center = SIMD2(footprint.centerX, footprint.centerZ) + axis * (halfWidth + 0.04) * side
-            return OrientedRect2D(
-                centerX: center.x, centerZ: center.y,
-                halfWidth: tipsAlongLocalX ? 0.04 : halfLength * 0.5,
-                halfDepth: tipsAlongLocalX ? halfLength * 0.5 : 0.04,
-                yaw: footprint.yaw, minY: footprint.minY, maxY: footprint.maxY
-            )
+        let along = tipsAlongLocalX ? axes.x : axes.z
+        let across = tipsAlongLocalX ? axes.z : axes.x
+        let center = SIMD2(footprint.centerX, footprint.centerZ)
+        let base = footprint.minY
+        func local(_ point: SIMD2<Float>) -> SIMD2<Double> {
+            let offset = point - center
+            return SIMD2(Double(simd_dot(offset, along)), Double(simd_dot(offset, across)))
         }
-        // Only walls running parallel to the face count; a side wall in a corner doesn't stop a fall.
-        let parallelWalls = walls.filter { abs(simd_dot($0.footprint.axes.x, axis)) < 0.5 }
-        func touchesWall(_ probe: OrientedRect2D) -> Bool {
-            parallelWalls.contains { SpatialIntersectionEngine.horizontalDistance(probe, $0.footprint) < wallContactDistance }
+
+        let boxes = [object] + carrying
+        var corners: [SIMD3<Double>] = []
+        for box in boxes {
+            let bottom = Double(box.footprint.minY - base)
+            let top = Double(box.footprint.maxY - base)
+            for point in box.footprint.corners {
+                let p = local(point)
+                corners.append(SIMD3(p.x, p.y, max(bottom, 0)))
+                corners.append(SIMD3(p.x, p.y, top))
+            }
         }
-        return (touchesWall(probe(1)), touchesWall(probe(-1)))
+        let outline = boxes.flatMap(\.footprint.corners)
+        let top = boxes.map(\.footprint.maxY).max() ?? footprint.maxY
+
+        var constraints: [WallConstraint] = []
+        for wall in walls {
+            let w = wall.footprint
+            guard w.maxY > base + 0.05, w.minY < top else { continue }
+            let wallCenter = SIMD2(w.centerX, w.centerZ)
+            // Only a wall that runs past the object can stop it.
+            let spans = outline.map { simd_dot($0 - wallCenter, w.axes.x) }
+            guard let low = spans.min(), let high = spans.max(),
+                  high >= -w.halfWidth - wallEndMargin, low <= w.halfWidth + wallEndMargin else { continue }
+            let offset = simd_dot(center - wallCenter, w.axes.z)
+            let toward = offset >= 0 ? -w.axes.z : w.axes.z
+            let reach = outline.map { simd_dot($0 - center, toward) }.max() ?? 0
+            constraints.append(WallConstraint(
+                normal: SIMD2(Double(simd_dot(toward, along)), Double(simd_dot(toward, across))),
+                gap: Double(max(abs(offset) - reach, 0))
+            ))
+        }
+
+        // Furniture close enough to land on if it topples.
+        let height = footprint.verticalExtent
+        func landing(_ others: [DetectedRoomObject]) -> [LandingObstacle] {
+            others
+                .filter { SpatialIntersectionEngine.horizontalDistance(footprint, $0.footprint) < height + 0.1 }
+                .map { LandingObstacle(corners: $0.footprint.corners.map(local), bottom: Double($0.footprint.minY - base), top: Double($0.footprint.maxY - base)) }
+        }
+
+        return ContactShape(
+            pivotOffset: Double(tipsAlongLocalX ? footprint.halfWidth : footprint.halfDepth),
+            halfLength: Double(tipsAlongLocalX ? footprint.halfDepth : footprint.halfWidth),
+            height: Double(height),
+            corners: corners,
+            walls: constraints,
+            obstacles: landing(obstacles),
+            barriers: landing(barriers)
+        )
     }
 }

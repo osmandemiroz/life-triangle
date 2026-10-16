@@ -1692,6 +1692,7 @@
 
     },
     "Both run entirely on this iPhone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5263,6 +5264,7 @@
       }
     },
     "LiDAR depth" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8060,6 +8062,7 @@
       }
     },
     "Room Scanning" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8141,7 +8144,6 @@
       }
     },
     "RoomPlan support" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8420,6 +8422,23 @@
     "Save and Shake" : {
 
     },
+    "Save Scan Data" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Scan Data"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarama Verilerini Kaydet"
+          }
+        }
+      }
+    },
     "Say “Open Earthquake Mode in SafeZone AR” — or set it on the Action button." : {
       "localizations" : {
         "tr" : {
@@ -8597,6 +8616,7 @@
       }
     },
     "Scanner" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -8972,6 +8992,23 @@
     },
     "Share" : {
 
+    },
+    "Share Last Scan Data" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Last Scan Data"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Tarama Verilerini Paylaş"
+          }
+        }
+      }
     },
     "Share Shopping List" : {
 

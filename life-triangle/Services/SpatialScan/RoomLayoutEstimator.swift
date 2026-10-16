@@ -17,8 +17,8 @@ import Foundation
 import simd
 
 /// A plane ARKit has found, copied out of an `ARPlaneAnchor`.
-nonisolated struct PlaneSnapshot: Sendable {
-    enum Kind: Sendable { case wall, floor, ceiling, door, window, table, seat, other }
+nonisolated struct PlaneSnapshot: Codable, Sendable {
+    enum Kind: String, Codable, Sendable { case wall, floor, ceiling, door, window, table, seat, other }
 
     var kind: Kind
     var isVertical: Bool

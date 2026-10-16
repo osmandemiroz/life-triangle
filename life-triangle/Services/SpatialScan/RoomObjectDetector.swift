@@ -36,6 +36,10 @@ nonisolated struct ImageDetection: Sendable, Hashable {
 
     var detectionClass: DetectionClass? { DetectionTaxonomy.classes[classID] }
 
+    func contains(_ point: SIMD2<Float>) -> Bool {
+        point.x >= minX && point.x <= maxX && point.y >= minY && point.y <= maxY
+    }
+
     /// Intersection over union with another box.
     func iou(_ other: ImageDetection) -> Float {
         let width = max(0, min(maxX, other.maxX) - max(minX, other.minX))

@@ -148,22 +148,32 @@ nonisolated enum ObjectLifter {
         return LiftedObservation(detectionClass: detectionClass, score: detection.score, points: points, cameraPosition: frame.cameraPosition, wallNormal: wallNormal)
     }
 
-    /// The nearest substantial depth layer inside the box, as world points.
-    static func liftFromDepth(_ detection: ImageDetection, frame: DepthFrame, floorY: Float?) -> [SIMD3<Float>]? {
+    /// The depth range of the object a box shows: the nearest substantial depth layer in the box's
+    /// inner part (where background shows least), ignoring the floor when its height is known.
+    static func depthLayer(_ detection: ImageDetection, frame: DepthFrame, floorY: Float?, minimumShare: Float = minimumLayerShare) -> ClosedRange<Float>? {
         let box = pixelBox(detection, frame: frame)
         guard box.maxX > box.minX, box.maxY > box.minY else { return nil }
-
-        // Pass 1: find the object's depth layer from the box's inner part, where background shows
-        // the least.
         let insetX = Int(Float(box.maxX - box.minX) * 0.15)
         let insetY = Int(Float(box.maxY - box.minY) * 0.15)
         let inner = (minX: box.minX + insetX, minY: box.minY + insetY, maxX: box.maxX - insetX, maxY: box.maxY - insetY)
         var depths: [Float] = []
         forEachSample(in: inner, target: targetSamples) { x, y in
             let d = frame.depth(atX: x, y: y)
-            if d.isFinite, d > 0.15, d < 8 { depths.append(d) }
+            guard d.isFinite, d > 0.15, d < 8 else { return }
+            if let floorY, frame.worldPoint(x: Float(x) + 0.5, y: Float(y) + 0.5, depth: d).y < floorY + 0.03 { return }
+            depths.append(d)
         }
-        guard depths.count >= 12, let layer = nearestLayer(depths) else { return nil }
+        guard depths.count >= 12 else { return nil }
+        return nearestLayer(depths, minimumShare: minimumShare)
+    }
+
+    /// The nearest substantial depth layer inside the box, as world points.
+    static func liftFromDepth(_ detection: ImageDetection, frame: DepthFrame, floorY: Float?) -> [SIMD3<Float>]? {
+        let box = pixelBox(detection, frame: frame)
+        guard box.maxX > box.minX, box.maxY > box.minY else { return nil }
+
+        // Pass 1: find the object's depth layer.
+        guard let layer = depthLayer(detection, frame: frame, floorY: floorY) else { return nil }
 
         // Pass 2: everything in the whole box at that layer's depth.
         let low = layer.lowerBound - 0.04
@@ -181,7 +191,7 @@ nonisolated enum ObjectLifter {
     }
 
     /// The depth range of the nearest layer holding a meaningful share of the samples.
-    static func nearestLayer(_ depths: [Float]) -> ClosedRange<Float>? {
+    static func nearestLayer(_ depths: [Float], minimumShare: Float = minimumLayerShare) -> ClosedRange<Float>? {
         let sorted = depths.sorted()
         guard let first = sorted.first else { return nil }
         var layers: [ClosedRange<Float>] = []
@@ -201,7 +211,7 @@ nonisolated enum ObjectLifter {
         }
         layers.append(start...previous)
         counts.append(count)
-        let minimum = max(4, Int(Float(sorted.count) * minimumLayerShare))
+        let minimum = max(4, Int(Float(sorted.count) * minimumShare))
         for (layer, count) in zip(layers, counts) where count >= minimum {
             return layer
         }

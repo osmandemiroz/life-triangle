@@ -526,7 +526,7 @@ struct StairEstimatorTests {
         let processor = try SpatialScanProcessor()
         // Along the 4 × 3 m room's west wall, climbing north from the south wall.
         let stairs = Self.flight(start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4, width: 0.8)
-        _ = await processor.updateLayout(planes: RoomLayoutEstimatorTests.room() + stairs, viewpoint: [0, 0, 0])
+        _ = await processor.updateGeometry(planes: RoomLayoutEstimatorTests.room() + stairs, mesh: [], liveMeshIDs: [], viewpoint: [0, 0, 0])
         let output = await processor.finish()
         let found = output.objects.filter { $0.category == .stairs }
         #expect(found.count == 1)
@@ -542,9 +542,9 @@ struct StairEstimatorTests {
     @Test func stairsKeepTheirIDAsMoreTreadsAreFound() async throws {
         let processor = try SpatialScanProcessor()
         let room = RoomLayoutEstimatorTests.room()
-        _ = await processor.updateLayout(planes: room + Self.flight(count: 4, start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4), viewpoint: [0, 0, 0])
+        _ = await processor.updateGeometry(planes: room + Self.flight(count: 4, start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4), mesh: [], liveMeshIDs: [], viewpoint: [0, 0, 0])
         let early = try #require(await processor.finish().objects.first(where: { $0.category == .stairs }))
-        _ = await processor.updateLayout(planes: room + Self.flight(count: 6, start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4), viewpoint: [0.5, 0, 0])
+        _ = await processor.updateGeometry(planes: room + Self.flight(count: 6, start: [-1.5, 1.4], ascent: [0, -1], floorY: -1.4), mesh: [], liveMeshIDs: [], viewpoint: [0.5, 0, 0])
         let later = try #require(await processor.finish().objects.first(where: { $0.category == .stairs }))
         #expect(later.id == early.id)
         #expect(later.footprint.halfDepth > early.footprint.halfDepth)

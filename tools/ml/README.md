@@ -1,10 +1,13 @@
 # SafeZoneDetector.mlpackage
 
 The object detector embedded in the app (`life-triangle/Resources/ML/SafeZoneDetector.mlpackage`).
-The default scanner uses it to recognize furniture and fixtures in the camera image. Each detection
-is then placed in 3D with LiDAR depth, fused across frames, and turned into a room object (see
-`life-triangle/Services/SpatialScan/`). Inference runs entirely on device, on the Neural Engine
-where available. The app makes no network calls.
+The experimental scanner uses it (Debug builds, Settings → Developer → Scanner; the app scans with
+Apple's RoomPlan). Its boxes vote on the voxels of ARKit's fused LiDAR mesh, and the objects
+themselves, with their edges, come from that geometry (see `life-triangle/Services/SpatialScan/`:
+`MeshMap`, `ObjectSegmenter`, `BoxFitter.meshBox`, `SceneObjectTracker`). With that scanner
+selected, Settings → Developer → Save Scan Data records a scan's mesh voxels, votes, and planes (no
+images) so object finding can be replayed offline with `ScanCapture.replay()`. Inference runs
+entirely on device, on the Neural Engine where available. The app makes no network calls.
 
 ## The model
 
@@ -59,7 +62,7 @@ of the top.
 - Geometry alone can't tell a firebox recess and a mantel from TV niches, built-in shelving, and
   wall shelves, and a free-standing wood stove has neither.
 
-So Settings → Room Scanning recommends Apple RoomPlan for a room with a fireplace. Finding them on
+So the experimental scanner's description recommends Apple RoomPlan for a room with a fireplace. Finding them on
 device would need a detector trained with a fireplace class.
 
 ## Rebuilding it

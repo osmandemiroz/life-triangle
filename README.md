@@ -9,7 +9,7 @@
 [![CI](https://github.com/osmandemiroz/life-triangle/actions/workflows/ci.yml/badge.svg)](https://github.com/osmandemiroz/life-triangle/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-iOS%2026%2B-000000?logo=apple&logoColor=white)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](#tech-stack)
-[![Frameworks](https://img.shields.io/badge/Core%20ML%20%7C%20ARKit%20%7C%20RealityKit-blue)](#tech-stack)
+[![Frameworks](https://img.shields.io/badge/RoomPlan%20%7C%20ARKit%20%7C%20RealityKit-blue)](#tech-stack)
 [![Privacy](https://img.shields.io/badge/network%20calls-zero-brightgreen)](#privacy)
 [![Status](https://img.shields.io/badge/status-private%20preview-lightgrey)](#status)
 
@@ -19,7 +19,7 @@
 
 ## Overview
 
-SafeZone AR is an on-device, privacy-first iOS app that helps people **prepare** for earthquakes before they happen. Using its own on-device object detector together with LiDAR (or, optionally, Apple's RoomPlan), it builds a spatial model of a room — walls, windows, doors, furniture, and the lamps, mirrors, pictures, and ceiling fixtures that can fall — then runs a deterministic safety engine over that geometry to surface **lower-hazard locations** and **visible hazards** as holographic AR overlays.
+SafeZone AR is an on-device, privacy-first iOS app that helps people **prepare** for earthquakes before they happen. Using RoomPlan and LiDAR, it builds a spatial model of a room — walls, windows, doors, and furniture — then runs a deterministic safety engine over that geometry to surface **lower-hazard locations** and **visible hazards** as holographic AR overlays.
 
 There is no backend, no account system, and no network dependency. Every scan, every calculation, and every AR overlay is produced entirely on the device.
 
@@ -38,14 +38,15 @@ Most earthquake-preparedness content is static — a checklist, a poster, a para
 - **How to Use** guide with a color legend and answers to the most common questions, reachable from the home screen and Settings.
 
 ### Prepare Mode
-- **Guided room scanning with an embedded detector.** A Core ML model bundled in the app ([D-FINE](https://github.com/Peterande/D-FINE), Apache-2.0, pretrained on Objects365's 365 everyday categories) recognizes furniture and fixtures in the camera image a few times a second. Each detection is placed in 3D with the LiDAR depth map and fused across frames into an oriented box. Walls, the floor, doors, and windows come from ARKit's classified LiDAR planes, merged, squared to the room, and joined at the corners. Recognized objects are outlined and named live, with coaching, wall/window/object counters, a Cancel that confirms before discarding, retry on failure, and a naming step. Besides the furniture and appliances RoomPlan finds, it recognizes **lamps, mirrors, pictures and clocks, wall-mounted air conditioners, pendant lights and ceiling fans, and pianos**. **Stairs**, which Objects365 has no class for, are found from geometry instead: three or more shallow LiDAR planes climbing in equal steps (about 15–20 cm up and 25–30 cm along each) become a flight, sized and turned to the run, and are never offered as a protection area. It does not detect **fireplaces**: neither Objects365 nor ARKit's plane or mesh classification has a class for them, and their shape (a wall recess, a mantel shelf) is shared with niches and shelving. For a room with a fireplace, Settings → Room Scanning recommends switching to Apple's RoomPlan. See [`tools/ml/README.md`](tools/ml/README.md) for the model and how it is built.
+- **Guided RoomPlan scanning** with live coaching (`RoomCaptureView` + `RoomCaptureSession`), wall/window/object counters, a Cancel that confirms before discarding, retry on failure, and a naming step with one-tap suggestions.
+- **Experimental on-device scanner (Debug builds, Settings → Developer → Scanner).** An alternative to RoomPlan built on a Core ML detector bundled in the app ([D-FINE](https://github.com/Peterande/D-FINE), Apache-2.0, pretrained on Objects365). Its detections vote on the voxels of ARKit's fused, classified LiDAR mesh, and objects come from that geometry: connected pieces named by their votes, split where they touch, and fitted with wall-aligned boxes that appear only once established. Walls, doors, and windows come from ARKit's classified planes, and stairs from their treads. It also recognizes lamps, mirrors, pictures, ceiling fixtures, and pianos, but it isn't yet as reliable as RoomPlan, so RoomPlan is the scanner the app uses. A Debug-only scan recording can be shared from the same menu and replayed offline. See [`tools/ml/README.md`](tools/ml/README.md).
 - **2D floor plan and 3D dollhouse review** of the scanned room built directly from captured geometry, with a nudge to rescan when coverage is thin.
 - **Explicit user verification** for every judgment computer vision can't make on its own: *is this table sturdy? is it solid, not glass or folding? is this cabinet anchored? is this TV wall-mounted? which walls are interior?* Each object gets its own card with a mini-plan showing which one is meant, and a "How do I check?" explanation. Nothing is silently treated as confirmed.
-- **Manual AR markers** for hazards the scan missed or can't see (glass furniture, anything the detector didn't recognize) and for safe spots you've judged yourself — placed only after the AR session has aligned with the scanned room.
+- **Manual AR markers** for hazards RoomPlan and LiDAR are unreliable around (mirrors, glass furniture, hanging decor) and for safe spots you've judged yourself — placed only after the AR session has aligned with the scanned room.
 
 ### A 3D room that looks like yours
-- **Real colors, read from the camera.** While the room is scanned, a recorder keeps a few dozen small camera keyframes (pose, intrinsics, a downsampled image, and LiDAR depth when available — never the `ARFrame`s themselves). When the scan finishes, every object is laid out as furniture parts and points on each part's visible faces are projected into the frames that saw them; a pixel only counts when the depth sensor (or, without depth, the other scanned boxes) confirms it shows that surface. Pixels are grouped with a weighted k-means in CIE Lab so the dominant color wins over highlights and clutter — separately for a piece's body, top, fronts, legs, and upholstery, plus a palette for book spines. Walls, doors, and the floor are measured the same way.
-- **Real shapes, from the scanner's labels.** Coffee vs dining tables vs desks, stools, round vs rectangular vs L-shaped tables, dining chairs vs stools vs swivel chairs (with or without arms and backs), rectangular vs L-shaped sofas, and cabinets vs open shelving become procedural furniture — legs, seats, backs, cushions, headboards, doors, drawers, shelves with books, appliance details — always kept inside the measured box, and turned the way a person would place them (backs against walls, headboards at the wall, chairs facing their table, sofas facing the TV).
+- **Real colors, read from the camera.** While RoomPlan scans, a recorder keeps a few dozen small camera keyframes (pose, intrinsics, a downsampled image, and LiDAR depth when available — never the `ARFrame`s themselves). When the scan finishes, every object is laid out as furniture parts and points on each part's visible faces are projected into the frames that saw them; a pixel only counts when the depth sensor (or, without depth, the other scanned boxes) confirms it shows that surface. Pixels are grouped with a weighted k-means in CIE Lab so the dominant color wins over highlights and clutter — separately for a piece's body, top, fronts, legs, and upholstery, plus a palette for book spines. Walls, doors, and the floor are measured the same way.
+- **Real shapes, from RoomPlan's attributes.** Round vs rectangular vs L-shaped tables, dining chairs vs stools vs swivel chairs (with or without arms and backs), rectangular vs L-shaped sofas, and cabinets vs open shelving become procedural furniture — legs, seats, backs, cushions, headboards, doors, drawers, shelves with books, appliance details — always kept inside the measured box, and turned the way a person would place them (backs against walls, headboards at the wall, chairs facing their table, sofas facing the TV).
 - **A real floor.** An open patch of floor seen straight-on is rectified into a seamless, lighting-flattened texture and tiled across the floor.
 - **Photo vs 3D.** The best frame is kept as the room's photo, with its camera pose, so the Review screen can draw the model from exactly that viewpoint behind a draggable before/after divider.
 - Walls are cut around their windows and doors (with glass and frames), and the walls between the camera and the room fade away dollhouse-style as you orbit. The same model is shaken by the earthquake simulator; hazards are tinted by band while keeping their own materials.
@@ -83,7 +84,7 @@ Concretely, this means:
 - Anything the app cannot determine — table sturdiness, wall type, anchoring, LiDAR availability — routes to an explicit `unknown` / `needsVerification` state. It is never silently upgraded to "confirmed."
 - Geometric thresholds (window clearance, height-aware tipping reach) are centralized in one file and documented as **conservative internal heuristics**, not official standards — because no cited authority publishes a universal numeric clearance distance. Hazard volumes already include their clearance, so a margin is never applied twice.
 - Every verification question is phrased so **"Yes" is the safer answer**, and "Not Sure" is never upgraded to "Yes".
-- **AR overlays and markers only appear after relocalization.** Scans report geometry in their AR session's coordinates, so the scan's `ARWorldMap` is saved with the room; a fresh AR session must relocalize against it before anything is shown or placed.
+- **AR overlays and markers only appear after relocalization.** RoomPlan reports geometry in its AR session's coordinates, so the scan's `ARWorldMap` is saved with the room; a fresh AR session must relocalize against it before anything is shown or placed.
 - If no protection candidate survives filtering, the app says so — *"No recommended protection location could be identified from this scan"* — and falls back to Drop, Cover, Hold On. It never renders a synthetic green zone to avoid an empty state.
 
 Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) practice from AFAD, FEMA, the American Red Cross, and the Earthquake Country Alliance — see the in-app Sources screen for details and caveats.
@@ -101,27 +102,28 @@ Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) p
 | Layer | Frameworks |
 |---|---|
 | UI | SwiftUI with a small design system (warm canvas, rounded cards, ink pill buttons, safety-orange accents), Liquid Glass dock and panels, zoom navigation transitions, `@Observable` |
-| Room appearance | Camera keyframes from the scan's AR session, projective color sampling with depth/occlusion checks, CIE Lab k-means, procedural RealityKit furniture |
-| Room understanding | Bundled Core ML detector (D-FINE on Objects365, int8, 19 MB) via Vision, ARKit LiDAR depth and plane classification, multi-frame 3D fusion (`Services/SpatialScan`); RoomPlan as an alternative |
+| Room appearance | Camera keyframes from the RoomPlan session, projective color sampling with depth/occlusion checks, CIE Lab k-means, procedural RealityKit furniture |
+| Room understanding | RoomPlan (`RoomCaptureSession`, `RoomCaptureView`) |
 | Spatial tracking & reconstruction | ARKit (scene reconstruction, world maps, raycasting) |
 | Rendering | RealityKit (`ARView` holographic overlays; `RealityView` for the 3D room, the simulator, and the photo comparison) |
 | Persistence | SwiftData (local-only, no CloudKit sync) |
 | Haptics | Core Haptics |
 | Concurrency | Swift structured concurrency, `@MainActor` by default (Swift 6 approachable concurrency) |
+| Experimental scanner | Bundled Core ML detector (D-FINE on Objects365, int8, 19 MB) via Vision on ARKit's LiDAR mesh, depth, and planes (`Services/SpatialScan`); Debug builds only, off by default |
 
-No third-party code dependencies and no Swift packages. The one third-party asset is the detector's weights (Apache-2.0; see [`tools/ml/README.md`](tools/ml/README.md)).
+No third-party dependencies. No Swift Package dependencies beyond what Apple ships in the SDK.
 
 ## Architecture
 
 The Safety and Hazard engines are deliberately isolated from SwiftUI and SwiftData — they operate on plain, `Sendable`, `nonisolated` value types, which is what makes them unit-testable without mocking a `ModelContext` or a UIKit view:
 
 ```
-Room scan (detector + ARKit, or RoomPlan) → RoomScanOutput → RoomPersistenceService
+RoomPlan capture → RoomPersistenceService (maps to plain value types)
                           │
                           ▼
               SafetyAssessmentEngine.assess(_:)
               ├── ProtectionCandidateGenerator   (tables, confirmed interior walls, manual points)
-              ├── HazardAssessmentEngine         (windows, tip-prone furniture, TV, mirrors, wall items, ceiling fixtures, lamps, stove/oven/fireplace, stairs)
+              ├── HazardAssessmentEngine         (windows, tip-prone furniture, TV, stove/oven/fireplace, stairs)
               └── SpatialIntersectionEngine      (real 2D oriented-rectangle SAT intersection + clearance)
                           │
                           ▼
@@ -155,7 +157,7 @@ life-triangle/
 | **Xcode** | 26 or later |
 | **iOS deployment target** | 26.0 |
 
-Room scanning and AR world tracking require physical hardware — the Simulator can compile and run the UI, but cannot perform a real scan or relocalize an `ARWorldMap`. In Debug builds, **Settings → Developer → Add Sample Room** (or the `-sampleRoom YES` launch argument) inserts a synthetic room so the review, verification, and results flow can be exercised in the Simulator.
+RoomPlan and AR world tracking require physical hardware — the Simulator can compile and run the UI, but cannot perform a real scan or relocalize an `ARWorldMap`. In Debug builds, **Settings → Developer → Add Sample Room** (or the `-sampleRoom YES` launch argument) inserts a synthetic room so the review, verification, and results flow can be exercised in the Simulator.
 
 ## Getting Started
 
@@ -178,8 +180,6 @@ xcodebuild test \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:life-triangleTests
 ```
-
-The scanner tests run the bundled detector on a real photo, lift detections into 3D with synthetic depth maps, and build walls, doors, windows, and stairs from synthetic ARKit planes. The stair cases include treads ARKit missed, treads seen in pieces, a stairwell going down from the floor, and shelves, furniture tops, and ladders that must not pass as stairs.
 
 The room-model tests check that every furniture part stays inside its measured box for every archetype and shape hint, that pieces face the right way, that colors come only from pixels that really show a surface (depth and occlusion), that the YCbCr frame conversion keeps its orientation, and that the photo-vs-model camera lines up with the photo.
 

@@ -113,8 +113,9 @@ nonisolated enum RoomSimulation {
         }
 
         // Every pair that could meet: floor furniture overlapping in height, and anything that
-        // stands on furniture with the floor furniture it could fall among — not both fixed, and
-        // not already intersecting where the scan put them.
+        // stands on furniture or hangs on a wall with the floor furniture it could fall among —
+        // not both fixed, and not already intersecting where the scan put them (a TV hanging above
+        // a washer isn't: they only overlap on the floor plan).
         var pairs: [(Int, Int)] = []
         for a in members.indices {
             for b in members.indices where b > a {
@@ -122,10 +123,9 @@ nonisolated enum RoomSimulation {
                 guard first.collides || second.collides, first.host == nil || second.host == nil else { continue }
                 guard first.host != b, second.host != a else { continue }
                 guard !(first.isFixed && second.isFixed), first.simulation != nil || second.simulation != nil else { continue }
-                if first.collides && second.collides {
-                    guard first.bottom < second.top - 0.02, second.bottom < first.top - 0.02 else { continue }
-                }
-                guard penetration(first.body.footprint, second.body.footprint) == nil else { continue }
+                let sameHeight = first.bottom < second.top - 0.02 && second.bottom < first.top - 0.02
+                if first.collides && second.collides && !sameHeight { continue }
+                if sameHeight, penetration(first.body.footprint, second.body.footprint) != nil { continue }
                 pairs.append((a, b))
             }
         }
@@ -308,15 +308,16 @@ nonisolated enum RoomSimulation {
 
         func state(_ member: Int) -> ContactState {
             guard let s = members[member].simulation, !members[member].isFixed else { return .fixed }
-            // On top of furniture it rides along; once it has fallen off and landed it lies in the
-            // way — something to run into, not to shove. The same goes for something that came
-            // off the wall.
+            // On top of furniture it rides along. Once it falls off — and while it falls — it's in
+            // the way: something to run into, not to shove. The same goes for something that
+            // came off the wall.
+            let falling = simulations[s].mode == .fallingOff || simulations[s].drop > 0
             if members[member].host != nil {
-                return detached[member] != nil && simulations[s].mode == .finished ? .tilted : .away
+                return detached[member] != nil && (falling || simulations[s].mode == .finished) ? .tilted : .away
             }
             // Still on the wall, it's as fixed as the wall it hangs on.
             if simulations[s].mode == .mounted { return .fixed }
-            if simulations[s].drop > 0 { return simulations[s].mode == .finished ? .tilted : .away }
+            if falling { return .tilted }
             return simulations[s].isUpright ? .upright : .tilted
         }
 
@@ -522,7 +523,7 @@ nonisolated enum RoomSimulation {
         case upright
         case tilted
         case fixed
-        /// Off the floor, falling from something.
+        /// Riding on the furniture it stands on: that furniture collides for it.
         case away
     }
 

@@ -524,7 +524,9 @@ nonisolated enum QuakeEngine {
     }
 
     private static func makePlayback(bodies: [QuakeBody], run: EnsembleRun, index: Int, floor: GroundMotion) -> QuakePlayback {
-        let interval = playbackInterval
+        // A whole number of record samples per playback sample, so the 3D view runs in real time
+        // and its events line up with what it shows.
+        let interval = Double(max(Int((playbackInterval / floor.dt).rounded()), 1)) * floor.dt
         let acceleration = floor.accelerationTrackInG(interval: interval)
         let count = acceleration.count
         var tracks: [UUID: MotionTrack] = [:]

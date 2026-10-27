@@ -683,9 +683,6 @@
     "A tall bookcase beside the bed, a TV on a chest of drawers, a wardrobe" : {
 
     },
-    "A wall right behind an object stops it tipping that way, so it can only fall into the room. Objects on furniture fall if they slide past the edge, or if the furniture under them falls. Wall-hung objects fall if the shaking pulls harder than their fixings hold." : {
-
-    },
     "About" : {
       "localizations" : {
         "en" : {
@@ -10301,6 +10298,9 @@
     "The typical case. Choose this if you're not sure." : {
 
     },
+    "The whole room is shaken at once, so furniture can't pass through furniture: pieces that slide into each other collide, the lighter one giving way more, and whatever is in the way of something tipping is shoved aside. Only walls and built-in or anchored things can stop something overturning — a nightstand won't hold back a wardrobe — so nearby furniture never makes a result look safer than it is." : {
+
+    },
     "There is no account system and no remote server." : {
       "localizations" : {
         "en" : {
@@ -11162,6 +11162,9 @@
           }
         }
       }
+    },
+    "Walls are solid. An object slides up to a wall and no further, and a wall it would hit before its tipping point stops it overturning that way, so it can only fall into the room. One that does go over comes to rest against the wall, or on the furniture it lands on. Objects on furniture fall if they slide past the edge, or if the furniture under them falls. Wall-hung objects fall if the shaking pulls harder than their fixings hold, and come away from the wall." : {
+
     },
     "Wardrobe" : {
 

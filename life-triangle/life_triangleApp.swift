@@ -15,6 +15,7 @@ struct life_triangleApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var appState = AppState.shared
     @State private var router = AppRouter()
+    @State private var proStore = ProStore.shared
 
     /// Nil while hosting unit tests: they create their own in-memory containers, and SwiftData
     /// doesn't support a second container for the same models in one process.
@@ -28,6 +29,10 @@ struct life_triangleApp: App {
             UserDefaults.standard.removePersistentDomain(forName: domain)
         }
         #endif
+        // SafeZone Pro is the app's only network use; unit tests never reach RevenueCat.
+        if !Self.isHostingUnitTests {
+            ProStore.shared.configure()
+        }
     }
 
     var body: some Scene {
@@ -36,6 +41,7 @@ struct life_triangleApp: App {
                 RootView()
                     .environment(appState)
                     .environment(router)
+                    .environment(proStore)
                     .modelContainer(modelContainer)
             }
         }
@@ -82,4 +88,8 @@ enum LaunchArgument {
     static let resetDefaults = "-resetDefaults"
     /// DEBUG: opens a demo room in the earthquake simulator at launch (value: `bedroom` or `livingRoom`).
     static let debugQuakeDemo = "debugQuakeDemo"
+    /// DEBUG: treats SafeZone Pro as bought, without contacting RevenueCat (for screenshots).
+    static let proUnlocked = "-proUnlocked"
+    /// DEBUG: uses the App Store sandbox instead of RevenueCat's Test Store.
+    static let revenueCatAppStore = "-revenueCatAppStore"
 }

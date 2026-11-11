@@ -16,11 +16,27 @@ struct SettingsView: View {
     @AppStorage(ScanCapture.enabledKey) private var savesScanCaptures = false
     @Query private var spaces: [ScannedSpace]
 
+    @Environment(ProStore.self) private var proStore
+
     @State private var isConfirmingChecklistReset = false
     @State private var isConfirmingDeleteAll = false
+    @State private var isShowingPro = false
 
     var body: some View {
         List {
+            Section {
+                Button { isShowingPro = true } label: {
+                    LabeledContent {
+                        Text(proStore.isPro ? String(localized: "Unlocked") : String(localized: "One-time purchase"))
+                    } label: {
+                        Label(String(localized: "SafeZone Pro"), systemImage: "house.fill")
+                    }
+                }
+                .accessibilityIdentifier("settings.pro")
+            } footer: {
+                Text(String(localized: "Earthquake Mode and every room's protection spots are always free."))
+            }
+
             Section(String(localized: "Help")) {
                 Button { router.push(.howToUse) } label: {
                     Label(String(localized: "How to Use"), systemImage: "questionmark.circle")
@@ -110,6 +126,9 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(Color.screenBackground)
         .screenTitle(String(localized: "Settings"), subtitle: String(localized: "SafeZone AR"))
+        .sheet(isPresented: $isShowingPro) {
+            ProPaywallView()
+        }
         .confirmationDialog(String(localized: "Reset the checklist?"), isPresented: $isConfirmingChecklistReset, titleVisibility: .visible) {
             Button(String(localized: "Reset Checklist"), role: .destructive) {
                 PreparednessItem.resetAll(context: modelContext)

@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CAFE00000000000000000A01 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000A03 /* RevenueCat */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		55B818DB3062EAF100A0D8F6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CAFE00000000000000000A01 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = "life-triangle";
 			packageProductDependencies = (
+				CAFE00000000000000000A03 /* RevenueCat */,
 			);
 			productName = "life-triangle";
 			productReference = 55B818CB3062EAF000A0D8F6 /* life-triangle.app */;
@@ -196,6 +202,9 @@
 			);
 			mainGroup = 55B818C23062EAF000A0D8F6;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CAFE00000000000000000A02 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 55B818CC3062EAF000A0D8F6 /* Products */;
 			projectDirPath = "";
@@ -590,6 +599,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CAFE00000000000000000A02 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.102.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CAFE00000000000000000A03 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CAFE00000000000000000A02 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 55B818C33062EAF000A0D8F6 /* Project object */;
 }

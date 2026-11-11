@@ -24,14 +24,34 @@
             "state" : "new",
             "value" : "%1$@ — about %2$@ J of impact"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ — yaklaşık %2$@ J çarpma enerjisi"
+          }
         }
       }
     },
     "%@ × taller than deep" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derinliğinin %@ katı yüksekliğinde"
+          }
+        }
+      }
     },
     "%@ at the ground" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yer seviyesinde %@"
+          }
+        }
+      }
     },
     "%@ came off the wall — %@ s" : {
       "localizations" : {
@@ -39,6 +59,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ came off the wall — %2$@ s"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ duvardan koptu — %2$@ sn"
           }
         }
       }
@@ -50,14 +76,34 @@
             "state" : "new",
             "value" : "%1$@ fell — %2$@ s"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ düştü — %2$@ sn"
+          }
         }
       }
     },
     "%@ g" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ g"
+          }
+        }
+      }
     },
     "%@ hazard" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tehlike"
+          }
+        }
+      }
     },
     "%@ hazard, %lld out of 100" : {
       "localizations" : {
@@ -66,11 +112,24 @@
             "state" : "new",
             "value" : "%1$@ hazard, %2$lld out of 100"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ tehlike, 100 üzerinden %2$lld"
+          }
         }
       }
     },
     "%@ km" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km"
+          }
+        }
+      }
     },
     "%@ of %@" : {
       "localizations" : {
@@ -79,11 +138,24 @@
             "state" : "new",
             "value" : "%1$@ of %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
         }
       }
     },
     "%@ s" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sn"
+          }
+        }
+      }
     },
     "%@ toppled — %@ s" : {
       "localizations" : {
@@ -91,6 +163,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ toppled — %2$@ s"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ devrildi — %2$@ sn"
           }
         }
       }
@@ -100,6 +178,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "%1$@, %2$@"
           }
         }
@@ -112,23 +196,64 @@
             "state" : "new",
             "value" : "%1$lld %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld %2$@"
+          }
         }
       }
     },
     "%lld %%" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%%%lld"
+          }
+        }
+      }
     },
     "%lld cm/s" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld cm/sn"
+          }
+        }
+      }
     },
     "%lld earthquakes" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld deprem"
+          }
+        }
+      }
     },
     "%lld hazards" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tehlike"
+          }
+        }
+      }
     },
     "%lld min" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dk"
+          }
+        }
+      }
     },
     "%lld of %lld answered" : {
       "localizations" : {
@@ -153,6 +278,12 @@
             "state" : "new",
             "value" : "%1$lld of %2$lld done"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld tamamlandı"
+          }
         }
       }
     },
@@ -167,7 +298,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld / %2$lld düzeltme"
+            "value" : "%1$lld / %2$lld önlem"
           }
         }
       }
@@ -179,6 +310,12 @@
             "state" : "new",
             "value" : "%1$lld of %2$lld fixes done"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld önlem tamamlandı"
+          }
         }
       }
     },
@@ -188,6 +325,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$lld pts"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld puan"
           }
         }
       }
@@ -301,19 +444,54 @@
       }
     },
     "×%lld" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "×%lld"
+          }
+        }
+      }
     },
     "1. Where the shaking comes from" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Sarsıntı nereden gelir"
+          }
+        }
+      }
     },
     "2 steel L-brackets or furniture straps" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 çelik L köşebent veya mobilya kayışı"
+          }
+        }
+      }
     },
     "2. How your floor shakes" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Katınız nasıl sarsılır"
+          }
+        }
+      }
     },
     "3. How weight and balance are estimated" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Ağırlık ve denge nasıl tahmin edilir"
+          }
+        }
+      }
     },
     "3D model" : {
       "localizations" : {
@@ -342,19 +520,54 @@
       }
     },
     "3D view of the room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanın 3B görünümü"
+          }
+        }
+      }
     },
     "4. How the simulator decides what falls" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Simülatör neyin düşeceğine nasıl karar verir"
+          }
+        }
+      }
     },
     "5. How hazards are scored" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Tehlikeler nasıl puanlanır"
+          }
+        }
+      }
     },
     "6. What the 3D view shows" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. 3B görünüm neyi gösterir"
+          }
+        }
+      }
     },
     "7. What it can't know" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Neleri bilemez"
+          }
+        }
+      }
     },
     "A 60-second run-through builds the reflex. You haven't practiced yet." : {
       "localizations" : {
@@ -367,7 +580,14 @@
       }
     },
     "A block starts rocking when the floor accelerates faster than g × b ÷ h, where b is half its depth and h the height of its centre of weight (Housner, 1963). Rocking alone isn't falling — energy is lost at every bump." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zemin ivmesi g × b ÷ h değerini aştığında blok sallanmaya başlar; burada b derinliğinin yarısı, h ise ağırlık merkezinin yüksekliğidir (Housner, 1963). Sallanmak tek başına düşmek demek değildir — her çarpmada enerji kaybedilir."
+          }
+        }
+      }
     },
     "A car stopped at the side of the road with the parking brake set." : {
       "localizations" : {
@@ -438,7 +658,14 @@
       }
     },
     "A pea-sized ball of museum putty or quake gel under each corner keeps small objects from sliding off. It only works for light items." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her köşenin altına bezelye büyüklüğünde müze macunu veya deprem jeli koymak küçük eşyaların kayıp düşmesini önler. Yalnızca hafif eşyalarda işe yarar."
+          }
+        }
+      }
     },
     "A person crouched in an open area, away from a building and a power line." : {
       "localizations" : {
@@ -681,7 +908,14 @@
       }
     },
     "A tall bookcase beside the bed, a TV on a chest of drawers, a wardrobe" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatağın yanında uzun bir kitaplık, şifonyerin üzerinde bir televizyon, bir gardırop"
+          }
+        }
+      }
     },
     "About" : {
       "localizations" : {
@@ -700,16 +934,44 @@
       }
     },
     "about %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yaklaşık %@"
+          }
+        }
+      }
     },
     "About %@ J if it falls. A bicycle helmet is tested to around 50 J." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düşerse yaklaşık %@ J. Bir bisiklet kaskı yaklaşık 50 J ile test edilir."
+          }
+        }
+      }
     },
     "About %@ left" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık %@ kaldı"
+          }
+        }
+      }
     },
     "about %lld N" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yaklaşık %lld N"
+          }
+        }
+      }
     },
     "About 1–3 minutes" : {
       "localizations" : {
@@ -722,7 +984,14 @@
       }
     },
     "About intensity %@ at your building" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binanızda yaklaşık %@ şiddeti"
+          }
+        }
+      }
     },
     "About the \"Triangle of Life\"" : {
       "localizations" : {
@@ -757,7 +1026,14 @@
       }
     },
     "About the earthquake simulator" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörü hakkında"
+          }
+        }
+      }
     },
     "About the illustrations" : {
       "localizations" : {
@@ -776,7 +1052,14 @@
       }
     },
     "About This Room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Oda Hakkında"
+          }
+        }
+      }
     },
     "Accepted Zones (green)" : {
       "extractionState" : "stale",
@@ -828,7 +1111,14 @@
       }
     },
     "Add latches that stay shut" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapalı kalan mandallar takın"
+          }
+        }
+      }
     },
     "Add Missing Hazard" : {
       "localizations" : {
@@ -864,7 +1154,14 @@
       }
     },
     "Add to Plan" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plana Ekle"
+          }
+        }
+      }
     },
     "Adjacent to a confirmed interior wall" : {
       "localizations" : {
@@ -883,7 +1180,14 @@
       }
     },
     "Advanced" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelişmiş"
+          }
+        }
+      }
     },
     "AFAD, FEMA, the Red Cross, and the Earthquake Country Alliance" : {
       "localizations" : {
@@ -928,7 +1232,14 @@
       }
     },
     "After this fix:" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu önlemden sonra:"
+          }
+        }
+      }
     },
     "Agree on a meeting point outside and an out-of-area contact everyone can message." : {
       "localizations" : {
@@ -995,7 +1306,14 @@
       }
     },
     "All done. Re-test a room after you move furniture." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hepsi tamam. Mobilyaların yerini değiştirdikten sonra odayı yeniden test edin."
+          }
+        }
+      }
     },
     "All Rooms" : {
       "extractionState" : "stale",
@@ -1175,7 +1493,14 @@
       }
     },
     "Anchor it to the wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvara sabitleyin"
+          }
+        }
+      }
     },
     "Anchor the top of each bookshelf and add a lip or strap so books can't slide off." : {
       "localizations" : {
@@ -1194,10 +1519,24 @@
       }
     },
     "Anchored — held in place" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenmiş — yerinde tutuluyor"
+          }
+        }
+      }
     },
     "Anchored: the chance it falls is cut by 95 % (fixings can still pull out of weak walls)." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenmiş: düşme olasılığı yüzde 95 azalır (bağlantılar zayıf duvarlardan yine de sökülebilir)."
+          }
+        }
+      }
     },
     "Anchoring furniture removes hazards from this map" : {
       "localizations" : {
@@ -1340,7 +1679,14 @@
       }
     },
     "Appliance strap kit" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz eşya sabitleme kayışı"
+          }
+        }
+      }
     },
     "AR Marking Unavailable" : {
       "localizations" : {
@@ -1401,7 +1747,14 @@
       }
     },
     "At %@, nothing in this room falls." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ için bu odada hiçbir şey düşmüyor."
+          }
+        }
+      }
     },
     "At %@: %lld hazards." : {
       "localizations" : {
@@ -1410,14 +1763,34 @@
             "state" : "new",
             "value" : "At %1$@: %2$lld hazards."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$lld tehlike."
+          }
         }
       }
     },
     "At this strength, everything in this room stays standing. Try a stronger earthquake to see where its limits are." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu şiddette odadaki her şey ayakta kalıyor. Sınırları görmek için daha güçlü bir deprem deneyin."
+          }
+        }
+      }
     },
     "at your floor" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "katınızda"
+          }
+        }
+      }
     },
     "Available" : {
       "localizations" : {
@@ -1484,7 +1857,14 @@
       }
     },
     "Bands: Low below 20, Moderate 20–44, High 45–69, Severe 70 and above. The band is what matters; the number's precision isn't real." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bantlar: Düşük 20'nin altı, Orta 20–44, Yüksek 45–69, Çok Yüksek 70 ve üzeri. Önemli olan banttır; sayının hassasiyeti gerçek değildir."
+          }
+        }
+      }
     },
     "Based on %lld simulated earthquakes reaching %@ on your floor." : {
       "localizations" : {
@@ -1492,6 +1872,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Based on %1$lld simulated earthquakes reaching %2$@ on your floor."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katınızda %2$@ değerine ulaşan %1$lld simüle depreme dayanır."
           }
         }
       }
@@ -1513,7 +1899,14 @@
       }
     },
     "Basic tools" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basit aletler"
+          }
+        }
+      }
     },
     "Bathroom" : {
       "localizations" : {
@@ -1600,7 +1993,14 @@
       }
     },
     "Bedroom: consequences count 10 % more, because people asleep can't react." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatak odası: uyuyan kişiler tepki veremediği için sonuçlar yüzde 10 daha ağır sayılır."
+          }
+        }
+      }
     },
     "Before You Begin" : {
       "localizations" : {
@@ -1683,10 +2083,24 @@
       }
     },
     "Blocks the way out" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çıkışı kapatır"
+          }
+        }
+      }
     },
     "Bookcase" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık"
+          }
+        }
+      }
     },
     "Both run entirely on this iPhone." : {
       "extractionState" : "stale",
@@ -1706,10 +2120,24 @@
       }
     },
     "Brick or stone" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuğla veya taş"
+          }
+        }
+      }
     },
     "Building" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bina"
+          }
+        }
+      }
     },
     "Building your room model…" : {
       "localizations" : {
@@ -1728,31 +2156,94 @@
       }
     },
     "Building: %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bina: %@"
+          }
+        }
+      }
     },
     "Buildings sway, so upper floors shake harder than the ground. The simulator uses ASCE 7-22 §13.3.1: amplification = 1 + a₁·(z/h) + a₂·(z/h)¹⁰, with a₁ and a₂ set by the building's natural period (estimated from its height and what it's made of), z the height of your floor, and h the building's height. The floor's motion is the ground motion plus the building's own sway, scaled to that amplification." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binalar salınır, bu yüzden üst katlar yer seviyesinden daha şiddetli sarsılır. Simülatör ASCE 7-22 §13.3.1'i kullanır: büyütme = 1 + a₁·(z/h) + a₂·(z/h)¹⁰; burada a₁ ve a₂ binanın doğal periyoduna (yüksekliğinden ve yapı türünden tahmin edilir) göre belirlenir, z katınızın yüksekliği, h ise bina yüksekliğidir. Katın hareketi, yer hareketine binanın kendi salınımının eklenmesiyle elde edilir ve bu büyütmeye göre ölçeklenir."
+          }
+        }
+      }
     },
     "Built from" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapı türü"
+          }
+        }
+      }
     },
     "Built in — nothing to do" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabit tesisat — yapılacak bir şey yok"
+          }
+        }
+      }
     },
     "Built-in fixture" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabit tesisat"
+          }
+        }
+      }
     },
     "Built-in fixtures are fixed to the building, so the simulator doesn't move them." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabit tesisat binaya bağlı olduğundan simülatör onu hareket ettirmez."
+          }
+        }
+      }
     },
     "By intensity" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şiddete göre"
+          }
+        }
+      }
     },
     "By magnitude" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüklüğe göre"
+          }
+        }
+      }
     },
     "Cabinet" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dolap"
+          }
+        }
+      }
     },
     "Camera access is turned off" : {
       "localizations" : {
@@ -1797,10 +2288,24 @@
       }
     },
     "Carpet or rug" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halı"
+          }
+        }
+      }
     },
     "Castor cups" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekerlek takozları"
+          }
+        }
+      }
     },
     "Ceiling Light or Fan" : {
       "localizations" : {
@@ -1835,16 +2340,44 @@
       }
     },
     "Change" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştir"
+          }
+        }
+      }
     },
     "Change Strength" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şiddeti Değiştir"
+          }
+        }
+      }
     },
     "Check the wall mount is fixed into the wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvar askısının duvara sabitlendiğini kontrol edin"
+          }
+        }
+      }
     },
     "Check these first" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce bunları kontrol edin"
+          }
+        }
+      }
     },
     "Check this" : {
       "localizations" : {
@@ -1895,16 +2428,44 @@
       }
     },
     "Chest of drawers" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifonyer"
+          }
+        }
+      }
     },
     "Child's room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çocuk odası"
+          }
+        }
+      }
     },
     "Child's room: consequences count 25 % more." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çocuk odası: sonuçlar yüzde 25 daha ağır sayılır."
+          }
+        }
+      }
     },
     "Choose by" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçim türü"
+          }
+        }
+      }
     },
     "Choose Earthquake Mode to skip the home screen." : {
       "localizations" : {
@@ -1923,7 +2484,14 @@
       }
     },
     "Choose screws and wall plugs rated for your wall — stud, brick, or concrete. Plasterboard plugs alone often aren't enough." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvarınıza uygun vida ve dübel seçin — ahşap dikme, tuğla veya beton. Tek başına alçıpan dübelleri çoğu zaman yeterli değildir."
+          }
+        }
+      }
     },
     "Clear floor area" : {
       "localizations" : {
@@ -1958,10 +2526,24 @@
       }
     },
     "Clear safety film holds broken glass together. Apply it to the inside of the glass doors." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şeffaf güvenlik filmi kırılan camı bir arada tutar. Cam kapakların iç yüzüne uygulayın."
+          }
+        }
+      }
     },
     "Clear safety window film" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şeffaf cam güvenlik filmi"
+          }
+        }
+      }
     },
     "Close" : {
       "localizations" : {
@@ -1980,7 +2562,14 @@
       }
     },
     "Coffee table" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpa"
+          }
+        }
+      }
     },
     "Colors from your scan" : {
       "localizations" : {
@@ -1993,7 +2582,14 @@
       }
     },
     "Comes off the wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvardan kopar"
+          }
+        }
+      }
     },
     "Common mistakes" : {
       "localizations" : {
@@ -2012,7 +2608,14 @@
       }
     },
     "Concrete" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beton"
+          }
+        }
+      }
     },
     "Confidence" : {
       "localizations" : {
@@ -2047,7 +2650,14 @@
       }
     },
     "Correct what kind of object this is" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu nesnenin türünü düzeltin"
+          }
+        }
+      }
     },
     "Corrected by you" : {
       "localizations" : {
@@ -2072,29 +2682,84 @@
             "state" : "new",
             "value" : "could be %1$@–%2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@ arası olabilir"
+          }
         }
       }
     },
     "Could pull off the wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvardan kopabilir"
+          }
+        }
+      }
     },
     "Could slide off and fall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıp düşebilir"
+          }
+        }
+      }
     },
     "Could topple across the doorway" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapı önüne devrilebilir"
+          }
+        }
+      }
     },
     "Could topple onto a seat" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir oturma yerinin üzerine devrilebilir"
+          }
+        }
+      }
     },
     "Could topple onto the bed" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatağın üzerine devrilebilir"
+          }
+        }
+      }
     },
     "Could topple onto the crib" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beşiğin üzerine devrilebilir"
+          }
+        }
+      }
     },
     "Could topple over" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devrilebilir"
+          }
+        }
+      }
     },
     "Could work — confirm it first" : {
       "localizations" : {
@@ -2161,7 +2826,14 @@
       }
     },
     "Crib" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beşik"
+          }
+        }
+      }
     },
     "Data" : {
       "localizations" : {
@@ -2276,13 +2948,34 @@
       }
     },
     "Demo bedroom" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek yatak odası"
+          }
+        }
+      }
     },
     "Demo living room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek oturma odası"
+          }
+        }
+      }
     },
     "Demo room · drag to turn, pinch to zoom" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek oda · döndürmek için sürükleyin, yakınlaştırmak için kıstırın"
+          }
+        }
+      }
     },
     "Depth" : {
       "localizations" : {
@@ -2301,7 +2994,14 @@
       }
     },
     "Desk" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışma masası"
+          }
+        }
+      }
     },
     "Detected Objects" : {
       "localizations" : {
@@ -2417,7 +3117,14 @@
       }
     },
     "Dining table" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemek masası"
+          }
+        }
+      }
     },
     "Disaster and Emergency Management Presidency of Türkiye" : {
       "localizations" : {
@@ -2484,7 +3191,14 @@
       }
     },
     "Distance from the fault" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faya uzaklık"
+          }
+        }
+      }
     },
     "Does a green spot mean I'll be safe?" : {
       "localizations" : {
@@ -2647,7 +3361,14 @@
       }
     },
     "Done — already counted in this result" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapıldı — bu sonuca zaten dahil"
+          }
+        }
+      }
     },
     "Door" : {
       "localizations" : {
@@ -2666,10 +3387,24 @@
       }
     },
     "Doors fly open and contents spill" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapakları açılır, içindekiler dökülür"
+          }
+        }
+      }
     },
     "Double-tap to mark it done or not done" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapıldı veya yapılmadı olarak işaretlemek için iki kez dokunun"
+          }
+        }
+      }
     },
     "Drag to rotate" : {
       "localizations" : {
@@ -2688,10 +3423,24 @@
       }
     },
     "Drag to turn the room, pinch to zoom." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odayı döndürmek için sürükleyin, yakınlaştırmak için kıstırın."
+          }
+        }
+      }
     },
     "Drag to turn, pinch to zoom" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Döndürmek için sürükleyin, yakınlaştırmak için kıstırın"
+          }
+        }
+      }
     },
     "Drill complete!" : {
       "localizations" : {
@@ -3024,13 +3773,34 @@
       }
     },
     "Each object is treated as a rigid block. It slides when the floor's acceleration beats friction (Newmark, 1965), and rocks when it beats g × b ÷ h, where b is half its depth and h the height of its centre of weight. Rocking follows Housner's exact equation (1963), losing energy at every bump. It only topples if it rocks past its tipping angle while still moving outward — a brief jolt rarely does that, which is why the simulator doesn't flag everything taller than it is deep." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her nesne rijit bir blok olarak ele alınır. Kat ivmesi sürtünmeyi aştığında kayar (Newmark, 1965), g × b ÷ h değerini aştığında sallanır; burada b derinliğinin yarısı, h ise ağırlık merkezinin yüksekliğidir. Sallanma Housner'ın kesin denklemini (1963) izler ve her çarpmada enerji kaybeder. Nesne yalnızca hâlâ dışa doğru hareket ederken devrilme açısını geçecek kadar sallanırsa devrilir — kısa bir sarsıntı bunu nadiren yapar; simülatörün derinliğinden uzun olan her şeyi tehlikeli göstermemesinin nedeni budur."
+          }
+        }
+      }
     },
     "Each one shakes every object with slightly different friction, weight, and timing." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her biri her nesneyi biraz farklı sürtünme, ağırlık ve zamanlamayla sarsar."
+          }
+        }
+      }
     },
     "Each simulated earthquake is a synthetic ground-motion record: random waves filtered to the frequencies real ground carries (a Clough–Penzien filter), shaped to build up, peak, and fade, corrected so the ground ends where it started, and tuned to match both the peak acceleration and the peak velocity for that intensity. Records are generated from a fixed seed, so the same room and settings always give the same result." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her simüle deprem sentetik bir yer hareketi kaydıdır: gerçek zeminin taşıdığı frekanslara göre süzülmüş rastgele dalgalar (Clough–Penzien filtresi) artıp tepe yapan ve sönen bir biçime sokulur, zemin başladığı yerde bitecek şekilde düzeltilir ve o şiddetteki hem tepe ivmeye hem tepe hıza uyacak şekilde ayarlanır. Kayıtlar sabit bir tohumdan üretildiği için aynı oda ve ayarlar her zaman aynı sonucu verir."
+          }
+        }
+      }
     },
     "Each step removes a hazard or gets you ready. Tap a step when it's done." : {
       "localizations" : {
@@ -3139,22 +3909,64 @@
       }
     },
     "Earthquake Simulator Demo" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Simülatörü Demosu"
+          }
+        }
+      }
     },
     "Earthquake test" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem testi"
+          }
+        }
+      }
     },
     "Earthquake Test" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Testi"
+          }
+        }
+      }
     },
     "Earthquake test — %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem testi — %@"
+          }
+        }
+      }
     },
     "Estimated from its measured size and what it is, including typical contents — shelves and cabinets are assumed to be in use. If the type is wrong, correct it with the menu at the top." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölçülen boyutundan ve türünden, tipik içeriği de hesaba katılarak tahmin edilir — raf ve dolapların dolu olduğu varsayılır. Tür yanlışsa üstteki menüden düzeltin."
+          }
+        }
+      }
     },
     "Every fix in %@ is done. Its earthquake test has been re-run with them." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ için tüm önlemler tamamlandı. Deprem testi bu önlemlerle yeniden çalıştırıldı."
+          }
+        }
+      }
     },
     "Every room's questions are answered." : {
       "localizations" : {
@@ -3183,10 +3995,24 @@
       }
     },
     "Everything else (%lld)" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer her şey (%lld)"
+          }
+        }
+      }
     },
     "Everything in the room, worst first" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odadaki her şey, en kötüsünden başlayarak"
+          }
+        }
+      }
     },
     "Everything is stored only on this iPhone. Deleting the app also deletes all of it." : {
       "localizations" : {
@@ -3263,13 +4089,34 @@
       }
     },
     "Extreme" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşırı şiddetli"
+          }
+        }
+      }
     },
     "Extreme shaking. Most buildings are heavily damaged." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşırı şiddetli sarsıntı. Binaların çoğu ağır hasar görür."
+          }
+        }
+      }
     },
     "Failed %@." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devrildi veya düştü: %@."
+          }
+        }
+      }
     },
     "Fair Coverage" : {
       "localizations" : {
@@ -3288,7 +4135,14 @@
       }
     },
     "fairly tall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oldukça uzun"
+          }
+        }
+      }
     },
     "Falling glass and debris near the outside of buildings are especially dangerous." : {
       "localizations" : {
@@ -3323,7 +4177,14 @@
       }
     },
     "Falls" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düşer"
+          }
+        }
+      }
     },
     "Federal Emergency Management Agency" : {
       "localizations" : {
@@ -3342,19 +4203,54 @@
       }
     },
     "Felt by nearly everyone. Dishes rattle and unstable objects fall over." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neredeyse herkes hisseder. Tabaklar takırdar, dengesiz eşyalar devrilir."
+          }
+        }
+      }
     },
     "FEMA E-74 · FEMA P-530 · AFAD" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEMA E-74 · FEMA P-530 · AFAD"
+          }
+        }
+      }
     },
     "FEMA E-74 · FEMA P-530 · plumbing codes" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEMA E-74 · FEMA P-530 · tesisat yönetmelikleri"
+          }
+        }
+      }
     },
     "FEMA P-530 · AFAD" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEMA P-530 · AFAD"
+          }
+        }
+      }
     },
     "FEMA P-530 · stove maker's instructions" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEMA P-530 · ocak üreticisinin talimatları"
+          }
+        }
+      }
     },
     "Filter" : {
       "localizations" : {
@@ -3438,34 +4334,104 @@
       }
     },
     "Firm soil (most homes)" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıkı zemin (çoğu konut)"
+          }
+        }
+      }
     },
     "Fit an anti-tip kit" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devrilme önleyici kit takın"
+          }
+        }
+      }
     },
     "Fit the stove's anti-tip bracket" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocağın devrilme önleyici braketini takın"
+          }
+        }
+      }
     },
     "Fix" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önlem"
+          }
+        }
+      }
     },
     "Fix an appliance strap kit around the upper part of the appliance and into the wall behind it. Lock any wheels." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz eşya sabitleme kayışını cihazın üst kısmının çevresinden geçirip arkasındaki duvara sabitleyin. Varsa tekerlekleri kilitleyin."
+          }
+        }
+      }
     },
     "Fix two L-brackets or furniture straps near the top corners into a wall stud, brick, or concrete — not into plasterboard alone. Use screws or wall plugs rated for your wall." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst köşelerin yakınına iki L köşebent veya mobilya kayışı takıp ahşap dikmeye, tuğlaya veya betona sabitleyin — yalnızca alçıpana değil. Duvarınıza uygun vida veya dübel kullanın."
+          }
+        }
+      }
     },
     "Fix-it plan" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önlem planı"
+          }
+        }
+      }
     },
     "Fix-it Plan" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önlem Planı"
+          }
+        }
+      }
     },
     "Fix: %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önlem: %@"
+          }
+        }
+      }
     },
     "Fixings hold" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantılar taşır"
+          }
+        }
+      }
     },
     "Flashlight" : {
       "localizations" : {
@@ -3484,7 +4450,14 @@
       }
     },
     "Flexible water connectors" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esnek su bağlantı hortumları"
+          }
+        }
+      }
     },
     "Floor" : {
       "localizations" : {
@@ -3503,7 +4476,14 @@
       }
     },
     "Floor %lld" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. kat"
+          }
+        }
+      }
     },
     "Floor %lld of %lld storeys" : {
       "localizations" : {
@@ -3512,11 +4492,24 @@
             "state" : "new",
             "value" : "Floor %1$lld of %2$lld storeys"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld katlı binada %1$lld. kat"
+          }
         }
       }
     },
     "Floor acceleration" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kat ivmesi"
+          }
+        }
+      }
     },
     "Floor Plan" : {
       "localizations" : {
@@ -3567,7 +4560,14 @@
       }
     },
     "Floor surface" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zemin kaplaması"
+          }
+        }
+      }
     },
     "Follow instructions from local emergency authorities." : {
       "localizations" : {
@@ -3618,7 +4618,14 @@
       }
     },
     "Following FEMA E-74's approach, a score combines how likely an object is to fail with how bad it would be if it did:" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FEMA E-74 yaklaşımına uygun olarak puan, bir nesnenin devrilme veya düşme olasılığını bunun ne kadar ağır sonuç doğuracağıyla birleştirir:"
+          }
+        }
+      }
     },
     "For the earthquake simulator" : {
       "localizations" : {
@@ -3631,19 +4638,54 @@
       }
     },
     "Free" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz"
+          }
+        }
+      }
     },
     "Freestanding stoves ship with an anti-tip bracket that locks a rear foot to the floor or wall. Fit it, and make sure a gas stove has a flexible gas connector, not a rigid pipe." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serbest duran ocaklar, arka ayağı zemine veya duvara kilitleyen bir devrilme önleyici braketle gelir. Bunu takın ve gazlı ocakta sert boru yerine esnek gaz hortumu olduğundan emin olun."
+          }
+        }
+      }
     },
     "Friction comes from engineering tables for each kind of base (wood, rubber feet, felt, castors) on your floor surface. Whether something is anchored comes only from you — it's never guessed." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürtünme, zemin kaplamanız üzerindeki her taban türü (ahşap, kauçuk ayak, keçe, tekerlek) için mühendislik tablolarından alınır. Bir şeyin sabitlenip sabitlenmediği yalnızca sizin yanıtınızdan gelir — asla tahmin edilmez."
+          }
+        }
+      }
     },
     "Friction from engineering tables for its base on your floor surface. If friction is lower than b ÷ h, it slides before it rocks — heavy, squat things tend to walk across the room instead of falling." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürtünme, zemin kaplamanız üzerindeki taban türü için mühendislik tablolarından alınır. Sürtünme b ÷ h değerinden düşükse nesne sallanmadan önce kayar — ağır ve basık eşyalar düşmek yerine odada kayarak ilerleme eğilimindedir."
+          }
+        }
+      }
     },
     "From the earthquake shown in 3D, one of the %lld simulated." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3B'de gösterilen depremden; simüle edilen %lld depremden biri."
+          }
+        }
+      }
     },
     "Full (60 s)" : {
       "localizations" : {
@@ -3678,7 +4720,14 @@
       }
     },
     "Furniture anti-tip strap kit" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobilya devrilme önleyici kayış kiti"
+          }
+        }
+      }
     },
     "Furniture sturdiness has not been confirmed" : {
       "localizations" : {
@@ -3697,10 +4746,24 @@
       }
     },
     "Furniture that isn't anchored sways under whatever stands on it, so objects on top feel stronger shaking than the floor does." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenmemiş mobilya, üzerinde duran yükle birlikte salınır; bu yüzden üstündeki eşyalar zeminden daha güçlü bir sarsıntı hisseder."
+          }
+        }
+      }
     },
     "Gas, water, or electricity" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaz, su veya elektrik"
+          }
+        }
+      }
     },
     "Get down on the floor and under a table if one is close — that's how the habit forms." : {
       "localizations" : {
@@ -3799,7 +4862,14 @@
       }
     },
     "Glass" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cam"
+          }
+        }
+      }
     },
     "Glass Furniture" : {
       "localizations" : {
@@ -3850,7 +4920,14 @@
       }
     },
     "Glass-door cabinet" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camlı dolap"
+          }
+        }
+      }
     },
     "Good Coverage" : {
       "localizations" : {
@@ -3901,19 +4978,54 @@
       }
     },
     "Ground" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yer"
+          }
+        }
+      }
     },
     "Ground acceleration" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yer ivmesi"
+          }
+        }
+      }
     },
     "Ground conditions" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zemin koşulları"
+          }
+        }
+      }
     },
     "Ground floor" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zemin kat"
+          }
+        }
+      }
     },
     "Ground floor of %lld storeys" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld katlı binada zemin kat"
+          }
+        }
+      }
     },
     "Guidance around the popular \"Triangle of Life\" concept varies among safety organizations. SafeZone AR does not attempt to predict collapse voids or guarantee survival in any location. Its spatial analysis focuses only on observable indoor hazards — windows, tall furniture, and similar — and on established protective behaviors." : {
       "localizations" : {
@@ -3990,10 +5102,24 @@
       }
     },
     "Hard to stand. Unsecured shelves and tall furniture can topple." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayakta durmak zordur. Sabitlenmemiş raflar ve uzun mobilyalar devrilebilir."
+          }
+        }
+      }
     },
     "Hard to walk. Books fall off shelves and heavy furniture can move." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yürümek zordur. Kitaplar raflardan düşer, ağır mobilyalar yer değiştirebilir."
+          }
+        }
+      }
     },
     "Hazard Type" : {
       "localizations" : {
@@ -4045,10 +5171,24 @@
       }
     },
     "Hazards near beds count more, because someone asleep can't get out of the way." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatakların yakınındaki tehlikeler daha ağır sayılır, çünkü uyuyan biri kenara çekilemez."
+          }
+        }
+      }
     },
     "Heavy furniture overturns. Ordinary buildings can be badly damaged." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağır mobilyalar devrilir. Sıradan binalar ağır hasar görebilir."
+          }
+        }
+      }
     },
     "Heavy Wall Decoration" : {
       "localizations" : {
@@ -4131,7 +5271,14 @@
       }
     },
     "Hide Results" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuçları Gizle"
+          }
+        }
+      }
     },
     "High" : {
       "localizations" : {
@@ -4272,7 +5419,14 @@
       }
     },
     "How it's scored" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasıl puanlanır"
+          }
+        }
+      }
     },
     "How SafeZone AR uses this" : {
       "localizations" : {
@@ -4291,25 +5445,74 @@
       }
     },
     "How strong?" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne kadar güçlü?"
+          }
+        }
+      }
     },
     "How the Earthquake Simulator Works" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Simülatörü Nasıl Çalışır"
+          }
+        }
+      }
     },
     "How the simulation works" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simülasyon nasıl çalışır"
+          }
+        }
+      }
     },
     "How the simulator works" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simülatör nasıl çalışır"
+          }
+        }
+      }
     },
     "How the Simulator Works" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simülatör Nasıl Çalışır"
+          }
+        }
+      }
     },
     "How this works" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasıl çalışır"
+          }
+        }
+      }
     },
     "How to fix it" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasıl önlem alınır"
+          }
+        }
+      }
     },
     "How to make it safer" : {
       "localizations" : {
@@ -4488,10 +5691,24 @@
       }
     },
     "Impact energy" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çarpma enerjisi"
+          }
+        }
+      }
     },
     "Impact energy is the weight times the height its centre falls: 10 J scores nothing, 100 J half, 1,000 J full. Bedrooms count 10 % more and children's rooms 25 % more. A few hazards have a minimum score whatever the simulation says: anything above a bed (Severe), an unstrapped water heater (High), and tall unanchored furniture in a child's room (High)." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çarpma enerjisi, ağırlık ile ağırlık merkezinin düştüğü yüksekliğin çarpımıdır: 10 J hiç puan almaz, 100 J yarım, 1.000 J tam puan alır. Yatak odaları yüzde 10, çocuk odaları yüzde 25 daha ağır sayılır. Bazı tehlikelerin, simülasyon ne derse desin, bir asgari puanı vardır: yatağın üzerindeki her şey (Çok Yüksek), kayışla sabitlenmemiş termosifon (Yüksek) ve çocuk odasındaki sabitlenmemiş uzun mobilya (Yüksek)."
+          }
+        }
+      }
     },
     "Improve this map" : {
       "localizations" : {
@@ -4515,6 +5732,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "in %1$lld of %2$lld simulated earthquakes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "simüle edilen %2$lld depremin %1$lld tanesinde"
           }
         }
       }
@@ -4574,6 +5797,12 @@
             "state" : "new",
             "value" : "In this earthquake each of two brackets must hold about %1$lld N (like %2$lld kg hanging from it). Screws into a stud, brick, or concrete manage that easily; plasterboard plugs alone may not."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu depremde iki braketin her biri yaklaşık %1$lld N taşımalıdır (üzerine %2$lld kg asılmış gibi). Ahşap dikmeye, tuğlaya veya betona giren vidalar bunu kolayca karşılar; tek başına alçıpan dübelleri karşılamayabilir."
+          }
         }
       }
     },
@@ -4594,7 +5823,14 @@
       }
     },
     "In your plan" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planınızda"
+          }
+        }
+      }
     },
     "Include everyone at home, in different rooms." : {
       "localizations" : {
@@ -4661,7 +5897,14 @@
       }
     },
     "Intensity" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şiddet"
+          }
+        }
+      }
     },
     "Intensity %@ · %@" : {
       "localizations" : {
@@ -4669,6 +5912,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Intensity %1$@ · %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şiddet %1$@ · %2$@"
           }
         }
       }
@@ -4679,6 +5928,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Intensity %1$@, %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şiddet %1$@, %2$@"
           }
         }
       }
@@ -4796,16 +6051,44 @@
       }
     },
     "It can fall across a doorway." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapı önüne düşebilir."
+          }
+        }
+      }
     },
     "It can reach a place where people sit." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnsanların oturduğu bir yere ulaşabilir."
+          }
+        }
+      }
     },
     "It can reach the bed, where someone asleep can't get out of the way." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyuyan birinin kenara çekilemeyeceği yatağa ulaşabilir."
+          }
+        }
+      }
     },
     "It can reach the crib." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beşiğe ulaşabilir."
+          }
+        }
+      }
     },
     "It can't judge whether your building is safe or predict how it will behave in an earthquake." : {
       "localizations" : {
@@ -4824,10 +6107,24 @@
       }
     },
     "It can't reach a doorway." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kapıya ulaşamaz."
+          }
+        }
+      }
     },
     "It has glass that can break." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kırılabilecek camı var."
+          }
+        }
+      }
     },
     "It keeps phone lines free for emergencies." : {
       "localizations" : {
@@ -4862,7 +6159,14 @@
       }
     },
     "It may be connected to gas. A broken gas line can start a fire." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaza bağlı olabilir. Kopan bir gaz hattı yangın çıkarabilir."
+          }
+        }
+      }
     },
     "It takes 1–3 minutes" : {
       "localizations" : {
@@ -4913,16 +6217,44 @@
       }
     },
     "It's above a bed. Nothing heavy should hang or stand over a bed — a sleeping person can't get out of the way. This is the single most common piece of advice in earthquake hazard hunts." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatağın üzerinde. Yatağın üzerinde ağır hiçbir şey asılı durmamalı veya bulunmamalı — uyuyan biri kenara çekilemez. Bu, deprem tehlikesi taramalarında en sık verilen tavsiyedir."
+          }
+        }
+      }
     },
     "It's connected to water and can flood the room." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suya bağlıdır ve odayı su basabilir."
+          }
+        }
+      }
     },
     "It's plugged in and can damage wiring as it falls." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prize takılıdır ve düşerken kablolara zarar verebilir."
+          }
+        }
+      }
     },
     "Its top is %@ above the floor." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst kısmı zeminden %@ yukarıda."
+          }
+        }
+      }
     },
     "Keep exits clear of obstructions" : {
       "localizations" : {
@@ -5021,7 +6353,14 @@
       }
     },
     "Keep it clear of the door" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapının önünden uzak tutun"
+          }
+        }
+      }
     },
     "Keep scanning" : {
       "localizations" : {
@@ -5178,7 +6517,14 @@
       }
     },
     "Laminate or vinyl" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laminat veya vinil"
+          }
+        }
+      }
     },
     "Lamp" : {
       "localizations" : {
@@ -5326,13 +6672,34 @@
       }
     },
     "Light shelving" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hafif raf"
+          }
+        }
+      }
     },
     "Likelihood is how often it failed across the simulated earthquakes. Consequence is how bad it would be if it did:" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olasılık, simüle depremlerde ne sıklıkla devrildiği veya düştüğüdür. Sonuç ise bu olursa ne kadar kötü olacağıdır:"
+          }
+        }
+      }
     },
     "Likelihood is the share of simulated earthquakes in which it toppled, fell, or came off the wall (sliding far counts at 30 %). Anchoring cuts likelihood by 95 %. Consequence adds up six published factors:" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olasılık, nesnenin devrildiği, düştüğü veya duvardan koptuğu simüle depremlerin oranıdır (uzağa kayma yüzde 30 sayılır). Sabitleme olasılığı yüzde 95 azaltır. Sonuç, yayımlanmış altı etkenin toplamıdır:"
+          }
+        }
+      }
     },
     "LIMITATIONS" : {
       "localizations" : {
@@ -5415,7 +6782,14 @@
       }
     },
     "Living room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturma odası"
+          }
+        }
+      }
     },
     "Living Room" : {
       "localizations" : {
@@ -5450,10 +6824,24 @@
       }
     },
     "Lock the wheels" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekerlekleri kilitleyin"
+          }
+        }
+      }
     },
     "Lock the wheels, or replace them with fixed feet or cups, so it can't roll across the room." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekerlekleri kilitleyin ya da sabit ayak veya takozlarla değiştirin; böylece odada yuvarlanamaz."
+          }
+        }
+      }
     },
     "Lock your wheels. Bend forward and cover your head and neck with your arms." : {
       "localizations" : {
@@ -5546,10 +6934,24 @@
       }
     },
     "low and wide" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alçak ve geniş"
+          }
+        }
+      }
     },
     "Low cost" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düşük maliyet"
+          }
+        }
+      }
     },
     "Lower-Hazard Area" : {
       "localizations" : {
@@ -5568,10 +6970,24 @@
       }
     },
     "Made with SafeZone AR, on this iPhone. Nothing was uploaded." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR ile bu iPhone'da oluşturuldu. Hiçbir şey yüklenmedi."
+          }
+        }
+      }
     },
     "Magnitude" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüklük"
+          }
+        }
+      }
     },
     "Magnitude %@, %@ km away" : {
       "localizations" : {
@@ -5580,11 +6996,24 @@
             "state" : "new",
             "value" : "Magnitude %1$@, %2$@ km away"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüklük %1$@, %2$@ km uzaklıkta"
+          }
         }
       }
     },
     "Make a Fix-it Plan" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önlem Planı Oluştur"
+          }
+        }
+      }
     },
     "Make sure tables, cabinets, and TVs were recognized correctly. Tap an item to fix it." : {
       "localizations" : {
@@ -5731,7 +7160,14 @@
       }
     },
     "Mark Done" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapıldı Olarak İşaretle"
+          }
+        }
+      }
     },
     "Marked Hazard" : {
       "localizations" : {
@@ -5846,7 +7282,14 @@
       }
     },
     "Medium cost" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta maliyet"
+          }
+        }
+      }
     },
     "Minimum score %lld: %@" : {
       "localizations" : {
@@ -5854,6 +7297,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Minimum score %1$lld: %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asgari puan %1$lld: %2$@"
           }
         }
       }
@@ -5907,7 +7356,14 @@
       }
     },
     "Moderate" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta"
+          }
+        }
+      }
     },
     "More" : {
       "localizations" : {
@@ -5936,10 +7392,24 @@
       }
     },
     "Most chests of drawers come with an anti-tip strap. Screw it into the back of the chest and into the wall, and keep heavy things in the lowest drawers." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çoğu şifonyer devrilme önleyici bir kayışla gelir. Kayışı şifonyerin arkasına ve duvara vidalayın, ağır eşyaları en alt çekmecelerde tutun."
+          }
+        }
+      }
     },
     "Mostly low, wide furniture — and one TV" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çoğunlukla alçak ve geniş mobilyalar — bir de televizyon"
+          }
+        }
+      }
     },
     "Mount it to the wall or secure it to its stand with safety straps." : {
       "localizations" : {
@@ -6006,7 +7476,14 @@
       }
     },
     "Move books, files, and anything heavy to the lowest shelves and keep light things up high. A lower centre of weight makes it noticeably harder to tip." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitapları, dosyaları ve ağır her şeyi en alt raflara taşıyın, hafif eşyaları yukarıda tutun. Daha alçak bir ağırlık merkezi devrilmeyi belirgin biçimde zorlaştırır."
+          }
+        }
+      }
     },
     "Move closer to the wall" : {
       "localizations" : {
@@ -6041,13 +7518,34 @@
       }
     },
     "Move it away from the bed" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yataktan uzaklaştırın"
+          }
+        }
+      }
     },
     "Move it so that if it falls, it can't block the door — you need a clear way out after the shaking stops." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düşerse kapıyı kapatamayacağı bir yere taşıyın — sarsıntı durduktan sonra açık bir çıkış yoluna ihtiyacınız var."
+          }
+        }
+      }
     },
     "Move it so that if it falls, it can't reach the bed. Nothing heavy should hang or stand over a bed." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düşerse yatağa ulaşamayacağı bir yere taşıyın. Yatağın üzerinde ağır hiçbir şey asılı durmamalı veya bulunmamalı."
+          }
+        }
+      }
     },
     "Move more slowly" : {
       "localizations" : {
@@ -6146,7 +7644,14 @@
       }
     },
     "Museum putty or quake gel" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müze macunu veya deprem jeli"
+          }
+        }
+      }
     },
     "My iPhone can't scan rooms." : {
       "localizations" : {
@@ -6197,7 +7702,14 @@
       }
     },
     "Needs a push of" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devirmek için gereken hız"
+          }
+        }
+      }
     },
     "Needs answers" : {
       "localizations" : {
@@ -6274,7 +7786,14 @@
       }
     },
     "Nightstand" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komodin"
+          }
+        }
+      }
     },
     "No" : {
       "localizations" : {
@@ -6293,7 +7812,14 @@
       }
     },
     "No action needed." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir şey yapmanız gerekmiyor."
+          }
+        }
+      }
     },
     "No analytics or advertising SDKs are included." : {
       "localizations" : {
@@ -6328,7 +7854,14 @@
       }
     },
     "No bed or seat in reach — but someone could be walking past." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erişiminde yatak veya oturma yeri yok — ama yanından biri geçiyor olabilir."
+          }
+        }
+      }
     },
     "No detected window immediately adjacent" : {
       "localizations" : {
@@ -6363,7 +7896,14 @@
       }
     },
     "No glass." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cam yok."
+          }
+        }
+      }
     },
     "No one can predict where empty spaces will form" : {
       "localizations" : {
@@ -6489,7 +8029,14 @@
       }
     },
     "No tools" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alet gerekmez"
+          }
+        }
+      }
     },
     "No. Scans and answers stay on this iPhone. There's no account and no server." : {
       "localizations" : {
@@ -6508,7 +8055,14 @@
       }
     },
     "Non-slip furniture pads" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydırmaz mobilya pedleri"
+          }
+        }
+      }
     },
     "None" : {
       "extractionState" : "stale",
@@ -6592,7 +8146,14 @@
       }
     },
     "Not sure" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emin değilim"
+          }
+        }
+      }
     },
     "Not Sure" : {
       "localizations" : {
@@ -6627,19 +8188,54 @@
       }
     },
     "Nothing else to worry about." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endişelenecek başka bir şey yok."
+          }
+        }
+      }
     },
     "Nothing falls" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbir şey düşmüyor"
+          }
+        }
+      }
     },
     "Nothing in Your Plan Yet" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planınızda Henüz Bir Şey Yok"
+          }
+        }
+      }
     },
     "Nothing to fix at this strength." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu şiddette alınacak bir önlem yok."
+          }
+        }
+      }
     },
     "Now" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi"
+          }
+        }
+      }
     },
     "Numbered green areas are where to take cover. Red areas are where to stay away from. Tap any area to see why." : {
       "localizations" : {
@@ -6690,7 +8286,14 @@
       }
     },
     "Objects standing on unanchored furniture are shaken 20–40 % harder again, because the furniture sways under them." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenmemiş mobilyanın üzerinde duran eşyalar, mobilya altlarında salındığı için yüzde 20–40 daha güçlü sarsılır."
+          }
+        }
+      }
     },
     "Off" : {
       "localizations" : {
@@ -6725,7 +8328,14 @@
       }
     },
     "Office chair" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ofis sandalyesi"
+          }
+        }
+      }
     },
     "Official guidance doesn't define exact safe distances from windows or furniture. The clearance areas on your safety map are cautious estimates made by the app, not official standards." : {
       "localizations" : {
@@ -6776,13 +8386,34 @@
       }
     },
     "on %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ üzerinde"
+          }
+        }
+      }
     },
     "on the surface it stands on" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "üzerinde durduğu yüzeyde"
+          }
+        }
+      }
     },
     "One simulated earthquake isn't a meaningful answer — whether a block overturns is famously sensitive to the exact motion. So each run is %lld earthquakes at the same strength, with every object's friction, weight, and balance varied within their uncertainty. The results say how many of them made each object fail." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek bir simüle deprem anlamlı bir yanıt değildir — bir bloğun devrilip devrilmemesi hareketin tam biçimine son derece duyarlıdır. Bu yüzden her çalıştırma aynı şiddette %lld depremden oluşur ve her nesnenin sürtünmesi, ağırlığı ve dengesi belirsizlik aralığı içinde değiştirilir. Sonuçlar, bunlardan kaçının her nesneyi devirdiğini veya düşürdüğünü gösterir."
+          }
+        }
+      }
     },
     "Only go to this spot if you can reach it in a few steps. During shaking, never cross the room — Drop, Cover, and Hold On where you are." : {
       "localizations" : {
@@ -6865,7 +8496,14 @@
       }
     },
     "Open Earthquake Test" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Testini Aç"
+          }
+        }
+      }
     },
     "Open Settings" : {
       "localizations" : {
@@ -6974,7 +8612,14 @@
       }
     },
     "Ordinary magnetic catches pop open in shaking. Fit childproof push latches, hook-and-eye latches, or positive-locking catches so doors stay shut." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıradan mıknatıslı kapak tutucular sarsıntıda açılır. Kapakların kapalı kalması için çocuk kilidi, kancalı mandal veya kilitli kapak mandalı takın."
+          }
+        }
+      }
     },
     "Other Hazard" : {
       "localizations" : {
@@ -6993,10 +8638,24 @@
       }
     },
     "Other room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer oda"
+          }
+        }
+      }
     },
     "out of 100" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100 üzerinden"
+          }
+        }
+      }
     },
     "Outdoors" : {
       "localizations" : {
@@ -7063,7 +8722,14 @@
       }
     },
     "Pause" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duraklat"
+          }
+        }
+      }
     },
     "Photo" : {
       "localizations" : {
@@ -7112,10 +8778,24 @@
       }
     },
     "Play" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oynat"
+          }
+        }
+      }
     },
     "Playback" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oynatma"
+          }
+        }
+      }
     },
     "Point at a more detailed surface" : {
       "localizations" : {
@@ -7182,7 +8862,14 @@
       }
     },
     "Positive-locking cabinet latches" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilitli dolap mandalları"
+          }
+        }
+      }
     },
     "Possible spot — verify it" : {
       "localizations" : {
@@ -7461,10 +9148,24 @@
       }
     },
     "Pro install" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profesyonel montaj"
+          }
+        }
+      }
     },
     "Professional" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profesyonel"
+          }
+        }
+      }
     },
     "Protect your head and neck" : {
       "localizations" : {
@@ -7595,13 +9296,34 @@
       }
     },
     "Pulls off the wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvardan kopar"
+          }
+        }
+      }
     },
     "Put heavy things on the bottom shelves" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağır eşyaları alt raflara koyun"
+          }
+        }
+      }
     },
     "Put non-slip pads under the feet" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayaklarının altına kaydırmaz ped koyun"
+          }
+        }
+      }
     },
     "Put on sturdy shoes before walking around." : {
       "localizations" : {
@@ -7620,7 +9342,14 @@
       }
     },
     "Put safety film on the glass" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cama güvenlik filmi yapıştırın"
+          }
+        }
+      }
     },
     "Quality" : {
       "localizations" : {
@@ -7671,10 +9400,24 @@
       }
     },
     "Re-running the simulation with this fix…" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simülasyon bu önlemle yeniden çalıştırılıyor…"
+          }
+        }
+      }
     },
     "Re-scoring" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden puanlanıyor"
+          }
+        }
+      }
     },
     "Read from the camera, so the 3D room looks like yours." : {
       "localizations" : {
@@ -7825,7 +9568,14 @@
       }
     },
     "Reinforced concrete" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betonarme"
+          }
+        }
+      }
     },
     "Rejected Candidates (yellow)" : {
       "extractionState" : "stale",
@@ -7957,7 +9707,14 @@
       }
     },
     "Results" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuçlar"
+          }
+        }
+      }
     },
     "Results may miss hazards. For a better map, scan again and walk along every wall." : {
       "localizations" : {
@@ -8034,13 +9791,34 @@
       }
     },
     "Rock or very firm ground" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaya veya çok sıkı zemin"
+          }
+        }
+      }
     },
     "Rocks but stays standing" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallanır ama ayakta kalır"
+          }
+        }
+      }
     },
     "Room" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oda"
+          }
+        }
+      }
     },
     "Room name" : {
       "localizations" : {
@@ -8167,7 +9945,14 @@
       }
     },
     "Rubber or silicone pads under the feet stop it walking across the floor and into the room." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayakların altındaki kauçuk veya silikon pedler, zeminde kayarak odanın ortasına ilerlemesini önler."
+          }
+        }
+      }
     },
     "Run an earthquake test first" : {
       "localizations" : {
@@ -8180,7 +9965,14 @@
       }
     },
     "Run an earthquake test on one of your rooms, then add the fixes it suggests." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odalarınızdan birinde deprem testi yapın, ardından önerilen önlemleri ekleyin."
+          }
+        }
+      }
     },
     "Run the drill with everyone at home, in different rooms, a few times a year." : {
       "localizations" : {
@@ -8417,7 +10209,14 @@
       }
     },
     "Save and Shake" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydet ve Salla"
+          }
+        }
+      }
     },
     "Save Scan Data" : {
       "extractionState" : "stale",
@@ -8630,7 +10429,14 @@
       }
     },
     "Score = 100 × √likelihood × consequence" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puan = 100 × √olasılık × sonuç"
+          }
+        }
+      }
     },
     "Score = 100 × √likelihood × consequence = 100 × √%@ × %@" : {
       "localizations" : {
@@ -8639,11 +10445,24 @@
             "state" : "new",
             "value" : "Score = 100 × √likelihood × consequence = 100 × √%1$@ × %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puan = 100 × √olasılık × sonuç = 100 × √%1$@ × %2$@"
+          }
         }
       }
     },
     "Scores combine how often each object failed across the simulated earthquakes with how bad a failure would be (impact energy, who is in reach, exits, height, glass, gas or water). Weights are estimated within about ±30 % and friction within ±25 %. A Low result is not a guarantee. This is not a structural assessment of the building. During shaking: Drop, Cover, and Hold On." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puanlar, her nesnenin simüle depremlerde ne sıklıkla devrildiğini veya düştüğünü, bunun ne kadar kötü sonuç doğuracağıyla (çarpma enerjisi, erişimdeki kişiler, çıkışlar, yükseklik, cam, gaz veya su) birleştirir. Ağırlıklar yaklaşık yüzde 30, sürtünme yüzde 25 hata payıyla tahmin edilir. Düşük sonuç bir garanti değildir. Bu, binanın yapısal bir değerlendirmesi değildir. Sarsıntı sırasında: Çök, Kapan, Tutun."
+          }
+        }
+      }
     },
     "Screw or bolt mirrors to the wall and avoid hanging them above beds or sofas." : {
       "localizations" : {
@@ -8662,10 +10481,24 @@
       }
     },
     "Screws or anchors rated for your wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvarınıza uygun vida veya dübel"
+          }
+        }
+      }
     },
     "Screws or wall plugs rated for your wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvarınıza uygun vida veya dübel"
+          }
+        }
+      }
     },
     "Secondary Protection Area" : {
       "localizations" : {
@@ -8732,10 +10565,24 @@
       }
     },
     "Secure it before you sleep in this room again." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu odada yeniden uyumadan önce sabitleyin."
+          }
+        }
+      }
     },
     "Secure it. It's likely to fall and could hurt someone or block your way out." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitleyin. Düşmesi olası; birini yaralayabilir ya da çıkış yolunuzu kapatabilir."
+          }
+        }
+      }
     },
     "Secure or anchor televisions" : {
       "localizations" : {
@@ -8854,7 +10701,14 @@
       }
     },
     "See Results" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuçları Gör"
+          }
+        }
+      }
     },
     "See the official graphics" : {
       "localizations" : {
@@ -8883,7 +10737,14 @@
       }
     },
     "See what falls in a demo bedroom — the physics is real, only the room is made up" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek bir yatak odasında neyin düştüğünü görün — fizik gerçek, yalnızca oda kurgusal"
+          }
+        }
+      }
     },
     "See your safety map" : {
       "localizations" : {
@@ -8918,10 +10779,24 @@
       }
     },
     "Severe" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çok Yüksek"
+          }
+        }
+      }
     },
     "Shake a demo room — no scan needed. Scan your own room to test your real furniture." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek bir odayı sallayın — tarama gerekmez. Gerçek mobilyalarınızı test etmek için kendi odanızı tarayın."
+          }
+        }
+      }
     },
     "Shake a room in 3D at the strength you choose. Every object slides, rocks, or topples by real physics — then you get a ranked list of what to secure first." : {
       "localizations" : {
@@ -8934,10 +10809,24 @@
       }
     },
     "Shake Again" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekrar Salla"
+          }
+        }
+      }
     },
     "Shake It" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salla"
+          }
+        }
+      }
     },
     "Shake Test" : {
       "localizations" : {
@@ -8950,7 +10839,14 @@
       }
     },
     "Shaking" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsıntı"
+          }
+        }
+      }
     },
     "Shaking Has Stopped" : {
       "localizations" : {
@@ -8969,13 +10865,51 @@
       }
     },
     "Shaking starts" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsıntı başlıyor"
+          }
+        }
+      }
     },
     "Shaking stops — still standing" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsıntı duruyor — hâlâ ayakta"
+          }
+        }
+      }
+    },
+    "shaking.severe" : {
+      "comment" : "USGS perceived-shaking label for Modified Mercalli intensity VIII",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severe"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şiddetli"
+          }
+        }
+      }
     },
     "Shape" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biçim"
+          }
+        }
+      }
     },
     "Shapes from the scan, colors from the camera." : {
       "localizations" : {
@@ -8988,7 +10922,14 @@
       }
     },
     "Share" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paylaş"
+          }
+        }
+      }
     },
     "Share Last Scan Data" : {
       "extractionState" : "stale",
@@ -9008,16 +10949,44 @@
       }
     },
     "Share Shopping List" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alışveriş Listesini Paylaş"
+          }
+        }
+      }
     },
     "Shifts a little" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biraz kayar"
+          }
+        }
+      }
     },
     "Shopping list" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alışveriş listesi"
+          }
+        }
+      }
     },
     "Short, sharp shaking." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kısa ve sert sarsıntı."
+          }
+        }
+      }
     },
     "Show" : {
       "localizations" : {
@@ -9052,10 +11021,24 @@
       }
     },
     "Show Results" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuçları Göster"
+          }
+        }
+      }
     },
     "Showing 1 of the %lld simulated earthquakes — the one most typical of the results." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simüle edilen %lld depremden 1'i gösteriliyor — sonuçları en iyi temsil eden."
+          }
+        }
+      }
     },
     "Shown in blue on the plan" : {
       "localizations" : {
@@ -9122,19 +11105,54 @@
       }
     },
     "Shows why, and how to fix it" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedenini ve nasıl önlem alınacağını gösterir"
+          }
+        }
+      }
     },
     "Simulate an Earthquake" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Simüle Et"
+          }
+        }
+      }
     },
     "Simulated" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simüle edildi"
+          }
+        }
+      }
     },
     "Simulating %lld earthquakes…" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld deprem simüle ediliyor…"
+          }
+        }
+      }
     },
     "Single-storey building" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek katlı bina"
+          }
+        }
+      }
     },
     "Sink" : {
       "localizations" : {
@@ -9185,16 +11203,44 @@
       }
     },
     "Slides at" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayma eşiği"
+          }
+        }
+      }
     },
     "Slides off and falls" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıp düşer"
+          }
+        }
+      }
     },
     "Slower, longer, rolling shaking — common near rivers, coasts, and reclaimed land." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha yavaş, uzun ve dalgalı sarsıntı — nehir ve kıyı kenarlarında ve dolgu alanlarda yaygındır."
+          }
+        }
+      }
     },
     "Smooth floors let furniture slide; carpet holds it but makes tall things tip more easily." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaygan zeminler mobilyanın kaymasına izin verir; halı onu tutar ama uzun eşyaların daha kolay devrilmesine yol açar."
+          }
+        }
+      }
     },
     "Sofa" : {
       "localizations" : {
@@ -9213,7 +11259,14 @@
       }
     },
     "Soft soil or fill" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yumuşak zemin veya dolgu"
+          }
+        }
+      }
     },
     "Sources" : {
       "localizations" : {
@@ -9243,7 +11296,14 @@
       }
     },
     "Speed" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oynatma hızı"
+          }
+        }
+      }
     },
     "Spot %lld: %@, %@" : {
       "localizations" : {
@@ -9358,7 +11418,14 @@
       }
     },
     "Standing on furniture" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobilyanın üzerinde"
+          }
+        }
+      }
     },
     "Start Drill" : {
       "localizations" : {
@@ -9393,7 +11460,14 @@
       }
     },
     "Starting in %lld" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlıyor: %lld"
+          }
+        }
+      }
     },
     "Starts a timed drill" : {
       "localizations" : {
@@ -9406,13 +11480,34 @@
       }
     },
     "Starts rocking" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallanmaya başlar"
+          }
+        }
+      }
     },
     "Starts sliding" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaymaya başlar"
+          }
+        }
+      }
     },
     "Starts to rock at" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallanma eşiği"
+          }
+        }
+      }
     },
     "Stay away from" : {
       "localizations" : {
@@ -9495,10 +11590,24 @@
       }
     },
     "Stays put" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerinde kalır"
+          }
+        }
+      }
     },
     "Steel frame" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çelik karkas"
+          }
+        }
+      }
     },
     "Step %lld of %lld" : {
       "localizations" : {
@@ -9629,7 +11738,14 @@
       }
     },
     "Storeys above ground" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zemin üstü kat sayısı"
+          }
+        }
+      }
     },
     "Stove" : {
       "localizations" : {
@@ -9648,7 +11764,14 @@
       }
     },
     "Stove anti-tip bracket" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocak devrilme önleyici braketi"
+          }
+        }
+      }
     },
     "Stove, Oven, or Fireplace" : {
       "localizations" : {
@@ -9667,16 +11790,44 @@
       }
     },
     "Strap the appliance to the wall" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihazı kayışla duvara sabitleyin"
+          }
+        }
+      }
     },
     "Strap the TV down" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Televizyonu kayışla sabitleyin"
+          }
+        }
+      }
     },
     "Strap the water heater" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termosifonu kayışla sabitleyin"
+          }
+        }
+      }
     },
     "Strong" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güçlü"
+          }
+        }
+      }
     },
     "Strong shaking can throw you to the ground. Crossing a room to reach a “triangle” puts you at risk of falling." : {
       "localizations" : {
@@ -9743,7 +11894,14 @@
       }
     },
     "tall and narrow" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uzun ve dar"
+          }
+        }
+      }
     },
     "Tall Furniture" : {
       "localizations" : {
@@ -9778,7 +11936,14 @@
       }
     },
     "Tall furniture that isn't anchored is a known tip-over danger for children, even without an earthquake." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenmemiş uzun mobilyalar, deprem olmasa bile çocuklar için bilinen bir devrilme tehlikesidir."
+          }
+        }
+      }
     },
     "Tall Shelf" : {
       "localizations" : {
@@ -9797,7 +11962,14 @@
       }
     },
     "Tall, narrow objects tip; low, wide ones slide. Its weight is assumed to sit %lld %% of the way up." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzun ve dar nesneler devrilir, alçak ve geniş olanlar kayar. Ağırlığının yüksekliğin %%%lld kadarında toplandığı varsayılır."
+          }
+        }
+      }
     },
     "Tap a colored area for details." : {
       "localizations" : {
@@ -9832,7 +12004,14 @@
       }
     },
     "Tap an object for details" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrıntılar için bir nesneye dokunun"
+          }
+        }
+      }
     },
     "Tap Earthquake Now on the home screen" : {
       "localizations" : {
@@ -9964,7 +12143,14 @@
       }
     },
     "Test %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test et: %@"
+          }
+        }
+      }
     },
     "Text instead of calling when you can." : {
       "localizations" : {
@@ -9983,7 +12169,14 @@
       }
     },
     "The 3D view replays one of the simulated earthquakes — the one whose outcome best matches the overall result — so what you watch is the same physics you're told about, not a separate animation. The whole room moves with the floor's real simulated displacement. With Reduce Motion turned on, the room stays still and only the objects move." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3B görünüm simüle depremlerden birini — genel sonuca en çok uyanı — yeniden oynatır; böylece izlediğiniz şey ayrı bir animasyon değil, size anlatılan fiziğin ta kendisidir. Tüm oda, katın gerçek simüle yer değiştirmesiyle birlikte hareket eder. Hareketi Azalt açıkken oda sabit kalır ve yalnızca nesneler hareket eder."
+          }
+        }
+      }
     },
     "The app evaluates visible room hazards. It cannot evaluate structural integrity or predict building collapse." : {
       "localizations" : {
@@ -10050,7 +12243,14 @@
       }
     },
     "The building" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bina"
+          }
+        }
+      }
     },
     "The camera reads each one's color, so the 3D model looks like your room." : {
       "localizations" : {
@@ -10063,10 +12263,24 @@
       }
     },
     "The earthquake simulator is a preparation tool. It shakes a copy of your scanned room, shows what could slide, topple, or fall, ranks what's most likely to hurt someone, and tells you how to fix it — before an earthquake. It never changes what to do during one: Drop, Cover, and Hold On." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörü bir hazırlık aracıdır. Taranan odanızın bir kopyasını sallar, neyin kayabileceğini, devrilebileceğini veya düşebileceğini gösterir, birini yaralama olasılığı en yüksek olanları sıralar ve deprem olmadan önce nasıl önlem alacağınızı söyler. Deprem sırasında ne yapılacağını asla değiştirmez: Çök, Kapan, Tutun."
+          }
+        }
+      }
     },
     "The earthquake simulator's shaking, floor amplification, falling physics, and hazard scoring are based on published earthquake engineering — Worden et al. (2012), Joyner & Boore (1981), ASCE 7-22, Housner (1963), Newmark (1965) — and its fixes on FEMA E-74, FEMA P-530, and AFAD's advice to secure furniture. Its results are estimates, not a structural assessment." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörünün sarsıntı, kat büyütmesi, düşme fiziği ve tehlike puanlaması yayımlanmış deprem mühendisliği çalışmalarına — Worden vd. (2012), Joyner ve Boore (1981), ASCE 7-22, Housner (1963), Newmark (1965) — önlemleri ise FEMA E-74, FEMA P-530 ve AFAD'ın mobilyaları sabitleme tavsiyesine dayanır. Sonuçları tahmindir, yapısal bir değerlendirme değildir."
+          }
+        }
+      }
     },
     "The idea is that if a building collapses, the ceiling may leave empty spaces — “triangles” — beside large, solid objects like sofas or beds, so you should lie next to them instead of getting under a table." : {
       "localizations" : {
@@ -10085,7 +12299,14 @@
       }
     },
     "The mount's screws should go into a stud, brick, or concrete. Check that nothing wobbles and that the bracket is rated for well over the TV's weight." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Askının vidaları ahşap dikmeye, tuğlaya veya betona girmelidir. Hiçbir şeyin sallanmadığını ve braketin televizyonun ağırlığının çok üzerinde bir yük için tasarlandığını kontrol edin."
+          }
+        }
+      }
     },
     "The numbered green spots on your safety map are places to Drop, Cover, and Hold On — under a table you've confirmed is sturdy, or beside an interior wall away from windows and tall furniture." : {
       "localizations" : {
@@ -10204,7 +12425,14 @@
       }
     },
     "The scan measures each object's size to within a few centimetres. Its type (bookcase, wardrobe, chest of drawers…) is inferred from what RoomPlan recognized and its shape, and turns size into weight using typical densities including contents — a loaded bookcase weighs far more than an empty one. Every weight is shown with its range, and you can correct an object's type." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarama her nesnenin boyutunu birkaç santimetre hassasiyetle ölçer. Türü (kitaplık, gardırop, şifonyer…) RoomPlan'ın tanıdığı nesneden ve biçiminden çıkarılır; boyut, içerik dahil tipik yoğunluklarla ağırlığa çevrilir — dolu bir kitaplık boş olandan çok daha ağırdır. Her ağırlık aralığıyla birlikte gösterilir ve nesnenin türünü düzeltebilirsiniz."
+          }
+        }
+      }
     },
     "The scan wasn't sure about this object. Check that the type is right." : {
       "localizations" : {
@@ -10255,10 +12483,24 @@
       }
     },
     "the shaking on top of furniture is stronger" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mobilyanın üzerinde sarsıntı daha güçlüdür"
+          }
+        }
+      }
     },
     "the shaking pulls with about %lld N" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sarsıntı yaklaşık %lld N ile çeker"
+          }
+        }
+      }
     },
     "The short answer" : {
       "localizations" : {
@@ -10277,7 +12519,14 @@
       }
     },
     "The simulator looks only at the room's contents. It cannot assess the building's structure or predict whether it will be damaged." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simülatör yalnızca odanın içindekilere bakar. Binanın yapısını değerlendiremez veya hasar görüp görmeyeceğini tahmin edemez."
+          }
+        }
+      }
     },
     "The spot you marked" : {
       "localizations" : {
@@ -10296,10 +12545,24 @@
       }
     },
     "The typical case. Choose this if you're not sure." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipik durum. Emin değilseniz bunu seçin."
+          }
+        }
+      }
     },
     "The whole room is shaken at once, so furniture can't pass through furniture: pieces that slide into each other collide, the lighter one giving way more, and whatever is in the way of something tipping is shoved aside. Only walls and built-in or anchored things can stop something overturning — a nightstand won't hold back a wardrobe — so nearby furniture never makes a result look safer than it is." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm oda aynı anda sallanır, bu yüzden mobilyalar birbirinin içinden geçemez: birbirine doğru kayan parçalar çarpışır, hafif olan daha çok yol verir ve devrilen bir şeyin önündeki her şey kenara itilir. Bir şeyin devrilmesini yalnızca duvarlar ve sabit ya da sabitlenmiş eşyalar durdurabilir — bir komodin gardırobu tutamaz — bu yüzden yakındaki mobilyalar bir sonucu asla olduğundan daha güvenli göstermez."
+          }
+        }
+      }
     },
     "There is no account system and no remote server." : {
       "localizations" : {
@@ -10318,7 +12581,14 @@
       }
     },
     "These are estimates from your scan: weights within about ±30 %, friction within ±25 %. A Low result is not a guarantee, and this does not assess the building itself." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunlar taramanıza dayanan tahminlerdir: ağırlıklar yaklaşık yüzde 30, sürtünme yüzde 25 hata payıyla. Düşük sonuç bir garanti değildir ve bu, binanın kendisini değerlendirmez."
+          }
+        }
+      }
     },
     "They're chosen by avoiding hazards the camera can see, not by predicting where a collapsing building might leave space. SafeZone AR never shows “life triangles”." : {
       "localizations" : {
@@ -10417,13 +12687,34 @@
       }
     },
     "this earthquake delivers %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bu deprem %@ sağlıyor"
+          }
+        }
+      }
     },
     "this earthquake reaches %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bu deprem %@ değerine ulaşıyor"
+          }
+        }
+      }
     },
     "This is a demo room. Scan one of your own rooms to get a fix-it plan for it." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu bir örnek oda. Önlem planı almak için kendi odalarınızdan birini tarayın."
+          }
+        }
+      }
     },
     "This mirror's mounting has not been confirmed." : {
       "localizations" : {
@@ -10458,7 +12749,14 @@
       }
     },
     "This room is on" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu odanın katı"
+          }
+        }
+      }
     },
     "This scan captured only part of the room" : {
       "localizations" : {
@@ -10525,7 +12823,14 @@
       }
     },
     "Thread two TV safety straps through the mounting holes on the back of the TV and fix them to the stand or the wall. The stand itself should be anchored too." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki televizyon güvenlik kayışını televizyonun arkasındaki montaj deliklerinden geçirip sehpaya veya duvara sabitleyin. Sehpanın kendisi de sabitlenmelidir."
+          }
+        }
+      }
     },
     "Three simple steps" : {
       "localizations" : {
@@ -10560,7 +12865,14 @@
       }
     },
     "Tile or stone" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fayans veya taş"
+          }
+        }
+      }
     },
     "Tip: confirming an interior wall on the Verify screen can reveal a lower-hazard area." : {
       "localizations" : {
@@ -10579,7 +12891,14 @@
       }
     },
     "To go all the way over, the shaking also has to move fast enough to lift its centre of weight past the tipping edge. That's why a short, sharp jolt can leave something standing that a longer pulse knocks over." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamamen devrilmesi için sarsıntının, ağırlık merkezini devrilme kenarının ötesine kaldıracak kadar hızlı hareket etmesi de gerekir. Bu yüzden kısa ve sert bir sarsıntı bir şeyi ayakta bırakabilirken daha uzun bir darbe onu devirebilir."
+          }
+        }
+      }
     },
     "To scan a room, allow camera access for SafeZone AR in the Settings app." : {
       "localizations" : {
@@ -10614,22 +12933,64 @@
       }
     },
     "Topples" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devrilir"
+          }
+        }
+      }
     },
     "Topples across the doorway" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapı önüne devrilir"
+          }
+        }
+      }
     },
     "Topples onto a seat" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir oturma yerinin üzerine devrilir"
+          }
+        }
+      }
     },
     "Topples onto the bed" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatağın üzerine devrilir"
+          }
+        }
+      }
     },
     "Topples onto the crib" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beşiğin üzerine devrilir"
+          }
+        }
+      }
     },
     "Topples over" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devrilir"
+          }
+        }
+      }
     },
     "Try Again" : {
       "localizations" : {
@@ -10648,10 +13009,24 @@
       }
     },
     "Try Stronger" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Güçlüsünü Dene"
+          }
+        }
+      }
     },
     "Try the earthquake simulator" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörünü deneyin"
+          }
+        }
+      }
     },
     "Turn on more lights" : {
       "localizations" : {
@@ -10686,13 +13061,34 @@
       }
     },
     "TV anti-tip safety straps (pair)" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV devrilme önleyici güvenlik kayışı (çift)"
+          }
+        }
+      }
     },
     "TV on a stand" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpa üzerinde televizyon"
+          }
+        }
+      }
     },
     "TV unit or sideboard" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV ünitesi veya konsol"
+          }
+        }
+      }
     },
     "Type" : {
       "localizations" : {
@@ -10743,13 +13139,34 @@
       }
     },
     "Unstrapped water heaters are a leading cause of fires and flooding after earthquakes, and many building codes require them to be strapped." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayışla sabitlenmemiş termosifonlar depremlerden sonra yangın ve su baskınlarının başlıca nedenlerindendir; birçok yapı yönetmeliği bunların kayışla sabitlenmesini zorunlu tutar."
+          }
+        }
+      }
     },
     "Upper floors shake harder than the ground — on the top floor of a low building, often two to three times harder." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst katlar yer seviyesinden daha şiddetli sarsılır — alçak bir binanın en üst katında çoğu zaman iki ila üç kat daha şiddetli."
+          }
+        }
+      }
     },
     "Upright piano" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvar piyanosu"
+          }
+        }
+      }
     },
     "Use closed hooks for hanging lamps and plants, and keep them away from where people sit or sleep." : {
       "localizations" : {
@@ -10768,7 +13185,14 @@
       }
     },
     "Use earthquake putty underneath" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altına deprem macunu kullanın"
+          }
+        }
+      }
     },
     "Use furniture straps or L-brackets screwed into a wall stud for wardrobes, dressers, and cabinets." : {
       "localizations" : {
@@ -10803,7 +13227,14 @@
       }
     },
     "Use the App's Guess" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamanın Tahminini Kullan"
+          }
+        }
+      }
     },
     "Using a wheelchair or walker" : {
       "localizations" : {
@@ -10838,7 +13269,14 @@
       }
     },
     "Velocity" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hız"
+          }
+        }
+      }
     },
     "Verified sturdy table" : {
       "localizations" : {
@@ -10921,7 +13359,14 @@
       }
     },
     "Very strong" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çok güçlü"
+          }
+        }
+      }
     },
     "Vibrations mark each step of the drill and the start of Earthquake Mode." : {
       "extractionState" : "stale",
@@ -10941,7 +13386,14 @@
       }
     },
     "Vibrations mark each step of the drill, the start of Earthquake Mode, and the shaking in the earthquake simulator." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titreşimler tatbikatın her adımını, Deprem Modu'nun başlangıcını ve deprem simülatöründeki sarsıntıyı belirtir."
+          }
+        }
+      }
     },
     "View" : {
       "localizations" : {
@@ -10960,10 +13412,24 @@
       }
     },
     "Violent" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çok şiddetli"
+          }
+        }
+      }
     },
     "Violent shaking. Almost anything unsecured falls, and buildings are seriously damaged." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çok şiddetli sarsıntı. Sabitlenmemiş neredeyse her şey düşer, binalar ciddi hasar görür."
+          }
+        }
+      }
     },
     "Wait until the shaking stops. Never use an elevator after an earthquake." : {
       "localizations" : {
@@ -11040,7 +13506,14 @@
       }
     },
     "Walks across the floor" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeminde kayarak ilerler"
+          }
+        }
+      }
     },
     "Wall" : {
       "localizations" : {
@@ -11075,7 +13548,14 @@
       }
     },
     "Wall cabinet" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvar dolabı"
+          }
+        }
+      }
     },
     "Wall type" : {
       "localizations" : {
@@ -11094,7 +13574,14 @@
       }
     },
     "Wall-hung things fall when the force of the shaking (weight × floor acceleration) is more than their fixings hold. Unless you've confirmed a secure mount, the simulator assumes light-duty fixings, which is the cautious choice." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvara asılı eşyalar, sarsıntının kuvveti (ağırlık × kat ivmesi) bağlantı elemanlarının taşıyabileceğinden fazla olduğunda düşer. Güvenli bir montajı onaylamadıysanız simülatör hafif bağlantılar varsayar; bu temkinli bir seçimdir."
+          }
+        }
+      }
     },
     "Wall-mount TVs or strap them to their stand. Do the same for computer monitors." : {
       "localizations" : {
@@ -11129,7 +13616,14 @@
       }
     },
     "Wall-mounted TV" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvara monte televizyon"
+          }
+        }
+      }
     },
     "Walls" : {
       "localizations" : {
@@ -11164,10 +13658,24 @@
       }
     },
     "Walls are solid. An object slides up to a wall and no further, and a wall it would hit before its tipping point stops it overturning that way, so it can only fall into the room. One that does go over comes to rest against the wall, or on the furniture it lands on. Objects on furniture fall if they slide past the edge, or if the furniture under them falls. Wall-hung objects fall if the shaking pulls harder than their fixings hold, and come away from the wall." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvarlar katıdır. Bir nesne duvara kadar kayar ve daha ileri gidemez; devrilme noktasına gelmeden çarpacağı bir duvar o yöne devrilmesini engeller, bu yüzden yalnızca odanın içine doğru düşebilir. Devrilen bir nesne duvara ya da düştüğü mobilyaya yaslanarak durur. Mobilyanın üzerindeki eşyalar kenardan kayarsa veya altlarındaki mobilya düşerse düşer. Duvara asılı eşyalar, sarsıntı bağlantılarının taşıyabileceğinden fazla çekerse düşer ve duvardan kopar."
+          }
+        }
+      }
     },
     "Wardrobe" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardırop"
+          }
+        }
+      }
     },
     "Washer / Dryer" : {
       "localizations" : {
@@ -11186,7 +13694,14 @@
       }
     },
     "Washing machine" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çamaşır makinesi"
+          }
+        }
+      }
     },
     "Watch a demo room shake" : {
       "localizations" : {
@@ -11199,10 +13714,24 @@
       }
     },
     "Watch a simulated earthquake shake this room's furniture. You'll see what slides, topples, or falls — and get a ranked list of what to secure first, with the fix for each." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu odanın eşyalarını sarsan bir deprem simülasyonunu izleyin. Neyin kaydığını, devrildiğini veya düştüğünü görün; önce neyi sabitlemeniz gerektiğini, her birinin önlemiyle birlikte sıralı bir listede alın."
+          }
+        }
+      }
     },
     "Watch Again" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekrar İzle"
+          }
+        }
+      }
     },
     "Watch for broken glass and fallen objects." : {
       "localizations" : {
@@ -11221,10 +13750,24 @@
       }
     },
     "Water heater" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termosifon"
+          }
+        }
+      }
     },
     "Water heater strap kit" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termosifon sabitleme kayışı"
+          }
+        }
+      }
     },
     "Water, non-perishable food, a first-aid kit, a whistle, a radio, spare batteries, medications, and copies of documents." : {
       "localizations" : {
@@ -11243,13 +13786,34 @@
       }
     },
     "Weight" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlık"
+          }
+        }
+      }
     },
     "Weights are estimated within about ±30 % and friction within ±25 %. Scans are typically accurate to 1–3 cm but can be off by more. Real furniture flexes, doors swing open, and contents shift in ways a rigid block doesn't. A bigger earthquake can occasionally leave standing something a smaller one knocks over. So a Low result is not a guarantee." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlıklar yaklaşık yüzde 30, sürtünme yüzde 25 hata payıyla tahmin edilir. Taramalar genellikle 1–3 cm hassasiyetindedir ama daha fazla sapabilir. Gerçek mobilyalar esner, kapaklar açılır ve içindekiler rijit bir bloğun yapmadığı biçimlerde kayar. Daha büyük bir deprem, daha küçüğünün devirdiği bir şeyi zaman zaman ayakta bırakabilir. Bu yüzden Düşük sonuç bir garanti değildir."
+          }
+        }
+      }
     },
     "Weights are estimated within about ±30 %% and friction within ±25 %%. Overturning is genuinely sensitive to the exact shaking, which is why the simulator runs %lld earthquakes and reports how many made it fail." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlıklar yaklaşık ±%%30, sürtünme ±%%25 hata payıyla tahmin edilir. Devrilme gerçekten de sarsıntının tam biçimine duyarlıdır; simülatörün %lld deprem çalıştırıp kaçının nesneyi devirdiğini veya düşürdüğünü bildirmesinin nedeni budur."
+          }
+        }
+      }
     },
     "Well done. Next time, try it in a different room — or with the lights off, since earthquakes can happen at night." : {
       "localizations" : {
@@ -11268,7 +13832,14 @@
       }
     },
     "What happens" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne olur"
+          }
+        }
+      }
     },
     "What is the “life triangle”?" : {
       "localizations" : {
@@ -11287,7 +13858,14 @@
       }
     },
     "What is this room?" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu oda nedir?"
+          }
+        }
+      }
     },
     "What is this?" : {
       "localizations" : {
@@ -11492,7 +14070,14 @@
       }
     },
     "Which floor, what the building is made of, and the floor surface" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hangi kat, binanın yapı türü ve zemin kaplaması"
+          }
+        }
+      }
     },
     "Which room is this?" : {
       "localizations" : {
@@ -11527,10 +14112,24 @@
       }
     },
     "Who's in reach" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erişimdeki kişiler"
+          }
+        }
+      }
     },
     "Why" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neden"
+          }
+        }
+      }
     },
     "Why avoid it" : {
       "localizations" : {
@@ -11709,16 +14308,44 @@
       }
     },
     "With the plan done" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan tamamlandığında"
+          }
+        }
+      }
     },
     "Without its anchors it would fail %@." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlemesi olmasaydı devrilir veya düşerdi: %@."
+          }
+        }
+      }
     },
     "Wood frame" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahşap karkas"
+          }
+        }
+      }
     },
     "Wood or parquet" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahşap veya parke"
+          }
+        }
+      }
     },
     "Works offline" : {
       "localizations" : {
@@ -11737,10 +14364,24 @@
       }
     },
     "Worst first" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En kötüsü önce"
+          }
+        }
+      }
     },
     "Worst hazard at %@" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ için en kötü tehlike"
+          }
+        }
+      }
     },
     "Worst hazard in this room: %@. %@" : {
       "localizations" : {
@@ -11749,14 +14390,34 @@
             "state" : "new",
             "value" : "Worst hazard in this room: %1$@. %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu odadaki en kötü tehlike: %1$@. %2$@"
+          }
         }
       }
     },
     "Worth a quick, cheap fix." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızlı ve ucuz bir önleme değer."
+          }
+        }
+      }
     },
     "Wrap two heavy-gauge metal straps around the tank, one in the upper third and one in the lower third, and fix them into a stud or masonry. Use flexible water and gas connectors." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tankın çevresine, biri üst üçte birlik, diğeri alt üçte birlik kısımda olmak üzere iki kalın metal kayış sarın ve ahşap dikmeye veya duvara sabitleyin. Esnek su ve gaz bağlantıları kullanın."
+          }
+        }
+      }
     },
     "Yes" : {
       "localizations" : {
@@ -11823,7 +14484,14 @@
       }
     },
     "You choose a shaking intensity (the Modified Mercalli scale people experience) or a magnitude and distance. Intensity is converted to peak ground acceleration and velocity with Worden et al. (2012), the relation USGS ShakeMap uses. Magnitude and distance are converted with Joyner & Boore (1981)." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sarsıntı şiddeti (insanların hissettiği Değiştirilmiş Mercalli ölçeği) ya da bir büyüklük ve uzaklık seçersiniz. Şiddet, USGS ShakeMap'in kullandığı Worden vd. (2012) ilişkisiyle tepe yer ivmesine ve hızına dönüştürülür. Büyüklük ve uzaklık Joyner ve Boore (1981) ile dönüştürülür."
+          }
+        }
+      }
     },
     "You have a protection spot" : {
       "localizations" : {
@@ -11874,13 +14542,34 @@
       }
     },
     "You'll need" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerekenler"
+          }
+        }
+      }
     },
     "Your floor" : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katınız"
+          }
+        }
+      }
     },
     "Your floor shakes about %@ harder than the ground." : {
-
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katınız yer seviyesinden yaklaşık %@ daha şiddetli sarsılır."
+          }
+        }
+      }
     },
     "Your iPhone vibrates at each step." : {
       "localizations" : {

@@ -59,7 +59,7 @@ nonisolated struct ScanCapture: Codable, Sendable {
 
     /// The most recent recording, if any.
     static var latestFile: URL? {
-        let files = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.creationDateKey])) ?? []
+        let files = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
         return files.filter { $0.pathExtension == "json" }.max { $0.lastPathComponent < $1.lastPathComponent }
     }
 

@@ -36,7 +36,7 @@ struct LearnView: View {
                 guide(.howToUse, title: String(localized: "How to Use SafeZone AR"), subtitle: String(localized: "A step-by-step guide"), symbol: "book.fill", tint: .teal, order: 4)
                 guide(.quakeMethod, title: String(localized: "How the simulation works"), subtitle: String(localized: "The physics behind the earthquake test"), symbol: "function", tint: .indigo, order: 5)
                 guide(.sources, title: String(localized: "Sources"), subtitle: String(localized: "AFAD, FEMA, the Red Cross, and the Earthquake Country Alliance"), symbol: "text.book.closed.fill", tint: .brown, order: 6)
-                guide(.privacy, title: String(localized: "Privacy"), subtitle: String(localized: "Everything stays on your iPhone"), symbol: "lock.shield.fill", tint: .safeEmerald, order: 7)
+                guide(.privacy, title: String(localized: "Privacy"), subtitle: String(localized: "Your rooms stay on your iPhone"), symbol: "lock.shield.fill", tint: .safeEmerald, order: 7)
             }
             .screenContent(bottomClearance: Metrics.dockClearance)
         }

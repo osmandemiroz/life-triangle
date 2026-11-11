@@ -24,6 +24,8 @@ struct SafetyAnalysisView: View {
     @State private var showsAR = false
     @State private var didRefresh = false
     @State private var quakeLab: QuakeLabEntry?
+    @State private var quakeLabRequest: QuakeLabRequest<QuakeLabEntry>?
+    @Environment(ProStore.self) private var proStore
 
     var body: some View {
         let zones = space.sortedProtectionZones
@@ -44,8 +46,9 @@ struct SafetyAnalysisView: View {
 
                 QuakeTestCard(
                     space: space,
-                    onSimulate: { quakeLab = .configure },
-                    onSeeResults: { quakeLab = .results },
+                    needsPro: needsProForQuakeTest,
+                    onSimulate: { requestQuakeLab(.configure) },
+                    onSeeResults: { requestQuakeLab(.results) },
                     onOpenPlan: { router.push(.fixItPlan) }
                 )
                 .reveal(2)
@@ -128,6 +131,7 @@ struct SafetyAnalysisView: View {
         .fullScreenCover(isPresented: $showsAR) {
             SafetyMapView(space: space)
         }
+        .quakeLabAccess($quakeLabRequest) { entry in quakeLab = entry }
         .fullScreenCover(item: $quakeLab) { entry in
             QuakeLabView(source: .room(space), startsWithResults: entry == .results) {
                 router.push(.fixItPlan)
@@ -305,6 +309,23 @@ struct SafetyAnalysisView: View {
     private enum QuakeLabEntry: String, Identifiable {
         case configure, results
         var id: String { rawValue }
+    }
+
+    private func requestQuakeLab(_ entry: QuakeLabEntry) {
+        quakeLabRequest = QuakeLabRequest(roomID: space.id, roomName: space.name, payload: entry)
+    }
+
+    /// True when this room's earthquake test would show SafeZone Pro rather than open, so the card
+    /// can say so before it's tapped.
+    private var needsProForQuakeTest: Bool {
+        ProAccessPolicy.access(
+            roomID: space.id,
+            isPro: proStore.isPro,
+            freeRoomID: ProRoomSlots.freeRoomID,
+            earnedRoomID: ProRoomSlots.earnedRoomID,
+            drillCount: UserDefaults.standard.integer(forKey: StorageKey.drillCount),
+            doneFixCount: RoomPersistenceService.doneFixCount(context: modelContext)
+        ) == .needsPro
     }
 }
 

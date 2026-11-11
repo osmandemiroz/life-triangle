@@ -164,14 +164,22 @@ enum RoomPersistenceService {
     }
 
     static func deleteScannedSpace(_ space: ScannedSpace, context: ModelContext) {
+        ProRoomSlots.release([space.id])
         context.delete(space)
         save(context)
     }
 
     static func deleteAllScannedSpaces(context: ModelContext) {
         let spaces = (try? context.fetch(FetchDescriptor<ScannedSpace>())) ?? []
+        ProRoomSlots.release(spaces.map(\.id))
         spaces.forEach(context.delete)
         save(context)
+    }
+
+    /// Fixes marked done across every room; part of earning a second room without SafeZone Pro.
+    static func doneFixCount(context: ModelContext) -> Int {
+        let tasks = (try? context.fetch(FetchDescriptor<FixItTask>())) ?? []
+        return tasks.count(where: \.isDone)
     }
 
     /// Stores a refreshed world map. Only call this after the AR session has successfully

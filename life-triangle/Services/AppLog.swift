@@ -14,4 +14,5 @@ nonisolated enum AppLog {
     static let persistence = Logger(subsystem: subsystem, category: "persistence")
     static let scan = Logger(subsystem: subsystem, category: "scan")
     static let ar = Logger(subsystem: subsystem, category: "ar")
+    static let purchases = Logger(subsystem: subsystem, category: "purchases")
 }

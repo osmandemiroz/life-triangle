@@ -41,6 +41,7 @@ struct RootView: View {
         }
         .task {
             PreparednessItem.seedIfNeeded(context: modelContext)
+            RoomPersistenceService.releaseMissingProRooms(context: modelContext)
             QuickAction.register()
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains(LaunchArgument.sampleRoom) {

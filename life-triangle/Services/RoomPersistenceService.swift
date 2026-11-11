@@ -176,6 +176,14 @@ enum RoomPersistenceService {
         save(context)
     }
 
+    /// Frees the SafeZone Pro room slots of rooms that no longer exist, such as after the store had
+    /// to be replaced, so the free room can always be chosen again.
+    static func releaseMissingProRooms(context: ModelContext) {
+        let existing = Set(((try? context.fetch(FetchDescriptor<ScannedSpace>())) ?? []).map(\.id))
+        let missing = [ProRoomSlots.freeRoomID, ProRoomSlots.earnedRoomID].compactMap { $0 }.filter { !existing.contains($0) }
+        ProRoomSlots.release(missing)
+    }
+
     /// Fixes marked done across every room; part of earning a second room without SafeZone Pro.
     static func doneFixCount(context: ModelContext) -> Int {
         let tasks = (try? context.fetch(FetchDescriptor<FixItTask>())) ?? []

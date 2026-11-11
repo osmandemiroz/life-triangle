@@ -100,7 +100,7 @@ struct EarthquakeModeView: View {
                     .contentShape(.circle)
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .glassSurface(interactive: true, in: .circle)
             .accessibilityIdentifier("earthquake.close")
             Spacer()
             Label(String(localized: "Earthquake Mode"), systemImage: "exclamationmark.triangle.fill")
@@ -108,7 +108,7 @@ struct EarthquakeModeView: View {
                 .foregroundStyle(Color.safeRed)
                 .padding(.horizontal, 14)
                 .frame(height: 46)
-                .glassEffect(.regular, in: .capsule)
+                .glassSurface(in: .capsule)
             Spacer()
             if TorchService.isAvailable {
                 Button {
@@ -124,7 +124,7 @@ struct EarthquakeModeView: View {
                         .contentShape(.circle)
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .glassSurface(interactive: true, in: .circle)
                 .accessibilityLabel(String(localized: "Flashlight"))
                 .accessibilityValue(isTorchOn ? String(localized: "On") : String(localized: "Off"))
             } else {

@@ -91,7 +91,7 @@ struct AppDock: View {
             tabButton(.prepare)
         }
         .padding(6)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .glassSurface(interactive: true, in: .capsule)
         .padding(.bottom, 4)
         .sensoryFeedback(.selection, trigger: router.selectedTab)
     }

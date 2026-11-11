@@ -44,7 +44,9 @@ nonisolated enum ShakingIntensity: Int, Codable, CaseIterable, Comparable, Ident
         case .v: return String(localized: "Moderate")
         case .vi: return String(localized: "Strong")
         case .vii: return String(localized: "Very strong")
-        case .viii: return String(localized: "Severe")
+        // Own key: "Severe" is also a hazard band, and the two translate differently.
+        case .viii: return String(localized: "shaking.severe", defaultValue: "Severe",
+                                  comment: "USGS perceived-shaking label for Modified Mercalli intensity VIII")
         case .ix: return String(localized: "Violent")
         case .x: return String(localized: "Extreme")
         }

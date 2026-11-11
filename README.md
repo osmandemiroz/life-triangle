@@ -7,7 +7,7 @@
 **Scan your room before an earthquake. Know where to protect yourself when it happens.**
 
 [![CI](https://github.com/osmandemiroz/life-triangle/actions/workflows/ci.yml/badge.svg)](https://github.com/osmandemiroz/life-triangle/actions/workflows/ci.yml)
-[![Platform](https://img.shields.io/badge/platform-iOS%2026%2B-000000?logo=apple&logoColor=white)](#requirements)
+[![Platform](https://img.shields.io/badge/platform-iOS%2018%2B-000000?logo=apple&logoColor=white)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](#tech-stack)
 [![Frameworks](https://img.shields.io/badge/RoomPlan%20%7C%20ARKit%20%7C%20RealityKit-blue)](#tech-stack)
 [![Privacy](https://img.shields.io/badge/network%20calls-zero-brightgreen)](#privacy)
@@ -153,9 +153,9 @@ life-triangle/
 | | |
 |---|---|
 | **Full spatial scanning** | iPhone/iPad with a LiDAR scanner (iPhone 12 Pro or later Pro models, recent iPad Pro) |
-| **Limited Safety Mode** | Any iOS device running iOS 26+ — checklist, drill, and manual hazard marking still work |
+| **Limited Safety Mode** | Any iOS device running iOS 18+ — checklist, drill, and manual hazard marking still work |
 | **Xcode** | 26 or later |
-| **iOS deployment target** | 26.0 |
+| **iOS deployment target** | 18.0 (Liquid Glass on iOS 26+, frosted materials on iOS 18–25) |
 
 RoomPlan and AR world tracking require physical hardware — the Simulator can compile and run the UI, but cannot perform a real scan or relocalize an `ARWorldMap`. In Debug builds, **Settings → Developer → Add Sample Room** (or the `-sampleRoom YES` launch argument) inserts a synthetic room so the review, verification, and results flow can be exercised in the Simulator.
 

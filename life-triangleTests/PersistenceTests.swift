@@ -41,6 +41,22 @@ struct PersistenceTests {
         #expect(stored.first?.subjectID == table.id)
     }
 
+    /// A SafeZone Pro room slot is freed when its room is gone, and kept while the room exists.
+    @Test func proRoomSlotsOfMissingRoomsAreReleased() {
+        let saved = (ProRoomSlots.freeRoomID, ProRoomSlots.earnedRoomID)
+        defer { (ProRoomSlots.freeRoomID, ProRoomSlots.earnedRoomID) = saved }
+
+        let room = makeRoom(objects: [Fixtures.table(x: 0, z: 0)])
+        ProRoomSlots.freeRoomID = room.id
+        ProRoomSlots.earnedRoomID = UUID()
+        RoomPersistenceService.releaseMissingProRooms(context: context)
+        #expect(ProRoomSlots.freeRoomID == room.id)
+        #expect(ProRoomSlots.earnedRoomID == nil)
+
+        RoomPersistenceService.deleteScannedSpace(room, context: context)
+        #expect(ProRoomSlots.freeRoomID == nil)
+    }
+
     @Test func recomputingNeverLeavesStaleZones() {
         let table = Fixtures.table(x: 0, z: 0)
         let space = makeRoom(objects: [table])

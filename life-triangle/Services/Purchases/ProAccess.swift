@@ -41,11 +41,12 @@ nonisolated enum ProAccessPolicy {
         freeRoomID: UUID?,
         earnedRoomID: UUID?,
         drillCount: Int,
-        doneFixCount: Int
+        doneFixCount: @autoclosure () -> Int
     ) -> QuakeLabAccess {
         if isPro || roomID == freeRoomID || roomID == earnedRoomID { return .open }
         if freeRoomID == nil { return .claimFreeRoom }
-        if earnedRoomID == nil && hasEarnedRoom(drillCount: drillCount, doneFixCount: doneFixCount) {
+        // Counting fixes means a fetch, so it only happens when the answer depends on it.
+        if earnedRoomID == nil && hasEarnedRoom(drillCount: drillCount, doneFixCount: doneFixCount()) {
             return .claimEarnedRoom
         }
         return .needsPro

@@ -8,6 +8,7 @@
 //  own. The demo rooms don't come through here: they're always open.
 //
 
+import SwiftData
 import SwiftUI
 
 /// A request to open the earthquake simulator for one room. `payload` is whatever the caller
@@ -98,7 +99,13 @@ private struct QuakeLabAccessGate<Payload: Equatable>: ViewModifier {
         case .free: ProRoomSlots.freeRoomID = claim.request.roomID
         case .earned: ProRoomSlots.earnedRoomID = claim.request.roomID
         }
-        onOpen(claim.request.payload)
+        // A full-screen cover presented while the dialog is still animating away is dropped
+        // (the dialog is a popover on iOS 26), so open the simulator once it has gone.
+        let payload = claim.request.payload
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            onOpen(payload)
+        }
     }
 
     private func openAfterPurchase() {

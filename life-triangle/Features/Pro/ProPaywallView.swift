@@ -8,6 +8,7 @@
 //  drill, onboarding, or the guides.
 //
 
+import SwiftData
 import SwiftUI
 
 struct ProPaywallView: View {

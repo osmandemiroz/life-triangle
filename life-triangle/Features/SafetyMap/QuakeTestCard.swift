@@ -11,6 +11,8 @@ import SwiftUI
 
 struct QuakeTestCard: View {
     let space: ScannedSpace
+    /// True when testing this room needs SafeZone Pro.
+    var needsPro = false
     var onSimulate: () -> Void
     var onSeeResults: () -> Void
     var onOpenPlan: () -> Void
@@ -30,6 +32,10 @@ struct QuakeTestCard: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
+                if needsPro {
+                    TagChip(text: String(localized: "Pro"), tint: .actionOrange)
+                        .accessibilityLabel(String(localized: "Needs SafeZone Pro"))
+                }
                 Spacer()
                 if let summary = space.quakeSummary, let band = summary.worstBand, summary.hazardCount > 0 {
                     HazardBadge(band: band)

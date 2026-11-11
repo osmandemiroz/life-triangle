@@ -46,7 +46,35 @@ process as FREQ (`../manifest/PUBLISHING.md`).
   fastlane pilot upload --api_key_path ~/.config/freq/yigit/fastlane_api_key.json --ipa "/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0-build1/life-triangle.ipa" --app_platform ios --skip_waiting_for_build_processing true
   ```
 
+## SafeZone Pro (in-app purchase, set up 11 November 2026)
+
+| | |
+|---|---|
+| Product | `safezone_pro_lifetime`, Non-Consumable, Apple ID `6833484241` |
+| Reference name | SafeZone Pro (one-time) |
+| Price | US $9.99 base, Apple's automatic prices elsewhere (Türkiye ₺499.99), all 175 countries |
+| Family Sharing | On (it can never be turned off) |
+| Store text | English (U.S.) and Turkish, with review notes saying where the purchase appears |
+| RevenueCat project | `life-triangle` (`cdb4bf79`) |
+| RevenueCat app | SafeZone AR (App Store), bundle `yigit-uzun.safezone-ar`; in-app purchase key `KZMG772LN4` and App Store Connect API key `N9789TQTBK` (the team's existing keys) |
+| Entitlement | `life_triangle_pro` ("SafeZone Pro") |
+| Offering | `default`, one `$rc_lifetime` package holding the App Store product and its Test Store twin |
+
+The public SDK keys are in `life-triangle/Services/Purchases/ProStore.swift` (`RevenueCatKeys`). Debug
+builds use the Test Store key; Release builds use the App Store key.
+
 ## Before review
+
+- **SafeZone Pro must go with the app version.** Apple requires the first non-consumable to be
+  submitted with a new app version: upload the in-app purchase's review screenshot (the SafeZone Pro
+  screen, Settings → SafeZone Pro), then on the 1.0 version page add it under In-App Purchases
+  before submitting.
+- **Paid Applications agreement.** It must be active in Business for the purchase to be sold.
+- **App Privacy.** Because of RevenueCat, the App Privacy answers are no longer "Data Not
+  Collected": declare Purchases → Purchase History, used for App Functionality, not linked to the
+  user, not used for tracking (this matches RevenueCat's privacy manifest).
+- **Build.** The IPA from 10 November (build 1) has no purchase in it. Archive a new build (1.0 (2))
+  from this code.
 
 - Because iPad is supported, App Store Connect needs 13-inch iPad screenshots as well as
   the iPhone ones (`docs/app-store-screenshot-prompts.md`). Setting

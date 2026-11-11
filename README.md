@@ -10,7 +10,7 @@
 [![Platform](https://img.shields.io/badge/platform-iOS%2018%2B-000000?logo=apple&logoColor=white)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](#tech-stack)
 [![Frameworks](https://img.shields.io/badge/RoomPlan%20%7C%20ARKit%20%7C%20RealityKit-blue)](#tech-stack)
-[![Privacy](https://img.shields.io/badge/network%20calls-zero-brightgreen)](#privacy)
+[![Privacy](https://img.shields.io/badge/network-purchases%20only-brightgreen)](#privacy)
 [![Status](https://img.shields.io/badge/status-private%20preview-lightgrey)](#status)
 
 </div>
@@ -21,7 +21,7 @@
 
 SafeZone AR is an on-device, privacy-first iOS app that helps people **prepare** for earthquakes before they happen. Using RoomPlan and LiDAR, it builds a spatial model of a room — walls, windows, doors, and furniture — then runs a deterministic safety engine over that geometry to surface **lower-hazard locations** and **visible hazards** as holographic AR overlays.
 
-There is no backend, no account system, and no network dependency. Every scan, every calculation, and every AR overlay is produced entirely on the device.
+There is no backend and no account system. Every scan, every calculation, and every AR overlay is produced entirely on the device. The only network use is the optional SafeZone Pro purchase (see [Freemium](#freemium-safezone-pro)).
 
 This is not a structural-engineering tool. It cannot predict how a building will behave during an earthquake, and it never claims to. See [Safety Philosophy](#safety-philosophy) for why that distinction shaped almost every design decision in this codebase.
 
@@ -94,8 +94,8 @@ Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) p
 - All camera, LiDAR, and AR processing happens on-device.
 - Room scans, dimensions, and photos are never uploaded — there is no server to upload them to. A scan keeps one photo of the room (and a small floor texture) on the device for its 3D model; the camera keyframes used to read colors are discarded once the scan is saved.
 - No account system, no analytics SDK, no ad SDK, no tracking.
-- The codebase contains zero networking calls (`grep -r "URLSession"` returns nothing) — this isn't a policy, it's a fact you can verify by reading the code.
-- Ships a `PrivacyInfo.xcprivacy` manifest declaring no tracking and no collected data (only the required-reason entry for `UserDefaults`).
+- The app's own code contains zero networking calls (`grep -r "URLSession"` returns nothing). The one network use is the SafeZone Pro purchase, made through StoreKit and the RevenueCat SDK. RevenueCat receives an anonymous app user ID and the purchase, never a room, a scan, a dimension, or a photo.
+- Ships a `PrivacyInfo.xcprivacy` manifest declaring no tracking and no collected data (only the required-reason entry for `UserDefaults`). RevenueCat's own manifest declares Purchase History, used for app functionality, not linked to the user, and not used for tracking. Xcode merges both into the privacy report.
 
 ## Tech Stack
 
@@ -111,7 +111,22 @@ Behavioral guidance follows established Drop/Cover/Hold On (Çök/Kapan/Tutun) p
 | Concurrency | Swift structured concurrency, `@MainActor` by default (Swift 6 approachable concurrency) |
 | Experimental scanner | Bundled Core ML detector (D-FINE on Objects365, int8, 19 MB) via Vision on ARKit's LiDAR mesh, depth, and planes (`Services/SpatialScan`); Debug builds only, off by default |
 
-No third-party dependencies. No Swift Package dependencies beyond what Apple ships in the SDK.
+One third-party dependency: [RevenueCat](https://github.com/RevenueCat/purchases-ios-spm) (`purchases-ios-spm`, 5.x), used only for the SafeZone Pro purchase.
+
+## Freemium (SafeZone Pro)
+
+SafeZone AR has no ads. Its one purchase is **SafeZone Pro**, a one-time, non-consumable unlock (`safezone_pro_lifetime`, US $9.99) with Family Sharing turned on.
+
+| Always free, every room | Free for one room | SafeZone Pro |
+|---|---|---|
+| Earthquake Mode, Siri and the Action button, the drill, the guides | Earthquake simulator, fix-it plan, PDF report | The simulator, fix-it plan, and PDF report for every room |
+| Scan, verify, safety map, floor plan, AR overlay | (the first room the user chooses to simulate) | Shared with the user's Apple family |
+| The simulator on the demo rooms | A second room is earned by finishing a drill and 3 fixes | |
+
+- **One gate.** Every way into the simulator for a scanned room goes through `quakeLabAccess(_:onOpen:)` (`Features/Pro/QuakeLabAccessGate.swift`). The fix-it plan and the PDF report come from a simulation, so they need no gate of their own. The rules live in `ProAccessPolicy` (`Services/Purchases/ProAccess.swift`) and are unit-tested in `ProAccessTests`.
+- **Free rooms** are stored per device in `UserDefaults` (`ProRoomSlots`). Deleting a room frees its slot, and a slot whose room no longer exists (for example after the store had to be replaced) is freed at launch.
+- **Purchases** go through `ProStore` (RevenueCat): entitlement `life_triangle_pro`, the `default` offering's `$rc_lifetime` package. Debug builds use RevenueCat's Test Store, so the purchase can be tried in the Simulator. Launch with `-revenueCatAppStore` to use the App Store sandbox instead, or with `-proUnlocked` to act as if Pro were bought (for screenshots). Release builds use the App Store.
+- **The Pro screen** (`ProPaywallView`) opens from Settings → SafeZone Pro (with Restore Purchases), or when a locked room's earthquake test is opened. It is never shown in Earthquake Mode, the drill, onboarding, or the guides.
 
 ## Architecture
 
@@ -139,11 +154,11 @@ life-triangle/
 ├── Models/               SwiftData models + plain geometry/domain value types
 ├── Safety/               SafetyAssessmentEngine, HazardAssessmentEngine, spatial math, heuristics
 ├── Services/              RoomScanManager, ARSessionManager, RoomPersistenceService, CompatibilityChecker,
-│                          haptics, flashlight, logging
+│                          haptics, flashlight, logging, SafeZone Pro purchases (Purchases/)
 ├── AR/                   RealityKit renderers, AR views, world relocalization
 ├── RoomModel/            Furniture layout and orientation, color analysis, and the RealityKit room builder
 ├── Features/              One folder per area: Onboarding, Home, Scan, Review, Verification,
-│                          SafetyMap (results, floor plan, AR), Learn, Preparedness, Emergency, Settings
+│                          SafetyMap (results, floor plan, AR), Learn, Preparedness, Emergency, Settings, Pro
 ├── Components/            Design system, shared SwiftUI building blocks, and theme
 └── Resources/             String catalogs for the app, Info.plist, and Siri phrases (English + Turkish)
 ```

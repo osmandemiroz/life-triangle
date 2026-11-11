@@ -86,7 +86,7 @@ struct QuakeLabView: View {
                     .foregroundStyle(.primary)
                     .contentTransition(.numericText(countsDown: true))
                     .frame(width: 168, height: 168)
-                    .glassEffect(.regular, in: .circle)
+                    .glassSurface(in: .circle)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .animation(.snappy, value: count)
                     .sensoryFeedback(.impact(weight: .heavy), trigger: count)
@@ -153,7 +153,7 @@ struct QuakeLabView: View {
     // MARK: Chrome
 
     private var topBar: some View {
-        GlassEffectContainer(spacing: 10) {
+        GlassGroup(spacing: 10) {
             HStack(spacing: 10) {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark")
@@ -162,7 +162,7 @@ struct QuakeLabView: View {
                         .contentShape(.circle)
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .glassSurface(interactive: true, in: .circle)
                 .accessibilityLabel(String(localized: "Close"))
                 .accessibilityIdentifier("quake.close")
 
@@ -177,7 +177,7 @@ struct QuakeLabView: View {
                 }
                 .padding(.horizontal, 16)
                 .frame(height: 46)
-                .glassEffect(.regular, in: .capsule)
+                .glassSurface(in: .capsule)
 
                 Spacer(minLength: 0)
 
@@ -188,7 +188,7 @@ struct QuakeLabView: View {
                         .contentShape(.circle)
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
+                .glassSurface(interactive: true, in: .circle)
                 .accessibilityLabel(String(localized: "How this works"))
             }
         }
@@ -230,7 +230,7 @@ struct QuakeLabView: View {
         .padding(.bottom, 14)
         .frame(maxWidth: 700)
         // One glass sheet that reshapes itself as the run moves from phase to phase.
-        .glassEffect(.regular, in: .rect(cornerRadius: 34, style: .continuous))
+        .glassSurface(in: .rect(cornerRadius: 34, style: .continuous))
         .padding(.horizontal, 8)
         .padding(.bottom, 4)
         .animation(reduceMotion ? nil : .lively, value: model.phase)
@@ -312,7 +312,7 @@ private struct EventTicker: View {
                     .foregroundStyle(Color.safeRed)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
-                    .glassEffect(.regular, in: .capsule)
+                    .glassSurface(in: .capsule)
                     .transition(.move(edge: .leading).combined(with: .opacity))
             }
         }
@@ -342,7 +342,7 @@ private struct LiveAccelerationMeter: View {
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 10)
-        .glassEffect(.regular, in: .capsule)
+        .glassSurface(in: .capsule)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(String(localized: "Floor acceleration"))
         .accessibilityValue(QuakeFormat.acceleration(Double(value)))

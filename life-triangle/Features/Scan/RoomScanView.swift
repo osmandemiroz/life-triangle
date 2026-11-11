@@ -107,7 +107,7 @@ struct RoomScanView: View {
                     .animation(.smooth, value: manager.latestInstructionText)
             }
             .padding(10)
-            .glassEffect(.regular, in: .rect(cornerRadius: 24, style: .continuous))
+            .glassSurface(in: .rect(cornerRadius: 24, style: .continuous))
 
             if !manager.recentFinds.isEmpty {
                 RecentFindsRow(categories: manager.recentFinds)
@@ -120,7 +120,7 @@ struct RoomScanView: View {
                     .contentTransition(.numericText())
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
-                    .glassEffect(.regular, in: .capsule)
+                    .glassSurface(in: .capsule)
                     .transition(.scale.combined(with: .opacity))
             }
         }
@@ -185,7 +185,7 @@ struct RoomScanView: View {
             }
         }
         .padding(16)
-        .glassEffect(.regular, in: .rect(cornerRadius: 30, style: .continuous))
+        .glassSurface(in: .rect(cornerRadius: 30, style: .continuous))
         .environment(\.colorScheme, .dark)
         .animation(.lively, value: manager.scanState)
     }
@@ -283,7 +283,7 @@ private struct RecentFindsRow: View {
                     .lineLimit(1)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
-                    .glassEffect(.regular, in: .capsule)
+                    .glassSurface(in: .capsule)
                     .transition(.scale.combined(with: .opacity))
             }
         }

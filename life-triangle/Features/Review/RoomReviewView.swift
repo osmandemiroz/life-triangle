@@ -77,7 +77,7 @@ struct RoomReviewView: View {
                                         .font(.caption.weight(.semibold))
                                         .padding(.horizontal, 12)
                                         .padding(.vertical, 7)
-                                        .glassEffect(.regular, in: .capsule)
+                                        .glassSurface(in: .capsule)
                                         .padding(10)
                                 }
                         }

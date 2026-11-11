@@ -375,17 +375,66 @@ extension View {
     }
 
     /// Inline title with a quieter subtitle beneath it, as on every screen of the app.
+    /// Before iOS 26 there's no navigation subtitle, so the two lines are drawn in the bar's centre.
     @ViewBuilder
     func screenTitle(_ title: String, subtitle: String? = nil) -> some View {
         if let subtitle, !subtitle.isEmpty {
-            self
-                .navigationTitle(title)
-                .navigationSubtitle(subtitle)
-                .navigationBarTitleDisplayMode(.inline)
+            if #available(iOS 26, *) {
+                self
+                    .navigationTitle(title)
+                    .navigationSubtitle(subtitle)
+                    .navigationBarTitleDisplayMode(.inline)
+            } else {
+                self
+                    .navigationTitle(title)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .principal) {
+                            VStack(spacing: 1) {
+                                Text(title)
+                                    .font(.headline)
+                                Text(subtitle)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .lineLimit(1)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityAddTraits(.isHeader)
+                        }
+                    }
+            }
         } else {
             self
                 .navigationTitle(title)
                 .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    /// Liquid Glass on iOS 26 and later. Earlier, the same shape filled with a material and edged
+    /// with a hairline, so controls over the camera, the 3D room, or the canvas stay legible.
+    @ViewBuilder
+    func glassSurface(interactive: Bool = false, in shape: some Shape) -> some View {
+        if #available(iOS 26, *) {
+            glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
+        } else {
+            background(.regularMaterial, in: shape)
+                .overlay(shape.stroke(Color.hairline, lineWidth: 0.5))
+        }
+    }
+}
+
+// MARK: - Glass
+
+/// Lets neighbouring glass shapes blend and morph together on iOS 26; before that, just the content.
+struct GlassGroup<Content: View>: View {
+    var spacing: CGFloat?
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        if #available(iOS 26, *) {
+            GlassEffectContainer(spacing: spacing) { content }
+        } else {
+            content
         }
     }
 }

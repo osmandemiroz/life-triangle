@@ -4030,32 +4030,6 @@
         }
       }
     },
-    "Everything stays on your iPhone" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Her şey iPhone'unuzda kalır"
-          }
-        }
-      }
-    },
-    "Everything stays on your iPhone. No account, no uploads." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything stays on your iPhone. No account, no uploads."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Her şey iPhone'unuzda kalır. Hesap yok, yükleme yok."
-          }
-        }
-      }
-    },
     "Expect aftershocks." : {
       "localizations" : {
         "en" : {
@@ -7817,22 +7791,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir şey yapmanız gerekmiyor."
-          }
-        }
-      }
-    },
-    "No analytics or advertising SDKs are included." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No analytics or advertising SDKs are included."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hiçbir analiz veya reklam SDK'sı dahil edilmemiştir."
           }
         }
       }
@@ -12564,22 +12522,6 @@
         }
       }
     },
-    "There is no account system and no remote server." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There is no account system and no remote server."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesap sistemi ve uzak sunucu bulunmamaktadır."
-          }
-        }
-      }
-    },
     "These are estimates from your scan: weights within about ±30 %, friction within ±25 %. A Low result is not a guarantee, and this does not assess the building itself." : {
       "localizations" : {
         "tr" : {
@@ -14715,6 +14657,1088 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taradığınız güvenlik haritaları"
+          }
+        }
+      }
+    },
+    "SafeZone Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro"
+          }
+        }
+      }
+    },
+    "SafeZone Pro is unlocked" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro is unlocked"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro açık"
+          }
+        }
+      }
+    },
+    "Shared with you by a member of your family. Every room can use the earthquake simulator." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared with you by a member of your family. Every room can use the earthquake simulator."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ailenizden biri sizinle paylaştı. Artık her odada deprem simülatörünü kullanabilirsiniz."
+          }
+        }
+      }
+    },
+    "Every room can use the earthquake simulator. Thank you for supporting SafeZone AR." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every room can use the earthquake simulator. Thank you for supporting SafeZone AR."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artık her odada deprem simülatörünü kullanabilirsiniz. SafeZone AR'ı desteklediğiniz için teşekkürler."
+          }
+        }
+      }
+    },
+    "Make every room safer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make every room safer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her odayı daha güvenli hâle getirin"
+          }
+        }
+      }
+    },
+    "Your free room stays free. SafeZone Pro brings the earthquake simulator to “%@” and every other room." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your free room stays free. SafeZone Pro brings the earthquake simulator to “%@” and every other room."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz odanız ücretsiz kalır. SafeZone Pro, deprem simülatörünü “%@” odasına ve diğer tüm odalara getirir."
+          }
+        }
+      }
+    },
+    "One purchase brings the earthquake simulator to every room in your home." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One purchase brings the earthquake simulator to every room in your home."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek bir satın alma, deprem simülatörünü evinizdeki her odaya getirir."
+          }
+        }
+      }
+    },
+    "Earthquake simulator for every room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake simulator for every room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her oda için deprem simülatörü"
+          }
+        }
+      }
+    },
+    "See what would slide, tip over, or fall, ranked by danger." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what would slide, tip over, or fall, ranked by danger."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neyin kayacağını, devrileceğini ya da düşeceğini tehlikeye göre sıralı görün."
+          }
+        }
+      }
+    },
+    "A fix-it plan for the whole home" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fix-it plan for the whole home"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm ev için önlem planı"
+          }
+        }
+      }
+    },
+    "Tick off each fix and watch the room's result improve." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tick off each fix and watch the room's result improve."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her önlemi işaretleyin, odanın sonucunun iyileştiğini görün."
+          }
+        }
+      }
+    },
+    "A PDF report for every room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A PDF report for every room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her oda için PDF rapor"
+          }
+        }
+      }
+    },
+    "Share it with your family, landlord, or building manager." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share it with your family, landlord, or building manager."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ailenizle, ev sahibinizle veya bina yöneticinizle paylaşın."
+          }
+        }
+      }
+    },
+    "Shared with your family" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared with your family"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ailenizle paylaşılır"
+          }
+        }
+      }
+    },
+    "One purchase covers everyone in your Apple family." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One purchase covers everyone in your Apple family."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek satın alma, Apple ailenizdeki herkesi kapsar."
+          }
+        }
+      }
+    },
+    "Always free" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always free"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her zaman ücretsiz"
+          }
+        }
+      }
+    },
+    "Earthquake Mode, the protection spots and hazards for every room, the drill, and the guides are free for everyone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake Mode, the protection spots and hazards for every room, the drill, and the guides are free for everyone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Modu, her odanın korunma noktaları ve tehlikeleri, tatbikat ve rehberler herkes için ücretsizdir."
+          }
+        }
+      }
+    },
+    "You've earned a second room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've earned a second room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İkinci bir oda kazandınız"
+          }
+        }
+      }
+    },
+    "Or earn a second room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or earn a second room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da ikinci bir oda kazanın"
+          }
+        }
+      }
+    },
+    "Open the earthquake test on any room to use it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the earthquake test on any room to use it."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanmak için herhangi bir odanın deprem testini açın."
+          }
+        }
+      }
+    },
+    "Prepare, and a second room unlocks for free." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare, and a second room unlocks for free."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hazırlanın, ikinci bir oda ücretsiz açılsın."
+          }
+        }
+      }
+    },
+    "Finish a practice drill" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish a practice drill"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir tatbikatı tamamlayın"
+          }
+        }
+      }
+    },
+    "Mark %lld fixes as done (%lld of %lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark %lld fixes as done (%lld of %lld)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld önlemi tamamlandı olarak işaretleyin (%lld / %lld)"
+          }
+        }
+      }
+    },
+    "One-time purchase. No subscription." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase. No subscription."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek seferlik satın alma. Abonelik yok."
+          }
+        }
+      }
+    },
+    "Try Loading Again" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Loading Again"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Yüklemeyi Dene"
+          }
+        }
+      }
+    },
+    "Unlock SafeZone Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock SafeZone Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro'yu Aç"
+          }
+        }
+      }
+    },
+    "Unlock for %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock for %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ karşılığında aç"
+          }
+        }
+      }
+    },
+    "Restore Purchases" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın Alımları Geri Yükle"
+          }
+        }
+      }
+    },
+    "Not done yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not done yet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz yapılmadı"
+          }
+        }
+      }
+    },
+    "Make “%@” your free room?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make “%@” your free room?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” ücretsiz odanız olsun mu?"
+          }
+        }
+      }
+    },
+    "Use This Room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use This Room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Odayı Kullan"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Değil"
+          }
+        }
+      }
+    },
+    "The earthquake simulator, fix-it plan, and PDF report are free for one room. Choose the room you spend the most time in, such as where you sleep. Protection spots stay free for every room." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The earthquake simulator, fix-it plan, and PDF report are free for one room. Choose the room you spend the most time in, such as where you sleep. Protection spots stay free for every room."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatörü, önlem planı ve PDF rapor bir oda için ücretsizdir. En çok vakit geçirdiğiniz odayı, örneğin uyuduğunuz odayı seçin. Korunma noktaları her oda için ücretsiz kalır."
+          }
+        }
+      }
+    },
+    "You practiced the drill and finished %lld fixes. Use your earned room for “%@”?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You practiced the drill and finished %lld fixes. Use your earned room for “%@”?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tatbikat yaptınız ve %lld önlemi tamamladınız. Kazandığınız oda “%@” için kullanılsın mı?"
+          }
+        }
+      }
+    },
+    "SafeZone Pro isn't available right now. Check your internet connection and try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro isn't available right now. Check your internet connection and try again."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro şu anda kullanılamıyor. İnternet bağlantınızı kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Your purchase is waiting for approval. SafeZone Pro unlocks as soon as it's approved." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your purchase is waiting for approval. SafeZone Pro unlocks as soon as it's approved."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın alımınız onay bekliyor. Onaylandığı anda SafeZone Pro açılır."
+          }
+        }
+      }
+    },
+    "You're offline. Connect to the internet and try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're offline. Connect to the internet and try again."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çevrimdışısınız. İnternete bağlanıp yeniden deneyin."
+          }
+        }
+      }
+    },
+    "The purchase couldn't be completed. Please try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase couldn't be completed. Please try again."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın alma tamamlanamadı. Lütfen yeniden deneyin."
+          }
+        }
+      }
+    },
+    "No SafeZone Pro purchase was found for this Apple Account." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No SafeZone Pro purchase was found for this Apple Account."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Apple Hesabı için SafeZone Pro satın alımı bulunamadı."
+          }
+        }
+      }
+    },
+    "Unlocked" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık"
+          }
+        }
+      }
+    },
+    "One-time purchase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek seferlik satın alma"
+          }
+        }
+      }
+    },
+    "Earthquake Mode and every room's protection spots are always free." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake Mode and every room's protection spots are always free."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Modu ve her odanın korunma noktaları her zaman ücretsizdir."
+          }
+        }
+      }
+    },
+    "Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        }
+      }
+    },
+    "Needs SafeZone Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs SafeZone Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro gerekir"
+          }
+        }
+      }
+    },
+    "There is no account system, and your rooms never leave this device." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no account system, and your rooms never leave this device."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap sistemi yoktur ve odalarınız bu cihazdan asla çıkmaz."
+          }
+        }
+      }
+    },
+    "The only network use is SafeZone Pro. Apple and RevenueCat handle the purchase and see an anonymous ID and what you bought, never your rooms." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The only network use is SafeZone Pro. Apple and RevenueCat handle the purchase and see an anonymous ID and what you bought, never your rooms."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnternet yalnızca SafeZone Pro için kullanılır. Satın almayı Apple ve RevenueCat yürütür; anonim bir kimliği ve ne satın aldığınızı görürler, odalarınızı asla görmezler."
+          }
+        }
+      }
+    },
+    "No advertising or tracking SDKs are included." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No advertising or tracking SDKs are included."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbir reklam veya izleme SDK'sı dahil edilmemiştir."
+          }
+        }
+      }
+    },
+    "Your rooms stay on your iPhone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your rooms stay on your iPhone"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odalarınız iPhone'unuzda kalır"
+          }
+        }
+      }
+    },
+    "Your rooms stay on your iPhone. No account, no uploads." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your rooms stay on your iPhone. No account, no uploads."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odalarınız iPhone'unuzda kalır. Hesap yok, yükleme yok."
+          }
+        }
+      }
+    },
+    "Before it shakes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsılmadan önce"
+          }
+        }
+      }
+    },
+    "Scan" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarama"
+          }
+        }
+      }
+    },
+    "Shake test" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsıntı testi"
+          }
+        }
+      }
+    },
+    "When it shakes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sarsıntı anında"
+          }
+        }
+      }
+    },
+    "Know where to take cover — before the ground shakes." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yer sarsılmadan önce nereye sığınacağınızı bilin."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know where to take cover — before the ground shakes."
+          }
+        }
+      }
+    },
+    "Walk the room once. Your iPhone maps it." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odayı bir kez dolaşın. iPhone'unuz haritasını çıkarsın."
+          }
+        }
+      }
+    },
+    "Then we shake it — virtually." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonra odayı sanal olarak sarsıyoruz."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then we shake it — virtually."
+          }
+        }
+      }
+    },
+    "Drop, Cover, Hold On." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çök, Kapan, Tutun."
+          }
+        }
+      }
+    },
+    "A preparedness aid, not a guarantee." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir hazırlık yardımcısı, garanti değil."
+          }
+        }
+      }
+    },
+    "SafeZone AR maps your room, shakes it in a simulation and shows you where to take cover — and what to stay away from." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR odanızın haritasını çıkarır, onu bir simülasyonda sarsar ve nereye sığınacağınızı — ve nelerden uzak durmanız gerektiğini — gösterir."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR maps your room, shakes it in a simulation and shows you where to take cover — and what to stay away from."
+          }
+        }
+      }
+    },
+    "Point the camera at the walls and furniture as you go. It takes about five minutes, and the scan never leaves your phone." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dolaşırken kamerayı duvarlara ve mobilyalara tutun. Yaklaşık beş dakika sürer ve tarama telefonunuzdan hiç çıkmaz."
+          }
+        }
+      }
+    },
+    "A physics simulation shows what could tip, slide or fall. You confirm what the camera can't see, like whether the desk is sturdy." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir fizik simülasyonu neyin devrilebileceğini, kayabileceğini ya da düşebileceğini gösterir. Kameranın göremediklerini siz onaylarsınız; örneğin masanın sağlam olup olmadığını."
+          }
+        }
+      }
+    },
+    "Don't run and don't scan. Get down where you are, protect your head and neck, and hold on until the shaking stops." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koşmayın, tarama yapmayın. Olduğunuz yerde yere çökün, başınızı ve boynunuzu koruyun, sarsıntı bitene kadar tutunun."
+          }
+        }
+      }
+    },
+    "It can't tell whether your building is safe." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binanızın güvenli olup olmadığını söyleyemez."
+          }
+        }
+      }
+    },
+    "It checks visible hazards like windows and tall furniture." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencereler ve uzun mobilyalar gibi görünür tehlikelere bakar."
+          }
+        }
+      }
+    },
+    "No account" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap yok"
+          }
+        }
+      }
+    },
+    "Scans stay on device" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taramalar cihazda kalır"
+          }
+        }
+      }
+    },
+    "Show me how" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasıl çalıştığını göster"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devam"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri"
+          }
+        }
+      }
+    },
+    "Shelf" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raf"
+          }
+        }
+      }
+    },
+    "Stays on this iPhone" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu iPhone'da kalır"
+          }
+        }
+      }
+    },
+    "%lld objects found" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nesne bulundu"
+          }
+        }
+      }
+    },
+    "Anchored?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabitlenmiş mi?"
+          }
+        }
+      }
+    },
+    "Take cover" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sığının"
+          }
+        }
+      }
+    },
+    "This room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu oda"
+          }
+        }
+      }
+    },
+    "mapped by you" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sizin taramanız"
+          }
+        }
+      }
+    },
+    "not assessed" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "değerlendirilmez"
           }
         }
       }

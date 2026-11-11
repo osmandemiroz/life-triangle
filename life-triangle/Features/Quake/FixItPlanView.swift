@@ -19,6 +19,7 @@ struct FixItPlanView: View {
     @State private var rescoring: Set<UUID> = []
     @State private var completedRoomName: String?
     @State private var labRoom: ScannedSpace?
+    @State private var labRequest: QuakeLabRequest<ScannedSpace>?
 
     private var rooms: [ScannedSpace] { spaces.filter { !$0.fixItTasks.isEmpty } }
     private var allTasks: [FixItTask] { rooms.flatMap(\.fixItTasks) }
@@ -32,7 +33,7 @@ struct FixItPlanView: View {
                     Text(String(localized: "Run an earthquake test on one of your rooms, then add the fixes it suggests."))
                 } actions: {
                     if let room = spaces.first {
-                        Button(String(localized: "Test \(room.name)")) { labRoom = room }
+                        Button(String(localized: "Test \(room.name)")) { requestLab(for: room) }
                             .buttonStyle(.pill(.danger))
                     }
                 }
@@ -58,7 +59,7 @@ struct FixItPlanView: View {
                                 room: room,
                                 withPlanDone: withPlanDone[room.id],
                                 isRescoring: rescoring.contains(room.id),
-                                onTest: { labRoom = room }
+                                onTest: { requestLab(for: room) }
                             )
                             ForEach(room.sortedFixItTasks) { task in
                                 FixTaskRow(task: task, objectName: room.objectName(for: task.subjectID)) {
@@ -85,9 +86,14 @@ struct FixItPlanView: View {
         .screenTitle(String(localized: "Fix-it Plan"), subtitle: String(localized: "Secure what would fall first"))
         .sensoryFeedback(.success, trigger: completedRoomName)
         .task { await refreshProjections() }
+        .quakeLabAccess($labRequest) { room in labRoom = room }
         .fullScreenCover(item: $labRoom) { room in
             QuakeLabView(source: .room(room))
         }
+    }
+
+    private func requestLab(for room: ScannedSpace) {
+        labRequest = QuakeLabRequest(roomID: room.id, roomName: room.name, payload: room)
     }
 
     private func toggle(_ task: FixItTask, in room: ScannedSpace) {

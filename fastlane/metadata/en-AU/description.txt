@@ -1,0 +1,39 @@
+Know where to take cover before the ground shakes.
+
+SafeZone AR scans your room with the LiDAR scanner on your iPhone or iPad. It finds the spots that stay clear of windows, tall furniture and other visible hazards, and shows what could tip over or fall. Then it shakes a 3D copy of your room in an earthquake simulator, so you can see the danger and fix it before a real earthquake.
+
+SCAN YOUR ROOM
+• Guided LiDAR scan that maps walls, windows, doors and furniture
+• A 3D model of your room in its real colours, a floor plan and an AR view
+• Protection spots marked Recommended, Potential, Needs Review or Avoid, each with the reasons behind it
+• Quick questions for what a camera can't judge: Is the table sturdy? Is the bookcase anchored? Is the TV wall-mounted?
+
+SHAKE TEST: THE EARTHQUAKE SIMULATOR
+• Shakes your scanned room 20 times at the strength you choose and shows what slides, tips over or falls
+• Accounts for your floor, what the building is made of and the floor surface, because upper floors shake harder
+• Ranks every hazard and explains why
+• Fix-it plan: practical fixes such as wall straps, cabinet latches and moving heavy items lower, then re-run the test and watch the room improve
+• A PDF report to share with your family, landlord or building manager
+
+EARTHQUAKE MODE: WHEN IT SHAKES
+• One tap to large, clear Drop, Cover, Hold On steps. Works offline, no scan needed
+• Open it from the Home Screen, with Siri, with Shortcuts or with the Action button
+• Guidance for indoors, in bed, in a wheelchair, outdoors and driving
+• Your saved spots for each room, a torch and an after-shaking checklist: aftershocks, gas, getting out safely
+
+PREPARE AND PRACTICE
+• Timed Drop, Cover, Hold On drill with haptic and VoiceOver cues
+• Prepare Home: 12 hazard-reduction and readiness steps, from securing tall furniture to packing an emergency kit
+• "Life Triangle or Drop, Cover, Hold On?": a guide to the triangle-of-life idea and why emergency agencies teach Drop, Cover, Hold On
+
+PRIVATE BY DESIGN
+Scans, measurements and photos stay on your device. No account, no ads, no tracking. The only network use is the optional SafeZone Pro purchase.
+
+SAFEZONE PRO
+Earthquake Mode, the drill, the guides and the protection spots for every room never need a purchase. The earthquake simulator, fix-it plan and PDF report are included for one room, and finishing a drill plus three fixes unlocks a second. SafeZone Pro is a one-time purchase that brings them to every room in your home, shared with your Apple family.
+
+HONEST ABOUT LIMITS
+SafeZone AR looks at what is inside a room. It cannot assess a building's structure or predict damage, and it never calls a spot guaranteed safe. It is a preparedness aid that follows established Drop, Cover, Hold On guidance.
+
+REQUIREMENTS
+Room scanning needs an iPhone or iPad with a LiDAR scanner, such as iPhone Pro models and recent iPad Pro models. On other devices you can still use Earthquake Mode, the drill, the checklist, the guides and the simulator's demo rooms.

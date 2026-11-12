@@ -1,0 +1,39 @@
+Yer sarsılmadan önce nerede korunacağınızı bilin.
+
+SafeZone AR, iPhone veya iPad'inizdeki LiDAR tarayıcıyla odanızı tarar. Pencerelerden, yüksek mobilyalardan ve diğer görünür tehlikelerden uzak kalan noktaları bulur; neyin devrilebileceğini veya düşebileceğini gösterir. Ardından odanızın 3D kopyasını deprem simülatöründe sallar. Böylece tehlikeyi gerçek bir depremden önce görür ve önleminizi alırsınız.
+
+ODANIZI TARAYIN
+• Duvarları, pencereleri, kapıları ve mobilyaları haritalayan rehberli LiDAR taraması
+• Odanızın gerçek renkleriyle 3D modeli, kat planı ve AR görünümü
+• Önerilen, Olası, İnceleme Gerekli veya Kaçının olarak işaretlenen korunma noktaları; her biri gerekçesiyle birlikte
+• Kameranın değerlendiremediği şeyler için kısa sorular: Masa sağlam mı? Kitaplık duvara sabitlenmiş mi? Televizyon duvara monte mi?
+
+SARSINTI TESTİ: DEPREM SİMÜLATÖRÜ
+• Taradığınız odayı seçtiğiniz şiddette 20 kez sallar; neyin kaydığını, devrildiğini veya düştüğünü gösterir
+• Bulunduğunuz katı, binanın neyden yapıldığını ve zemin kaplamasını hesaba katar, çünkü üst katlar daha şiddetli sallanır
+• Her tehlikeyi sıralar ve nedenini açıklar
+• Önlem Planı: mobilya kayışları, kilitli dolap mandalları ve ağır eşyaları alt raflara indirmek gibi pratik önlemler. Ardından testi yeniden çalıştırın ve odanın nasıl iyileştiğini görün
+• Ailenizle, ev sahibinizle veya bina yöneticinizle paylaşabileceğiniz PDF rapor
+
+DEPREM MODU: SARSINTI ANINDA
+• Tek dokunuşla büyük ve net Çök, Kapan, Tutun adımları. İnternetsiz çalışır, tarama gerekmez
+• Ana ekrandan, Siri ile, Kestirmeler ile veya Eylem düğmesiyle açın
+• İç mekânda, yatakta, tekerlekli sandalyede, açık havada ve araç kullanırken yapılacaklar
+• Her oda için kaydettiğiniz noktalar, el feneri ve sarsıntı sonrası kontrol listesi: artçı sarsıntılar, gaz, güvenle dışarı çıkmak
+
+HAZIRLANIN VE TATBİKAT YAPIN
+• Titreşim ve VoiceOver yönlendirmeleriyle süreli Çök, Kapan, Tutun tatbikatı
+• Evi Hazırla: yüksek mobilyaları sabitlemekten deprem çantası hazırlamaya kadar 12 risk azaltma ve hazırlık adımı
+• “Yaşam Üçgeni mi, Çök-Kapan-Tutun mu?”: yaşam üçgeni fikrini ve acil durum kurumlarının neden Çök, Kapan, Tutun öğrettiğini anlatan bir rehber
+
+GİZLİLİK ODAKLI TASARIM
+Taramalar, ölçümler ve fotoğraflar cihazınızda kalır. Hesap yok, reklam yok, izleme yok. İnternet bağlantısı yalnızca isteğe bağlı SafeZone Pro satın alımı için kullanılır.
+
+SAFEZONE PRO
+Deprem Modu, tatbikat, rehberler ve her odanın korunma noktaları hiçbir zaman satın alma gerektirmez. Deprem simülatörü, Önlem Planı ve PDF rapor bir oda için dahildir; bir tatbikatı ve üç önlemi tamamlamak ikinci bir odanın kilidini açar. SafeZone Pro, bunları evinizdeki tüm odalara getiren tek seferlik bir satın almadır ve Aile Paylaşımı ile Apple ailenizle paylaşılır.
+
+SINIRLARINI AÇIKÇA BELİRTİR
+SafeZone AR bir odanın içinde olanlara bakar. Binanın yapısını değerlendiremez, hasarı tahmin edemez ve hiçbir nokta için asla güvenlik garantisi vermez. Kabul görmüş Çök, Kapan, Tutun rehberini izleyen bir hazırlık yardımcısıdır.
+
+GEREKSİNİMLER
+Oda taraması için LiDAR tarayıcılı bir iPhone veya iPad gerekir; örneğin iPhone Pro modelleri ve yeni iPad Pro modelleri. Diğer cihazlarda da Deprem Modu'nu, tatbikatı, kontrol listesini, rehberleri ve simülatörün örnek odalarını kullanabilirsiniz.

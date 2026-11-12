@@ -1,0 +1,39 @@
+Znaj gdje ćeš se skloniti prije nego što se tlo zatrese.
+
+SafeZone AR skenira tvoju sobu LiDAR skenerom na tvom iPhoneu ili iPadu. Pronalazi mjesta udaljena od prozora, visokog namještaja i drugih vidljivih opasnosti te pokazuje što bi se moglo prevrnuti ili pasti. Zatim trese 3D kopiju tvoje sobe u simulatoru potresa, da opasnost uočiš i ukloniš prije pravog potresa.
+
+SKENIRAJ SVOJU SOBU
+• Vođeno LiDAR skeniranje koje mapira zidove, prozore, vrata i namještaj
+• 3D model sobe u njezinim stvarnim bojama, tlocrt i AR prikaz
+• Mjesta zaštite označena kao Preporučeno, Moguće, Za provjeru ili Izbjegavaj, svako s obrazloženjem
+• Kratka pitanja o onome što kamera ne može procijeniti: Je li stol čvrst? Je li polica za knjige pričvršćena za zid? Je li televizor montiran na zid?
+
+TEST TRESENJA: SIMULATOR POTRESA
+• Trese skeniranu sobu 20 puta jačinom koju odabereš i pokazuje što klizi, prevrće se ili pada
+• Uzima u obzir kat, od čega je zgrada građena i podnu oblogu, jer se viši katovi jače tresu
+• Rangira svaku opasnost i objašnjava zašto
+• Plan popravaka: praktična rješenja poput traka za pričvršćivanje za zid, zasuna za ormariće i premještanja teških predmeta niže. Zatim ponovno pokreni test i gledaj kako se stanje u sobi poboljšava
+• PDF izvješće koje možeš podijeliti s obitelji, stanodavcem ili upraviteljem zgrade
+
+NAČIN RADA POTRES: KAD SE TRESE
+• Jednim dodirom do velikih, jasnih koraka „Sagni se, pokrij se, drži se”. Radi bez interneta, skeniranje nije potrebno
+• Otvori ga s početnog zaslona, pomoću Siri, Prečaca ili tipke Radnja
+• Upute za boravak u zatvorenom, u krevetu, u invalidskim kolicima, na otvorenom i tijekom vožnje
+• Spremljena mjesta za svaku sobu, svjetiljka i popis za nakon potresa: naknadni potresi, plin, siguran izlazak
+
+PRIPREMA I VJEŽBA
+• Vježba „Sagni se, pokrij se, drži se” s mjerenjem vremena, uz haptičke i VoiceOver znakove
+• Pripremi dom: 12 koraka za smanjenje opasnosti i pripravnost, od pričvršćivanja visokog namještaja do pakiranja ruksaka za hitne slučajeve
+• „Trokut života ili Sagni se, pokrij se, drži se?”: vodič kroz ideju trokuta života i razloge zbog kojih službe za hitne situacije poučavaju „Sagni se, pokrij se, drži se”
+
+PRIVATNOST NA PRVOM MJESTU
+Skeniranja, mjere i fotografije ostaju na tvom uređaju. Bez računa, bez oglasa, bez praćenja. Mreža se koristi samo za neobveznu kupnju SafeZone Pro.
+
+SAFEZONE PRO
+Način rada Potres, vježba, vodiči i mjesta zaštite za svaku sobu nikad ne zahtijevaju kupnju. Simulator potresa, plan popravaka i PDF izvješće uključeni su za jednu sobu, a dovršena vježba i tri popravka otključavaju drugu. SafeZone Pro jednokratna je kupnja koja ih donosi u svaku sobu tvog doma, a s obitelji se dijeli putem značajke Dijeljenje s obitelji.
+
+ISKRENO O OGRANIČENJIMA
+SafeZone AR promatra ono što je unutar sobe. Ne može procijeniti konstrukciju zgrade niti predvidjeti štetu i nikad ne proglašava neko mjesto zajamčeno sigurnim. To je pomagalo za pripravnost koje slijedi ustaljene smjernice „Sagni se, pokrij se, drži se”.
+
+ZAHTJEVI
+Za skeniranje soba potreban je iPhone ili iPad s LiDAR skenerom, primjerice modeli iPhone Pro i noviji modeli iPad Pro. Na ostalim uređajima i dalje možeš koristiti način rada Potres, vježbu, popis, vodiče i demo sobe simulatora.

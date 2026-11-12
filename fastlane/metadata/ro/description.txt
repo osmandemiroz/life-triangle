@@ -1,0 +1,39 @@
+Află unde să te adăpostești înainte să se zguduie pământul.
+
+SafeZone AR îți scanează camera cu scanerul LiDAR de pe iPhone sau iPad. Găsește locurile ferite de ferestre, mobilier înalt și alte pericole vizibile și îți arată ce s-ar putea răsturna sau cădea. Apoi zguduie o copie 3D a camerei tale într-un simulator de cutremur, ca să vezi pericolul și să-l remediezi înainte de un cutremur real.
+
+SCANEAZĂ-ȚI CAMERA
+• Scanare LiDAR ghidată, care cartografiază pereții, ferestrele, ușile și mobilierul
+• Un model 3D al camerei în culorile ei reale, un plan al încăperii și o vizualizare AR
+• Locuri de protecție marcate Recomandat, Posibil, De verificat sau De evitat, fiecare cu motivele sale
+• Întrebări rapide pentru ce nu poate evalua o cameră foto: Masa e solidă? Biblioteca e prinsă de perete? Televizorul e montat pe perete?
+
+TESTUL SEISMIC: SIMULATORUL DE CUTREMUR
+• Zguduie camera scanată de 20 de ori, la intensitatea aleasă de tine, și arată ce alunecă, se răstoarnă sau cade
+• Ține cont de etaj, de materialul din care e construită clădirea și de tipul pardoselii, pentru că etajele superioare se zguduie mai tare
+• Ierarhizează fiecare pericol și explică de ce
+• Plan de remediere: soluții practice precum chingi de prindere în perete, încuietori pentru dulapuri și mutarea obiectelor grele mai jos. Apoi reia testul și vezi cum se îmbunătățește camera
+• Un raport PDF pe care îl poți trimite familiei, proprietarului sau administratorului blocului
+
+MODUL CUTREMUR: CÂND SE CUTREMURĂ
+• O singură atingere și ai în față pașii „Apleacă-te, Adăpostește-te, Ține-te”, mari și clari. Funcționează offline, fără scanare
+• Deschide-l din ecranul principal, cu Siri, cu Scurtături sau cu butonul Acțiune
+• Instrucțiuni pentru interior, în pat, în scaun cu rotile, afară și la volan
+• Locurile salvate pentru fiecare cameră, o lanternă și o listă de verificare pentru după seism: replici, gaz, ieșirea în siguranță
+
+PREGĂTEȘTE-TE ȘI EXERSEAZĂ
+• Exercițiu cronometrat „Apleacă-te, Adăpostește-te, Ține-te”, cu vibrații și indicații VoiceOver
+• Pregătește casa: 12 pași de reducere a riscurilor și de pregătire, de la fixarea mobilierului înalt până la pregătirea rucsacului de urgență
+• „Triunghiul vieții sau Apleacă-te, Adăpostește-te, Ține-te?”: un ghid despre ideea triunghiului vieții și despre motivul pentru care serviciile de urgență predau „Apleacă-te, Adăpostește-te, Ține-te”
+
+CONFIDENȚIALITATEA PE PRIMUL LOC
+Scanările, măsurătorile și fotografiile rămân pe dispozitivul tău. Fără cont, fără reclame, fără urmărire. Rețeaua este folosită doar pentru achiziția opțională SafeZone Pro.
+
+SAFEZONE PRO
+Modul Cutremur, exercițiul, ghidurile și locurile de protecție pentru fiecare cameră nu necesită niciodată o achiziție. Simulatorul de cutremur, planul de remediere și raportul PDF sunt incluse pentru o cameră, iar dacă termini un exercițiu și trei remedieri o deblochezi și pe a doua. SafeZone Pro este o achiziție unică ce le aduce în fiecare cameră din casa ta și se partajează cu familia prin Partajare familială.
+
+TRANSPARENT ÎN PRIVINȚA LIMITELOR
+SafeZone AR analizează ce se află în interiorul unei camere. Nu poate evalua structura unei clădiri și nu poate prezice pagubele, iar niciun loc nu este prezentat vreodată drept sigur cu garanție. Este un instrument de pregătire care urmează recomandările consacrate „Apleacă-te, Adăpostește-te, Ține-te”.
+
+CERINȚE
+Scanarea camerelor necesită un iPhone sau iPad cu scaner LiDAR, cum ar fi modelele iPhone Pro și modelele iPad Pro recente. Pe alte dispozitive poți folosi în continuare Modul Cutremur, exercițiul, lista de verificare, ghidurile și camerele demo ale simulatorului.

@@ -1,0 +1,39 @@
+Scopri dove ripararti prima che la terra tremi.
+
+SafeZone AR scansiona la tua stanza con lo scanner LiDAR del tuo iPhone o iPad. Individua i punti lontani da finestre, mobili alti e altri pericoli visibili, e ti mostra cosa potrebbe ribaltarsi o cadere. Poi scuote una copia 3D della stanza in un simulatore sismico, così puoi vedere il pericolo e rimediare prima di un terremoto vero.
+
+SCANSIONA LA TUA STANZA
+• Scansione LiDAR guidata che rileva pareti, finestre, porte e mobili
+• Un modello 3D della stanza con i suoi colori reali, una planimetria e una vista AR
+• Punti di riparo classificati come Consigliato, Possibile, Da verificare o Da evitare, ognuno con le sue motivazioni
+• Domande rapide su ciò che una fotocamera non può valutare: il tavolo è robusto? La libreria è fissata al muro? La TV è montata a parete?
+
+TEST SCOSSA: IL SIMULATORE SISMICO
+• Scuote la stanza scansionata 20 volte all'intensità che scegli e mostra cosa scivola, si ribalta o cade
+• Tiene conto del piano, del materiale dell'edificio e del tipo di pavimento, perché i piani alti oscillano di più
+• Classifica ogni pericolo e spiega il perché
+• Piano di messa in sicurezza: soluzioni pratiche come cinghie di fissaggio al muro, fermi per le ante e spostare in basso gli oggetti pesanti; poi ripeti il test e guarda la stanza migliorare
+• Un report PDF da condividere con la famiglia, il proprietario di casa o l'amministratore di condominio
+
+MODALITÀ TERREMOTO: QUANDO TREMA
+• Con un tocco, istruzioni grandi e chiare: Abbassati, Riparati, Reggiti. Funziona offline, senza bisogno di scansioni
+• Aprila dalla schermata Home, con Siri, con Comandi Rapidi o con il tasto Azione
+• Indicazioni per chi è al chiuso, a letto, in sedia a rotelle, all'aperto o alla guida
+• I punti salvati per ogni stanza, una torcia e una checklist per dopo la scossa: repliche, gas, uscire in sicurezza
+
+PREPARATI ED ESERCITATI
+• Esercitazione cronometrata Abbassati, Riparati, Reggiti con feedback aptico e indicazioni VoiceOver
+• Prepara la Casa: 12 passi per ridurre i rischi ed essere pronti, dal fissare i mobili alti al preparare il kit di emergenza
+• “Triangolo della vita o Abbassati, Riparati, Reggiti?”: una guida all'idea del triangolo della vita e al perché gli enti di emergenza insegnano Abbassati, Riparati, Reggiti
+
+PRIVACY FIN DALLA PROGETTAZIONE
+Scansioni, misure e foto restano sul tuo dispositivo. Nessun account, nessuna pubblicità, nessun tracciamento. L'unico uso della rete è l'acquisto facoltativo di SafeZone Pro.
+
+SAFEZONE PRO
+Modalità Terremoto, esercitazione, guide e punti di riparo per ogni stanza non richiedono mai un acquisto. Simulatore sismico, piano di messa in sicurezza e report PDF sono inclusi per una stanza, e completando un'esercitazione e tre interventi se ne sblocca una seconda. SafeZone Pro è un acquisto una tantum che li estende a tutte le stanze di casa e si condivide con In famiglia.
+
+TRASPARENZA SUI LIMITI
+SafeZone AR analizza ciò che c'è dentro una stanza. Non può valutare la struttura di un edificio né prevedere danni, e non garantisce mai che un punto sia sicuro. È un supporto alla preparazione che segue le indicazioni consolidate di Abbassati, Riparati, Reggiti.
+
+REQUISITI
+La scansione delle stanze richiede un iPhone o iPad con scanner LiDAR, come i modelli iPhone Pro e i modelli iPad Pro più recenti. Sugli altri dispositivi puoi comunque usare la Modalità Terremoto, l'esercitazione, la checklist, le guide e le stanze dimostrative del simulatore.

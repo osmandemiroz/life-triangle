@@ -1,0 +1,2124 @@
+{
+ "us|earthquake preparedness": [
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 2204,
+   "genre": "Weather",
+   "price": 1.99
+  },
+  {
+   "name": "EarthQuake+",
+   "id": 1504339927,
+   "ratings": 2306,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Alerts & Map",
+   "id": 372888894,
+   "ratings": 3580,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Safety Tips",
+   "id": 1160733919,
+   "ratings": 652,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "iSeismometer: Seismograph",
+   "id": 304190739,
+   "ratings": 172,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts Pro",
+   "id": 975770717,
+   "ratings": 6083,
+   "genre": "Weather",
+   "price": 2.99
+  },
+  {
+   "name": "Earthquake - alerts and map",
+   "id": 632040358,
+   "ratings": 51211,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "FEMA",
+   "id": 474807486,
+   "ratings": 1039,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "MyShake Earthquake Alerts",
+   "id": 1467058529,
+   "ratings": 1942,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 2153,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeFeed Earthquake Alerts",
+   "id": 403037266,
+   "ratings": 100670,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake+ Alerts & Tracker",
+   "id": 395928613,
+   "ratings": 22592,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Seismometer - Earthquake Alarm",
+   "id": 1107233513,
+   "ratings": 443,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake & Tsunami Alerts",
+   "id": 1505203661,
+   "ratings": 46,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "us|earthquake safety": [
+  {
+   "name": "Earthquake Safety Tips",
+   "id": 1160733919,
+   "ratings": 652,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "MyShake Earthquake Alerts",
+   "id": 1467058529,
+   "ratings": 1942,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake - alerts and map",
+   "id": 632040358,
+   "ratings": 51211,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Poli Earthquake Safety",
+   "id": 1490818318,
+   "ratings": 35,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alert - Seismic Map",
+   "id": 6742777000,
+   "ratings": 27,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alert & Safety",
+   "id": 6748762197,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Hub",
+   "id": 6472878361,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Tracker & Alerts",
+   "id": 6754299197,
+   "ratings": 335,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network - Panic",
+   "id": 6760034584,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Responder.ai: Crime Alerts",
+   "id": 317435796,
+   "ratings": 3945,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "NewsBreak: Local News & Alerts",
+   "id": 1132762804,
+   "ratings": 1397631,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake+",
+   "id": 1504339927,
+   "ratings": 2306,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 2204,
+   "genre": "Weather",
+   "price": 1.99
+  },
+  {
+   "name": "iSeismometer: Seismograph",
+   "id": 304190739,
+   "ratings": 172,
+   "genre": "Education",
+   "price": 0.0
+  }
+ ],
+ "us|earthquake": [
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 151236,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake - alerts and map",
+   "id": 632040358,
+   "ratings": 51211,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeFeed Earthquake Alerts",
+   "id": 403037266,
+   "ratings": 100670,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "MyShake Earthquake Alerts",
+   "id": 1467058529,
+   "ratings": 1942,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake+ Alerts & Tracker",
+   "id": 395928613,
+   "ratings": 22592,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 2204,
+   "genre": "Weather",
+   "price": 1.99
+  },
+  {
+   "name": "Earthquake: Alerts & Map",
+   "id": 372888894,
+   "ratings": 3580,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 2153,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake+",
+   "id": 1504339927,
+   "ratings": 2306,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "NewsBreak: Local News & Alerts",
+   "id": 1132762804,
+   "ratings": 1397631,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts Pro",
+   "id": 975770717,
+   "ratings": 6083,
+   "genre": "Weather",
+   "price": 2.99
+  },
+  {
+   "name": "Earthquake Alert Tracker Map",
+   "id": 1078884951,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "FEMA",
+   "id": 474807486,
+   "ratings": 1039,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Globe",
+   "id": 6762194148,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Epicenter - Earthquake Map",
+   "id": 972755325,
+   "ratings": 43,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "us|emergency preparedness": [
+  {
+   "name": "PrepTracker: Emergency Prep",
+   "id": 6790476379,
+   "ratings": 4,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "FEMA",
+   "id": 474807486,
+   "ratings": 1039,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "First Aid: American Red Cross",
+   "id": 529160691,
+   "ratings": 2428,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "Provision: Emergency Store",
+   "id": 6805623438,
+   "ratings": 1,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Emergency Preparedness Kit",
+   "id": 6762561785,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Don't Panic: Stay Ready",
+   "id": 6770082557,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Emergency: Severe Weather App",
+   "id": 954783878,
+   "ratings": 7956,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "PulsePoint Respond",
+   "id": 500772134,
+   "ratings": 278253,
+   "genre": "Medical",
+   "price": 0.0
+  },
+  {
+   "name": "4Patriots University",
+   "id": 6812641205,
+   "ratings": 0,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "Basekit: Offline Survival AI",
+   "id": 6762096706,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Emergency Preparedness Toolkit",
+   "id": 1590957385,
+   "ratings": 1,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Emergency Bag: 72h Kit",
+   "id": 6805856950,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "The Prepper App: Survival Plan",
+   "id": 6741197301,
+   "ratings": 1,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "BeSafeSOS-Emergency Readiness",
+   "id": 6762465933,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Ready Kit - Emergency Planner",
+   "id": 6748883574,
+   "ratings": 2,
+   "genre": "Utilities",
+   "price": 0.0
+  }
+ ],
+ "us|room scanner": [
+  {
+   "name": "Room Scanner - Easy Measure Rm",
+   "id": 1546436073,
+   "ratings": 101,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Measure Tape: Distance Tool.",
+   "id": 6753338731,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Polycam 3D Scanner & Modeling",
+   "id": 1532482376,
+   "ratings": 44145,
+   "genre": "Photo & Video",
+   "price": 0.0
+  },
+  {
+   "name": "magicplan",
+   "id": 427424432,
+   "ratings": 41384,
+   "genre": "Productivity",
+   "price": 0.0
+  },
+  {
+   "name": "Floor Plan Scanner: PanoRoom",
+   "id": 1489359406,
+   "ratings": 358,
+   "genre": "Productivity",
+   "price": 0.0
+  },
+  {
+   "name": "Room Scanner - Measure & Plan",
+   "id": 6503891391,
+   "ratings": 48,
+   "genre": "Productivity",
+   "price": 0.0
+  },
+  {
+   "name": "Meshroom - Room Scanner",
+   "id": 6802161339,
+   "ratings": 0,
+   "genre": "Photo & Video",
+   "price": 0.0
+  },
+  {
+   "name": "LUXscan",
+   "id": 6808022058,
+   "ratings": 0,
+   "genre": "Productivity",
+   "price": 0.0
+  },
+  {
+   "name": "LiDAR Room Scanner: Floor Plan",
+   "id": 6748127609,
+   "ratings": 198,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "LiDAR Aufmaß – Room Scanner",
+   "id": 6790354142,
+   "ratings": 0,
+   "genre": "Business",
+   "price": 0.0
+  },
+  {
+   "name": "RoomScan Classic",
+   "id": 673673795,
+   "ratings": 4954,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Lidar Scan Interior",
+   "id": 6469167359,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Lidar Scan 3D: Floor Plan",
+   "id": 6816660519,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Scaniverse - 3D Scanner",
+   "id": 1541433223,
+   "ratings": 11932,
+   "genre": "Photo & Video",
+   "price": 0.0
+  },
+  {
+   "name": "SlideScanner",
+   "id": 6797199026,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  }
+ ],
+ "tr|deprem": [
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 82330,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Deprem Bilgi Sistemі",
+   "id": 6464326991,
+   "ratings": 846,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Rasathane",
+   "id": 1591613322,
+   "ratings": 456,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 36569,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 40257,
+   "genre": "Weather",
+   "price": 99.99
+  },
+  {
+   "name": "Earthquake Turkey",
+   "id": 1539771064,
+   "ratings": 11917,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "AFAD Deprem",
+   "id": 6756922025,
+   "ratings": 9,
+   "genre": "Business",
+   "price": 0.0
+  },
+  {
+   "name": "Afad Acil Çağrı",
+   "id": 1579326930,
+   "ratings": 723,
+   "genre": "Business",
+   "price": 0.0
+  },
+  {
+   "name": "Düdüğüm",
+   "id": 1538329721,
+   "ratings": 272,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 3035,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Turkey Earthquake Alerts Feed",
+   "id": 6475696716,
+   "ratings": 10320,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "IamSafe aka Güvendeyim",
+   "id": 1488896334,
+   "ratings": 649,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Weather & Radar",
+   "id": 545993260,
+   "ratings": 52368,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Deprem Alarmlar",
+   "id": 6792477058,
+   "ratings": 1,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Warning Instant",
+   "id": 6463367042,
+   "ratings": 3015,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "tr|deprem çantası": [
+  {
+   "name": "Last Earthquakes: Quake Alert",
+   "id": 6756651217,
+   "ratings": 68,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "Deprem ve Afet",
+   "id": 6755428637,
+   "ratings": 11,
+   "genre": "Weather",
+   "price": 49.99
+  },
+  {
+   "name": "Deprem Bilgi: Son Depremler",
+   "id": 1203445507,
+   "ratings": 13,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Hayatta Kal: Acil Durum Rehber",
+   "id": 6759808876,
+   "ratings": 8,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alert & Safety",
+   "id": 6748762197,
+   "ratings": 9,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeReady: Earthquake Alerts",
+   "id": 6758225703,
+   "ratings": 58,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Surv: Offline Survival Guide",
+   "id": 6807764736,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Faykit",
+   "id": 6827999163,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Kriz360",
+   "id": 6784157593,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Yaşam Üçgeninde Kal",
+   "id": 6782099140,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Deprem Hazır",
+   "id": 6773471259,
+   "ratings": 2,
+   "genre": "Utilities",
+   "price": 29.99
+  },
+  {
+   "name": "Deprem Haber",
+   "id": 6828529107,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "72h – Survival Kit",
+   "id": 6821453843,
+   "ratings": 0,
+   "genre": "Lifestyle",
+   "price": 0.0
+  },
+  {
+   "name": "Deprem+ | Earthquake Tracker",
+   "id": 6792291679,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 49.99
+  }
+ ],
+ "tr|hayat üçgeni": [],
+ "jp|地震 対策": [
+  {
+   "name": "tenki.jp 天気予報・雨雲レーダー/地震速報・台風情報",
+   "id": 433865746,
+   "ratings": 54245,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "ココダヨ - 地震などの災害時に役立つ位置情報共有防災アプリ",
+   "id": 1156813708,
+   "ratings": 1086,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "まもり手帳 地震速報・避難所・防災グッズ",
+   "id": 6796039527,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "地震 速報・津波・地図・防災 X",
+   "id": 6779204895,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Safetylink24",
+   "id": 1038029908,
+   "ratings": 107,
+   "genre": "Business",
+   "price": 0.0
+  },
+  {
+   "name": "ゆれしる",
+   "id": 1628481346,
+   "ratings": 56,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "防災士試験対策クイズ",
+   "id": 6799797082,
+   "ratings": 2,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "自衛消防技術試験　試験対策",
+   "id": 6760802270,
+   "ratings": 11,
+   "genre": "Education",
+   "price": 800.0
+  },
+  {
+   "name": "サクッと理科（高校受験対策）1問1答【サクトレ】",
+   "id": 6758130483,
+   "ratings": 3,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "高知市津波SOSアプリ",
+   "id": 1321332473,
+   "ratings": 11,
+   "genre": "Navigation",
+   "price": 0.0
+  },
+  {
+   "name": "地震ヒヤット",
+   "id": 6797163349,
+   "ratings": 0,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "サクッと地学(共通テスト対策)1問1答【サクトレ】",
+   "id": 6745082277,
+   "ratings": 9,
+   "genre": "Education",
+   "price": 0.0
+  }
+ ],
+ "jp|防災": [
+  {
+   "name": "特務機関NERV防災",
+   "id": 1472338480,
+   "ratings": 9187,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Yahoo!防災速報",
+   "id": 481914139,
+   "ratings": 28460,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "NHK ONE ニュース・防災",
+   "id": 6746427272,
+   "ratings": 6310,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "東京都防災アプリ",
+   "id": 1290558619,
+   "ratings": 605,
+   "genre": "Lifestyle",
+   "price": 0.0
+  },
+  {
+   "name": "防災アプリ クロスゼロ for ファミリー",
+   "id": 1668290965,
+   "ratings": 522,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "ウェザーニュース",
+   "id": 302955766,
+   "ratings": 151063,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Yahoo! JAPAN",
+   "id": 299147843,
+   "ratings": 187878,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "tenki.jp 天気予報・雨雲レーダー/地震速報・台風情報",
+   "id": 433865746,
+   "ratings": 54245,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "防災ハザードマップ - 洪水・浸水・土砂・冠水の災害に備える",
+   "id": 6752510806,
+   "ratings": 7,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "大阪防災アプリ",
+   "id": 1092387835,
+   "ratings": 87,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "TBS NEWS DIG 防災・ニュース・天気 by JNN",
+   "id": 1608832902,
+   "ratings": 347,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "ゆれくーる - 地震速報アプリ",
+   "id": 6786497850,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "mx|sismo": [
+  {
+   "name": "Alerta Sísmica México - SASSLA",
+   "id": 1454877768,
+   "ratings": 269412,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "SkyAlert: Alerta Sísmica MX",
+   "id": 774381416,
+   "ratings": 82134,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 4171,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake - Alertas y Mapa",
+   "id": 632040358,
+   "ratings": 20730,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Sismo detector - SismoRadar",
+   "id": 6748620838,
+   "ratings": 79,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Sismo Detector",
+   "id": 1449893235,
+   "ratings": 710,
+   "genre": "Weather",
+   "price": 39.0
+  },
+  {
+   "name": "Sismos México",
+   "id": 6473684021,
+   "ratings": 508,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "SismoLive Panamá",
+   "id": 6822095788,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Alerta de Sismo",
+   "id": 6475490476,
+   "ratings": 1,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "Terremoto+ Alertas, Mapa, Info",
+   "id": 395928613,
+   "ratings": 1849,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "¡Sismo Listo! Alerta Terremoto",
+   "id": 6758225703,
+   "ratings": 145,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Sismógrafo - Sismo Detector",
+   "id": 1373632255,
+   "ratings": 3,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Clima: Tiempo & Radar",
+   "id": 545993260,
+   "ratings": 16568,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Terremotos - Alertas",
+   "id": 6742140357,
+   "ratings": 5,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Sismo: Temblor y Mapa en Vivo",
+   "id": 6785129999,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "it|terremoto": [
+  {
+   "name": "Terremoto",
+   "id": 534494328,
+   "ratings": 87432,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "INGVterremoti",
+   "id": 424180958,
+   "ratings": 1857,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 1394,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Terremoto+ Avvisi, mappa, info",
+   "id": 395928613,
+   "ratings": 1469,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Terremoto: Avvisi",
+   "id": 6754299197,
+   "ratings": 23,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Rilevatore Terremoto",
+   "id": 1449893235,
+   "ratings": 243,
+   "genre": "Weather",
+   "price": 1.99
+  },
+  {
+   "name": "Terremoto+",
+   "id": 1504339927,
+   "ratings": 255,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Sveglia! Terremoto LITE",
+   "id": 603942465,
+   "ratings": 29,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Terremoti Live",
+   "id": 534493556,
+   "ratings": 6,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "AllertaTerremoto",
+   "id": 6781303610,
+   "ratings": 107,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Terremoto: Mappa e Allerta",
+   "id": 6795174671,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "SeismoLens: Terremoti",
+   "id": 6468405973,
+   "ratings": 7,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Sismometro - Terremot",
+   "id": 1373632255,
+   "ratings": 7,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Terremoto: Rimani al Sicuro",
+   "id": 6755114785,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "gr|σεισμός": [
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 11839,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Greece Earthquakes",
+   "id": 966494626,
+   "ratings": 146,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake+",
+   "id": 1504339927,
+   "ratings": 418,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 801,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Tracker & Alerts",
+   "id": 6754299197,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Seismometer - Earthquake Alarm",
+   "id": 1107233513,
+   "ratings": 134,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Seismicity - N.O.A.",
+   "id": 1596330084,
+   "ratings": 92,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake SW",
+   "id": 1541990892,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 527,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake M4.5+",
+   "id": 1091150761,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 122,
+   "genre": "Weather",
+   "price": 1.99
+  },
+  {
+   "name": "Earthquake xMag",
+   "id": 1672743993,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeReady: Earthquake Alerts",
+   "id": 6758225703,
+   "ratings": 4,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Fault Line - Earthquakes",
+   "id": 6476166594,
+   "ratings": 3,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts: Seismo",
+   "id": 6760677235,
+   "ratings": 3,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "id|gempa": [
+  {
+   "name": "Info BMKG",
+   "id": 1114372539,
+   "ratings": 1016,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 3003,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "WRS-AEIC Real-time Earthquakes",
+   "id": 1441215618,
+   "ratings": 19,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "WRS-BMKG",
+   "id": 1359829738,
+   "ratings": 15,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake+ Alerts & Tracker",
+   "id": 395928613,
+   "ratings": 448,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake+",
+   "id": 1504339927,
+   "ratings": 51,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Tracker & Alerts X",
+   "id": 6779204895,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Fault Line - Earthquakes",
+   "id": 6476166594,
+   "ratings": 5,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Seismic Vibrations Detector",
+   "id": 1137580201,
+   "ratings": 16,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake alert - QuakeRadar",
+   "id": 6748620838,
+   "ratings": 3,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Seismo - Earthquake Alerts",
+   "id": 6761139534,
+   "ratings": 3,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake M4.5+",
+   "id": 1091150761,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake tracker - SeismiQ",
+   "id": 6742660780,
+   "ratings": 4,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 15,
+   "genre": "Weather",
+   "price": 39000.0
+  },
+  {
+   "name": "Marbel Siaga Gempa",
+   "id": 1664693132,
+   "ratings": 1,
+   "genre": "Education",
+   "price": 0.0
+  }
+ ],
+ "tw|地震": [
+  {
+   "name": "台灣地震速報 - Taiwan EEW",
+   "id": 6450436314,
+   "ratings": 5511,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "DPIP - 災害天氣與地震速報",
+   "id": 6468026362,
+   "ratings": 1392,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "KNY地震速報",
+   "id": 6503194936,
+   "ratings": 2674,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "中央氣象署E - 地震測報",
+   "id": 1124906287,
+   "ratings": 643,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "地震報告",
+   "id": 632040358,
+   "ratings": 1453,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "觀天氣",
+   "id": 535701918,
+   "ratings": 50191,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "臺灣地震速報",
+   "id": 6499241133,
+   "ratings": 109,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "中央氣象署W - 生活氣象",
+   "id": 439181175,
+   "ratings": 2346,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "NERV Disaster Prevention",
+   "id": 1472338480,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "國家天氣-天氣即時預報&15天氣象預報",
+   "id": 1114426144,
+   "ratings": 49320,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "ゆれくるコール",
+   "id": 1560592402,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "地震資訊與通知",
+   "id": 1504339927,
+   "ratings": 438,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "ro|cutremur": [
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 1141,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 2015,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Stay Safe Now",
+   "id": 6755114785,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake M4.5+",
+   "id": 1091150761,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake tracker - SeismiQ",
+   "id": 6742660780,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Maps - eQuake",
+   "id": 1502904706,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake SW",
+   "id": 1541990892,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts Pro",
+   "id": 975770717,
+   "ratings": 29,
+   "genre": "Weather",
+   "price": 14.99
+  },
+  {
+   "name": "Earthquake xMag",
+   "id": 1672743993,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts: Seismaro",
+   "id": 6777853246,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "DataX Earthquake",
+   "id": 1322877018,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 19.99
+  },
+  {
+   "name": "Cuspart: Earthquake",
+   "id": 6737773368,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts & Tracker",
+   "id": 6800916195,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 29.99
+  }
+ ],
+ "hr|potres": [
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 3449,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 2135,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake+",
+   "id": 1504339927,
+   "ratings": 384,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 1198,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Tracker & Alerts",
+   "id": 6754299197,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake SW",
+   "id": 1541990892,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake xMag",
+   "id": 1672743993,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Potres.app",
+   "id": 1550512587,
+   "ratings": 1,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake M4.5+",
+   "id": 1091150761,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Instagram",
+   "id": 389801252,
+   "ratings": 187664,
+   "genre": "Photo & Video",
+   "price": 0.0
+  },
+  {
+   "name": "Weather & Radar",
+   "id": 545993260,
+   "ratings": 24233,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "MyShake Earthquake Alerts",
+   "id": 1467058529,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Epicenter - Earthquake Map",
+   "id": 972755325,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 57,
+   "genre": "Weather",
+   "price": 1.99
+  },
+  {
+   "name": "Potrošnja goriva",
+   "id": 799875790,
+   "ratings": 5,
+   "genre": "Finance",
+   "price": 0.99
+  }
+ ],
+ "kr|지진": [
+  {
+   "name": "Safety tips",
+   "id": 858357174,
+   "ratings": 11,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "ゆれくるコール",
+   "id": 1560592402,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "NERV Disaster Prevention",
+   "id": 1472338480,
+   "ratings": 7,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "지진 - Earthquake",
+   "id": 632040358,
+   "ratings": 265,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "지진 경보, 지도, 정보 및 뉴스 Earthquake+",
+   "id": 395928613,
+   "ratings": 321,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "도쿄도 방재 앱",
+   "id": 1290558619,
+   "ratings": 4,
+   "genre": "Lifestyle",
+   "price": 0.0
+  },
+  {
+   "name": "Japan Alerts - 지진 알림",
+   "id": 6759379739,
+   "ratings": 17,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "지진계 : 지진 감지기",
+   "id": 1137580201,
+   "ratings": 169,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "진동 측정기 & 전자파 측정기",
+   "id": 6760539858,
+   "ratings": 1,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "땅울림 : 실시간 지진 전세계 규모 진도 조회 지도",
+   "id": 6801989349,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "지진 xMag",
+   "id": 1672743993,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "지진 M4.5+",
+   "id": 1091150761,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "지진 정보 및 알림",
+   "id": 1504339927,
+   "ratings": 22,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "th|แผ่นดินไหว": [
+  {
+   "name": "EarthquakeTMD",
+   "id": 1537054505,
+   "ratings": 85,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 4978,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 6761,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake xMag",
+   "id": 1672743993,
+   "ratings": 2,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Maps - eQuake",
+   "id": 1502904706,
+   "ratings": 2,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Warning - Quake Map",
+   "id": 6602889988,
+   "ratings": 0,
+   "genre": "Lifestyle",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake SW",
+   "id": 1541990892,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts & Live Map",
+   "id": 6785129999,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Weather Radar & Channel",
+   "id": 649264704,
+   "ratings": 2812,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake M4.5+",
+   "id": 1091150761,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts: Live Map",
+   "id": 6795174671,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alert - Seismic Map",
+   "id": 6742777000,
+   "ratings": 19,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "AccuWeather Weather Forecast",
+   "id": 300048137,
+   "ratings": 8926,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeReady: Earthquake Alerts",
+   "id": 6758225703,
+   "ratings": 7,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake tracker - SeismiQ",
+   "id": 6742660780,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "il|רעידת אדמה": [
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 496,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake SW",
+   "id": 1541990892,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts: Live Map",
+   "id": 6795174671,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake xMag",
+   "id": 1672743993,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake M4.5+",
+   "id": 1091150761,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 343,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 54,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Maps - eQuake",
+   "id": 1502904706,
+   "ratings": 0,
+   "genre": "Reference",
+   "price": 0.0
+  },
+  {
+   "name": "Weather Live° - Local Forecast",
+   "id": 749083919,
+   "ratings": 4392,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeFeed Earthquake Alerts",
+   "id": 403037266,
+   "ratings": 23,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Wake up! Earthquake LITE",
+   "id": 603942465,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "Seismo - Earthquake Alerts",
+   "id": 6761139534,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Weather App Pro: Live Radar",
+   "id": 1137406490,
+   "ratings": 1042,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Alerts - Notify",
+   "id": 6464086762,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Tracker: Alerts",
+   "id": 6475635157,
+   "ratings": 3,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ],
+ "nz|earthquake": [
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 673,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "GeoNet Quake",
+   "id": 533054360,
+   "ratings": 10951,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 169,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake+ Alerts & Tracker",
+   "id": 395928613,
+   "ratings": 127,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeFeed Earthquake Alerts",
+   "id": 403037266,
+   "ratings": 234,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake alert - QuakeRadar",
+   "id": 6748620838,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "MyShake Earthquake Alerts",
+   "id": 1467058529,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 3.99
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 7,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake Alerts - SenseEarth",
+   "id": 6738050318,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Volcanoes & Earthquakes",
+   "id": 1449389566,
+   "ratings": 8,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeSight: Earthquake app",
+   "id": 6791219770,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "NewQuake: Earthquake Tracker",
+   "id": 6769450062,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Alerts & Map",
+   "id": 372888894,
+   "ratings": 34,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthquakeTMD",
+   "id": 1537054505,
+   "ratings": 0,
+   "genre": "News",
+   "price": 0.0
+  }
+ ],
+ "ca|earthquake": [
+  {
+   "name": "Earthquake",
+   "id": 632040358,
+   "ratings": 3531,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "My Earthquake Alerts & Feed",
+   "id": 975709372,
+   "ratings": 2226,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "QuakeFeed Earthquake Alerts",
+   "id": 403037266,
+   "ratings": 3677,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake+ Alerts & Tracker",
+   "id": 395928613,
+   "ratings": 807,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "LastQuake",
+   "id": 890799748,
+   "ratings": 180,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Globe",
+   "id": 6762194148,
+   "ratings": 0,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake: Alerts & Map",
+   "id": 372888894,
+   "ratings": 183,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "MyShake Earthquake Alerts",
+   "id": 1467058529,
+   "ratings": 6,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "EarthquakeTMD",
+   "id": 1537054505,
+   "ratings": 0,
+   "genre": "News",
+   "price": 0.0
+  },
+  {
+   "name": "NewQuake: Earthquake Tracker",
+   "id": 6769450062,
+   "ratings": 1,
+   "genre": "Weather",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Safety Tips",
+   "id": 1160733919,
+   "ratings": 66,
+   "genre": "Education",
+   "price": 0.0
+  },
+  {
+   "name": "Earthquake Network",
+   "id": 1449893235,
+   "ratings": 14,
+   "genre": "Weather",
+   "price": 2.99
+  },
+  {
+   "name": "Instant USGS Earthquake Lite",
+   "id": 1084809208,
+   "ratings": 0,
+   "genre": "Utilities",
+   "price": 0.0
+  },
+  {
+   "name": "EarthQuake Alerts - SenseEarth",
+   "id": 6738050318,
+   "ratings": 2,
+   "genre": "Weather",
+   "price": 0.0
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+Antes de que tiemble, ten claro dónde protegerte.
+
+SafeZone AR escanea tu cuarto con el escáner LiDAR de tu iPhone o iPad. Encuentra los lugares alejados de ventanas, muebles altos y otros peligros visibles, y te muestra lo que podría volcarse o caerse. Después sacude una copia 3D de tu cuarto en un simulador de sismos, para que veas el peligro y lo corrijas antes de un sismo real.
+
+ESCANEA TU CUARTO
+• Escaneo LiDAR guiado que mapea paredes, ventanas, puertas y muebles
+• Un modelo 3D de tu cuarto con sus colores reales, un plano y una vista AR
+• Puntos de protección marcados como Recomendado, Posible, Por revisar o Evitar, cada uno con sus razones
+• Preguntas rápidas sobre lo que una cámara no puede juzgar: ¿La mesa es firme? ¿El librero está anclado? ¿La tele está fija en la pared?
+
+PRUEBA DE SACUDIDA: EL SIMULADOR DE SISMOS
+• Sacude tu cuarto escaneado 20 veces con la intensidad que elijas y muestra qué se desliza, se vuelca o se cae
+• Toma en cuenta en qué nivel estás, de qué está hecho el edificio y el tipo de piso, porque los niveles altos se mueven más
+• Clasifica cada peligro y explica por qué
+• Plan de arreglos: soluciones prácticas como correas de anclaje a la pared, seguros para gabinetes y bajar los objetos pesados; luego repite la prueba y mira cómo mejora tu cuarto
+• Un reporte PDF para compartir con tu familia, tu casero o la administración del edificio
+
+MODO SISMO: CUANDO TIEMBLA
+• Con un toque, pasos grandes y claros de Agáchate, Cúbrete y Sujétate. Funciona sin conexión y no necesita escaneo
+• Ábrelo desde la pantalla de inicio, con Siri, con Atajos o con el botón de acción
+• Indicaciones para interiores, en la cama, en silla de ruedas, en exteriores y al manejar
+• Tus puntos guardados de cada cuarto, una linterna y una lista para después del temblor: réplicas, gas y cómo salir con seguridad
+
+PREPÁRATE Y PRACTICA
+• Simulacro cronometrado de Agáchate, Cúbrete y Sujétate con vibración háptica y señales de VoiceOver
+• Prepara tu Casa: 12 pasos para reducir riesgos y estar listo, desde asegurar muebles altos hasta armar tu mochila de emergencia
+• “¿Triángulo de la vida o Agáchate, Cúbrete y Sujétate?”: una guía sobre la idea del triángulo de la vida y por qué los organismos de emergencia enseñan Agáchate, Cúbrete y Sujétate
+
+PRIVACIDAD DESDE EL DISEÑO
+Los escaneos, las medidas y las fotos se quedan en tu dispositivo. Sin cuenta, sin anuncios, sin rastreo. La única conexión a internet es para la compra opcional de SafeZone Pro.
+
+SAFEZONE PRO
+El Modo Sismo, el simulacro, las guías y los puntos de protección de todos tus cuartos nunca requieren una compra. El simulador de sismos, el plan de arreglos y el reporte PDF vienen incluidos para un cuarto, y al completar un simulacro y tres arreglos desbloqueas un segundo. SafeZone Pro es una compra única que los lleva a todos los cuartos de tu casa y se comparte con tu familia a través de En familia.
+
+TRANSPARENCIA SOBRE SUS LÍMITES
+SafeZone AR analiza lo que hay dentro de un cuarto. No puede evaluar la estructura de un edificio ni predecir daños, y nunca garantiza que un lugar sea seguro. Es una herramienta de preparación que sigue las recomendaciones establecidas de Agáchate, Cúbrete y Sujétate.
+
+REQUISITOS
+El escaneo de cuartos requiere un iPhone o iPad con escáner LiDAR, como los modelos iPhone Pro y los modelos iPad Pro recientes. En otros dispositivos puedes seguir usando el Modo Sismo, el simulacro, la lista para después del temblor, las guías y los cuartos de demostración del simulador.

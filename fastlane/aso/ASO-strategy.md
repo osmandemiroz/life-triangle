@@ -221,3 +221,40 @@ Lengths run 1,184–3,750 characters for descriptions (CJK is denser) and 63–1
    locale only, save it back in `keyword_plan.py`, and re-run.
 5. **Validate the main keyword with a real tool** (Astro, AppTweak) before 1.1. Autosuggest proves
    demand exists but gives no numbers. vibe-aso recommends this before betting the name on a term.
+
+## Added 2026-11-13: French (fr-FR) and Brazilian Portuguese (pt-BR)
+
+Added so that the localized screenshots in `docs/store-art-prompts/` have listings to go into.
+Research uses the same autosuggest method as the rest of this file, in `data/autosuggest.json["FR"]` and `["BR"]`.
+
+**Where they are indexed.** Data is in `data/storefront-indexing.json`.
+- **fr-FR:** France, Belgium, Luxembourg, Senegal and Côte d'Ivoire (with en-GB); Switzerland (with en-GB and it);
+  Morocco, Algeria and Tunisia (with en-GB and ar-SA); and the US. French matters mostly for North Africa's earthquake
+  belt, not for France.
+- **pt-BR:** Brazil (with en-GB) and the US. **Portugal indexes pt-PT, not pt-BR**, so Portugal still gets the en-GB
+  listing.
+
+**French findings:**
+- "séisme" and "tremblement de terre" are the head terms, and alert apps own them.
+- "simulateur séisme", "sécurité séisme", "risque sismique" and "triangle de vie" are below the floor.
+- "kit de survie" and "kit d'urgence" complete to small prepper apps.
+- "scanner 3d" and "scanner lidar" are strong, but owned by room-scanner apps.
+
+**Brazilian findings:**
+- "terremoto" is the head term, owned by alert apps.
+- "dicas de segurança terremoto", "simulador de terremoto" (a single game), "kit de emergência" and "scanner 3d"
+  complete.
+- "abalo sísmico", "triângulo da vida" and "simulador terremoto" are below the floor.
+
+| Locale | Name | Subtitle | Keywords |
+|---|---|---|---|
+| fr-FR | Sécurité Séisme : SafeZone AR (29) | Tremblement de terre & Scan 3D (30) | simulateur,séismes,kit,survie,urgence,scanner,sismique,préparation,risque,maison,meubles,abri,pièce (99) |
+| pt-BR | Terremoto em Casa: SafeZone AR (30) | Simulador e Kit de Emergência (29) | segurança,terremotos,scanner,3d,tremor,sismo,abalo,sísmico,sobrevivência,desastre,prevenção,abrigo (98) |
+
+**Choices:**
+- **French "Scan 3D".** It repeats en-GB's "scan" in every French storefront. It stays because the phrase "scan 3d"
+  only matches inside one listing; "scan" was added to `ALLOWED_SHARED` for that reason.
+- **US overlap.** In the US, both listings overlap en-US and es-MX cognates such as terremoto and simulador. That is
+  accepted (`SECONDARY` in the validator), because their main markets are elsewhere.
+- **Interface language.** Both descriptions say the interface is in English and Turkish, because neither language
+  is localized in the app.

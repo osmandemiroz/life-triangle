@@ -29,7 +29,7 @@ LIMITS = {"name": 30, "subtitle": 30, "keywords": 100}
 # Which localizations each storefront indexes (Apple, "App Store localizations",
 # checked 2026-11-12), restricted to the storefronts this campaign targets.
 STOREFRONTS = {
-    "United States": ["en-US", "es-MX", "zh-Hant", "ko", "ar-SA"],
+    "United States": ["en-US", "es-MX", "zh-Hant", "ko", "ar-SA", "fr-FR", "pt-BR"],
     "Japan": ["ja", "en-US"],
     "Türkiye": ["en-GB", "tr"],
     "Mexico / Chile / Peru / Ecuador / Colombia / Central America": ["es-MX", "en-GB"],
@@ -45,9 +45,16 @@ STOREFRONTS = {
     "Korea": ["ko", "en-GB"],
     "Thailand": ["en-GB", "th"],
     "Israel": ["en-GB", "he"],
-    "Morocco": ["en-GB", "ar-SA"],
+    "Morocco / Algeria / Tunisia": ["en-GB", "ar-SA", "fr-FR"],
+    "France / Belgium / Luxembourg / Senegal / Côte d'Ivoire": ["fr-FR", "en-GB"],
+    "Switzerland": ["en-GB", "fr-FR", "it"],
+    "Brazil": ["pt-BR", "en-GB"],
     "United Kingdom / Nepal / Philippines / India / Pakistan / Albania": ["en-GB"],
 }
+# Listings built for other storefronts that the US also happens to index. Their
+# cognates with es-MX and en-US (terremoto, simulador, scan…) can't be avoided
+# without hurting Brazil and France, so their overlap in the US is accepted.
+SECONDARY = {"United States": {"fr-FR", "pt-BR"}}
 
 BANNED_ANYWHERE = {
     "free", "afad", "fema", "usgs", "shakeout", "myshake", "kandilli", "bmkg",
@@ -58,7 +65,7 @@ BANNED_TITLE = {"iphone", "ipad", "apple", "app"}
 # not reliably combine words ACROSS localizations, so a local phrase such as
 # "kit de emergencia" or "scanner 3d" needs its token inside that same listing;
 # en-AU keeps en-GB's name because it is the name New Zealand users see.
-ALLOWED_SHARED = {"3d", "kit", "scanner", "simulator", "earthquake", "safety"}
+ALLOWED_SHARED = {"3d", "kit", "scanner", "scan", "simulator", "earthquake", "safety"}
 # Connectors that may repeat harmlessly (they carry no search weight).
 STOP = {"&", "and", "ve", "y", "e", "et", "di", "de", "la", "le", "el", "a", "i",
         "da", "dan", "ve", "και", "и", "-", ":", "·", "|", "+", "for", "for", "the",
@@ -82,7 +89,7 @@ ATOMS = ["SafeZone AR", "SafeZone Pro", "iPhone", "iPad", "LiDAR", "Siri", "Voic
 # "Free" and prices in the description of an app with a paid unlock are a
 # rejection class; the source avoids them on purpose.
 FREE_WORDS = re.compile(
-    r"\bfree\b|ücretsiz|bedava|\bgratis\b|gratuit|gratuito|無料|免費|免费|무료|ฟรี|חינם|مجان|"
+    r"\bfree\b|ücretsiz|bedava|\bgratis\b|grátis|gratuit|gratuito|無料|免費|免费|무료|ฟรี|חינם|مجان|"
     r"besplatn|δωρεάν|\$|€|£|¥|₺|\bUSD\b|\bTRY\b", re.I)
 
 
@@ -189,6 +196,8 @@ def main():
         present = [l for l in locs if l in data]
         for i, a in enumerate(present):
             for b in present[i + 1:]:
+                if {a, b} & SECONDARY.get(store, set()):
+                    continue
                 wa = set(words(" ".join(data[a].values())))
                 wb = set(words(" ".join(data[b].values())))
                 shared = sorted((wa & wb) - {"safezone", "ar"} - ALLOWED_SHARED)

@@ -151,6 +151,31 @@ PLAN = {
          "namještaj", "soba", "kuća", "upute", "katastrofa", "priprema", "savjeti",
          "sklonište", "dom"],
     ),
+    # ── French: France, Belgium, Luxembourg, Senegal, Côte d'Ivoire (with en-GB),
+    #    Switzerland (with en-GB + it), Morocco, Algeria, Tunisia (with en-GB +
+    #    ar-SA) and the US (with en-US). Added 2026-11-13; research in
+    #    data/autosuggest.json["FR"]. "séisme" and "tremblement de terre" are the
+    #    head terms (alert apps own them); "simulateur séisme" is below the floor,
+    #    so "simulateur" rides in the keyword field.
+    "fr-FR": (
+        "Sécurité Séisme : SafeZone AR",
+        "Tremblement de terre & Scan 3D",
+        ["simulateur", "séismes", "kit", "survie", "urgence", "scanner", "sismique",
+         "préparation", "risque", "maison", "meubles", "abri", "catastrophe", "secours",
+         "exercice", "prévention", "famille", "pièce", "conseils"],
+    ),
+    # ── Brazilian Portuguese: Brazil (with en-GB) and the US (with en-US).
+    #    Portugal indexes pt-PT, not pt-BR. Research in data/autosuggest.json["BR"]:
+    #    "terremoto" is the head term; "dicas de segurança terremoto",
+    #    "simulador de terremoto" and "kit de emergência" all complete.
+    "pt-BR": (
+        "Terremoto em Casa: SafeZone AR",
+        "Simulador e Kit de Emergência",
+        ["segurança", "terremotos", "scanner", "3d", "tremor", "sismo", "abalo", "sísmico",
+         "sobrevivência", "desastre", "prevenção", "abrigo", "proteção", "primeiros,socorros",
+         "evacuação", "cômodo", "móveis", "dicas", "família", "treino", "risco",
+         "triângulo,vida"],
+    ),
 }
 
 

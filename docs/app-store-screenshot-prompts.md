@@ -24,6 +24,11 @@ icon's mat), instead of violet.
 
 The earlier blue-background set is kept in `app-store-screenshot-prompts-blue.md`.
 
+Translated versions of this set are in [`store-art-prompts/`](store-art-prompts/README.md), one file
+per App Store language. That folder also has the iOS 27 product page header and search results
+images. They are generated from `store-art-prompts/build_prompts.py`, which checks that its English
+output still matches the prompts below word for word.
+
 ## The set
 
 | # | Headline (orange part in **bold**) | What the image shows | Real app feature behind it |

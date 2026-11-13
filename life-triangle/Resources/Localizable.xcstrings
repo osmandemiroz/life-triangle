@@ -15742,6 +15742,502 @@
           }
         }
       }
+    },
+    "Make every room %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make every room %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her odayı %@"
+          }
+        }
+      }
+    },
+    "quake‑ready." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "quake‑ready."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "depreme hazırlayın."
+          }
+        }
+      }
+    },
+    "Pay once and simulate your whole home. Your scans never leave this iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay once and simulate your whole home. Your scans never leave this iPhone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kez ödeyin, tüm evinizi simüle edin. Taramalarınız bu iPhone’dan hiç çıkmaz."
+          }
+        }
+      }
+    },
+    "Test %@ and every other room." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test %@ and every other room."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ve diğer tüm odaları test edin."
+          }
+        }
+      }
+    },
+    "“%@” is your free room. SafeZone Pro brings the earthquake simulator to all the rest." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is your free room. SafeZone Pro brings the earthquake simulator to all the rest."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz odanız “%@”. SafeZone Pro, deprem simülatörünü diğer tüm odalara getirir."
+          }
+        }
+      }
+    },
+    "Your free room stays free. SafeZone Pro brings the earthquake simulator to every other room." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your free room stays free. SafeZone Pro brings the earthquake simulator to every other room."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz odanız ücretsiz kalır. SafeZone Pro, deprem simülatörünü diğer tüm odalara getirir."
+          }
+        }
+      }
+    },
+    "Every room is %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every room is %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her oda %@"
+          }
+        }
+      }
+    },
+    "unlocked." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unlocked."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "açıldı."
+          }
+        }
+      }
+    },
+    "SafeZone Pro is yours, and your Apple family’s too. Thank you for supporting SafeZone AR." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro is yours, and your Apple family’s too. Thank you for supporting SafeZone AR."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone Pro artık sizin, Apple ailenizin de. SafeZone AR’ı desteklediğiniz için teşekkürler."
+          }
+        }
+      }
+    },
+    "See what slides, tips over, or falls." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what slides, tips over, or falls."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neyin kayacağını, devrileceğini ya da düşeceğini görün."
+          }
+        }
+      }
+    },
+    "Tick off fixes and watch results improve." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tick off fixes and watch results improve."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önlemleri işaretleyin, sonuçların iyileşmesini izleyin."
+          }
+        }
+      }
+    },
+    "Share it with family or your landlord." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share it with family or your landlord."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ailenizle ya da ev sahibinizle paylaşın."
+          }
+        }
+      }
+    },
+    "**Always free for everyone:** Earthquake Mode, protection spots, the drill, and the guides." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Always free for everyone:** Earthquake Mode, protection spots, the drill, and the guides."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Herkes için her zaman ücretsiz:** Deprem Modu, korunma noktaları, tatbikat ve rehberler."
+          }
+        }
+      }
+    },
+    "Or earn this room for free" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or earn this room for free"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da bu odayı ücretsiz kazanın"
+          }
+        }
+      }
+    },
+    "Mark %lld fixes as done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark %lld fixes as done"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld önlemi tamamlandı olarak işaretleyin"
+          }
+        }
+      }
+    },
+    "In the fix-it plan of “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the fix-it plan of “%@”"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” önlem planında"
+          }
+        }
+      }
+    },
+    "In your free room’s fix-it plan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In your free room’s fix-it plan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz odanızın önlem planında"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld"
+          }
+        }
+      }
+    },
+    "One-time purchase · Family Sharing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase · Family Sharing"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek seferlik satın alma · Aile Paylaşımı"
+          }
+        }
+      }
+    },
+    "No subscription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No subscription"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonelik yok"
+          }
+        }
+      }
+    },
+    "Unlock Every Room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Every Room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Odaları Aç"
+          }
+        }
+      }
+    },
+    "Terms of Use" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım Koşulları"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizlilik Politikası"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destek"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri Yükle"
+          }
+        }
+      }
+    },
+    "Kids’ room" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kids’ room"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çocuk odası"
+          }
+        }
+      }
+    },
+    "Earthquake test · 4 rooms" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake test · 4 rooms"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem testi · 4 oda"
+          }
+        }
+      }
+    },
+    "Earthquake test needs Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake test needs Pro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem testi Pro gerektirir"
+          }
+        }
+      }
+    },
+    "A home of four rooms in the earthquake simulator. Tall furniture is marked where it would fall, and green spots show where to take cover." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A home of four rooms in the earthquake simulator. Tall furniture is marked where it would fall, and green spots show where to take cover."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem simülatöründe dört odalı bir ev. Uzun mobilyalar düşecekleri yerde işaretli; yeşil alanlar nerede korunacağınızı gösteriyor."
+          }
+        }
+      }
+    },
+    "Floor plan of “%@”. Its earthquake test needs SafeZone Pro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Floor plan of “%@”. Its earthquake test needs SafeZone Pro."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” kat planı. Deprem testi için SafeZone Pro gerekir."
+          }
+        }
+      }
+    },
+    "**Always free:** protection spots for this room." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Always free:** protection spots for this room."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Her zaman ücretsiz:** bu odanın korunma noktaları."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

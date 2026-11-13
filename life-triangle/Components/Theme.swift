@@ -55,6 +55,15 @@ extension Color {
     static let brandOrange = Color(light: UIColor(red: 0.93, green: 0.42, blue: 0.17, alpha: 1), dark: UIColor(red: 1.0, green: 0.56, blue: 0.30, alpha: 1))
     /// Safety orange dark enough for white text at 4.5:1, for filled buttons.
     static let actionOrange = Color(red: 0.76, green: 0.32, blue: 0.10)
+    /// Safety orange for words and small marks on the canvas or a card, readable in both appearances.
+    static let brandOrangeText = Color(light: UIColor(red: 0.60, green: 0.25, blue: 0.07, alpha: 1), dark: UIColor(red: 1.0, green: 0.56, blue: 0.30, alpha: 1))
+
+    // MARK: Floor plans
+
+    /// The floor of a drawn room plan.
+    static let planFloor = Color(light: UIColor(red: 0.984, green: 0.980, blue: 0.969, alpha: 1), dark: UIColor(red: 0.137, green: 0.137, blue: 0.145, alpha: 1))
+    /// Tall furniture in a drawn plan — the pieces that can tip.
+    static let planTall = Color(light: UIColor(red: 0.886, green: 0.863, blue: 0.827, alpha: 1), dark: UIColor(red: 0.24, green: 0.23, blue: 0.22, alpha: 1))
 
     init(light: UIColor, dark: UIColor) {
         self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? dark : light })

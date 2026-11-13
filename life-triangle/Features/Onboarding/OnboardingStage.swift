@@ -239,9 +239,6 @@ private enum StagePlan {
 }
 
 private extension Color {
-    static let planFloor = Color(light: UIColor(red: 0.984, green: 0.980, blue: 0.969, alpha: 1), dark: UIColor(red: 0.137, green: 0.137, blue: 0.145, alpha: 1))
-    /// Tall furniture — the pieces that can tip.
-    static let planTall = Color(light: UIColor(red: 0.886, green: 0.863, blue: 0.827, alpha: 1), dark: UIColor(red: 0.24, green: 0.23, blue: 0.22, alpha: 1))
     static let emergencyStage = Color(red: 0.086, green: 0.086, blue: 0.094)
 }
 

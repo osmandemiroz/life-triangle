@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "korean-computer"
+  },
+  "targets": {
+    "korean-computer": {
+      "hosting": {
+        "safezone": [
+          "safezone-ar-app"
+        ]
+      }
+    }
+  }
+}

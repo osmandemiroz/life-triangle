@@ -1,0 +1,43 @@
+Saiba onde se proteger antes que a terra trema.
+
+O SafeZone AR escaneia seu cômodo com o scanner LiDAR do seu iPhone ou iPad. Ele encontra os pontos longe de janelas, móveis altos e outros perigos visíveis, e mostra o que pode tombar ou cair. Depois, faz uma cópia 3D do seu cômodo tremer em um simulador de terremoto, para você ver o perigo e corrigi-lo antes de um terremoto de verdade.
+
+ESCANEIE SEU CÔMODO
+• Escaneamento LiDAR guiado que mapeia paredes, janelas, portas e móveis
+• Um modelo 3D do seu cômodo com as cores reais, uma planta baixa e uma visualização em AR
+• Pontos de proteção marcados como Recomendado, Possível, A verificar ou Evitar, cada um com seus motivos
+• Perguntas rápidas sobre o que a câmera não consegue avaliar: a mesa é firme? A estante está presa à parede? A TV está fixada na parede?
+
+TESTE DE TREMOR: O SIMULADOR DE TERREMOTO
+• Faz seu cômodo escaneado tremer 20 vezes na intensidade que você escolher e mostra o que desliza, tomba ou cai
+• Considera o andar, o material do prédio e o tipo de piso, porque andares mais altos tremem mais
+• Classifica cada perigo e explica o motivo
+• Plano de correções: soluções práticas como cintas de parede, travas de armário e objetos pesados mais embaixo; depois, rode o teste de novo e veja o cômodo melhorar
+• Um relatório em PDF para compartilhar com sua família, o proprietário ou o síndico
+
+MODO TERREMOTO: QUANDO TREMER
+• Com um toque, os passos Abaixe-se, Proteja-se e Segure-se em letras grandes e claras. Funciona offline, sem precisar escanear
+• Abra pela Tela de Início, com a Siri, com Atalhos ou com o botão de Ação
+• Orientações para dentro de casa, na cama, em cadeira de rodas, ao ar livre e dirigindo
+• Seus pontos salvos de cada cômodo, uma lanterna e uma lista para depois do tremor: réplicas, gás, como sair com segurança
+
+PREPARE-SE E PRATIQUE
+• Treino cronometrado de Abaixe-se, Proteja-se e Segure-se, com vibração e dicas do VoiceOver
+• Prepare a casa: 12 passos para reduzir riscos e se preparar, de prender móveis altos a montar um kit de emergência
+• "Triângulo da vida ou Abaixe-se, Proteja-se e Segure-se?": um guia sobre a ideia do triângulo da vida e por que os órgãos de emergência ensinam Abaixe-se, Proteja-se e Segure-se
+
+PRIVACIDADE EM PRIMEIRO LUGAR
+Os escaneamentos, as medidas e as fotos ficam no seu aparelho. Sem conta, sem anúncios, sem rastreamento. A rede só é usada na compra opcional do SafeZone Pro.
+
+SAFEZONE PRO
+O Modo Terremoto, o treino, os guias e os pontos de proteção de todos os cômodos nunca exigem compra. O simulador de terremoto, o plano de correções e o relatório em PDF estão incluídos para um cômodo, e concluir um treino mais três correções libera um segundo. O SafeZone Pro é uma compra única que leva tudo isso a todos os cômodos da sua casa, compartilhada pelo Compartilhamento Familiar.
+
+TRANSPARENTE SOBRE OS LIMITES
+O SafeZone AR analisa o que há dentro de um cômodo. Ele não consegue avaliar a estrutura de um prédio nem prever danos, e nunca garante que um lugar seja seguro. É uma ajuda de preparação que segue a orientação consagrada Abaixe-se, Proteja-se e Segure-se.
+
+REQUISITOS
+O escaneamento de cômodos exige um iPhone ou iPad com scanner LiDAR, como os modelos iPhone Pro e os modelos iPad Pro recentes. Em outros aparelhos, você ainda pode usar o Modo Terremoto, o treino, a lista de verificação, os guias e os cômodos de demonstração do simulador. A interface do app está em inglês e turco.
+
+TERMOS E PRIVACIDADE
+Termos de Uso (EULA): https://safezone-ar-app.web.app/eula
+Política de Privacidade: https://safezone-ar-app.web.app/privacy

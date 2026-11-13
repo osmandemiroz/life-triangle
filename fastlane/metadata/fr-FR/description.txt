@@ -1,0 +1,43 @@
+Sachez où vous abriter avant que la terre ne tremble.
+
+SafeZone AR scanne votre pièce avec le scanner LiDAR de votre iPhone ou iPad. Il repère les endroits à l'écart des fenêtres, des meubles hauts et des autres dangers visibles, et montre ce qui pourrait basculer ou tomber. Il fait ensuite trembler une copie 3D de votre pièce dans un simulateur de séisme, pour que vous voyiez le danger et le corrigiez avant un vrai tremblement de terre.
+
+SCANNEZ VOTRE PIÈCE
+• Scan LiDAR guidé qui cartographie les murs, les fenêtres, les portes et les meubles
+• Un modèle 3D de votre pièce dans ses vraies couleurs, un plan et une vue AR
+• Des points de protection classés Recommandé, Possible, À vérifier ou À éviter, chacun avec ses raisons
+• Des questions rapides sur ce qu'une caméra ne peut pas juger : la table est-elle solide ? La bibliothèque est-elle fixée au mur ? La télévision est-elle accrochée au mur ?
+
+TEST DE SECOUSSE : LE SIMULATEUR DE SÉISME
+• Fait trembler votre pièce scannée 20 fois à l'intensité choisie et montre ce qui glisse, bascule ou tombe
+• Tient compte de l'étage, des matériaux du bâtiment et du revêtement de sol, car les étages élevés tremblent plus fort
+• Classe chaque danger et explique pourquoi
+• Plan de mise en sécurité : des solutions concrètes comme des sangles murales, des loquets de placard ou des objets lourds rangés plus bas, puis relancez le test et voyez la pièce s'améliorer
+• Un rapport PDF à partager avec votre famille, votre propriétaire ou votre syndic
+
+MODE SÉISME : QUAND ÇA TREMBLE
+• En un toucher, les étapes Baissez-vous, Abritez-vous, Agrippez-vous, en grand et bien lisibles. Fonctionne hors ligne, sans scan
+• Ouvrez-le depuis l'écran d'accueil, avec Siri, avec Raccourcis ou avec le bouton Action
+• Des consignes pour l'intérieur, au lit, en fauteuil roulant, à l'extérieur et au volant
+• Vos points enregistrés pour chaque pièce, une lampe torche et une liste à suivre après les secousses : répliques, gaz, sortir en sécurité
+
+SE PRÉPARER ET S'EXERCER
+• Exercice chronométré Baissez-vous, Abritez-vous, Agrippez-vous, avec retours haptiques et indications VoiceOver
+• Préparer la maison : 12 étapes pour réduire les dangers et se préparer, de la fixation des meubles hauts au kit d'urgence
+• « Triangle de vie ou Baissez-vous, Abritez-vous, Agrippez-vous ? » : un guide sur l'idée du triangle de vie et sur les raisons pour lesquelles les services de secours enseignent Baissez-vous, Abritez-vous, Agrippez-vous
+
+CONFIDENTIALITÉ DÈS LA CONCEPTION
+Les scans, les mesures et les photos restent sur votre appareil. Pas de compte, pas de publicité, pas de pistage. Le réseau ne sert qu'à l'achat facultatif de SafeZone Pro.
+
+SAFEZONE PRO
+Le Mode Séisme, l'exercice, les guides et les points de protection de chaque pièce ne demandent jamais d'achat. Le simulateur de séisme, le plan de mise en sécurité et le rapport PDF sont inclus pour une pièce, et terminer un exercice plus trois corrections en débloque une deuxième. SafeZone Pro est un achat unique qui les étend à toutes les pièces de votre logement, et il est partagé via le Partage familial.
+
+TRANSPARENT SUR SES LIMITES
+SafeZone AR examine ce qui se trouve à l'intérieur d'une pièce. Il ne peut pas évaluer la structure d'un bâtiment ni prédire des dégâts, et il ne garantit jamais qu'un endroit est sûr. C'est une aide à la préparation qui suit les consignes reconnues Baissez-vous, Abritez-vous, Agrippez-vous.
+
+CONFIGURATION REQUISE
+Le scan d'une pièce nécessite un iPhone ou un iPad doté d'un scanner LiDAR, comme les modèles iPhone Pro et les modèles iPad Pro récents. Sur les autres appareils, vous pouvez quand même utiliser le Mode Séisme, l'exercice, la liste de contrôle, les guides et les pièces de démonstration du simulateur. L'interface de l'app est en anglais et en turc.
+
+CONDITIONS ET CONFIDENTIALITÉ
+Conditions d'utilisation (EULA) : https://safezone-ar-app.web.app/eula
+Politique de confidentialité : https://safezone-ar-app.web.app/privacy

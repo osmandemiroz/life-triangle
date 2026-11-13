@@ -190,6 +190,13 @@ enum RoomPersistenceService {
         return tasks.count(where: \.isDone)
     }
 
+    /// The name of the saved room with this ID, if it still exists.
+    static func roomName(for id: UUID, context: ModelContext) -> String? {
+        var descriptor = FetchDescriptor<ScannedSpace>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first?.name
+    }
+
     /// Stores a refreshed world map. Only call this after the AR session has successfully
     /// relocalized against the room's existing map — a map from an unaligned session would put every
     /// overlay in the wrong place on the next visit (spec §28).

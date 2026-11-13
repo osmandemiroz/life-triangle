@@ -63,6 +63,27 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 The public SDK keys are in `life-triangle/Services/Purchases/ProStore.swift` (`RevenueCatKeys`). Debug
 builds use the Test Store key; Release builds use the App Store key.
 
+## Website and legal links (set up 13 November 2026)
+
+| | |
+|---|---|
+| Site | <https://safezone-ar-app.web.app> (Firebase Hosting site `safezone-ar-app` in the `korean-computer` project, target `safezone`) |
+| Privacy Policy | <https://safezone-ar-app.web.app/privacy> |
+| EULA (Terms of Use) | <https://safezone-ar-app.web.app/eula> |
+| Support | <https://safezone-ar-app.web.app/support> (contact `osmanndemirozz@gmail.com`) |
+| Source | `hosting/`, `firebase.json`, `.firebaserc` |
+
+Deploy after editing `hosting/` (bump `styles.css?v=N` in the pages when the CSS changes, because it is cached for a day):
+
+```bash
+firebase deploy --only hosting:safezone --project korean-computer
+```
+
+In App Store Connect, all 16 locales have the Privacy Policy URL, Support URL and Marketing URL set from
+`fastlane/metadata/<locale>/{privacy,support,marketing}_url.txt`, and every description ends with
+localized EULA and Privacy Policy links. All of this was pushed with `deliver` and read back on 13 November
+2026 with 0 mismatches.
+
 ## Before review
 
 - **SafeZone Pro must go with the app version.** Apple requires the first non-consumable to be

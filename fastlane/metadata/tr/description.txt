@@ -37,3 +37,7 @@ SafeZone AR bir odanın içinde olanlara bakar. Binanın yapısını değerlendi
 
 GEREKSİNİMLER
 Oda taraması için LiDAR tarayıcılı bir iPhone veya iPad gerekir; örneğin iPhone Pro modelleri ve yeni iPad Pro modelleri. Diğer cihazlarda da Deprem Modu'nu, tatbikatı, kontrol listesini, rehberleri ve simülatörün örnek odalarını kullanabilirsiniz.
+
+KULLANIM KOŞULLARI VE GİZLİLİK
+Kullanım Koşulları (EULA): https://safezone-ar-app.web.app/eula
+Gizlilik Politikası: https://safezone-ar-app.web.app/privacy

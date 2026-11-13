@@ -37,3 +37,7 @@ SafeZone AR은 방 안에 있는 것을 살펴봐요. 건물의 구조를 평가
 
 ■ 요구 사항
 방 스캔에는 iPhone Pro 모델, 최근 iPad Pro 모델처럼 LiDAR 스캐너가 있는 iPhone 또는 iPad가 필요해요. 다른 기기에서도 지진 모드, 훈련, 체크리스트, 가이드, 시뮬레이터의 데모 방은 사용할 수 있어요.
+
+■ 이용약관 및 개인정보
+이용약관(EULA): https://safezone-ar-app.web.app/eula
+개인정보 처리방침: https://safezone-ar-app.web.app/privacy

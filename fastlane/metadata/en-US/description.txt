@@ -37,3 +37,7 @@ SafeZone AR looks at what is inside a room. It cannot assess a building's struct
 
 REQUIREMENTS
 Room scanning needs an iPhone or iPad with a LiDAR scanner, such as iPhone Pro models and recent iPad Pro models. On other devices you can still use Earthquake Mode, the drill, the checklist, the guides and the simulator's demo rooms.
+
+TERMS AND PRIVACY
+Terms of Use (EULA): https://safezone-ar-app.web.app/eula
+Privacy Policy: https://safezone-ar-app.web.app/privacy

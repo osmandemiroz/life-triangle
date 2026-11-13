@@ -37,3 +37,7 @@ SafeZone Pro
 
 المتطلبات
 يتطلب مسح الغرفة iPhone أو iPad مزوّدًا بماسح LiDAR، مثل طرز iPhone Pro وطرز iPad Pro الحديثة. وعلى الأجهزة الأخرى يمكنك استخدام وضع الزلزال والتمرين وقائمة التحقق والأدلة والغرف التجريبية في المحاكي.
+
+الشروط والخصوصية
+شروط الاستخدام (EULA): https://safezone-ar-app.web.app/eula
+سياسة الخصوصية: https://safezone-ar-app.web.app/privacy

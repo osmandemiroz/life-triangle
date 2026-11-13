@@ -37,3 +37,7 @@ SafeZone ARが確認するのは、部屋の中にある物です。建物の構
 
 【動作環境】
 部屋のスキャンには、iPhone Proモデルや最近のiPad Proモデルなど、LiDARスキャナを搭載したiPhoneまたはiPadが必要です。その他のデバイスでも、地震モード、訓練、チェックリスト、ガイド、シミュレーターのデモ用の部屋は利用できます。
+
+【利用規約とプライバシー】
+利用規約（EULA）：https://safezone-ar-app.web.app/eula
+プライバシーポリシー：https://safezone-ar-app.web.app/privacy

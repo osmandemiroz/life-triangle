@@ -37,3 +37,7 @@ SafeZone AR melihat apa yang ada di dalam ruangan. Aplikasi ini tidak dapat meni
 
 PERSYARATAN
 Pemindaian ruangan memerlukan iPhone atau iPad dengan pemindai LiDAR, seperti model iPhone Pro dan model iPad Pro terbaru. Di perangkat lain, Anda tetap bisa menggunakan Mode Gempa, latihan, daftar periksa, panduan, dan ruangan demo di simulator.
+
+KETENTUAN DAN PRIVASI
+Ketentuan Penggunaan (EULA): https://safezone-ar-app.web.app/eula
+Kebijakan Privasi: https://safezone-ar-app.web.app/privacy

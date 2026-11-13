@@ -37,3 +37,7 @@ SafeZone AR promatra ono što je unutar sobe. Ne može procijeniti konstrukciju 
 
 ZAHTJEVI
 Za skeniranje soba potreban je iPhone ili iPad s LiDAR skenerom, primjerice modeli iPhone Pro i noviji modeli iPad Pro. Na ostalim uređajima i dalje možeš koristiti način rada Potres, vježbu, popis, vodiče i demo sobe simulatora.
+
+UVJETI I PRIVATNOST
+Uvjeti korištenja (EULA): https://safezone-ar-app.web.app/eula
+Pravila o privatnosti: https://safezone-ar-app.web.app/privacy

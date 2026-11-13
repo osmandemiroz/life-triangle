@@ -37,3 +37,7 @@ SafeZone AR analizza ciò che c'è dentro una stanza. Non può valutare la strut
 
 REQUISITI
 La scansione delle stanze richiede un iPhone o iPad con scanner LiDAR, come i modelli iPhone Pro e i modelli iPad Pro più recenti. Sugli altri dispositivi puoi comunque usare la Modalità Terremoto, l'esercitazione, la checklist, le guide e le stanze dimostrative del simulatore.
+
+TERMINI E PRIVACY
+Termini di utilizzo (EULA): https://safezone-ar-app.web.app/eula
+Informativa sulla privacy: https://safezone-ar-app.web.app/privacy

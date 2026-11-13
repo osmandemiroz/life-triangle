@@ -37,3 +37,7 @@ SafeZone AR 檢視的是房間內的物品，無法評估建築結構或預測�
 
 【系統需求】
 房間掃描需要配備 LiDAR 光達掃描儀的 iPhone 或 iPad，例如 iPhone Pro 機型與近期的 iPad Pro 機型。在其他裝置上，仍可使用地震模式、演練、檢查清單、指南，以及模擬器的示範房間。
+
+【使用條款與隱私權】
+使用條款（EULA）：https://safezone-ar-app.web.app/eula
+隱私權政策：https://safezone-ar-app.web.app/privacy

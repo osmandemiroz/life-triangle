@@ -37,3 +37,7 @@ SafeZone AR analizează ce se află în interiorul unei camere. Nu poate evalua 
 
 CERINȚE
 Scanarea camerelor necesită un iPhone sau iPad cu scaner LiDAR, cum ar fi modelele iPhone Pro și modelele iPad Pro recente. Pe alte dispozitive poți folosi în continuare Modul Cutremur, exercițiul, lista de verificare, ghidurile și camerele demo ale simulatorului.
+
+TERMENI ȘI CONFIDENȚIALITATE
+Termeni de utilizare (EULA): https://safezone-ar-app.web.app/eula
+Politica de confidențialitate: https://safezone-ar-app.web.app/privacy

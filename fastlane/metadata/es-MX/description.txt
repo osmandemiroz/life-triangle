@@ -37,3 +37,7 @@ SafeZone AR analiza lo que hay dentro de un cuarto. No puede evaluar la estructu
 
 REQUISITOS
 El escaneo de cuartos requiere un iPhone o iPad con escáner LiDAR, como los modelos iPhone Pro y los modelos iPad Pro recientes. En otros dispositivos puedes seguir usando el Modo Sismo, el simulacro, la lista para después del temblor, las guías y los cuartos de demostración del simulador.
+
+TÉRMINOS Y PRIVACIDAD
+Términos de uso (EULA): https://safezone-ar-app.web.app/eula
+Política de privacidad: https://safezone-ar-app.web.app/privacy

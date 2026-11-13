@@ -1,5 +1,5 @@
 {
- "_source": "Apple App Store search autosuggest (MZSearchHints), swept 2026-11-12, 3.5 s apart; completion order reflects search volume; an empty list = below Apple's suggestion floor",
+ "_source": "Apple App Store search autosuggest (MZSearchHints), swept 2026-11-12, 3.5 s apart; completion order reflects search volume; an empty list = below Apple's suggestion floor · FR (143442-3) and BR (143503-15) swept 2026-11-13 the same way",
  "US": {
   "earthquake": [
    "earthquake alert free",
@@ -2045,6 +2045,572 @@
   ],
   "séisme": [
    "quakescope: alertes séismes"
+  ]
+ },
+ "FR": {
+  "séisme": [
+   "alerte séisme",
+   "quakescope: alertes séismes",
+   "séisme+ alertes, carte et info",
+   "séisme",
+   "mes alertes de séismes",
+   "séisme+",
+   "séisme : carte et alertes",
+   "séisme xmag",
+   "séisme: alertes",
+   "séismes: alertes & carte live"
+  ],
+  "seisme": [
+   "seisme",
+   "séisme+ alertes, carte et info",
+   "seisme japon",
+   "quakescope: alertes séismes",
+   "alerte séisme",
+   "séisme",
+   "détecteur de séisme",
+   "séisme+",
+   "séisme : carte et alertes",
+   "séisme xmag"
+  ],
+  "séisme s": [],
+  "séismes": [
+   "quakescope: alertes séismes",
+   "séismes: alertes & carte live",
+   "séismes en direct - seismaro",
+   "séismes: carte & alerte live",
+   "séismes : alertes et suivi",
+   "séismes et alertes: seismo",
+   "alerte & suivi séismes",
+   "alertes et traqueur de séismes",
+   "alertes séismes",
+   "deprem — séismes en direct"
+  ],
+  "tremblement de terre": [
+   "tremblement de terre",
+   "tremblement de terre japon",
+   "tremblement de terre - equake",
+   "tremblement de terre sw",
+   "tremblement de terre - datax",
+   "séisme : tremblement de terre"
+  ],
+  "tremblement": [
+   "tremblement de terre",
+   "tremblement de terre japon",
+   "tremblement de terre - equake",
+   "tremblement de terre sw",
+   "tremblement de terre - datax",
+   "tremblements de terre...",
+   "alerte séisme - tremblement",
+   "shake meter - test tremblement",
+   "séisme : tremblement de terre"
+  ],
+  "tremblement de terre s": [
+   "tremblement de terre sw"
+  ],
+  "sécurité séisme": [],
+  "simulateur": [
+   "simulateur de conduite",
+   "simulateur avion",
+   "simulateur de vie",
+   "simulateur coupe de cheveux gratuit",
+   "simulateur magasin",
+   "simulateur de bus",
+   "simulateur",
+   "simulateur voiture",
+   "simulateur bac",
+   "simulateur bac 2026"
+  ],
+  "simulateur séisme": [],
+  "simulateur de tremblement": [],
+  "simulation séisme": [],
+  "risque sismique": [],
+  "sismique": [
+   "boconó - alertes sismiques",
+   "centre sismique & alerte",
+   "natureaware - alerte sismique",
+   "seismo - alertes sismiques"
+  ],
+  "kit de survie": [
+   "72h – kit de survie",
+   "crisiscare - kit de survie",
+   "gobag+ kit de survie",
+   "prepper : kit de survie & sos",
+   "survivevault : kit de survie"
+  ],
+  "kit d'urgence": [
+   "emergency bag: kit d'urgence",
+   "prepperpro : kit d'urgence",
+   "strongstead : kit d'urgence"
+  ],
+  "kit urgence": [
+   "lastline — kit urgence famille",
+   "resilyo : stock & kit urgence"
+  ],
+  "sac d'urgence": [],
+  "survie": [
+   "jeux survie",
+   "survie",
+   "survie multijoueur",
+   "survie zombie",
+   "survie ile",
+   "scrapwalker: survie roguelite",
+   "gunswarm : survie alien",
+   "dead odds : survie zombie",
+   "jeux survie gratuit",
+   "tanks! tir roguelite & survie"
+  ],
+  "préparation": [
+   "préparation voyage",
+   "préparation militaire",
+   "fardel : préparation voyage",
+   "verdict: préparation ctfl",
+   "préparation à l’hsk—supertest",
+   "préparation toeic® - lingoland",
+   "préparation à l'examen pilote",
+   "préparations militaires",
+   "préparation royale wedding salon",
+   "préparation au dele a2-b1"
+  ],
+  "catastrophe": [
+   "vademecum catastrophes",
+   "catastrophe: jeux de chaton",
+   "catastrophe : jeu tir zombies",
+   "catastrophe: multitasking game",
+   "catastrophe.pe",
+   "atterrissage catastrophe avion",
+   "living earth : catastrophes"
+  ],
+  "catastrophe naturelle": [],
+  "urgence": [
+   "urgence 114",
+   "urgence docteurs",
+   "urgence",
+   "urgence de garde",
+   "urgences orl",
+   "urgences dentaires idf",
+   "mes urgences",
+   "appel urgence",
+   "equi urgence",
+   "urgences 2026"
+  ],
+  "scanner 3d": [
+   "scanner 3d gratuit",
+   "scanner 3d",
+   "lidar scanner 3d gratuit",
+   "scanner 3d stl",
+   "lidar scanner 3d",
+   "scanner 3d qlone dental pro",
+   "scanner 3d : objets et pièces",
+   "scanner 3d : sapling",
+   "scanner 3d des bâtiments",
+   "scanner 3d qlone stem"
+  ],
+  "scanner pièce": [
+   "scanner pièce de monnaie.",
+   "scanner pièce de monnaie gratuit",
+   "scanner pièces & valeur ia",
+   "scanner pièce de monnaie",
+   "coin identifier: scanner pièce",
+   "coin scanner: pièce de monnaie",
+   "coinhunt: scanner pièces euro",
+   "coinsense: scanner pièces",
+   "depthy pro — scanner pièces"
+  ],
+  "scan pièce": [
+   "scan pièce ia",
+   "scan pièce monnaie : valeur",
+   "scan pièce de monnaie: valeur",
+   "heribase: scan pièces ia",
+   "scan pieces de monnaie gratuit",
+   "scan piece 3d",
+   "scan pieces de monnaie",
+   "scan piece d’identité",
+   "scan piece"
+  ],
+  "scanner lidar": [
+   "room scanner lidar",
+   "kiri engine:3d scanner & lidar",
+   "makeplan – scanner lidar 2d/3d",
+   "scanner lidar : plans 3d",
+   "3d scanner lidar",
+   "camtoplan - 3d scanner & lidar",
+   "orbit: scanner lidar 3d",
+   "plan maison 3d : scanner lidar",
+   "room scanner lidar measurement"
+  ],
+  "lidar": [
+   "lidar scanner 3d",
+   "lidar",
+   "lidar scanner 3d gratuit",
+   "lidar scanner",
+   "lidar plan",
+   "lidar gratuit",
+   "lidar night vision",
+   "scan lidar",
+   "lidar scan 3d",
+   "3d lidar scanner de pièce"
+  ],
+  "plan maison": [
+   "plan maison ia gratuit",
+   "plan maison 3d gratuit",
+   "plan maison gratuit",
+   "dessiner plan maison gratuit",
+   "plan maison",
+   "plan maison et deco",
+   "plan maison 3d",
+   "plan maison 2d",
+   "archpad: plan maison & mètre",
+   "plan maison exterieur"
+  ],
+  "plan 3d": [
+   "plan 3d gratuit",
+   "plan 3d appartement",
+   "plan 3d cuisine",
+   "plan 3d",
+   "plan 3d chambre",
+   "création plan 3d",
+   "ar plan 3d",
+   "plan 3d exterieur",
+   "roomwander: mesure et plan 3d",
+   "plan 3d extérieur gratuit"
+  ],
+  "mesure pièce": [],
+  "secours": [
+   "premier secours",
+   "mémo secours",
+   "premier secours ifrc",
+   "1er secours",
+   "secours",
+   "premiers secours croix rouge",
+   "avenir secours",
+   "point de secours en foret",
+   "premiers secours - ifrc",
+   "911 urgence secours services"
+  ],
+  "gestes qui sauvent": [],
+  "premiers secours": [
+   "premiers secours croix rouge",
+   "premiers secours",
+   "premiers secours - ifrc",
+   "premiers secours : rcp & dae",
+   "premiers secours en afrique",
+   "premiers secours de bébé panda",
+   "salvum - premiers secours",
+   "resq+ sos et premiers secours"
+  ],
+  "triangle de vie": [],
+  "abri": [
+   "abritel",
+   "propriétaire abritel",
+   "abriblue",
+   "vrbo abritel",
+   "aero abriblue",
+   "abrit",
+   "abrisud connect®",
+   "abritel : location de vacances",
+   "abril",
+   "abrites ltd."
+  ],
+  "prévention": [
+   "compte professionnel de prévention",
+   "jeune santé prévention",
+   "groupama ma prévention météo",
+   "prévention blessures padel",
+   "prévention du burnout",
+   "4s prévention",
+   "alerte prévention au sénégal",
+   "blackout : prévention",
+   "cnrs prévention du risque chimique",
+   "h&p santé prévention"
+  ],
+  "fixation meuble": [],
+  "sécurité maison": [
+   "sécurité maisonneuve",
+   "appli caméra sécurité maison"
+  ],
+  "alerte séisme": [
+   "alerte séisme",
+   "alerte séisme - tremblement",
+   "alerte séisme: quakewatch",
+   "quakemate: alerte séisme"
+  ]
+ },
+ "BR": {
+  "terremoto": [
+   "terremoto+ alertas, mapa, info",
+   "terremoto",
+   "quakescope: terremotos agora",
+   "terremoto alertas - sismoradar",
+   "terremoto: alertas",
+   "terremoto m4.5+",
+   "terremoto: tremor e mapa vivo",
+   "terremoto xmag",
+   "terremotos e alertas: seismo",
+   "terremoto: fique seguro"
+  ],
+  "terremoto s": [],
+  "terremotos": [
+   "quakescope: terremotos agora",
+   "terremotos e alertas: seismo",
+   "terremotos ao vivo - seismaro",
+   "terremotos e alertas - quakevo",
+   "terremotos...",
+   "boconó - alertas de terremotos",
+   "detector de terremotos",
+   "fault line - terremotos",
+   "ign terremotos",
+   "insivumeh alerta de terremotos"
+  ],
+  "tremor": [
+   "tremor analysis",
+   "tremor measurer lite",
+   "tremor: ai dj mixer & stems",
+   "tremor12",
+   "tremor de terra sw",
+   "tremor - earthquake tracker",
+   "tremor: earthquake alerts",
+   "tremor ai",
+   "tremor check: is it shaking?",
+   "tremor festival"
+  ],
+  "tremor de terra": [
+   "tremor de terra sw"
+  ],
+  "sismo": [
+   "sismo",
+   "sismógrafo",
+   "sismotel analytics",
+   "sismos en chile",
+   "sismo®",
+   "sismos@ipma",
+   "sismologia",
+   "sismología chile",
+   "sismômetro+",
+   "sismovs"
+  ],
+  "abalo sísmico": [],
+  "simulador": [
+   "simulador de caminhao",
+   "simulador detran",
+   "simulador de aviao",
+   "simulador de supermercado",
+   "simulador de carro",
+   "simulador de onibus",
+   "simulador de arma",
+   "simulador de arbitro",
+   "simulador",
+   "simulador de mercado"
+  ],
+  "simulador terremoto": [],
+  "simulador de terremoto": [
+   "simulador de terremoto alívio & resgate"
+  ],
+  "segurança": [
+   "segurança do trabalho",
+   "segurança social pt",
+   "segurança aplicativo",
+   "segurança",
+   "segurança jogo",
+   "segurança social direta",
+   "segurança social",
+   "segurança de aeroporto",
+   "segurança simulador",
+   "troia segurança"
+  ],
+  "segurança terremoto": [
+   "dicas de segurança terremoto"
+  ],
+  "kit de emergência": [
+   "gobag+ kit de emergência"
+  ],
+  "kit emergência": [
+   "survivevault: kit emergência"
+  ],
+  "kit sobrevivência": [
+   "kit sobrevivência camping"
+  ],
+  "sobrevivência": [
+   "jogo sobrevivência mundo aberto",
+   "dead odds: sobrevivência zumbi",
+   "simulador sobrevivência",
+   "sobrevivência on-line",
+   "jogo de sobrevivência on-line",
+   "raft sobrevivência sandbox",
+   "jogo de sobrevivência",
+   "jogo de sobrevivência multiplayer",
+   "minecraft sobrevivência",
+   "raft sobrevivência"
+  ],
+  "emergência": [
+   "help emergências médicas",
+   "city control: emergência",
+   "emergência",
+   "bombeiros emergência",
+   "calcmed: urgência e emergência",
+   "jogo de emergência",
+   "emergência resgatar bombeiro",
+   "emergência digital",
+   "emergência ped: uti e plantão",
+   "emergências 019"
+  ],
+  "desastre": [
+   "prevencao de desastres",
+   "living earth: desastres"
+  ],
+  "desastres naturais": [],
+  "preparação": [
+   "preparação atls 2025",
+   "preparação de aberturas",
+   "preparação de casamento - casa",
+   "preparação para ielts - banda",
+   "preparação aws saa | owlexam",
+   "acls preparação 2025",
+   "ahead ai – preparação ia",
+   "casamento real preparação salon - makeup game",
+   "ccar-f preparação completa",
+   "ccdv-f preparação completa"
+  ],
+  "prevenção": [
+   "prevenção",
+   "prevenção sgb",
+   "prevenção by hipcom",
+   "prevenção do burnout",
+   "arg prevenção",
+   "em prevenção",
+   "life up - prevenção e saúde",
+   "saúde é prevenção"
+  ],
+  "scanner 3d": [
+   "lidar scanner 3d",
+   "scanner 3d qlone",
+   "scanner 3d: objetos e espaços",
+   "scanner 3d: objeto para modelo",
+   "scanner 3d qlone educação",
+   "3d room scanner & 3d measure",
+   "capcam – scanner 3d, lidar, ar",
+   "dm scanner 3d",
+   "lidar scanner 3d - 5dplan",
+   "magicroom: scanner 3d"
+  ],
+  "escanear": [
+   "escanear documentos",
+   "escanear documentos gratis",
+   "escanear qr code",
+   "escanear",
+   "escanear pdf gratis",
+   "escanear foto",
+   "escanear pdf",
+   "escanear whatsapp",
+   "escanear notas fiscais",
+   "escanear nota fiscal"
+  ],
+  "escanear cômodo": [],
+  "scanner cômodo": [],
+  "lidar": [
+   "lidar scanner 3d",
+   "lidar scanner",
+   "lidar",
+   "lidar camera",
+   "lidar view",
+   "lidar scan 3d",
+   "floorprint: lidar room scanner",
+   "scanquote – lidar room quotes",
+   "polycam lidar",
+   "3d lidar"
+  ],
+  "planta baixa": [
+   "planta baixa gratis",
+   "desenhar planta baixa",
+   "planta baixa 3d",
+   "planta baixa gratuito",
+   "planta baixa",
+   "planta baixa casa",
+   "doccad: planta baixa na obra",
+   "ritn3d: planta baixa em 3d",
+   "criar planta baixa",
+   "fazer planta baixa"
+  ],
+  "planta 3d": [
+   "planta 3d casa",
+   "planta 3d gratis",
+   "planta 3d",
+   "roomwander: trena e planta 3d",
+   "criar planta 3d",
+   "planta 3d – lidar medição",
+   "decoração de casa e planta 3d",
+   "roomantic: planta 3d"
+  ],
+  "medir cômodo": [],
+  "primeiros socorros": [
+   "primeiros socorros cruz vermelha",
+   "primeiros socorros",
+   "dicas de primeiros socorros",
+   "primeiros socorros: rcp & dea"
+  ],
+  "triângulo da vida": [],
+  "abrigo": [
+   "abrigo do marinheiro",
+   "flop house: abrigo p/ sem-teto",
+   "abrigo",
+   "abrigo para cuidados animai",
+   "cavalo abrigo garanhão estrela",
+   "cuidados com abrigo para cava",
+   "cão simulador petl abrigo jogo",
+   "jogo de vida selvagem - abrigo",
+   "jogo resgate cães abrigos",
+   "jogos de abrigo de animais"
+  ],
+  "proteção": [
+   "proteção de tela",
+   "proteção de tela grátis",
+   "precisa proteção veicular",
+   "atena proteção veicular",
+   "proteção contra hackers",
+   "jr proteção veicular",
+   "proteção contra virus gratis",
+   "svl proteção veicular",
+   "pacto proteção",
+   "mais proteção veicular"
+  ],
+  "evacuação": [],
+  "alerta terremoto": [
+   "alerta terremoto: quakewatch",
+   "ovsicori-una alerta terremotos",
+   "worldpulse: alerta terremoto"
+  ],
+  "móveis": [
+   "móveis simonetti",
+   "móveis para minecraft",
+   "apa móveis",
+   "móveis simonetti compra online",
+   "móveis planejado",
+   "zenir móveis",
+   "cabinet studio: móveis 3d ar",
+   "mobly móveis e decoração",
+   "império móveis e eletro",
+   "estrela móveis"
+  ],
+  "casa segura": [
+   "minha casa segura",
+   "personal smarthome casa segura",
+   "satco casa segura"
+  ],
+  "risco": [
+   "risco zero",
+   "risco finno",
+   "calculadora risco cardiovascular",
+   "risco cardiovascular",
+   "risco zero proteção veicular",
+   "risco na hp",
+   "tele risco",
+   "risco cirúrgico",
+   "risco perioperatório",
+   "risco cardiovascular perioperatorio"
+  ],
+  "plano de emergência": [],
+  "desastres": [
+   "prevencao de desastres",
+   "living earth: desastres"
   ]
  }
 }

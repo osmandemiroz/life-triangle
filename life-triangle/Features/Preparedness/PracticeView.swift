@@ -95,6 +95,7 @@ struct PracticeView: View {
             guard runID != nil else { return }
             await runDrill()
         }
+        .reviewMoment(.drillCompleted, when: stage == .finished)
         .onDisappear {
             runID = nil
             UIApplication.shared.isIdleTimerDisabled = false
@@ -231,6 +232,15 @@ struct PracticeView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()
+            // Earthquakes find whole households; the drill works best when everyone knows it.
+            ShareLink(
+                item: AppLinks.appStore,
+                subject: Text(String(localized: "Practice Drop, Cover, Hold On")),
+                message: Text(AppShareMessage.drill)
+            ) {
+                Label(String(localized: "Invite Your Family to Practice"), systemImage: "person.2.fill")
+            }
+            .buttonStyle(.pill(.tonal))
             Button {
                 runID = UUID()
             } label: {

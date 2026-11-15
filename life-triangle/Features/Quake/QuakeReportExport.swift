@@ -107,6 +107,10 @@ private struct QuakeReportPage: View {
             Text(String(localized: "Made with SafeZone AR, on this iPhone. Nothing was uploaded."))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
+            // Whoever receives the report — family, a landlord — can check their own room.
+            Text(String(localized: "Check your own room for free: \(AppLinks.appStore.absoluteString)"))
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
         }
         .padding(40)
         .background(.white)

@@ -4,6 +4,7 @@ SafeZone AR memindai ruangan Anda dengan pemindai LiDAR di iPhone atau iPad. Apl
 
 PINDAI RUANGAN ANDA
 • Pemindaian LiDAR terpandu yang memetakan dinding, jendela, pintu, dan perabot
+• Tidak ada LiDAR? Gambar ruangan secara manual dalam sekitar dua menit
 • Model 3D ruangan dengan warna aslinya, denah lantai, dan tampilan AR
 • Titik perlindungan berlabel Disarankan, Berpotensi, Perlu Ditinjau, atau Hindari, masing-masing dengan alasannya
 • Pertanyaan singkat untuk hal yang tak bisa dinilai kamera: Apakah mejanya kokoh? Apakah rak bukunya diikat ke dinding? Apakah TV-nya terpasang di dinding?
@@ -36,7 +37,7 @@ JUJUR TENTANG KETERBATASAN
 SafeZone AR melihat apa yang ada di dalam ruangan. Aplikasi ini tidak dapat menilai struktur bangunan atau memprediksi kerusakan, dan tidak pernah menyebut suatu titik dijamin aman. Ini adalah alat bantu kesiapsiagaan yang mengikuti panduan baku Merunduk, Berlindung, Bertahan.
 
 PERSYARATAN
-Pemindaian ruangan memerlukan iPhone atau iPad dengan pemindai LiDAR, seperti model iPhone Pro dan model iPad Pro terbaru. Di perangkat lain, Anda tetap bisa menggunakan Mode Gempa, latihan, daftar periksa, panduan, dan ruangan demo di simulator.
+Pemindaian ruangan memerlukan iPhone atau iPad dengan pemindai LiDAR, seperti model iPhone Pro dan model iPad Pro terbaru. Di iPhone dan iPad lain, gambar ruangan Anda secara manual dalam sekitar dua menit dan dapatkan titik perlindungan, pemeriksaan bahaya, dan simulator gempa yang sama.
 
 KETENTUAN DAN PRIVASI
 Ketentuan Penggunaan (EULA): https://safezone-ar-app.web.app/eula

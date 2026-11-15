@@ -216,7 +216,7 @@ Lengths run 1,184–3,750 characters for descriptions (CJK is denser) and 63–1
    developer's explicit go-ahead in chat. The version has 0 review attachments, so `deliver`'s
    attachment wipe is harmless.
    `LC_ALL=en_US.UTF-8 fastlane deliver --api_key_path ~/.config/freq/yigit/fastlane_api_key.json --app_identifier yigit-uzun.safezone-ar --metadata_path fastlane/metadata --skip_binary_upload true --skip_screenshots true --force true --submit_for_review false --run_precheck_before_submit false --precheck_include_in_app_purchases false`
-3. **Categories:** none is set on the app record yet. The Info.plist says Utilities.
+3. **Categories:** set on 13 November 2026 to Utilities (primary, matching the Info.plist) and Education (secondary).
 4. **Name collisions:** if a locale's name is already taken, append a distinguishing word to that one
    locale only, save it back in `keyword_plan.py`, and re-run.
 5. **Validate the main keyword with a real tool** (Astro, AppTweak) before 1.1. Autosuggest proves

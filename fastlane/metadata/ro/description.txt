@@ -4,6 +4,7 @@ SafeZone AR îți scanează camera cu scanerul LiDAR de pe iPhone sau iPad. Găs
 
 SCANEAZĂ-ȚI CAMERA
 • Scanare LiDAR ghidată, care cartografiază pereții, ferestrele, ușile și mobilierul
+• Nu ai LiDAR? Desenează camera de mână în aproximativ două minute
 • Un model 3D al camerei în culorile ei reale, un plan al încăperii și o vizualizare AR
 • Locuri de protecție marcate Recomandat, Posibil, De verificat sau De evitat, fiecare cu motivele sale
 • Întrebări rapide pentru ce nu poate evalua o cameră foto: Masa e solidă? Biblioteca e prinsă de perete? Televizorul e montat pe perete?
@@ -36,7 +37,7 @@ TRANSPARENT ÎN PRIVINȚA LIMITELOR
 SafeZone AR analizează ce se află în interiorul unei camere. Nu poate evalua structura unei clădiri și nu poate prezice pagubele, iar niciun loc nu este prezentat vreodată drept sigur cu garanție. Este un instrument de pregătire care urmează recomandările consacrate „Apleacă-te, Adăpostește-te, Ține-te”.
 
 CERINȚE
-Scanarea camerelor necesită un iPhone sau iPad cu scaner LiDAR, cum ar fi modelele iPhone Pro și modelele iPad Pro recente. Pe alte dispozitive poți folosi în continuare Modul Cutremur, exercițiul, lista de verificare, ghidurile și camerele demo ale simulatorului.
+Scanarea camerelor necesită un iPhone sau iPad cu scaner LiDAR, cum ar fi modelele iPhone Pro și modelele iPad Pro recente. Pe alte iPhone-uri și iPad-uri, desenează camera de mână în aproximativ două minute și primești aceleași locuri de protecție, verificarea pericolelor și simulatorul de cutremur.
 
 TERMENI ȘI CONFIDENȚIALITATE
 Termeni de utilizare (EULA): https://safezone-ar-app.web.app/eula

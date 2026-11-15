@@ -104,8 +104,9 @@ localized EULA and Privacy Policy links. All of this was pushed with `deliver` a
 - **Build.** The IPA from 10 November (build 1) has no purchase in it. Archive a new build (1.0 (2))
   from this code.
 
-- **iPad screenshots are done** (see "iPad screenshots" below). Only en-US has iPhone screenshots
-  (6.1-inch set); other languages fall back to them.
+- **iPad screenshots are done** (see "iPad screenshots" below). iPhone screenshots exist for en-US
+  and 12 translated languages (see "iPhone screenshots"). he, ro, th, en-GB and en-AU still fall back
+  to the en-US iPhone set.
 - The publisher submits the app for review.
 
 ## iPad screenshots (uploaded 14 November 2026)
@@ -115,3 +116,16 @@ localized EULA and Privacy Policy links. All of this was pushed with `deliver` a
 - **Design:** Canva design "SafeZone AR — iPad App Store screenshots" has one page per language. It matches the iPhone set: white background, orange and black headline, iPad frame with an orange halo.
 - **Files:** `screenshots/ipad-canva/<language>/01-07.png`, plus `overview-1..4.png` contact sheets. The raw simulator captures are in `screenshots/ipad-raw/`. The app UI in the shots is English, except Turkish.
 - **Export:** this Canva plan cannot download PNGs at a custom size. The finals were made from the print-quality PDF (full-resolution images, vector text), rendered at 2× and cut into slides.
+
+## iPhone screenshots (uploaded 15 November 2026)
+
+- **Upload:** 7 screenshots per language in the same iPhone slot as en-US (`APP_IPHONE_61`, 1179×2556, no alpha). The 12 languages are es-MX, fr-FR, ja, tr, pt-BR, ko, it, ar-SA, el, id, zh-Hant and hr. Read back: 7/7, all `COMPLETE`.
+- **Order:** 01 hero, 02 shake test, 03 scan, 04 take cover, 05 fix-it plan, 06 Earthquake Mode, 07 privacy.
+- **Source:** the images were generated in ChatGPT from the `docs/store-art-prompts` prompts, in 12 shared chats, mostly out of order. Each image was placed by its content. `screenshots/iphone/sources.txt` records which chat image fills which slot.
+- **Fitting:** ChatGPT returned 794×1981 (narrower than 1179×2556) and a few 852×1846. Nothing was stretched or cropped.
+  - Every image was scaled uniformly to 2556 tall.
+  - Phone shots: the white side margins continue each row's edge color.
+  - Heroes: the full-bleed photo gets plain white side margins (about 77 px).
+  - The 852×1846 images already had the right shape and were only scaled.
+- **Files:** `screenshots/iphone/<language>/01-07.png`, plus `overview-1..3.png`.
+- **Still missing:** he, ro and th have no iPhone set yet.

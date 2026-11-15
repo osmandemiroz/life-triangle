@@ -43,11 +43,19 @@ struct HomeView: View {
 
                 HStack(spacing: 12) {
                     Button { router.startScan() } label: {
-                        ActionTile(
-                            title: String(localized: "Scan Room"),
-                            subtitle: String(localized: "Walk around with your camera"),
-                            symbol: "camera.viewfinder", tint: .brandOrange
-                        )
+                        if CompatibilityChecker.canScanRooms {
+                            ActionTile(
+                                title: String(localized: "Scan Room"),
+                                subtitle: String(localized: "Walk around with your camera"),
+                                symbol: "camera.viewfinder", tint: .brandOrange
+                            )
+                        } else {
+                            ActionTile(
+                                title: String(localized: "Draw Room"),
+                                subtitle: String(localized: "No LiDAR needed — about 2 minutes"),
+                                symbol: "pencil.and.ruler", tint: .brandOrange
+                            )
+                        }
                     }
                     .buttonStyle(.card)
                     .accessibilityIdentifier("home.scanFirstRoom")
@@ -332,7 +340,7 @@ private struct GettingStartedCard: View {
             }
 
             VStack(spacing: 8) {
-                step(1, String(localized: "Scan a room"), isDone: roomToVerify != nil) { router.startScan() }
+                step(1, CompatibilityChecker.canScanRooms ? String(localized: "Scan a room") : String(localized: "Draw a room"), isDone: roomToVerify != nil) { router.startScan() }
                 step(2, String(localized: "Answer the safety questions"), isDone: hasAnsweredQuestions) {
                     if let roomToVerify {
                         router.push(.verify(roomToVerify))
@@ -394,7 +402,9 @@ struct DemoPickerSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(String(localized: "Try the earthquake simulator"))
                     .font(.title3.weight(.bold))
-                Text(String(localized: "Shake a demo room — no scan needed. Scan your own room to test your real furniture."))
+                Text(CompatibilityChecker.canScanRooms
+                    ? String(localized: "Shake a demo room — no scan needed. Scan your own room to test your real furniture.")
+                    : String(localized: "Shake a demo room — no scan needed. Draw your own room to test your real furniture."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -458,7 +468,7 @@ struct RoomTile: View {
             RoomThumbnail(space: space, cornerRadius: 20)
                 .frame(width: 216, height: 150)
                 .overlay(alignment: .topLeading) {
-                    TagChip(text: space.scanQuality.displayName)
+                    TagChip(text: space.sourceLabel)
                         .background(.regularMaterial, in: .capsule)
                         .padding(10)
                 }
@@ -489,7 +499,7 @@ struct RoomCard: View {
             RoomThumbnail(space: space, cornerRadius: 18)
                 .frame(width: 104, height: 104)
             VStack(alignment: .leading, spacing: 6) {
-                TagChip(text: space.scanQuality.displayName)
+                TagChip(text: space.sourceLabel)
                 Text(space.name)
                     .font(.headline)
                     .foregroundStyle(.primary)

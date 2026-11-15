@@ -68,11 +68,11 @@ struct MyRoomsView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.screenBackground)
-        .screenTitle(String(localized: "My Rooms"), subtitle: spaces.isEmpty ? String(localized: "Your scanned safety maps") : String(localized: "\(spaces.count) saved on this iPhone"))
+        .screenTitle(String(localized: "My Rooms"), subtitle: spaces.isEmpty ? String(localized: "Your rooms' safety maps") : String(localized: "\(spaces.count) saved on this iPhone"))
         .toolbar {
             if !spaces.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(String(localized: "Scan a Room"), systemImage: "plus") { router.startScan() }
+                    Button(AddRoomStyle.title, systemImage: "plus") { router.startScan() }
                 }
             }
         }
@@ -134,13 +134,15 @@ struct MyRoomsView: View {
             VStack(spacing: 6) {
                 Text(String(localized: "No Saved Rooms"))
                     .font(.title3.weight(.bold))
-                Text(String(localized: "Scan a room to save its safety map here. Its 3D model takes the real colors of your furniture."))
+                Text(CompatibilityChecker.canScanRooms
+                    ? String(localized: "Scan a room to save its safety map here. Its 3D model takes the real colors of your furniture.")
+                    : String(localized: "Draw a room to save its safety map here. It takes about two minutes, with no LiDAR needed."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
             Button { router.startScan() } label: {
-                Label(String(localized: "Scan a Room"), systemImage: "camera.viewfinder")
+                Label(AddRoomStyle.title, systemImage: AddRoomStyle.symbol)
             }
             .buttonStyle(.pill(.primary))
             .padding(.top, 4)

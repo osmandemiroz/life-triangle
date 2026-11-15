@@ -4,6 +4,7 @@ SafeZone AR, iPhone veya iPad'inizdeki LiDAR tarayıcıyla odanızı tarar. Penc
 
 ODANIZI TARAYIN
 • Duvarları, pencereleri, kapıları ve mobilyaları haritalayan rehberli LiDAR taraması
+• LiDAR yok mu? Odanızı yaklaşık iki dakikada elle çizin
 • Odanızın gerçek renkleriyle 3D modeli, kat planı ve AR görünümü
 • Önerilen, Olası, İnceleme Gerekli veya Kaçının olarak işaretlenen korunma noktaları; her biri gerekçesiyle birlikte
 • Kameranın değerlendiremediği şeyler için kısa sorular: Masa sağlam mı? Kitaplık duvara sabitlenmiş mi? Televizyon duvara monte mi?
@@ -36,7 +37,7 @@ SINIRLARINI AÇIKÇA BELİRTİR
 SafeZone AR bir odanın içinde olanlara bakar. Binanın yapısını değerlendiremez, hasarı tahmin edemez ve hiçbir nokta için asla güvenlik garantisi vermez. Kabul görmüş Çök, Kapan, Tutun rehberini izleyen bir hazırlık yardımcısıdır.
 
 GEREKSİNİMLER
-Oda taraması için LiDAR tarayıcılı bir iPhone veya iPad gerekir; örneğin iPhone Pro modelleri ve yeni iPad Pro modelleri. Diğer cihazlarda da Deprem Modu'nu, tatbikatı, kontrol listesini, rehberleri ve simülatörün örnek odalarını kullanabilirsiniz.
+Oda taraması için LiDAR tarayıcılı bir iPhone veya iPad gerekir; örneğin iPhone Pro modelleri ve yeni iPad Pro modelleri. Diğer iPhone ve iPad'lerde odanızı yaklaşık iki dakikada elle çizerek aynı korunma noktalarını, tehlike kontrolünü ve deprem simülatörünü kullanabilirsiniz.
 
 KULLANIM KOŞULLARI VE GİZLİLİK
 Kullanım Koşulları (EULA): https://safezone-ar-app.web.app/eula

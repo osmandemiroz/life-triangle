@@ -102,13 +102,18 @@ struct SafetyAnalysisView: View {
                 Menu(String(localized: "More"), systemImage: "ellipsis") {
                     Button(String(localized: "Rename Room"), systemImage: "pencil") { isRenaming = true }
                     Button(String(localized: "Review Scanned Objects"), systemImage: "list.bullet") { router.push(.review(space)) }
-                    Button(String(localized: "Scan Again"), systemImage: "arrow.clockwise") { router.push(.scanSetup) }
+                    if space.isDrawnByHand {
+                        Button(String(localized: "Draw Again"), systemImage: "pencil.and.ruler") { router.push(.drawRoom) }
+                    } else {
+                        Button(String(localized: "Scan Again"), systemImage: "arrow.clockwise") { router.push(.scanSetup) }
+                    }
                     Divider()
                     Button(String(localized: "Delete Room"), systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
                 }
             }
         }
         .task {
+            ReviewPrompt.countOnce(.roomAnalyzed, for: space.id)
             // Rooms saved by an earlier version are re-analyzed with the current rules once per visit.
             guard !didRefresh else { return }
             didRefresh = true

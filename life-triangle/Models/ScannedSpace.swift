@@ -143,6 +143,15 @@ final class ScannedSpace {
     /// True when a world map was captured with the scan, so AR overlays can be aligned to the room.
     var hasARAlignment: Bool { worldMapData != nil }
 
+    /// True for a room drawn by hand on the plan rather than scanned. Release builds create rooms
+    /// only by a LiDAR scan or by drawing, so a room that isn't a LiDAR scan was drawn.
+    var isDrawnByHand: Bool { !isLidarScan }
+
+    /// The tag shown on room cards: how thorough the scan was, or that it was drawn.
+    var sourceLabel: String {
+        isDrawnByHand ? String(localized: "Drawn by Hand") : scanQuality.displayName
+    }
+
     /// Verification questions the Verify screen asks about this room, per object.
     func verificationQuestions(for object: StoredObject) -> [VerificationQuestionKind] {
         switch object.category {

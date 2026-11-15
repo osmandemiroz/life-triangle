@@ -269,7 +269,7 @@ private struct OnboardingCopy: View {
     private var title: String {
         switch beat {
         case .hook: String(localized: "Know where to take cover — before the ground shakes.")
-        case .scan: String(localized: "Walk the room once. Your iPhone maps it.")
+        case .scan: CompatibilityChecker.canScanRooms ? String(localized: "Walk the room once. Your iPhone maps it.") : String(localized: "Draw the room once. Your iPhone maps it.")
         case .shakeTest: String(localized: "Then we shake it — virtually.")
         case .whenItShakes: String(localized: "Drop, Cover, Hold On.")
         case .limits: String(localized: "A preparedness aid, not a guarantee.")
@@ -281,7 +281,9 @@ private struct OnboardingCopy: View {
         case .hook:
             String(localized: "SafeZone AR maps your room, shakes it in a simulation and shows you where to take cover — and what to stay away from.")
         case .scan:
-            String(localized: "Point the camera at the walls and furniture as you go. It takes about five minutes, and the scan never leaves your phone.")
+            CompatibilityChecker.canScanRooms
+                ? String(localized: "Point the camera at the walls and furniture as you go. It takes about five minutes, and the scan never leaves your phone.")
+                : String(localized: "This iPhone has no LiDAR scanner, so you'll draw the room instead: its size, windows, doors and furniture. It takes about two minutes and never leaves your phone.")
         case .shakeTest:
             String(localized: "A physics simulation shows what could tip, slide or fall. You confirm what the camera can't see, like whether the desk is sturdy.")
         case .whenItShakes:

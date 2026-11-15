@@ -16238,6 +16238,756 @@
           }
         }
       }
+    },
+    "Room plan" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oda planı"
+          }
+        }
+      }
+    },
+    "%@ by %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ × %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ by %@"
+          }
+        }
+      }
+    },
+    "Move Left" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola Taşı"
+          }
+        }
+      }
+    },
+    "Move Right" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağa Taşı"
+          }
+        }
+      }
+    },
+    "Move Up" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı Taşı"
+          }
+        }
+      }
+    },
+    "Move Down" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşağı Taşı"
+          }
+        }
+      }
+    },
+    "Windows & Doors" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere ve Kapılar"
+          }
+        }
+      }
+    },
+    "Room Size" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oda Boyutu"
+          }
+        }
+      }
+    },
+    "Save Room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odayı Kaydet"
+          }
+        }
+      }
+    },
+    "No LiDAR needed · about 2 minutes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiDAR gerekmez · yaklaşık 2 dakika"
+          }
+        }
+      }
+    },
+    "Discard this drawing?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu çizim silinsin mi?"
+          }
+        }
+      }
+    },
+    "Discard Drawing" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizimi Sil"
+          }
+        }
+      }
+    },
+    "Keep Drawing" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizmeye Devam Et"
+          }
+        }
+      }
+    },
+    "Name Your Room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanıza Ad Verin"
+          }
+        }
+      }
+    },
+    "Add each piece of furniture, then drag it to where it stands. Tall and heavy pieces matter most." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her mobilyayı ekleyin, sonra durduğu yere sürükleyin. En önemlisi uzun ve ağır olanlar."
+          }
+        }
+      }
+    },
+    "This iPhone has no LiDAR scanner, so draw the room instead. You get the same protection spots, hazard check and earthquake simulator." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu iPhone'da LiDAR tarayıcı yok, bu yüzden odayı çizin. Aynı korunma noktalarını, tehlike kontrolünü ve deprem simülatörünü yine alırsınız."
+          }
+        }
+      }
+    },
+    "Adds it to the plan" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plana ekler"
+          }
+        }
+      }
+    },
+    "Orange pieces are tall and can tip over — add every one you have." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turuncu olanlar uzundur ve devrilebilir — evinizdekilerin hepsini ekleyin."
+          }
+        }
+      }
+    },
+    "Add %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Ekle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add %@"
+          }
+        }
+      }
+    },
+    "Drag windows and doors along the walls to where they are. Glass is a hazard in an earthquake, so add every window." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere ve kapıları duvar boyunca bulundukları yere sürükleyin. Cam depremde tehlikelidir, bu yüzden her pencereyi ekleyin."
+          }
+        }
+      }
+    },
+    "Any window, of any size" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her boyutta pencere"
+          }
+        }
+      }
+    },
+    "A balcony or patio door with glass" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camlı balkon veya teras kapısı"
+          }
+        }
+      }
+    },
+    "A solid door" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camsız kapı"
+          }
+        }
+      }
+    },
+    "Length" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzunluk"
+          }
+        }
+      }
+    },
+    "Ceiling Height" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavan Yüksekliği"
+          }
+        }
+      }
+    },
+    "No tape measure? Walk along each wall and count your steps — one normal step is roughly 0.7 m. Close enough is fine." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metreniz yok mu? Her duvar boyunca yürüyüp adımlarınızı sayın — normal bir adım yaklaşık 0,7 m'dir. Aşağı yukarı doğru olması yeterli."
+          }
+        }
+      }
+    },
+    "Turn" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Döndür"
+          }
+        }
+      }
+    },
+    "Add Another" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Tane Daha"
+          }
+        }
+      }
+    },
+    "Delete %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sil: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %@"
+          }
+        }
+      }
+    },
+    "Drag it on the plan to where it stands. It snaps flush when you drop it near a wall." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan üzerinde durduğu yere sürükleyin. Bir duvarın yakınına bıraktığınızda duvara yaslanır."
+          }
+        }
+      }
+    },
+    "Drag it along the walls to where it is." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvar boyunca bulunduğu yere sürükleyin."
+          }
+        }
+      }
+    },
+    "Glass Door" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cam Kapı"
+          }
+        }
+      }
+    },
+    "Double Bed" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çift Kişilik Yatak"
+          }
+        }
+      }
+    },
+    "Single Bed" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek Kişilik Yatak"
+          }
+        }
+      }
+    },
+    "Dresser" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şifonyer"
+          }
+        }
+      }
+    },
+    "Dining Table" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemek Masası"
+          }
+        }
+      }
+    },
+    "Coffee Table" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpa"
+          }
+        }
+      }
+    },
+    "Armchair" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekli Koltuk"
+          }
+        }
+      }
+    },
+    "TV on a Stand" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV Ünitesi ve TV"
+          }
+        }
+      }
+    },
+    "Wall-Mounted TV" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvara Asılı TV"
+          }
+        }
+      }
+    },
+    "Picture or Wall Shelf" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tablo veya Duvar Rafı"
+          }
+        }
+      }
+    },
+    "Floor Lamp" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lambader"
+          }
+        }
+      }
+    },
+    "Draw Room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oda Çiz"
+          }
+        }
+      }
+    },
+    "No LiDAR needed — about 2 minutes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LiDAR gerekmez — yaklaşık 2 dakika"
+          }
+        }
+      }
+    },
+    "Draw a room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir oda çizin"
+          }
+        }
+      }
+    },
+    "Shake a demo room — no scan needed. Draw your own room to test your real furniture." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Örnek bir odayı sallayın — tarama gerekmez. Gerçek mobilyalarınızı test etmek için kendi odanızı çizin."
+          }
+        }
+      }
+    },
+    "Your rooms' safety maps" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odalarınızın güvenlik haritaları"
+          }
+        }
+      }
+    },
+    "Draw a room to save its safety map here. It takes about two minutes, with no LiDAR needed." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenlik haritasını buraya kaydetmek için bir oda çizin. Yaklaşık iki dakika sürer, LiDAR gerekmez."
+          }
+        }
+      }
+    },
+    "Draw the room once. Your iPhone maps it." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odayı bir kez çizin. iPhone'unuz haritasını çıkarsın."
+          }
+        }
+      }
+    },
+    "This iPhone has no LiDAR scanner, so you'll draw the room instead: its size, windows, doors and furniture. It takes about two minutes and never leaves your phone." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu iPhone'da LiDAR tarayıcı yok, bu yüzden odayı çizeceksiniz: boyutunu, pencerelerini, kapılarını ve mobilyalarını. Yaklaşık iki dakika sürer ve telefonunuzdan hiç çıkmaz."
+          }
+        }
+      }
+    },
+    "Invite Your Family to Practice" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ailenizi Tatbikata Davet Edin"
+          }
+        }
+      }
+    },
+    "Earthquake fix-it list from SafeZone AR: %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR deprem önlem listesi: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake fix-it list from SafeZone AR: %@"
+          }
+        }
+      }
+    },
+    "Check your own room for free: %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi odanızı ücretsiz kontrol edin: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your own room for free: %@"
+          }
+        }
+      }
+    },
+    "Drawn by you" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sizin çiziminiz"
+          }
+        }
+      }
+    },
+    "Sizes and positions are as you drew them, so the safety map is only as complete as the drawing." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyutlar ve konumlar sizin çizdiğiniz gibidir; güvenlik haritası ancak çizim kadar eksiksiz olur."
+          }
+        }
+      }
+    },
+    "Here's the room you drew. Tap anything to change what it is. Forgot something heavy? Add it as a hazard in the next step." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizdiğiniz oda bu. Türünü değiştirmek için herhangi bir şeye dokunun. Ağır bir şeyi mi unuttunuz? Sonraki adımda tehlike olarak ekleyin."
+          }
+        }
+      }
+    },
+    "Check your room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odanızı kontrol edin"
+          }
+        }
+      }
+    },
+    "Source" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak"
+          }
+        }
+      }
+    },
+    "Review the drawing" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çizimi gözden geçirin"
+          }
+        }
+      }
+    },
+    "Draw Again" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Çiz"
+          }
+        }
+      }
+    },
+    "About 2 minutes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık 2 dakika"
+          }
+        }
+      }
+    },
+    "Draw the Room Instead" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunun Yerine Odayı Çiz"
+          }
+        }
+      }
+    },
+    "Draw your room instead" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunun yerine odanızı çizin"
+          }
+        }
+      }
+    },
+    "3D scanning needs a LiDAR scanner, which only Pro iPhones and iPads have. On this device, draw the room in about two minutes: set its size, add the windows, doors and furniture. You get the same protection spots, hazard check and earthquake simulator." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3B tarama için LiDAR tarayıcı gerekir; bu yalnızca Pro iPhone ve iPad modellerinde bulunur. Bu cihazda odayı yaklaşık iki dakikada çizin: boyutunu ayarlayın, pencereleri, kapıları ve mobilyaları ekleyin. Aynı korunma noktalarını, tehlike kontrolünü ve deprem simülatörünü yine alırsınız."
+          }
+        }
+      }
+    },
+    "Rate SafeZone AR" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR'ı Değerlendir"
+          }
+        }
+      }
+    },
+    "Share with Family and Friends" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aile ve Arkadaşlarla Paylaş"
+          }
+        }
+      }
+    },
+    "Support SafeZone AR" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR'a Destek Olun"
+          }
+        }
+      }
+    },
+    "A rating helps other people find the app before the next earthquake." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değerlendirmeniz, başkalarının uygulamayı bir sonraki depremden önce bulmasına yardımcı olur."
+          }
+        }
+      }
+    },
+    "Drawn by Hand" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle Çizildi"
+          }
+        }
+      }
+    },
+    "Draw a Room" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Oda Çiz"
+          }
+        }
+      }
+    },
+    "I checked where to take cover in my room with SafeZone AR. Check yours before the next earthquake — it's free." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR ile odamda nerede korunacağımı kontrol ettim. Bir sonraki depremden önce sen de kendi odanı kontrol et — ücretsiz."
+          }
+        }
+      }
+    },
+    "I just practiced Drop, Cover, Hold On with SafeZone AR. It takes a minute — let's all practice before the next earthquake." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR ile Çök, Kapan, Tutun tatbikatı yaptım. Bir dakika sürüyor — bir sonraki depremden önce hep birlikte tatbikat yapalım."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -26,6 +26,7 @@ struct CompatibilityCheckView: View {
                         FlowStepHeader(step: .scan, subtitle: String(localized: "A quick walk around the room. Here's how to get a good scan."))
                         tipsCard
                         permissionAndStart(summary)
+                        drawInsteadButton
                     } else {
                         limitedMode(summary)
                     }
@@ -39,7 +40,7 @@ struct CompatibilityCheckView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.screenBackground)
-        .screenTitle(String(localized: "Scan a Room"), subtitle: String(localized: "About 1–3 minutes"))
+        .screenTitle(AddRoomStyle.title, subtitle: CompatibilityChecker.canScanRooms ? String(localized: "About 1–3 minutes") : String(localized: "About 2 minutes"))
         .task { refresh() }
         .onChange(of: scenePhase) { _, phase in
             // The user may have just granted camera access in the Settings app.
@@ -115,19 +116,32 @@ struct CompatibilityCheckView: View {
         .accessibilityIdentifier("scanSetup.start")
     }
 
+    /// For anyone who can't walk the room or would rather not use the camera.
+    private var drawInsteadButton: some View {
+        Button { router.push(.drawRoom) } label: {
+            Label(String(localized: "Draw the Room Instead"), systemImage: "pencil.and.ruler")
+        }
+        .buttonStyle(.pill(.tonal))
+    }
+
     // MARK: Limited mode
 
     private func limitedMode(_ summary: DeviceCapabilitySummary) -> some View {
         VStack(alignment: .leading, spacing: 20) {
             SafetyCard {
                 VStack(alignment: .leading, spacing: 12) {
-                    Label(String(localized: "Limited Safety Mode"), systemImage: "exclamationmark.triangle.fill")
+                    Label(String(localized: "Draw your room instead"), systemImage: "pencil.and.ruler")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(Color.safeAmber)
-                    Text(String(localized: "Room scanning needs an iPhone or iPad with a LiDAR scanner, such as an iPhone Pro. This device doesn't have one, so SafeZone AR won't guess — it would be less accurate and could mislead you."))
+                        .foregroundStyle(Color.brandOrangeText)
+                    Text(String(localized: "3D scanning needs a LiDAR scanner, which only Pro iPhones and iPads have. On this device, draw the room in about two minutes: set its size, add the windows, doors and furniture. You get the same protection spots, hazard check and earthquake simulator."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    Button { router.push(.drawRoom) } label: {
+                        Label(String(localized: "Draw a Room"), systemImage: "pencil.and.ruler")
+                    }
+                    .buttonStyle(.pill(.brand))
+                    .accessibilityIdentifier("scanSetup.draw")
                     checkRow(String(localized: "LiDAR sensor"), summary.isLidarAvailable)
                     checkRow(String(localized: "RoomPlan support"), summary.isRoomPlanSupported)
                 }

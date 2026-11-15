@@ -4,6 +4,7 @@ SafeZone AR skenira tvoju sobu LiDAR skenerom na tvom iPhoneu ili iPadu. Pronala
 
 SKENIRAJ SVOJU SOBU
 • Vođeno LiDAR skeniranje koje mapira zidove, prozore, vrata i namještaj
+• Nemaš LiDAR? Nacrtaj sobu ručno za otprilike dvije minute
 • 3D model sobe u njezinim stvarnim bojama, tlocrt i AR prikaz
 • Mjesta zaštite označena kao Preporučeno, Moguće, Za provjeru ili Izbjegavaj, svako s obrazloženjem
 • Kratka pitanja o onome što kamera ne može procijeniti: Je li stol čvrst? Je li polica za knjige pričvršćena za zid? Je li televizor montiran na zid?
@@ -36,7 +37,7 @@ ISKRENO O OGRANIČENJIMA
 SafeZone AR promatra ono što je unutar sobe. Ne može procijeniti konstrukciju zgrade niti predvidjeti štetu i nikad ne proglašava neko mjesto zajamčeno sigurnim. To je pomagalo za pripravnost koje slijedi ustaljene smjernice „Sagni se, pokrij se, drži se”.
 
 ZAHTJEVI
-Za skeniranje soba potreban je iPhone ili iPad s LiDAR skenerom, primjerice modeli iPhone Pro i noviji modeli iPad Pro. Na ostalim uređajima i dalje možeš koristiti način rada Potres, vježbu, popis, vodiče i demo sobe simulatora.
+Za skeniranje soba potreban je iPhone ili iPad s LiDAR skenerom, primjerice modeli iPhone Pro i noviji modeli iPad Pro. Na ostalim iPhoneima i iPadima sobu možeš ručno nacrtati za otprilike dvije minute i dobiti ista mjesta zaštite, provjeru opasnosti i simulator potresa.
 
 UVJETI I PRIVATNOST
 Uvjeti korištenja (EULA): https://safezone-ar-app.web.app/eula

@@ -92,4 +92,6 @@ enum LaunchArgument {
     static let proUnlocked = "-proUnlocked"
     /// DEBUG: uses the App Store sandbox instead of RevenueCat's Test Store.
     static let revenueCatAppStore = "-revenueCatAppStore"
+    /// DEBUG: acts as if this device had no LiDAR scanner, so rooms are drawn by hand.
+    static let drawRooms = "-drawRooms"
 }

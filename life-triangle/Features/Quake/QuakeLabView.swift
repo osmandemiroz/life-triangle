@@ -98,6 +98,10 @@ struct QuakeLabView: View {
         .statusBarHidden(model.phase == .playing)
         .onAppear { model.reduceMotion = reduceMotion }
         .onChange(of: reduceMotion) { model.reduceMotion = reduceMotion }
+        .onChange(of: model.phase) { oldPhase, phase in
+            // A run that was watched to the end, not saved results being reopened.
+            if oldPhase == .playing && phase == .results && !model.isDemo { ReviewPrompt.count(.simulationFinished) }
+        }
         .task {
             model.onReport = { report in save(report) }
             if startsWithResults {

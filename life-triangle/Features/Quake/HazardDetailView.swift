@@ -340,6 +340,7 @@ struct HazardDetailView: View {
         guard let space else { return }
         let task = space.fixItTask(for: hazard.id, fix: fix) ?? RoomPersistenceService.addFix(fix, for: hazard.id, to: space, context: modelContext)
         RoomPersistenceService.setFixDone(task, done: !task.isDone, in: space, context: modelContext)
+        if task.isDone { ReviewPrompt.count(.fixCompleted) }
     }
 }
 

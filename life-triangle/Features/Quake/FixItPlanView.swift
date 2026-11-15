@@ -9,10 +9,12 @@
 //
 
 import SwiftData
+import StoreKit
 import SwiftUI
 
 struct FixItPlanView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.requestReview) private var requestReview
     @Query(sort: \ScannedSpace.updatedAt, order: .reverse) private var spaces: [ScannedSpace]
 
     @State private var withPlanDone: [UUID: HazardBand] = [:]
@@ -99,6 +101,7 @@ struct FixItPlanView: View {
     private func toggle(_ task: FixItTask, in room: ScannedSpace) {
         let done = !task.isDone
         RoomPersistenceService.setFixDone(task, done: done, in: room, context: modelContext)
+        if done { ReviewPrompt.record(.fixCompleted, using: requestReview) }
         if done && room.fixItTasks.allSatisfy(\.isDone) {
             completedRoomName = room.name
         }
@@ -313,6 +316,7 @@ private struct ShoppingListSection: View {
     }
 
     private var listText: String {
-        shoppingItems.map { $0.count > 1 ? "• \($0.name) ×\($0.count)" : "• \($0.name)" }.joined(separator: "\n")
+        let list = shoppingItems.map { $0.count > 1 ? "• \($0.name) ×\($0.count)" : "• \($0.name)" }.joined(separator: "\n")
+        return list + "\n\n" + String(localized: "Earthquake fix-it list from SafeZone AR: \(AppLinks.appStore.absoluteString)")
     }
 }

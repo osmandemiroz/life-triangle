@@ -73,6 +73,8 @@ struct EarthquakeModeView: View {
         }
         .environment(\.colorScheme, .dark)
         .onAppear {
+            // It may be a real earthquake: no rating prompts for a few days.
+            ReviewPrompt.noteEarthquakeModeOpened()
             UIApplication.shared.isIdleTimerDisabled = true
             HapticsService.shared.playCriticalPulse()
             AccessibilityNotification.Announcement(String(localized: "Drop, Cover, and Hold On. Protect your head and neck.")).post()

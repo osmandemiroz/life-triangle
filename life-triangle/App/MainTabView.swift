@@ -129,7 +129,7 @@ struct AppDock: View {
         Button {
             withAnimation(.lively) { router.startScan() }
         } label: {
-            Image(systemName: "viewfinder")
+            Image(systemName: CompatibilityChecker.canScanRooms ? "viewfinder" : "pencil.and.ruler")
                 .font(.system(size: 21, weight: .bold))
                 .foregroundStyle(.white)
                 .frame(width: 56, height: 56)
@@ -138,7 +138,7 @@ struct AppDock: View {
                 .contentShape(.circle)
         }
         .buttonStyle(.card)
-        .accessibilityLabel(String(localized: "Scan a Room"))
+        .accessibilityLabel(AddRoomStyle.title)
         .accessibilityIdentifier("dock.scan")
     }
 }

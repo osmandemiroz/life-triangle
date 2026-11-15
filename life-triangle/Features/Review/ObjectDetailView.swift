@@ -60,17 +60,25 @@ struct ObjectDetailView: View {
                     LabeledContent(String(localized: "Height"), value: measurement(object.footprint.verticalExtent))
                 }
 
-                Section {
-                    LabeledContent(String(localized: "Confidence"), value: object.confidence.displayName)
-                    if object.confidence == .low {
-                        Label(String(localized: "The scan wasn't sure about this object. Check that the type is right."), systemImage: "questionmark.circle.fill")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.safeAmber)
+                if space.isDrawnByHand {
+                    Section {
+                        Label(String(localized: "Drawn by you"), systemImage: "pencil.and.ruler")
+                    } footer: {
+                        Text(String(localized: "Sizes and positions are as you drew them, so the safety map is only as complete as the drawing."))
                     }
-                } header: {
-                    Text(String(localized: "Detection"))
-                } footer: {
-                    Text(String(localized: "Detection confidence describes how sure the scan is about what this object is. It is not a safety score."))
+                } else {
+                    Section {
+                        LabeledContent(String(localized: "Confidence"), value: object.confidence.displayName)
+                        if object.confidence == .low {
+                            Label(String(localized: "The scan wasn't sure about this object. Check that the type is right."), systemImage: "questionmark.circle.fill")
+                                .font(.subheadline)
+                                .foregroundStyle(Color.safeAmber)
+                        }
+                    } header: {
+                        Text(String(localized: "Detection"))
+                    } footer: {
+                        Text(String(localized: "Detection confidence describes how sure the scan is about what this object is. It is not a safety score."))
+                    }
                 }
             }
             .scrollContentBackground(.hidden)

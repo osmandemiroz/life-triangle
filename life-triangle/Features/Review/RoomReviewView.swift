@@ -36,9 +36,11 @@ struct RoomReviewView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                let intro = String(localized: "Make sure the furniture was recognized correctly. Tap anything that's wrong to fix it.")
+                let intro = space.isDrawnByHand
+                    ? String(localized: "Here's the room you drew. Tap anything to change what it is. Forgot something heavy? Add it as a hazard in the next step.")
+                    : String(localized: "Make sure the furniture was recognized correctly. Tap anything that's wrong to fix it.")
                 if router.isInScanFlow(space) {
-                    FlowStepHeader(step: .review, subtitle: intro)
+                    FlowStepHeader(step: .review, title: space.isDrawnByHand ? String(localized: "Check your room") : nil, subtitle: intro)
                 } else {
                     Text(intro)
                         .font(.subheadline)
@@ -46,7 +48,7 @@ struct RoomReviewView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                if space.scanQuality.suggestsRescan {
+                if !space.isDrawnByHand && space.scanQuality.suggestsRescan {
                     rescanCard
                 }
 
@@ -91,14 +93,18 @@ struct RoomReviewView: View {
                 MeasuredColorsCard(space: space)
 
                 HStack(spacing: 10) {
-                    summaryStat(String(localized: "Quality"), space.scanQuality.displayName, symbol: "checkmark.seal")
+                    if space.isDrawnByHand {
+                        summaryStat(String(localized: "Source"), space.sourceLabel, symbol: "pencil.and.ruler")
+                    } else {
+                        summaryStat(String(localized: "Quality"), space.scanQuality.displayName, symbol: "checkmark.seal")
+                    }
                     summaryStat(String(localized: "Walls"), space.sortedWalls.count.formatted(), symbol: "square.split.2x1")
                     summaryStat(String(localized: "Objects"), space.objects.count.formatted(), symbol: "sofa")
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(String(localized: "Scan Summary"))
 
-                SectionTitle(title: String(localized: "Detected Objects"), trailing: space.objects.isEmpty ? nil : space.objects.count.formatted())
+                SectionTitle(title: space.isDrawnByHand ? String(localized: "Furniture") : String(localized: "Detected Objects"), trailing: space.objects.isEmpty ? nil : space.objects.count.formatted())
 
                 if space.objects.isEmpty {
                     Text(String(localized: "No furniture was recognized. That's fine for an empty room — otherwise, try scanning again more slowly."))
@@ -130,7 +136,7 @@ struct RoomReviewView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.screenBackground)
-        .screenTitle(space.name, subtitle: String(localized: "Review the scan"))
+        .screenTitle(space.name, subtitle: space.isDrawnByHand ? String(localized: "Review the drawing") : String(localized: "Review the scan"))
         .sheet(item: $selectedObject) { object in
             ObjectDetailView(space: space, object: object)
         }

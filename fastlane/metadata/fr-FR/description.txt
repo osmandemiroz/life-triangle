@@ -36,7 +36,7 @@ TRANSPARENT SUR SES LIMITES
 SafeZone AR examine ce qui se trouve à l'intérieur d'une pièce. Il ne peut pas évaluer la structure d'un bâtiment ni prédire des dégâts, et il ne garantit jamais qu'un endroit est sûr. C'est une aide à la préparation qui suit les consignes reconnues Baissez-vous, Abritez-vous, Agrippez-vous.
 
 CONFIGURATION REQUISE
-Le scan d'une pièce nécessite un iPhone ou un iPad doté d'un scanner LiDAR, comme les modèles iPhone Pro et les modèles iPad Pro récents. Sur les autres appareils, vous pouvez quand même utiliser le Mode Séisme, l'exercice, la liste de contrôle, les guides et les pièces de démonstration du simulateur. L'interface de l'app est en anglais et en turc.
+Le scan d'une pièce nécessite un iPhone ou un iPad doté d'un scanner LiDAR, comme les modèles iPhone Pro et les modèles iPad Pro récents. Sur les autres iPhone et iPad, dessinez votre pièce à la main en deux minutes environ : mêmes points de protection, repérage des dangers et simulateur de séisme. L'interface de l'app est en anglais et en turc.
 
 CONDITIONS ET CONFIDENTIALITÉ
 Conditions d'utilisation (EULA) : https://safezone-ar-app.web.app/eula

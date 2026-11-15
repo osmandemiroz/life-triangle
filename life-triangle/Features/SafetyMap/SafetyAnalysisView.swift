@@ -433,7 +433,7 @@ private struct RoomHeroHeader: View {
             .frame(height: 210)
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 6) {
-                    TagChip(text: space.scanQuality.displayName, tint: .white)
+                    TagChip(text: space.sourceLabel, tint: .white)
                     Text(space.name)
                         .font(.title2.weight(.bold))
                         .foregroundStyle(.white)

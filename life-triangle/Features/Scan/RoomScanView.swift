@@ -222,8 +222,9 @@ struct RoomScanView: View {
     }
 }
 
-/// Asked right after scanning, while the user still knows which room they're in.
-private struct NameRoomSheet: View {
+/// Asked right after scanning (or drawing), while the user still knows which room they're in.
+struct NameRoomSheet: View {
+    var title = String(localized: "Scan Complete")
     var suggestedName: String?
     var onSave: (String) async -> Void
     @State private var name = ""
@@ -245,7 +246,7 @@ private struct NameRoomSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .screenTitle(String(localized: "Scan Complete"))
+            .screenTitle(title)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {

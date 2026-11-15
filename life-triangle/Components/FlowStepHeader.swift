@@ -26,6 +26,8 @@ enum ScanFlowStep: Int, CaseIterable {
 
 struct FlowStepHeader: View {
     let step: ScanFlowStep
+    /// Replaces the step's usual title, e.g. for a room that was drawn rather than scanned.
+    var title: String?
     var subtitle: String?
 
     /// Fills in up to the current step once the screen is on screen, so moving forward feels like progress.
@@ -50,7 +52,7 @@ struct FlowStepHeader: View {
                 }
             }
             TagChip(text: String(localized: "Step \(step.rawValue) of \(ScanFlowStep.allCases.count)"), tint: .brandOrange)
-            Text(step.title)
+            Text(title ?? step.title)
                 .font(.title2.weight(.bold))
             if let subtitle {
                 Text(subtitle)

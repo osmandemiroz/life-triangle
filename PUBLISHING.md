@@ -84,20 +84,34 @@ In App Store Connect, all 16 locales have the Privacy Policy URL, Support URL an
 localized EULA and Privacy Policy links. All of this was pushed with `deliver` and read back on 13 November
 2026 with 0 mismatches.
 
+## App Store settings (set 13 November 2026)
+
+| | |
+|---|---|
+| Categories | Primary **Utilities** (matches `LSApplicationCategoryType`), secondary **Education** |
+| Age rating | **4+**: every questionnaire answer is No/None, and there is no override |
+| App Privacy | Published as one data type: Purchases → Purchase History, used for App Functionality, not linked to the user, not used for tracking. This matches RevenueCat's privacy manifest and the privacy policy. |
+| Server notifications | Production and sandbox URLs both point to RevenueCat's Apple notification URL (Version 2). |
+
 ## Before review
 
 - **SafeZone Pro must go with the app version.** Apple requires the first non-consumable to be
-  submitted with a new app version: upload the in-app purchase's review screenshot (the SafeZone Pro
-  screen, Settings → SafeZone Pro), then on the 1.0 version page add it under In-App Purchases
-  before submitting.
+  submitted with a new app version. Its review screenshot (`screenshots/review/safezone-pro-paywall.png`)
+  was uploaded on 13 November 2026, and the purchase is Ready to Submit. On the 1.0 version page, add it
+  under In-App Purchases before submitting.
 - **Paid Applications agreement.** It must be active in Business for the purchase to be sold.
-- **App Privacy.** Because of RevenueCat, the App Privacy answers are no longer "Data Not
-  Collected": declare Purchases → Purchase History, used for App Functionality, not linked to the
-  user, not used for tracking (this matches RevenueCat's privacy manifest).
+- **Content Rights.** Still to answer in App Information ("Set Up Content Rights Information").
 - **Build.** The IPA from 10 November (build 1) has no purchase in it. Archive a new build (1.0 (2))
   from this code.
 
-- Because iPad is supported, App Store Connect needs 13-inch iPad screenshots as well as
-  the iPhone ones (`docs/app-store-screenshot-prompts.md`). Setting
-  `TARGETED_DEVICE_FAMILY = 1` would make the app iPhone-only, like FREQ.
+- **iPad screenshots are done** (see "iPad screenshots" below). Only en-US has iPhone screenshots
+  (6.1-inch set); other languages fall back to them.
 - The publisher submits the app for review.
+
+## iPad screenshots (uploaded 14 November 2026)
+
+- **Upload:** 7 screenshots per listing in the 13-inch iPad slot (`APP_IPAD_PRO_3GEN_129`, 2064×2752, no alpha) for all 18 localizations of version 1.0. Read back: 7/7, all `COMPLETE`.
+- **Languages:** en-US, en-GB and en-AU share the English set. Every other listing has its own translated headlines.
+- **Design:** Canva design "SafeZone AR — iPad App Store screenshots" has one page per language. It matches the iPhone set: white background, orange and black headline, iPad frame with an orange halo.
+- **Files:** `screenshots/ipad-canva/<language>/01-07.png`, plus `overview-1..4.png` contact sheets. The raw simulator captures are in `screenshots/ipad-raw/`. The app UI in the shots is English, except Turkish.
+- **Export:** this Canva plan cannot download PNGs at a custom size. The finals were made from the print-quality PDF (full-resolution images, vector text), rendered at 2× and cut into slides.

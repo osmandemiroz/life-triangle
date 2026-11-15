@@ -4,6 +4,7 @@ SafeZone AR scans your room with the LiDAR scanner on your iPhone or iPad. It fi
 
 SCAN YOUR ROOM
 • Guided LiDAR scan that maps walls, windows, doors and furniture
+• No LiDAR? Draw the room by hand in about two minutes instead
 • A 3D model of your room in its real colours, a floor plan and an AR view
 • Protection spots marked Recommended, Potential, Needs Review or Avoid, each with the reasons behind it
 • Quick questions for what a camera can't judge: Is the table sturdy? Is the bookcase anchored? Is the TV wall-mounted?
@@ -36,7 +37,7 @@ HONEST ABOUT LIMITS
 SafeZone AR looks at what is inside a room. It cannot assess a building's structure or predict damage, and it never calls a spot guaranteed safe. It is a preparedness aid that follows established Drop, Cover, Hold On guidance.
 
 REQUIREMENTS
-Room scanning needs an iPhone or iPad with a LiDAR scanner, such as iPhone Pro models and recent iPad Pro models. On other devices you can still use Earthquake Mode, the drill, the checklist, the guides and the simulator's demo rooms.
+Room scanning needs an iPhone or iPad with a LiDAR scanner, such as iPhone Pro models and recent iPad Pro models. On other iPhones and iPads, draw your room by hand in about two minutes and get the same protection spots, hazard check and earthquake simulator.
 
 TERMS AND PRIVACY
 Terms of Use (EULA): https://safezone-ar-app.web.app/eula

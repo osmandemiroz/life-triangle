@@ -4,6 +4,7 @@ SafeZone AR escanea tu cuarto con el escáner LiDAR de tu iPhone o iPad. Encuent
 
 ESCANEA TU CUARTO
 • Escaneo LiDAR guiado que mapea paredes, ventanas, puertas y muebles
+• ¿Sin LiDAR? Dibuja tu cuarto a mano en unos dos minutos
 • Un modelo 3D de tu cuarto con sus colores reales, un plano y una vista AR
 • Puntos de protección marcados como Recomendado, Posible, Por revisar o Evitar, cada uno con sus razones
 • Preguntas rápidas sobre lo que una cámara no puede juzgar: ¿La mesa es firme? ¿El librero está anclado? ¿La tele está fija en la pared?
@@ -36,7 +37,7 @@ TRANSPARENCIA SOBRE SUS LÍMITES
 SafeZone AR analiza lo que hay dentro de un cuarto. No puede evaluar la estructura de un edificio ni predecir daños, y nunca garantiza que un lugar sea seguro. Es una herramienta de preparación que sigue las recomendaciones establecidas de Agáchate, Cúbrete y Sujétate.
 
 REQUISITOS
-El escaneo de cuartos requiere un iPhone o iPad con escáner LiDAR, como los modelos iPhone Pro y los modelos iPad Pro recientes. En otros dispositivos puedes seguir usando el Modo Sismo, el simulacro, la lista para después del temblor, las guías y los cuartos de demostración del simulador.
+El escaneo de cuartos requiere un iPhone o iPad con escáner LiDAR, como los modelos iPhone Pro y los modelos iPad Pro recientes. En otros iPhone y iPad, dibuja tu cuarto a mano en unos dos minutos y obtén los mismos puntos de protección, la revisión de peligros y el simulador de sismos.
 
 TÉRMINOS Y PRIVACIDAD
 Términos de uso (EULA): https://safezone-ar-app.web.app/eula

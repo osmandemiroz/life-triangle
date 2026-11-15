@@ -1,0 +1,14 @@
+# Source of each iPhone screenshot (ChatGPT share link id / image number in that chat)
+# slots: 01 hero, 02 shake test, 03 scan, 04 take cover, 05 fix-it plan, 06 earthquake mode, 07 privacy
+es-MX 9e6a-x/02 a01b-es/03 a01b-es/04 a01b-es/05 a01b-es/06 a01b-es/07 a01b-es/02
+fr-FR 9e6a-x/01 9e6a-x/03 9e6a-x/04 9e6a-x/05 9e6a-x/06 9e6a-x/07 9e6a-x/08
+ja a288-ja/01 a288-ja/04 a288-ja/03 a288-ja/06 a288-ja/07 a288-ja/08 a288-ja/02
+tr a43e-tr/04 a43e-tr/02 a43e-tr/03 a43e-tr/05 a43e-tr/06 a43e-tr/07 a43e-tr/01
+pt-BR a601-pt/01 a601-pt/03 a601-pt/05 a601-pt/04 a601-pt/06 a601-pt/07 a601-pt/02
+ko a816-ko/01 a816-ko/04 a816-ko/05 a816-ko/06 a816-ko/07 a816-ko/09 a816-ko/02
+it a9f6-it/01 a9f6-it/02 a9f6-it/04 a9f6-it/05 a9f6-it/06 a9f6-it/07 a9f6-it/03
+ar-SA abaa-ar/01 abaa-ar/04 abaa-ar/03 abaa-ar/05 abaa-ar/06 abaa-ar/07 abaa-ar/02
+el ad73-el/01 ad73-el/03 ad73-el/04 ad73-el/05 ad73-el/06 ad73-el/07 ad73-el/02
+id af4d-id/03 af4d-id/02 af4d-id/05 af4d-id/04 af4d-id/06 af4d-id/07 af4d-id/01
+zh-Hant b1c6-zh/01 b1c6-zh/03 b1c6-zh/05 b1c6-zh/06 b1c6-zh/07 b1c6-zh/08 b1c6-zh/02
+hr b3a9-hr/02 b3a9-hr/03 b3a9-hr/05 b3a9-hr/06 b3a9-hr/07 b3a9-hr/08 b3a9-hr/01

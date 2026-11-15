@@ -12,6 +12,7 @@ import SwiftUI
 enum Route: Hashable {
     case scanSetup
     case scan
+    case drawRoom
     case review(ScannedSpace)
     case verify(ScannedSpace)
     case results(ScannedSpace)
@@ -100,10 +101,11 @@ final class AppRouter {
         path.removeAll()
     }
 
-    /// Starts a new scan from anywhere: it happens in the Rooms tab, where the room will be saved.
+    /// Adds a room from anywhere: it happens in the Rooms tab, where the room will be saved. Devices
+    /// with LiDAR scan it; the rest go straight to drawing it.
     func startScan() {
         selectedTab = .rooms
-        paths[.rooms] = [.scanSetup]
+        paths[.rooms] = [CompatibilityChecker.canScanRooms ? .scanSetup : .drawRoom]
     }
 
     /// After a scan is saved, the scanning screens are dropped so Back from Review returns home
@@ -198,6 +200,7 @@ private struct RouteView: View {
             switch route {
             case .scanSetup: CompatibilityCheckView()
             case .scan: RoomScanView()
+            case .drawRoom: DrawRoomView()
             case .review(let space): RoomReviewView(space: space)
             case .verify(let space): VerifyHazardsView(space: space)
             case .results(let space): SafetyAnalysisView(space: space)

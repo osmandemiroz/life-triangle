@@ -37,6 +37,23 @@ struct SettingsView: View {
                 Text(String(localized: "Earthquake Mode and every room's protection spots are always free."))
             }
 
+            Section {
+                Link(destination: AppLinks.writeReview) {
+                    Label(String(localized: "Rate SafeZone AR"), systemImage: "star.bubble")
+                }
+                ShareLink(
+                    item: AppLinks.appStore,
+                    subject: Text(String(localized: "SafeZone AR")),
+                    message: Text(AppShareMessage.general)
+                ) {
+                    Label(String(localized: "Share with Family and Friends"), systemImage: "square.and.arrow.up")
+                }
+            } header: {
+                Text(String(localized: "Support SafeZone AR"))
+            } footer: {
+                Text(String(localized: "A rating helps other people find the app before the next earthquake."))
+            }
+
             Section(String(localized: "Help")) {
                 Button { router.push(.howToUse) } label: {
                     Label(String(localized: "How to Use"), systemImage: "questionmark.circle")

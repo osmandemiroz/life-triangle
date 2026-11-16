@@ -146,7 +146,7 @@ struct VerifyHazardsView: View {
 
     @ViewBuilder
     private var markersSection: some View {
-        SectionTitle(title: String(localized: "Anything the scan missed?"))
+        SectionTitle(title: space.isDrawnByHand ? String(localized: "Anything else to add?") : String(localized: "Anything the scan missed?"))
         let isARAvailable = CompatibilityChecker.isWorldTrackingSupported && space.hasARAlignment
         VStack(spacing: 12) {
             Button { markerSheet = .hazard } label: {
@@ -166,10 +166,8 @@ struct VerifyHazardsView: View {
             }
             .buttonStyle(.card)
         }
-        .disabled(!isARAvailable)
-        .opacity(isARAvailable ? 1 : 0.5)
         if !isARAvailable {
-            Text(String(localized: "Marking in AR needs a LiDAR device and a room scanned with this version of the app."))
+            Text(String(localized: "You'll mark them on the floor plan."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

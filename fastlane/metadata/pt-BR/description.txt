@@ -37,7 +37,7 @@ TRANSPARENTE SOBRE OS LIMITES
 O SafeZone AR analisa o que há dentro de um cômodo. Ele não consegue avaliar a estrutura de um prédio nem prever danos, e nunca garante que um lugar seja seguro. É uma ajuda de preparação que segue a orientação consagrada Abaixe-se, Proteja-se e Segure-se.
 
 REQUISITOS
-O escaneamento de cômodos exige um iPhone ou iPad com scanner LiDAR, como os modelos iPhone Pro e os modelos iPad Pro recentes. Em outros iPhones e iPads, desenhe o cômodo à mão em cerca de dois minutos e tenha os mesmos pontos de proteção, a verificação de perigos e o simulador de terremoto. A interface do app está em inglês e turco.
+O escaneamento de cômodos exige um iPhone ou iPad com scanner LiDAR, como os modelos iPhone Pro e os modelos iPad Pro recentes. Em outros iPhones e iPads, desenhe o cômodo à mão em cerca de dois minutos e tenha os mesmos pontos de proteção, a verificação de perigos e o simulador de terremoto.
 
 TERMOS E PRIVACIDADE
 Termos de Uso (EULA): https://safezone-ar-app.web.app/eula

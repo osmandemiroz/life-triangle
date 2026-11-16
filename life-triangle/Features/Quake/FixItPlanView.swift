@@ -204,7 +204,7 @@ private struct RoomPlanStatus: View {
                             .foregroundStyle(.secondary)
                         HazardBadge(band: summary.worstBand ?? .low)
                     }
-                    Image(systemName: "arrow.right")
+                    Image(systemName: "arrow.forward")
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {

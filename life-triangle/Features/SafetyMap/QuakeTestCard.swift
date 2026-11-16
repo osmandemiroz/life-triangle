@@ -69,7 +69,7 @@ struct QuakeTestCard: View {
                             Text(String(localized: "\(done) of \(space.fixItTasks.count) done"))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
-                            Image(systemName: "arrow.right")
+                            Image(systemName: "arrow.forward")
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(.tertiary)
                                 .accessibilityHidden(true)

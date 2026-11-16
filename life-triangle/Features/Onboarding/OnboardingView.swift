@@ -127,7 +127,7 @@ struct OnboardingView: View {
         HStack(spacing: 12) {
             if beat != .hook {
                 Button { go(by: -1) } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemName: "chevron.backward")
                         .font(.headline)
                 }
                 .buttonStyle(OnboardingCircleStyle(fill: palette.card, label: palette.text, border: palette.hairline))

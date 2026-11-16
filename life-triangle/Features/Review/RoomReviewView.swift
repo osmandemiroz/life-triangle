@@ -125,7 +125,7 @@ struct RoomReviewView: View {
                 Button {
                     router.showVerify(for: space)
                 } label: {
-                    Label(String(localized: "Looks Right — Continue"), systemImage: "arrow.right")
+                    Label(String(localized: "Looks Right — Continue"), systemImage: "arrow.forward")
                         .labelStyle(TrailingIconLabelStyle())
                 }
                 .buttonStyle(.pill(.primary))
@@ -221,7 +221,7 @@ private struct ObjectRow: View {
                     .foregroundStyle(.secondary)
                     .accessibilityLabel(String(localized: "Corrected by you"))
             }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)

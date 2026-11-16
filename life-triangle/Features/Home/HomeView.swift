@@ -375,7 +375,7 @@ private struct GettingStartedCard: View {
                     .foregroundStyle(isDone ? .secondary : .primary)
                 Spacer()
                 if !isDone {
-                    Image(systemName: "arrow.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
+                    Image(systemName: "arrow.forward").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
                 }
             }
             .padding(.horizontal, 12)

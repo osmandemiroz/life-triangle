@@ -54,7 +54,7 @@ struct SectionTitle: View {
                 Button(action: action) {
                     HStack(spacing: 3) {
                         Text(actionTitle)
-                        Image(systemName: "arrow.right").font(.caption.weight(.bold))
+                        Image(systemName: "arrow.forward").font(.caption.weight(.bold))
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)

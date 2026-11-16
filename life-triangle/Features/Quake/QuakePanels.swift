@@ -528,7 +528,7 @@ struct QuakeHazardRow: View {
             if hazard.body.isSimulated {
                 HazardBadge(band: band, score: hazard.assessment.score)
             }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)

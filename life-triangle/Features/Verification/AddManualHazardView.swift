@@ -34,6 +34,9 @@ struct AddManualHazardView: View {
             Group {
                 if CompatibilityChecker.isWorldTrackingSupported && space.hasARAlignment {
                     placementContent
+                } else if !FloorPlanContent(space: space).isEmpty {
+                    // Drawn rooms, and scans without an AR map: mark it on the floor plan instead.
+                    planPlacementContent
                 } else {
                     ContentUnavailableView(
                         String(localized: "AR Marking Unavailable"),
@@ -60,6 +63,56 @@ struct AddManualHazardView: View {
         }
     }
 
+    private var planPlacementContent: some View {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label(
+                    placedPosition == nil
+                        ? (mode == .hazard ? String(localized: "Tap the plan where the hazard is.") : String(localized: "Tap the plan where you'd take cover."))
+                        : String(localized: "Marked. Tap Save, or tap again to move it."),
+                    systemImage: placedPosition == nil ? "hand.tap.fill" : "checkmark.circle.fill"
+                )
+                .font(.subheadline.weight(.medium))
+                .contentTransition(.opacity)
+                PlanPointPicker(
+                    content: FloorPlanContent(space: space),
+                    markerColor: mode == .hazard ? .safeOrange : .safeEmerald,
+                    point: Binding(
+                        get: { placedPosition.map { SIMD2($0.x, $0.z) } },
+                        set: { newValue in
+                            placedPosition = newValue.map { Vector3D(x: $0.x, y: floorHeight, z: $0.y) }
+                        }
+                    )
+                )
+                .background(Color.surfaceMuted, in: .rect(cornerRadius: Metrics.innerRadius, style: .continuous))
+            }
+            .padding(16)
+            .frame(maxHeight: .infinity)
+            .animation(.lively, value: placedPosition)
+
+            markerForm
+        }
+        .background(Color.screenBackground)
+    }
+
+    /// The room's floor, in the scan's own coordinates (a scan's origin isn't on the floor).
+    private var floorHeight: Float {
+        QuakeBodyBuilder.floorHeight(objects: space.runtimeObjects(), surfaces: space.runtimeSurfaces())
+    }
+
+    /// How high a hazard marked on the plan sits above the floor, by kind, so its hazard area is
+    /// at the right height (a hanging lamp is overhead; glass furniture is low).
+    private func planHazardHeight(for kind: ManualHazardKind) -> Float {
+        switch kind {
+        case .mirror: return 1.3
+        case .tallShelf: return 1.0
+        case .hangingObject: return 2.0
+        case .glassFurniture: return 0.4
+        case .heavyWallDecoration: return 1.5
+        case .other: return 1.0
+        }
+    }
+
     private var placementContent: some View {
         VStack(spacing: 0) {
             ManualHazardPlacementView(
@@ -71,6 +124,11 @@ struct AddManualHazardView: View {
             .overlay(alignment: .top) { statusBanner.padding(12) }
             .frame(maxHeight: .infinity)
 
+            markerForm
+        }
+    }
+
+    private var markerForm: some View {
             Form {
                 if mode == .hazard {
                     Section(String(localized: "Hazard Type")) {
@@ -92,7 +150,6 @@ struct AddManualHazardView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollContentBackground(.hidden)
             .background(Color.screenBackground)
-        }
     }
 
     private var statusBanner: some View {
@@ -126,7 +183,12 @@ struct AddManualHazardView: View {
     }
 
     private func save() {
-        guard let placedPosition else { return }
+        guard var placedPosition else { return }
+        if mode == .hazard && !(CompatibilityChecker.isWorldTrackingSupported && space.hasARAlignment) {
+            // Marked on the plan, so only its spot on the floor is known: raise it to where that
+            // kind of hazard usually is.
+            placedPosition.y = floorHeight + planHazardHeight(for: selectedKind)
+        }
         switch mode {
         case .hazard:
             RoomPersistenceService.addManualHazard(kind: selectedKind, position: placedPosition, note: note, to: space, context: modelContext)
@@ -139,5 +201,49 @@ struct AddManualHazardView: View {
                 showsRejectedSpotAlert = true
             }
         }
+    }
+}
+
+// MARK: - Plan placement
+
+/// The room's floor plan; tap it to drop a marker. Reports the spot in room metres (X, Z).
+private struct PlanPointPicker: View {
+    let content: FloorPlanContent
+    let markerColor: Color
+    @Binding var point: SIMD2<Float>?
+
+    private let padding: CGFloat = 14
+
+    var body: some View {
+        GeometryReader { geometry in
+            let projection = FloorPlanProjection(
+                footprints: content.boundingFootprints,
+                alignmentYaw: content.alignmentYaw,
+                size: geometry.size,
+                padding: padding
+            )
+            ZStack(alignment: .topLeading) {
+                FloorPlanView(content: content, showsZones: false, showsLabels: false)
+                if let point {
+                    Image(systemName: "mappin.circle.fill")
+                        .font(.system(size: 30))
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, markerColor)
+                        .shadow(radius: 3)
+                        .position(projection.point(point))
+                        .transition(.scale.combined(with: .opacity))
+                        .accessibilityHidden(true)
+                }
+            }
+            .contentShape(.rect)
+            .onTapGesture(coordinateSpace: .local) { location in
+                point = projection.planPoint(location)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(String(localized: "Room plan"))
+        .accessibilityValue(point == nil ? String(localized: "Nothing marked") : String(localized: "Marked"))
+        .accessibilityHint(String(localized: "Tap a spot on the plan to mark it."))
+        .accessibilityAddTraits(.allowsDirectInteraction)
     }
 }

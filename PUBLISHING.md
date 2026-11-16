@@ -134,23 +134,42 @@ localized EULA and Privacy Policy links. All of this was pushed with `deliver` a
 | App Privacy | Published as one data type: Purchases → Purchase History, used for App Functionality, not linked to the user, not used for tracking. This matches RevenueCat's privacy manifest and the privacy policy. |
 | Server notifications | Production and sandbox URLs both point to RevenueCat's Apple notification URL (Version 2). |
 
-## Before review
+## Submitted for review (17 November 2026)
 
-- **SafeZone Pro must go with the app version.** Apple requires the first non-consumable to be
+Version **1.0 (build 3)** and **SafeZone Pro** were submitted together on 17 November 2026 at 00:16 Istanbul time
+(2026-11-16 21:16 UTC), as review submission `ab22fb4e-314c-4255-9c88-9d30bc27889d`. The API reads back
+`WAITING_FOR_REVIEW` for the submission, the version and the purchase. Release type is **Manual**: once Apple approves,
+someone has to press Release in App Store Connect.
+
+How it was done: the version was added to a draft submission through the API. The purchase could not be added that way
+(see below), so in Chrome it was added with SafeZone Pro → **Add for Review** → "Draft iOS Submission". The draft panel
+said both items "will be reviewed together with iOS version 1.0", and **Submit for Review** returned "2 Items Submitted".
+
+## Before review (all done)
+
+- **SafeZone Pro must go with the app version.** Done (see above). Apple requires the first non-consumable to be
   submitted with a new app version. Its review screenshot (`screenshots/review/safezone-pro-paywall.png`)
-  was uploaded on 13 November 2026, and the purchase is Ready to Submit. As of 16 November 2026 the 1.0
-  version page has no In-App Purchases section. To include the purchase, open it under Monetization →
-  In-App Purchases and click its own **Add for Review**. That puts it in a draft submission together with
-  the 1.0 version, and nothing reaches Apple until **Submit for Review**. Not done yet.
-- **Paid Applications agreement.** It must be active in Business for the purchase to be sold.
-- **Content Rights.** Still to answer in App Information ("Set Up Content Rights Information").
-- **Build.** Done: **build 2** was selected on the 1.0 version page on 16 November 2026, replacing
+  was uploaded on 13 November 2026. The 1.0 version page has no In-App Purchases section; the purchase's own
+  **Add for Review** menu offers the existing draft submission instead.
+- **Paid Applications agreement.** Checked in Business on 17 November 2026: the Paid Apps and Free Apps agreements are
+  both Active until 23 September 2027, the TRY bank account is Active, and the U.S. W-8BEN tax forms are Active. The
+  Brazil tax form and the Mexico tax questionnaire still say "Missing Tax Info"; the account holder can fill them in
+  under Business → Tax Forms.
+- **Content Rights.** Done: the API reads back `DOES_NOT_USE_THIRD_PARTY_CONTENT` (checked 16 November 2026).
+- **App Review notes.** Added on 16 November 2026 (they were empty): no login needed, the demo paths (Shake Test,
+  Earthquake Now), Draw a Room on non-LiDAR devices, where SafeZone Pro and Restore are, on-device processing, and the
+  16 interface languages.
+- **The first purchase can't be added through the API.** `POST /v1/inAppPurchaseSubmissions` returns 409
+  `STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION`, even with the version already in the draft. Use the
+  website: the purchase's **Add for Review** → the draft that holds the version → **Submit for Review**. The Claude
+  desktop browser pane can't show Apple's sign-in form; Chrome (already signed in) works.
+- **Build.** Done: **build 3** (16 languages) was attached on 17 November 2026. Before that, **build 2** was selected on 16 November 2026, replacing
   build 1 (10 November), which has no purchase in it.
 
 - **iPad screenshots are done** (see "iPad screenshots" below). iPhone screenshots exist for en-US
   and 12 translated languages (see "iPhone screenshots"). he, ro, th, en-GB and en-AU still fall back
   to the en-US iPhone set.
-- The publisher submits the app for review.
+- Submitted for review on 17 November 2026 (see "Submitted for review" above).
 
 ## iPad screenshots (uploaded 14 November 2026)
 

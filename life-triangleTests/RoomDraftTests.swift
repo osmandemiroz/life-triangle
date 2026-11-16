@@ -84,6 +84,17 @@ struct RoomDraftTests {
         #expect(abs(moved.planBounds.maxX - draft.width / 2) < 0.001)
     }
 
+    @Test func wallFurnitureDroppedOnAWallTurnsItsBackToIt() {
+        var draft = RoomDraft()
+        let id = draft.addItem(.wardrobe)
+        // Dragged to the middle of the right wall, still facing the top wall.
+        draft.moveItem(id, toX: draft.width / 2 - 0.3, z: 0, snapping: true)
+        let item = try! #require(draft.items.first { $0.id == id })
+        #expect(item.quarterTurns == RoomDraft.quarterTurns(facingAwayFrom: .right))
+        #expect(abs(item.planBounds.maxX - draft.width / 2) < 0.001)
+        #expect(item.planSize.z > item.planSize.x, "its long side runs along the wall")
+    }
+
     @Test func rotatingSwapsTheFootprintOnThePlan() {
         var draft = RoomDraft()
         let id = draft.addItem(.bookcase)
@@ -140,11 +151,13 @@ struct RoomDraftTests {
 
     @Test func aDrawnRoomFeedsTheSafetyEngine() {
         var draft = RoomDraft.starter
-        draft.addItem(.bookcase)
-        draft.addItem(.diningTable)
-        let input = SafetyAssessmentInput(objects: draft.objects(), surfaces: draft.surfaces(), manualHazards: [], manualProtectionPoints: [], verifications: [:])
+        let bookcase = draft.addItem(.bookcase)
+        let table = draft.addItem(.diningTable)
+        // Well away from the bookcase and the window, both on the top wall.
+        draft.moveItem(table, toX: 1.0, z: 0.9, snapping: false)
+        let input = SafetyAssessmentInput(objects: draft.objects(), surfaces: draft.surfaces())
         let result = SafetyAssessmentEngine.assess(input)
-        #expect(!result.hazardZones.isEmpty)
-        #expect(!result.protectionZones.isEmpty)
+        #expect(result.hazardZones.contains { $0.relatedObjectID == bookcase })
+        #expect(result.protectionZones.contains { $0.relatedObjectID == table })
     }
 }

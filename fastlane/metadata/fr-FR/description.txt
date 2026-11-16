@@ -4,6 +4,7 @@ SafeZone AR scanne votre pièce avec le scanner LiDAR de votre iPhone ou iPad. I
 
 SCANNEZ VOTRE PIÈCE
 • Scan LiDAR guidé qui cartographie les murs, les fenêtres, les portes et les meubles
+• Pas de LiDAR ? Dessinez la pièce à la main en deux minutes environ
 • Un modèle 3D de votre pièce dans ses vraies couleurs, un plan et une vue AR
 • Des points de protection classés Recommandé, Possible, À vérifier ou À éviter, chacun avec ses raisons
 • Des questions rapides sur ce qu'une caméra ne peut pas juger : la table est-elle solide ? La bibliothèque est-elle fixée au mur ? La télévision est-elle accrochée au mur ?
@@ -36,7 +37,7 @@ TRANSPARENT SUR SES LIMITES
 SafeZone AR examine ce qui se trouve à l'intérieur d'une pièce. Il ne peut pas évaluer la structure d'un bâtiment ni prédire des dégâts, et il ne garantit jamais qu'un endroit est sûr. C'est une aide à la préparation qui suit les consignes reconnues Baissez-vous, Abritez-vous, Agrippez-vous.
 
 CONFIGURATION REQUISE
-Le scan d'une pièce nécessite un iPhone ou un iPad doté d'un scanner LiDAR, comme les modèles iPhone Pro et les modèles iPad Pro récents. Sur les autres iPhone et iPad, dessinez votre pièce à la main en deux minutes environ : mêmes points de protection, repérage des dangers et simulateur de séisme. L'interface de l'app est en anglais et en turc.
+Le scan d'une pièce nécessite un iPhone ou un iPad doté d'un scanner LiDAR, comme les modèles iPhone Pro et les modèles iPad Pro récents. Sur les autres iPhone et iPad, dessinez votre pièce à la main en deux minutes environ : mêmes points de protection, repérage des dangers et simulateur de séisme.
 
 CONDITIONS ET CONFIDENTIALITÉ
 Conditions d'utilisation (EULA) : https://safezone-ar-app.web.app/eula

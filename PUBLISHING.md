@@ -10,7 +10,8 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | App Store Connect app ID | `6833083545` (name `SafeZone AR`, SKU `safezone-ar`, primary language English (U.S.), full user access) |
 | Distribution certificate | `Apple Distribution: YIGIT UZUN` (`L7DBAWU77K`), valid until 25.10.2027 |
 | App Store profile | `SafeZone AR AppStore Yigit` (`2544YYZ2NS`, UUID `764d6981-00fd-4ada-a9e8-2b5bee7fa6cf`), valid until 25.10.2027 |
-| Version / build | `1.0 (2)` (build 1 also uploaded, without the purchase) |
+| Version / build | `1.0 (3)` (builds 1 and 2 also uploaded; build 1 has no purchase, build 2 is English and Turkish only) |
+| App languages | 16: en, tr, es, fr, pt-BR, it, ja, ko, zh-Hant, id, el, ro, hr, th, ar, he (since build 3) |
 | Minimum iOS | 18.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`) |
 | Encryption | `ITSAppUsesNonExemptEncryption = NO` |
@@ -66,6 +67,25 @@ process as FREQ (`../manifest/PUBLISHING.md`).
   - the binary holds the App Store RevenueCat key and not the Test Store key.
 - **Tests:** the full unit suite passed before the final polish. After it, the RoomDraft, ReviewPromptPolicy, ProAccess and SafetyAssessmentEngine suites (48 tests) passed. The Release build compiled.
 - **Upload:** `fastlane pilot upload` (same command as build 1, with this IPA). App Store Connect read back build 2 as `VALID` the same day. No TestFlight distribution yet.
+
+## Build 3 (17 November 2026): the app in 16 languages
+
+- **Why:** build 2's interface was English and Turkish only, while the store listing has 18 localizations. Build 3 localizes
+  the whole app into every store language.
+- **What changed:**
+  - `Localizable.xcstrings`: 14 new languages (es, fr, pt-BR, it, ja, ko, zh-Hant, id, el, ro, hr, th, ar, he), 1,209
+    entries each: every string used by the Release and Debug builds, plus the 3 plural strings as real plural variants.
+    46 keys that no code uses any more stay English-only (Xcode marks them stale).
+  - `InfoPlist.xcstrings`: the camera permission text and display name in every language.
+  - `AppShortcuts.xcstrings`: both Siri phrases in every language.
+  - `knownRegions` lists the 16 languages.
+  - 8 directional arrows switched to `arrow.forward` / `chevron.forward` / `chevron.backward` so they mirror in Arabic and
+    Hebrew.
+  - Counts that would need grammatical agreement in Romanian, Croatian and Arabic use a label form ("Pericole: 3");
+    Romanian uses "20 de cutremure" because the simulator always runs 20.
+- **Tests:** all 220 unit tests passed.
+- **Store copy:** the fr-FR and pt-BR descriptions no longer say the interface is English and Turkish only, and fr-FR now has
+  the "No LiDAR? Draw the room" bullet (3,988 characters). Both were pushed with the API and read back.
 
 ## SafeZone Pro (in-app purchase, set up 11 November 2026)
 

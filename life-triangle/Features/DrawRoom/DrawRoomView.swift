@@ -25,25 +25,27 @@ struct DrawRoomView: View {
 
     @State private var draft = RoomDraft.starter
     @State private var selection: DraftSelection?
+    /// Something just added, briefly highlighted on the plan so it's clear where it went.
+    @State private var justAdded: UUID?
     @State private var panel: Panel = .furniture
     @State private var isNaming = false
     @State private var isConfirmingDiscard = false
 
+    /// What's inside the room, and the room itself: its size, windows, and doors.
     private enum Panel: Hashable, CaseIterable {
-        case furniture, openings, room
+        case furniture, room
 
         var title: String {
             switch self {
             case .furniture: return String(localized: "Furniture")
-            case .openings: return String(localized: "Windows & Doors")
-            case .room: return String(localized: "Room Size")
+            case .room: return String(localized: "Room")
             }
         }
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            DraftPlanCanvas(draft: $draft, selection: $selection)
+            DraftPlanCanvas(draft: $draft, selection: $selection, highlightedID: justAdded)
                 .aspectRatio(CGFloat((draft.width + 0.9) / (draft.length + 0.9)), contentMode: .fit)
                 .frame(maxWidth: .infinity, minHeight: 200, maxHeight: 340)
                 .padding(10)
@@ -63,7 +65,6 @@ struct DrawRoomView: View {
                         ChipPicker(options: Panel.allCases, selection: $panel, style: .segmented) { $0.title }
                         switch panel {
                         case .furniture: furniturePanel
-                        case .openings: openingsPanel
                         case .room: roomPanel
                         }
                     }
@@ -110,27 +111,24 @@ struct DrawRoomView: View {
             }
         }
         .sensoryFeedback(.selection, trigger: selection)
+        .sensoryFeedback(.impact(weight: .light), trigger: justAdded) { _, new in new != nil }
     }
 
     // MARK: Panels
 
     private var furniturePanel: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if draft.isEmpty {
-                TipCallout(
-                    text: CompatibilityChecker.canScanRooms
-                        ? String(localized: "Add each piece of furniture, then drag it to where it stands. Tall and heavy pieces matter most.")
-                        : String(localized: "This iPhone has no LiDAR scanner, so draw the room instead. You get the same protection spots, hazard check and earthquake simulator."),
-                    systemImage: "pencil.and.ruler"
-                )
-            }
+            // Always shown, so the catalog below never jumps when the first piece is added.
+            TipCallout(
+                text: CompatibilityChecker.canScanRooms
+                    ? String(localized: "Add each piece of furniture, then drag it to where it stands. Tall and heavy pieces matter most.")
+                    : String(localized: "This iPhone has no LiDAR scanner, so draw the room instead. You get the same protection spots, hazard check and earthquake simulator."),
+                systemImage: "pencil.and.ruler"
+            )
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 98), spacing: 10)], spacing: 10) {
                 ForEach(FurnitureKind.allCases) { kind in
                     Button {
-                        withAnimation(.lively) {
-                            let id = draft.addItem(kind)
-                            selection = .item(id)
-                        }
+                        withAnimation(.lively) { flash(draft.addItem(kind)) }
                     } label: {
                         CatalogTile(title: kind.displayName, symbol: kind.symbolName, isHighlighted: kind.isTall)
                     }
@@ -138,20 +136,18 @@ struct DrawRoomView: View {
                     .accessibilityHint(String(localized: "Adds it to the plan"))
                 }
             }
-            Text(String(localized: "Orange pieces are tall and can tip over — add every one you have."))
+            Text(String(localized: "Orange pieces are tall and can tip over — add every one you have. Tap a piece on the plan to resize or turn it."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
     }
 
-    private var openingsPanel: some View {
+    private var openingsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(title: String(localized: "Windows & Doors"))
             ForEach(RoomDraft.Opening.Kind.allCases, id: \.self) { kind in
                 Button {
-                    withAnimation(.lively) {
-                        let id = draft.addOpening(kind)
-                        selection = .opening(id)
-                    }
+                    withAnimation(.lively) { flash(draft.addOpening(kind)) }
                 } label: {
                     HStack(spacing: 14) {
                         IconWell(symbol: kind.symbolName, tint: kind.isGlass ? .safeBlue : .ink, size: 44)
@@ -190,6 +186,7 @@ struct DrawRoomView: View {
 
     private var roomPanel: some View {
         VStack(alignment: .leading, spacing: 14) {
+            SectionTitle(title: String(localized: "Room Size"))
             VStack(spacing: 4) {
                 LengthStepper(title: String(localized: "Width"), value: draft.width, range: RoomDraft.sizeRange, step: 0.1) { draft.resize(width: $0) }
                 Divider()
@@ -202,6 +199,17 @@ struct DrawRoomView: View {
                 text: String(localized: "No tape measure? Walk along each wall and count your steps — one normal step is roughly 0.7 m. Close enough is fine."),
                 systemImage: "figure.walk"
             )
+            openingsSection
+                .padding(.top, 6)
+        }
+    }
+
+    /// Highlights what was just added for a moment, while the catalog stays open for the next piece.
+    private func flash(_ id: UUID) {
+        justAdded = id
+        Task {
+            try? await Task.sleep(for: .seconds(1.2))
+            if justAdded == id { withAnimation(.smooth) { justAdded = nil } }
         }
     }
 

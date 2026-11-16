@@ -34,6 +34,8 @@ private struct PlanLayout {
 struct DraftPlanCanvas: View {
     @Binding var draft: RoomDraft
     @Binding var selection: DraftSelection?
+    /// Drawn like a selection, to show where something new went.
+    var highlightedID: UUID?
 
     /// Where the dragged item or opening started, in metres.
     @State private var dragOrigin: SIMD2<Float>?
@@ -148,24 +150,25 @@ struct DraftPlanCanvas: View {
         let width = max(layout.length(size.x), 6)
         let height = max(layout.length(size.z), 6)
         let isSelected = selection == .item(item.id)
+        let isHighlighted = isSelected || highlightedID == item.id
         let isCeiling = item.kind.placement == .ceiling
         let shape = RoundedRectangle(cornerRadius: isCeiling ? min(width, height) / 2 : 5, style: .continuous)
-        let tint: Color = isSelected ? .brandOrange : (item.kind.isTall ? .brandOrange.opacity(0.7) : .ink.opacity(0.75))
+        let tint: Color = isHighlighted ? .brandOrange : (item.kind.isTall ? .brandOrange.opacity(0.7) : .ink.opacity(0.75))
 
         return shape
             .fill(isCeiling ? Color.clear : (item.kind.isTall ? Color.planTall : Color.cardBackground))
             .overlay {
-                shape.strokeBorder(tint, style: StrokeStyle(lineWidth: isSelected ? 2.5 : 1.5, dash: isCeiling ? [4, 3] : []))
+                shape.strokeBorder(tint, style: StrokeStyle(lineWidth: isHighlighted ? 2.5 : 1.5, dash: isCeiling ? [4, 3] : []))
             }
             .overlay {
                 if min(width, height) >= 16 {
                     Image(systemName: item.kind.symbolName)
                         .font(.system(size: min(min(width, height) * 0.5, 20), weight: .semibold))
-                        .foregroundStyle(isSelected ? Color.brandOrange : .secondary)
+                        .foregroundStyle(isHighlighted ? Color.brandOrange : .secondary)
                 }
             }
             .frame(width: width, height: height)
-            .shadow(color: isSelected ? Color.brandOrange.opacity(0.35) : .clear, radius: 6)
+            .shadow(color: isHighlighted ? Color.brandOrange.opacity(0.35) : .clear, radius: 6)
             .contentShape(.rect.inset(by: -8))
             .gesture(drag(for: .item(item.id), from: SIMD2(item.centerX, item.centerZ), layout: layout))
             .onTapGesture { selection = isSelected ? nil : .item(item.id) }
@@ -193,7 +196,7 @@ struct DraftPlanCanvas: View {
         let isVertical = opening.wall == .left || opening.wall == .right
         let along = layout.length(opening.width)
         let across = max(layout.length(RoomDraft.wallThickness), 4) + 4
-        let isSelected = selection == .opening(opening.id)
+        let isSelected = selection == .opening(opening.id) || highlightedID == opening.id
         let point = draft.point(on: opening.wall, offset: opening.offset)
         let fill: Color = opening.kind.isGlass ? .safeBlue : .planFloor
 
@@ -213,7 +216,7 @@ struct DraftPlanCanvas: View {
             .frame(width: isVertical ? across : along, height: isVertical ? along : across)
             .contentShape(.rect.inset(by: -10))
             .gesture(drag(for: .opening(opening.id), from: SIMD2(point.x, point.z), layout: layout))
-            .onTapGesture { selection = isSelected ? nil : .opening(opening.id) }
+            .onTapGesture { selection = selection == .opening(opening.id) ? nil : .opening(opening.id) }
             .position(layout.point(point.x, point.z))
             .accessibilityElement()
             .accessibilityLabel(opening.kind.displayName)

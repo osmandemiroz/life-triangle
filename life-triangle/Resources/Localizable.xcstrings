@@ -7175,22 +7175,6 @@
         }
       }
     },
-    "Marking in AR needs a LiDAR device and a room scanned with this version of the app." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marking in AR needs a LiDAR device and a room scanned with this version of the app."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AR ile işaretleme için LiDAR özellikli bir cihaz ve uygulamanın bu sürümüyle taranmış bir oda gerekir."
-          }
-        }
-      }
-    },
     "Marking in AR needs a LiDAR device and a room scanned with this version of the app. Scan the room again to enable it." : {
       "localizations" : {
         "en" : {
@@ -16415,16 +16399,6 @@
         }
       }
     },
-    "Orange pieces are tall and can tip over — add every one you have." : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turuncu olanlar uzundur ve devrilebilir — evinizdekilerin hepsini ekleyin."
-          }
-        }
-      }
-    },
     "Add %@" : {
       "localizations" : {
         "tr" : {
@@ -16985,6 +16959,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SafeZone AR ile Çök, Kapan, Tutun tatbikatı yaptım. Bir dakika sürüyor — bir sonraki depremden önce hep birlikte tatbikat yapalım."
+          }
+        }
+      }
+    },
+    "Orange pieces are tall and can tip over — add every one you have. Tap a piece on the plan to resize or turn it." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turuncu olanlar uzundur ve devrilebilir — evinizdekilerin hepsini ekleyin. Boyutunu değiştirmek veya döndürmek için plandaki parçaya dokunun."
+          }
+        }
+      }
+    },
+    "Tap the plan where the hazard is." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehlikenin bulunduğu yere plan üzerinde dokunun."
+          }
+        }
+      }
+    },
+    "Tap the plan where you'd take cover." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korunacağınız yere plan üzerinde dokunun."
+          }
+        }
+      }
+    },
+    "You'll mark them on the floor plan." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunları kat planı üzerinde işaretleyeceksiniz."
+          }
+        }
+      }
+    },
+    "Nothing marked" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşaret yok"
+          }
+        }
+      }
+    },
+    "Marked" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşaretlendi"
+          }
+        }
+      }
+    },
+    "Tap a spot on the plan to mark it." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşaretlemek için plan üzerinde bir yere dokunun."
+          }
+        }
+      }
+    },
+    "Anything else to add?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eklemek istediğiniz başka bir şey var mı?"
           }
         }
       }

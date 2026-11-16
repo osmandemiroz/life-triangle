@@ -243,7 +243,8 @@ struct SafetyAnalysisView: View {
             }
             .buttonStyle(.card)
 
-            if CompatibilityChecker.isWorldTrackingSupported && space.hasARAlignment {
+            // On the floor plan when this room has no AR map.
+            do {
                 Button { markerSheet = .safeSpot } label: {
                     DashboardCard(
                         title: String(localized: "Mark a Safe Spot Yourself"),
@@ -277,7 +278,8 @@ struct SafetyAnalysisView: View {
 
     @ViewBuilder
     private var arSection: some View {
-        if CompatibilityChecker.isWorldTrackingSupported {
+        // A drawn room has no AR map to line up with, and that's expected.
+        if CompatibilityChecker.isWorldTrackingSupported && !space.isDrawnByHand {
             if space.hasARAlignment {
                 Button { showsAR = true } label: {
                     Label(String(localized: "See It in Your Room (AR)"), systemImage: "arkit")

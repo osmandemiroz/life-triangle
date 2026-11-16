@@ -95,7 +95,7 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | Reference name | SafeZone Pro (one-time) |
 | Price | US $9.99 base, Apple's automatic prices elsewhere (Türkiye ₺499.99), all 175 countries |
 | Family Sharing | On (it can never be turned off) |
-| Store text | English (U.S.) and Turkish, with review notes saying where the purchase appears |
+| Store text | All 18 store localizations (name "SafeZone Pro" plus a localized description; 16 added on 17 November 2026), with review notes saying where the purchase appears |
 | RevenueCat project | `life-triangle` (`cdb4bf79`) |
 | RevenueCat app | SafeZone AR (App Store), bundle `yigit-uzun.safezone-ar`; in-app purchase key `KZMG772LN4` and App Store Connect API key `N9789TQTBK` (the team's existing keys) |
 | Entitlement | `life_triangle_pro` ("SafeZone Pro") |

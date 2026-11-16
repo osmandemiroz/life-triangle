@@ -10,7 +10,7 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | App Store Connect app ID | `6833083545` (name `SafeZone AR`, SKU `safezone-ar`, primary language English (U.S.), full user access) |
 | Distribution certificate | `Apple Distribution: YIGIT UZUN` (`L7DBAWU77K`), valid until 25.10.2027 |
 | App Store profile | `SafeZone AR AppStore Yigit` (`2544YYZ2NS`, UUID `764d6981-00fd-4ada-a9e8-2b5bee7fa6cf`), valid until 25.10.2027 |
-| Version / build | `1.0 (1)` |
+| Version / build | `1.0 (2)` (build 1 also uploaded, without the purchase) |
 | Minimum iOS | 18.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`) |
 | Encryption | `ITSAppUsesNonExemptEncryption = NO` |
@@ -45,6 +45,27 @@ process as FREQ (`../manifest/PUBLISHING.md`).
   ```bash
   fastlane pilot upload --api_key_path ~/.config/freq/yigit/fastlane_api_key.json --ipa "/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0-build1/life-triangle.ipa" --app_platform ios --skip_waiting_for_build_processing true
   ```
+
+## Build 2 (15 November 2026)
+
+- **What's new since build 1:**
+  - the SafeZone Pro purchase;
+  - **Draw a Room** for iPhones and iPads without LiDAR;
+  - floor-plan marking of missing hazards and safe spots;
+  - the review-prompt policy (`ReviewPrompt.swift`);
+  - Rate and Share in Settings;
+  - App Store links in the drill, the PDF report and the shopping list.
+- **Archive:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0-build2.xcarchive`
+- **IPA:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0-build2/life-triangle.ipa` (31 MB)
+- **Checked in the IPA:**
+  - `codesign --verify --deep --strict` passes, signed by `Apple Distribution: YIGIT UZUN (6WLRJ2NL45)`;
+  - `1.0 (2)`, `MinimumOSVersion = 18.0`, `ITSAppUsesNonExemptEncryption = false`;
+  - `get-task-allow = false`;
+  - profile `SafeZone AR AppStore Yigit`;
+  - `PrivacyInfo.xcprivacy` and the app icon are included;
+  - the binary holds the App Store RevenueCat key and not the Test Store key.
+- **Tests:** the full unit suite passed before the final polish. After it, the RoomDraft, ReviewPromptPolicy, ProAccess and SafetyAssessmentEngine suites (48 tests) passed. The Release build compiled.
+- **Upload:** `fastlane pilot upload` (same command as build 1, with this IPA). App Store Connect read back build 2 as `VALID` the same day. No TestFlight distribution yet.
 
 ## SafeZone Pro (in-app purchase, set up 11 November 2026)
 
@@ -97,12 +118,14 @@ localized EULA and Privacy Policy links. All of this was pushed with `deliver` a
 
 - **SafeZone Pro must go with the app version.** Apple requires the first non-consumable to be
   submitted with a new app version. Its review screenshot (`screenshots/review/safezone-pro-paywall.png`)
-  was uploaded on 13 November 2026, and the purchase is Ready to Submit. On the 1.0 version page, add it
-  under In-App Purchases before submitting.
+  was uploaded on 13 November 2026, and the purchase is Ready to Submit. As of 16 November 2026 the 1.0
+  version page has no In-App Purchases section. To include the purchase, open it under Monetization →
+  In-App Purchases and click its own **Add for Review**. That puts it in a draft submission together with
+  the 1.0 version, and nothing reaches Apple until **Submit for Review**. Not done yet.
 - **Paid Applications agreement.** It must be active in Business for the purchase to be sold.
 - **Content Rights.** Still to answer in App Information ("Set Up Content Rights Information").
-- **Build.** The IPA from 10 November (build 1) has no purchase in it. Archive a new build (1.0 (2))
-  from this code.
+- **Build.** Done: **build 2** was selected on the 1.0 version page on 16 November 2026, replacing
+  build 1 (10 November), which has no purchase in it.
 
 - **iPad screenshots are done** (see "iPad screenshots" below). iPhone screenshots exist for en-US
   and 12 translated languages (see "iPhone screenshots"). he, ro, th, en-GB and en-AU still fall back
@@ -129,3 +152,40 @@ localized EULA and Privacy Policy links. All of this was pushed with `deliver` a
   - The 852×1846 images already had the right shape and were only scaled.
 - **Files:** `screenshots/iphone/<language>/01-07.png`, plus `overview-1..3.png`.
 - **Still missing:** he, ro and th have no iPhone set yet.
+
+## Product page header and search art (uploaded 15 November 2026)
+
+App Store Connect now has two more image slots per listing:
+- **Header:** `PRODUCT_PAGE_HEADER_ASSET`, 3840×1646.
+- **Search results:** `APP_STORE_SEARCH_RESULTS_ASSET`, 3840×2560.
+
+- **Upload:** a localized header and search image for the 15 translated listings: tr, ja, ko, zh-Hant, th, he, ar-SA, es-MX, fr-FR, pt-BR, it, el, id, ro and hr. Read back the same day: both placements are `ACTIVE` on all 15.
+- **App card in the search image:** on the Turkish search image, the protection-spot card shows the app's Turkish strings, "Bir korunma noktanız var" and "Sağlam masanın altı" (Inter, in the card's own green and near-black). It matches the Turkish iPhone and iPad screenshots. Every other language keeps the English card, because the app's interface ships in English and Turkish only.
+- **English:** en-US keeps the art that was already uploaded on 13 November. en-GB and en-AU fall back to it.
+- **Design:** the Canva design "SafeZone AR — App Store header & search art (localized)" has one page per language. Each page is 3840×4206, with the header on top and the search image below.
+  - The background is the en-US living-room art with its headline removed.
+  - The headline uses the screenshot style: an orange and near-black split, bold for the header, bold plus regular for the search image.
+- **Fonts:** chosen per script, so every character renders in a real typeface rather than a fallback.
+
+  | Script | Font |
+  |---|---|
+  | Latin and Greek | Inter |
+  | Japanese | Noto Sans JP |
+  | Korean | Noto Sans KR |
+  | Traditional Chinese | Source Han Sans (思源黑体) |
+  | Thai | Noto Sans Thai |
+  | Hebrew | Heebo |
+  | Arabic | IBM Plex Sans Arabic |
+
+- **Safe area:**
+  - Each headline is measured in its own font, centred, and shrunk only if needed to fit Apple's safe area.
+  - The header safe area is 29–71% of the width and 30–70% of the height. The search safe area is 22–78% of the width and 30–70% of the height.
+  - The text stays readable however the store crops the image on each device.
+  - The header line sits on the plain wall above the "1" badge. Only the tall Thai and Arabic marks rise slightly above the safe line.
+  - Hebrew and Arabic run right to left.
+- **Files:** `screenshots/product-page/<language>/header.png` and `search.png`, plus `overview-1..2.png`.
+  - The `en` folder holds a safe-area version of the English art. It is ready to replace the en-US images, but has not been uploaded.
+- **How it was uploaded:** through the App Store Connect asset-library API.
+  1. Create an `appAssetLibraryImages` record and upload the bytes.
+  2. PATCH it with `uploaded: true`.
+  3. Once it reaches `PREPARE_FOR_SUBMISSION`, create an `appAssetLibraryPlacements` record that links the image to the version localization.

@@ -5,13 +5,97 @@
       "comment" : "App name shown on the Home Screen",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SafeZone AR"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SafeZone AR"
@@ -35,16 +119,100 @@
       "comment" : "Camera permission prompt",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم SafeZone AR الكاميرا لمسح غرفتك وعرض علامات السلامة. تتم معالجة الفيديو على جهازك فقط ولا يغادره أبدًا."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το SafeZone AR χρησιμοποιεί την κάμερα για να σαρώσει το δωμάτιό σου και να δείξει τις ενδείξεις ασφαλείας. Το βίντεο επεξεργάζεται μόνο στη συσκευή σου και δεν φεύγει ποτέ από αυτή."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SafeZone AR uses the camera to scan your room and to show safety overlays. Video is processed only on your device and never leaves it."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR usa la cámara para escanear tu cuarto y mostrar las capas de seguridad. El video se procesa solo en tu dispositivo y nunca sale de él."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR utilise la caméra pour scanner votre pièce et afficher les repères de sécurité. La vidéo est traitée uniquement sur votre appareil et ne le quitte jamais."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR משתמשת במצלמה כדי לסרוק את החדר ולהציג סימוני בטיחות. הווידאו מעובד במכשיר בלבד ולעולם לא יוצא ממנו."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR koristi kameru za skeniranje tvoje sobe i prikaz sigurnosnih oznaka. Video se obrađuje samo na tvojem uređaju i nikad ga ne napušta."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR menggunakan kamera untuk memindai ruangan Anda dan menampilkan lapisan keselamatan. Video hanya diproses di perangkat Anda dan tidak pernah meninggalkannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR usa la fotocamera per scansionare la stanza e mostrare le indicazioni di sicurezza. Il video viene elaborato solo sul dispositivo e non lo lascia mai."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone ARは、部屋をスキャンして安全情報を重ねて表示するためにカメラを使用します。映像はデバイス上だけで処理され、外部に送信されることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR은 방을 스캔하고 안전 정보를 겹쳐 보여 주기 위해 카메라를 사용해요. 영상은 기기에서만 처리되며 밖으로 나가지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O SafeZone AR usa a câmera para escanear seu cômodo e mostrar as camadas de segurança. O vídeo é processado só no seu aparelho e nunca sai dele."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR folosește camera foto ca să-ți scaneze camera și să afișeze marcajele de siguranță. Video-ul e procesat doar pe dispozitivul tău și nu îl părăsește niciodată."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR ใช้กล้องเพื่อสแกนห้องของคุณและแสดงข้อมูลความปลอดภัยซ้อนบนภาพ วิดีโอจะประมวลผลบนอุปกรณ์ของคุณเท่านั้นและไม่ถูกส่งออกไปไหน"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SafeZone AR, odanızı taramak ve güvenlik katmanlarını göstermek için kamerayı kullanır. Görüntü yalnızca cihazınızda işlenir ve cihazdan asla çıkmaz."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR 會使用相機掃描你的房間並顯示安全標示。影像只在你的裝置上處理，絕不會離開裝置。"
           }
         }
       }

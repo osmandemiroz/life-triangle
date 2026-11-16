@@ -259,9 +259,54 @@ nonisolated struct RoomDraft: Equatable, Sendable {
         if item.kind.placement == .wall {
             item = onNearestWall(item)
         } else if snapping {
-            item = snappedToWalls(item)
+            item = snappedToWalls(clamped(item))
+            if item.kind.placement == .againstWall {
+                item = backAgainstWall(item)
+            }
         }
         items[index] = clamped(item)
+    }
+
+    /// Walls the item's footprint is flush against.
+    private func wallsTouched(by item: Item) -> [WallSide] {
+        let bounds = item.planBounds
+        let tolerance: Float = 0.005
+        var sides: [WallSide] = []
+        if abs(bounds.minZ + length / 2) < tolerance { sides.append(.top) }
+        if abs(bounds.maxX - width / 2) < tolerance { sides.append(.right) }
+        if abs(bounds.maxZ - length / 2) < tolerance { sides.append(.bottom) }
+        if abs(bounds.minX + width / 2) < tolerance { sides.append(.left) }
+        return sides
+    }
+
+    /// Turns a wardrobe, bed, or sofa dropped against a wall so its back is to that wall, the way
+    /// such furniture stands. Left alone if it's already backed onto one of the walls it touches.
+    private func backAgainstWall(_ item: Item) -> Item {
+        let touched = wallsTouched(by: item)
+        guard !touched.isEmpty,
+              !touched.contains(where: { Self.quarterTurns(facingAwayFrom: $0) == item.quarterTurns })
+        else { return item }
+        // In a corner, the wall the item's centre is closest to.
+        let side = touched.min { distance(from: item, to: $0) < distance(from: item, to: $1) }!
+        var turned = item
+        turned.quarterTurns = Self.quarterTurns(facingAwayFrom: side)
+        let size = turned.planSize
+        switch side {
+        case .top: turned.centerZ = -length / 2 + size.z / 2
+        case .bottom: turned.centerZ = length / 2 - size.z / 2
+        case .left: turned.centerX = -width / 2 + size.x / 2
+        case .right: turned.centerX = width / 2 - size.x / 2
+        }
+        return clamped(turned)
+    }
+
+    private func distance(from item: Item, to side: WallSide) -> Float {
+        switch side {
+        case .top: return item.centerZ + length / 2
+        case .bottom: return length / 2 - item.centerZ
+        case .left: return item.centerX + width / 2
+        case .right: return width / 2 - item.centerX
+        }
     }
 
     mutating func rotateItem(_ id: UUID) {

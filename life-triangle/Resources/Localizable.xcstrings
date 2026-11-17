@@ -74309,7 +74309,8 @@
             "value" : "Güvenlik haritanızı görün"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Settings" : {
       "localizations" : {
@@ -102695,7 +102696,8 @@
             "value" : "Her odayı daha güvenli hâle getirin"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Your free room stays free. SafeZone Pro brings the earthquake simulator to “%@” and every other room." : {
       "localizations" : {
@@ -102843,7 +102845,8 @@
             "value" : "Neyin kayacağını, devrileceğini ya da düşeceğini tehlikeye göre sıralı görün."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "A fix-it plan for the whole home" : {
       "localizations" : {
@@ -102959,7 +102962,8 @@
             "value" : "Her önlemi işaretleyin, odanın sonucunun iyileştiğini görün."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "A PDF report for every room" : {
       "localizations" : {
@@ -103075,7 +103079,8 @@
             "value" : "Ailenizle, ev sahibinizle veya bina yöneticinizle paylaşın."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Shared with your family" : {
       "localizations" : {
@@ -103091,7 +103096,8 @@
             "value" : "Ailenizle paylaşılır"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "One purchase covers everyone in your Apple family." : {
       "localizations" : {
@@ -103403,7 +103409,8 @@
             "value" : "%lld önlemi tamamlandı olarak işaretleyin (%lld / %lld)"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "One-time purchase. No subscription." : {
       "localizations" : {

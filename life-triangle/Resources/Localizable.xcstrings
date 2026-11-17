@@ -4899,7 +4899,8 @@
             "value" : "Odanızın gerçek mobilya biçimleri ve renkleriyle bir modeli; fizik simülasyonuyla sarsılır."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "A mount bolted into the wall counts. A TV standing on a stand or cabinet is usually not secured unless it is strapped down." : {
       "localizations" : {
@@ -23328,7 +23329,8 @@
             "value" : "Koşmayın ve tarama yapmayın. Neredeyseniz:"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Don't shelter here. Know how to turn off your gas supply and keep flammable items away." : {
       "localizations" : {
@@ -35531,7 +35533,8 @@
             "value" : "Yeşil noktalar korunacağınız yerlerdir. Kırmızı alanlar uzak durmanız gereken yerlerdir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Ground" : {
       "localizations" : {
@@ -43380,7 +43383,8 @@
             "value" : "Binanızın güvenli olup olmadığını değerlendiremez veya depremde nasıl davranacağını tahmin edemez."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "It can't reach a doorway." : {
       "localizations" : {
@@ -43684,7 +43688,8 @@
             "value" : "Pencereler ve yüksek mobilyalar gibi görünür tehlikelere bakar ve kabul görmüş Çök, Kapan, Tutun rehberini kullanır."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "It may be connected to gas. A broken gas line can start a fire." : {
       "localizations" : {
@@ -43894,7 +43899,8 @@
             "value" : "Her oda yaklaşık beş dakika sürer. Daha sonra dönüp bitirebilirsiniz."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "It works offline and doesn't need a scan." : {
       "localizations" : {
@@ -45874,7 +45880,8 @@
             "value" : "Kendinizi nerede koruyacağınızı bilin."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Knowing your spots in advance means you don't have to search for one — or cross the room — when the shaking starts." : {
       "localizations" : {
@@ -47383,7 +47390,8 @@
             "value" : "Sınırlı Güvenlik Modu"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Lining up with your room…" : {
       "localizations" : {
@@ -54367,7 +54375,8 @@
             "value" : "İleri"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Nightstand" : {
       "localizations" : {
@@ -63693,7 +63702,8 @@
             "value" : "Tasarımı gereği gizli"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Pro install" : {
       "localizations" : {
@@ -68631,7 +68641,8 @@
             "value" : "Oda taraması için iPhone Pro gibi LiDAR tarayıcılı bir iPhone veya iPad gerekir. Bu cihazda LiDAR olmadığından SafeZone AR tahminde bulunmaz — bu daha az doğru olur ve sizi yanıltabilir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Room scans, dimensions, and photos are never uploaded." : {
       "localizations" : {
@@ -70218,7 +70229,8 @@
             "value" : "SafeZone AR bir hazırlık yardımcısıdır, garanti değildir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "SafeZone AR looks at your room through your iPhone's camera and shows you the safer spots to take cover — and the things to stay away from — before an earthquake happens." : {
       "localizations" : {
@@ -70234,7 +70246,8 @@
             "value" : "SafeZone AR, iPhone'unuzun kamerasıyla odanıza bakar ve deprem olmadan önce korunabileceğiniz daha güvenli noktaları — ve uzak durmanız gerekenleri — gösterir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "SafeZone AR needs the camera to see your room. Video is processed on your iPhone and never leaves it." : {
       "localizations" : {
@@ -89218,7 +89231,8 @@
             "value" : "Üç basit adım"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Three steps to be ready. Tap a step to begin." : {
       "localizations" : {
@@ -93907,7 +93921,8 @@
             "value" : "iPhone'unuzu duvarlara ve mobilyalara doğrultarak odada yavaşça dolaşın."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Walks across the floor" : {
       "localizations" : {
@@ -102025,7 +102040,8 @@
             "value" : "Telefonunuz bir masanın sağlam olup olmadığını veya bir dolabın duvara sabitlenip sabitlenmediğini anlayamaz — ama siz anlayabilirsiniz."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Your room stays on your device." : {
       "localizations" : {
@@ -102135,7 +102151,8 @@
             "value" : "Odanız, 3B olarak"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Your safety map" : {
       "localizations" : {
@@ -102345,7 +102362,8 @@
             "value" : "Taradığınız güvenlik haritaları"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "SafeZone Pro" : {
       "localizations" : {
@@ -105733,7 +105751,8 @@
             "value" : "Odalarınız iPhone'unuzda kalır. Hesap yok, yükleme yok."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Before it shakes" : {
       "localizations" : {

@@ -102680,7 +102680,8 @@
             "value" : "Artık her odada deprem simülatörünü kullanabilirsiniz. SafeZone AR'ı desteklediğiniz için teşekkürler."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Make every room safer" : {
       "localizations" : {
@@ -102713,7 +102714,8 @@
             "value" : "Ücretsiz odanız ücretsiz kalır. SafeZone Pro, deprem simülatörünü “%@” odasına ve diğer tüm odalara getirir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "One purchase brings the earthquake simulator to every room in your home." : {
       "localizations" : {
@@ -102729,7 +102731,8 @@
             "value" : "Tek bir satın alma, deprem simülatörünü evinizdeki her odaya getirir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Earthquake simulator for every room" : {
       "localizations" : {
@@ -103113,7 +103116,8 @@
             "value" : "Tek satın alma, Apple ailenizdeki herkesi kapsar."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Always free" : {
       "localizations" : {
@@ -103129,7 +103133,8 @@
             "value" : "Her zaman ücretsiz"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Earthquake Mode, the protection spots and hazards for every room, the drill, and the guides are free for everyone." : {
       "localizations" : {
@@ -103145,7 +103150,8 @@
             "value" : "Deprem Modu, her odanın korunma noktaları ve tehlikeleri, tatbikat ve rehberler herkes için ücretsizdir."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "You've earned a second room" : {
       "localizations" : {
@@ -103261,7 +103267,8 @@
             "value" : "Ya da ikinci bir oda kazanın"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Open the earthquake test on any room to use it." : {
       "localizations" : {
@@ -103277,7 +103284,8 @@
             "value" : "Kullanmak için herhangi bir odanın deprem testini açın."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Prepare, and a second room unlocks for free." : {
       "localizations" : {
@@ -103293,7 +103301,8 @@
             "value" : "Hazırlanın, ikinci bir oda ücretsiz açılsın."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Finish a practice drill" : {
       "localizations" : {
@@ -103626,7 +103635,8 @@
             "value" : "SafeZone Pro'yu Aç"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Unlock for %@" : {
       "localizations" : {
@@ -103642,7 +103652,8 @@
             "value" : "%@ karşılığında aç"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Restore Purchases" : {
       "localizations" : {

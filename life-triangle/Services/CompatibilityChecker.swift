@@ -49,6 +49,8 @@ enum CompatibilityChecker {
         #if DEBUG
         // `-drawRooms` tries the drawing flow on a LiDAR device.
         if ProcessInfo.processInfo.arguments.contains(LaunchArgument.drawRooms) { return false }
+        // `-assumeLiDAR` shows the scanning flow's copy in the Simulator, for preview videos.
+        if ProcessInfo.processInfo.arguments.contains(LaunchArgument.assumeLiDAR) { return true }
         #endif
         return RoomCaptureSession.isSupported && ARWorldTrackingConfiguration.supportsSceneReconstruction(.meshWithClassification)
     }()

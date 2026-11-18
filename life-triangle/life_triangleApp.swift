@@ -94,4 +94,8 @@ enum LaunchArgument {
     static let revenueCatAppStore = "-revenueCatAppStore"
     /// DEBUG: acts as if this device had no LiDAR scanner, so rooms are drawn by hand.
     static let drawRooms = "-drawRooms"
+    /// DEBUG: acts as if this device had a LiDAR scanner (the scan copy and buttons), and makes the
+    /// `-sampleRoom` a scanned room — for recording App Store previews in the Simulator. A real scan
+    /// still needs a LiDAR device.
+    static let assumeLiDAR = "-assumeLiDAR"
 }

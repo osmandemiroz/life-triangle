@@ -145,6 +145,21 @@ How it was done: the version was added to a draft submission through the API. Th
 (see below), so in Chrome it was added with SafeZone Pro → **Add for Review** → "Draft iOS Submission". The draft panel
 said both items "will be reviewed together with iOS version 1.0", and **Submit for Review** returned "2 Items Submitted".
 
+### Resubmitted with app preview videos (17 November 2026)
+
+To add app preview videos, the first submission was cancelled and 1.0 was submitted again. The steps were:
+
+1. Submission `ab22fb4e…` was cancelled through the API at about 18:30 Istanbul time. The version became `DEVELOPER_REJECTED` and the purchase `READY_TO_SUBMIT`.
+2. Thirteen previews were uploaded, one per localization, into the `IPHONE_61` preview slot. That is the same 6.1" slot as the iPhone screenshots. Each was read back as `COMPLETE`.
+   - The locales are en-US, es-MX, fr-FR, pt-BR, it, el, id, hr, ja, ko, zh-Hant, ar-SA and tr. en-GB and en-AU fall back to en-US.
+   - Each video is 886×1920, 30 fps and about 29 s long, with a silent stereo AAC track. The poster frame is at 0:10.
+   - Files: `screenshots/app-preview/iphone/<locale>.mp4`. Pipeline: `tools/app-preview/`.
+3. Resubmitting first failed with `STATE_ERROR.PPM.compliance.form.…PENDING_COLLECT.NEW_APP_SUBMISSION_BLOCK`. Two new **App Compliance** forms for China mainland were missing. Spaceship hides the details; a raw API call lists them under `meta.associatedErrors`. On the user's answers, both were saved as **No** and now show **Active**:
+   - **Security Assessment**: no end-to-end encrypted messaging and no distribution of AI-generated content.
+   - **AI Generated or Synthetic Content**: no AIGC services. The only model is the on-device Core ML object detector.
+4. Version 1.0 (build 3) was added to draft `2734f03b-d32f-4202-b625-9293f5729f4e` through the API. SafeZone Pro was added in Chrome via **Add for Review**, then the draft was submitted. The panel showed "2 Items Submitted".
+5. Read-back at 15:36 UTC: the submission, the version and the purchase are all `WAITING_FOR_REVIEW`. The release type is still Manual.
+
 ## Before review (all done)
 
 - **SafeZone Pro must go with the app version.** Done (see above). Apple requires the first non-consumable to be

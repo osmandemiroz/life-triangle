@@ -54,7 +54,8 @@ enum SampleRoomFactory {
         ]
         RoomPersistenceService.insertScannedSpace(
             name: String(localized: "Living Room"), surfaces: surfaces, objects: objects,
-            isLidarScan: false, worldMapData: nil, context: context
+            isLidarScan: ProcessInfo.processInfo.arguments.contains(LaunchArgument.assumeLiDAR),
+            worldMapData: nil, context: context
         )
     }
 

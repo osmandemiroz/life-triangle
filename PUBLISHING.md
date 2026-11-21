@@ -10,7 +10,7 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | App Store Connect app ID | `6833083545` (name `SafeZone AR`, SKU `safezone-ar`, primary language English (U.S.), full user access) |
 | Distribution certificate | `Apple Distribution: YIGIT UZUN` (`L7DBAWU77K`), valid until 25.10.2027 |
 | App Store profile | `SafeZone AR AppStore Yigit` (`2544YYZ2NS`, UUID `764d6981-00fd-4ada-a9e8-2b5bee7fa6cf`), valid until 25.10.2027 |
-| Version / build | `1.0 (3)` (builds 1 and 2 also uploaded; build 1 has no purchase, build 2 is English and Turkish only) |
+| Version / build | `1.0.26 (4)` in preparation; `1.0 (3)` is live (builds 1 and 2 also uploaded; build 1 has no purchase, build 2 is English and Turkish only) |
 | App languages | 16: en, tr, es, fr, pt-BR, it, ja, ko, zh-Hant, id, el, ro, hr, th, ar, he (since build 3) |
 | Minimum iOS | 18.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`) |
@@ -86,6 +86,23 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 - **Tests:** all 220 unit tests passed.
 - **Store copy:** the fr-FR and pt-BR descriptions no longer say the interface is English and Turkish only, and fr-FR now has
   the "No LiDAR? Draw the room" bullet (3,988 characters). Both were pushed with the API and read back.
+
+## Version 1.0.26, build 4 (21 November 2026): Earthquake Mode rebuilt
+
+- **Why:** the user asked to adapt QuakeReady's emergency features into Earthquake Mode, without an alerts section
+  and without a backend.
+- **What changed:** During Shaking / After Shaking tabs; I'm Safe / I Need Help texts through Apple's Messages composer
+  (optional one-shot location); the Emergency Plan screen (up to 5 contacts, two meeting points); High-rise and Near the
+  coast situations; the after-shaking checklist; Apple's Emergency SOS steps; a whistle-like signal tone and a Morse SOS
+  flashlight. New `NSLocationWhenInUseUsageDescription` in all 16 languages. Privacy page section added in
+  `hosting/privacy.html` (deploy it before release).
+- **Built from a snapshot:** a widget session was editing the same checkout, so the archive was made from a copy of
+  the verified tree in the session scratchpad, not from the working folder.
+- **Archive:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0.26-build4.xcarchive`
+- **IPA:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0.26-build4/life-triangle.ipa`
+- **Store text:** What's New and Promotional Text for all 18 localizations come from
+  `fastlane/aso/release_1_0_26.py` (writes `release_notes.txt` and `promotional_text.txt`). They were pushed to version
+  1.0.26 (`39eb978a-9880-4f46-8c8b-3a5e23556402`) with the API and read back with 0 mismatches.
 
 ## SafeZone Pro (in-app purchase, set up 11 November 2026)
 

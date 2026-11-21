@@ -17,6 +17,7 @@ struct AfterShakingPanel: View {
     let signals: EmergencySignals
 
     @Environment(EmergencyPlan.self) private var plan
+    @Environment(AppState.self) private var appState
     @State private var locatingFor: CheckInStatus?
     @State private var locatingTask: Task<Void, Never>?
     @State private var draft: CheckInDraft?
@@ -65,7 +66,22 @@ struct AfterShakingPanel: View {
             }
             .environment(\.colorScheme, .light)
         }
+        .task(id: appState.requestedCheckIn) {
+            await startRequestedCheckIn()
+        }
         .onDisappear { locatingTask?.cancel() }
+    }
+
+    /// I'm Safe or I Need Help from the widget or Siri: writes that text as soon as this tab is on
+    /// screen, exactly as if its button had been tapped.
+    private func startRequestedCheckIn() async {
+        guard appState.requestedCheckIn != nil else { return }
+        // One sheet at a time: the message composer replaces the plan editor.
+        isEditingPlan = false
+        // Earthquake Mode may still be sliding in, and a sheet asked for mid-presentation is dropped.
+        try? await Task.sleep(for: .milliseconds(600))
+        guard !Task.isCancelled, let status = appState.takeRequestedCheckIn() else { return }
+        checkIn(status)
     }
 
     // MARK: Check in
@@ -191,6 +207,8 @@ struct AfterShakingPanel: View {
     }
 
     private func checkIn(_ status: CheckInStatus) {
+        // A second request (another widget tap) replaces a location lookup still in progress.
+        locatingTask?.cancel()
         let authorization = CLLocationManager().authorizationStatus
         guard plan.sharesLocation, authorization != .denied, authorization != .restricted else {
             compose(status, location: nil)

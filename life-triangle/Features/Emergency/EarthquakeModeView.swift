@@ -16,10 +16,11 @@ import UIKit
 
 struct EarthquakeModeView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppState.self) private var appState
     @Query(sort: \ScannedSpace.updatedAt, order: .reverse) private var spaces: [ScannedSpace]
 
     @State private var situation: Situation = .indoors
-    @State private var phase: Phase = .during
+    @State private var phase: EarthquakeModePhase = .during
     @State private var signals = EmergencySignals()
 
     var body: some View {
@@ -60,8 +61,16 @@ struct EarthquakeModeView: View {
             // It may be a real earthquake: no rating prompts for a few days.
             ReviewPrompt.noteEarthquakeModeOpened()
             UIApplication.shared.isIdleTimerDisabled = true
-            HapticsService.shared.playCriticalPulse()
-            AccessibilityNotification.Announcement(String(localized: "Drop, Cover, and Hold On. Protect your head and neck.")).post()
+            // The check-in widget opens straight on the After tab, without the shaking alarm.
+            if let requested = appState.takeRequestedPhase() {
+                phase = requested
+            }
+            announce(phase)
+        }
+        // Asked for again while already open: from the widget, Siri, or the quick action.
+        .onChange(of: appState.requestedPhase) { _, requested in
+            guard requested != nil, let requested = appState.takeRequestedPhase() else { return }
+            show(requested)
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
@@ -94,7 +103,7 @@ struct EarthquakeModeView: View {
 
     private var phasePicker: some View {
         HStack(spacing: 6) {
-            ForEach(Phase.allCases) { option in
+            ForEach(EarthquakeModePhase.allCases) { option in
                 Button {
                     show(option)
                 } label: {
@@ -141,10 +150,15 @@ struct EarthquakeModeView: View {
         .background(Color.black)
     }
 
-    private func show(_ newPhase: Phase) {
+    private func show(_ newPhase: EarthquakeModePhase) {
         guard newPhase != phase else { return }
         withAnimation(.lively) { phase = newPhase }
-        switch newPhase {
+        announce(newPhase)
+    }
+
+    /// The alarm and VoiceOver cue for a phase as it comes on screen.
+    private func announce(_ phase: EarthquakeModePhase) {
+        switch phase {
         case .during:
             HapticsService.shared.playCriticalPulse()
             AccessibilityNotification.Announcement(String(localized: "Drop, Cover, and Hold On. Protect your head and neck.")).post()
@@ -308,9 +322,10 @@ struct EarthquakeModeView: View {
     }
 }
 
-// MARK: - Situations
+// MARK: - Phases and situations
 
-private enum Phase: String, CaseIterable, Identifiable {
+/// Earthquake Mode's two tabs. Shared with `AppState`, so a widget or Siri can open the After tab.
+enum EarthquakeModePhase: String, CaseIterable, Identifiable {
     case during, after
 
     var id: String { rawValue }

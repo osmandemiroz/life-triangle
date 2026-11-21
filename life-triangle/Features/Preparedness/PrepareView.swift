@@ -3,7 +3,8 @@
 //  life-triangle
 //
 //  The Prepare tab: the drill, the home checklist, each room's fix-it plan,
-//  and the ways to reach Earthquake Mode in a hurry.
+//  the emergency plan (who to tell, where to meet), and the ways to reach
+//  Earthquake Mode in a hurry.
 //
 
 import SwiftData
@@ -11,6 +12,7 @@ import SwiftUI
 
 struct PrepareView: View {
     @Environment(AppRouter.self) private var router
+    @Environment(EmergencyPlan.self) private var emergencyPlan
     @Query private var checklistItems: [PreparednessItem]
     @Query private var spaces: [ScannedSpace]
     @AppStorage(StorageKey.lastDrillDate) private var lastDrillTimestamp: Double = 0
@@ -48,6 +50,18 @@ struct PrepareView: View {
                     .zoomSource(for: .fixItPlan)
                 }
                 .reveal(1)
+
+                Button { router.zoom(to: .emergencyPlan) } label: {
+                    DashboardCard(
+                        title: String(localized: "Emergency Plan"),
+                        subtitle: emergencyPlan.summary,
+                        symbol: "person.2.fill", tint: .safeEmerald
+                    )
+                }
+                .buttonStyle(.card)
+                .zoomSource(for: .emergencyPlan)
+                .accessibilityIdentifier("prepare.emergencyPlan")
+                .reveal(2)
 
                 SectionTitle(title: String(localized: "When the ground shakes"))
                     .reveal(2)

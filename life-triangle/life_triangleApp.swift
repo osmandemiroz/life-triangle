@@ -16,6 +16,7 @@ struct life_triangleApp: App {
     @State private var appState = AppState.shared
     @State private var router = AppRouter()
     @State private var proStore = ProStore.shared
+    @State private var emergencyPlan = EmergencyPlan.shared
 
     /// Nil while hosting unit tests: they create their own in-memory containers, and SwiftData
     /// doesn't support a second container for the same models in one process.
@@ -42,6 +43,7 @@ struct life_triangleApp: App {
                     .environment(appState)
                     .environment(router)
                     .environment(proStore)
+                    .environment(emergencyPlan)
                     .modelContainer(modelContainer)
             }
         }

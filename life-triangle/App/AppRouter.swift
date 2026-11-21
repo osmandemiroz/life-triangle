@@ -26,6 +26,7 @@ enum Route: Hashable {
     case privacy
     case fixItPlan
     case quakeMethod
+    case emergencyPlan
     #if DEBUG
     case debugSpatial
     #endif
@@ -214,6 +215,7 @@ private struct RouteView: View {
             case .privacy: PrivacyView()
             case .fixItPlan: FixItPlanView()
             case .quakeMethod: QuakeMethodView()
+            case .emergencyPlan: EmergencyPlanView()
             #if DEBUG
             case .debugSpatial: DebugSpatialView()
             #endif

@@ -14,6 +14,7 @@ import UIKit
 struct HomeView: View {
     @Environment(AppRouter.self) private var router
     @Environment(AppState.self) private var appState
+    @Environment(EmergencyPlan.self) private var emergencyPlan
     @Query(sort: \ScannedSpace.updatedAt, order: .reverse) private var spaces: [ScannedSpace]
     @Query private var checklistItems: [PreparednessItem]
 
@@ -185,6 +186,16 @@ struct HomeView: View {
         .buttonStyle(.card)
         .zoomSource(for: .checklist)
         .reveal(7)
+
+        Button { router.zoom(to: .emergencyPlan) } label: {
+            DashboardCard(
+                title: String(localized: "Emergency Plan"),
+                subtitle: emergencyPlan.summary,
+                symbol: "person.2.fill", tint: .safeEmerald
+            )
+        }
+        .buttonStyle(.card)
+        .zoomSource(for: .emergencyPlan)
     }
 
     @ViewBuilder

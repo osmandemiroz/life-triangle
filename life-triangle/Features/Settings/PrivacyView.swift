@@ -22,6 +22,7 @@ struct PrivacyView: View {
                         privacyPoint(String(localized: "Room scans, dimensions, and photos are never uploaded."), symbol: "icloud.slash")
                         privacyPoint(String(localized: "There is no account system, and your rooms never leave this device."), symbol: "person.crop.circle.badge.xmark")
                         privacyPoint(String(localized: "The only network use is SafeZone Pro. Apple and RevenueCat handle the purchase and see an anonymous ID and what you bought, never your rooms."), symbol: "creditcard")
+                        privacyPoint(String(localized: "Emergency contacts and meeting points stay on this iPhone. Your location is read only when you send an I'm Safe or I Need Help text, and goes only to the people you send it to."), symbol: "location.fill")
                         privacyPoint(String(localized: "No advertising or tracking SDKs are included."), symbol: "chart.bar.xaxis")
                         privacyPoint(String(localized: "Deleting a room, or the app, removes its data permanently."), symbol: "trash")
                     }

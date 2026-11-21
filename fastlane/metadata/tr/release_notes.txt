@@ -1,0 +1,7 @@
+Deprem Modu yenilendi:
+• Sarsıntı Sırasında ve Sarsıntıdan Sonra sekmeleri: önce Çök, Kapan, Tutun; sarsıntı durunca da adım adım ne yapacağınız.
+• “Güvendeyim” ve “Yardıma İhtiyacım Var”, acil durum kişilerinize tek dokunuşla bir mesaj yazar; isterseniz konumunuzu da ekler. Mesajı kontrol edip Mesajlar'dan siz gönderirsiniz.
+• Acil Durum Planı: en fazla 5 kişi ve iki buluşma noktası, yalnızca iPhone'unuzda saklanır.
+• Yeni seçenekler: yüksek bina ve kıyıya yakın.
+• Sarsıntıdan sonrası için yaralanmalardan gaza kadar bir kontrol listesi ve iPhone'unuzun düğmeleriyle acil yardımı nasıl arayacağınız.
+• Enkaz altında mısınız? Yüksek sesli bir sinyal ve SOS ışığı, sizi bulmalarına yardımcı olur.

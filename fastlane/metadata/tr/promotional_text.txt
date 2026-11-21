@@ -1,1 +1,1 @@
-Sonraki depremden önce: odanızı tarayın, neyin düşebileceğini görün ve nerede korunacağınızı bulun. Deprem Modu internetsiz çalışır, ana ekrandan tek dokunuşla açılır.
+Deprem Modu'nda yeni: yakınlarınıza tek dokunuşla haber verin, sarsıntıdan sonra adım adım ne yapacağınızı görün, mahsur kalırsanız sinyal verin. Odanızı tarayın.

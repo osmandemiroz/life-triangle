@@ -216,6 +216,108 @@
           }
         }
       }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Location permission prompt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يضيف SafeZone AR موقعك إلى رسائل «أنا بأمان» و«أحتاج مساعدة» التي ترسلها إلى جهات اتصال الطوارئ. يُقرأ فقط عند الإرسال ولا يُرسل إلينا أبدًا."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το SafeZone AR προσθέτει την τοποθεσία σου στα μηνύματα «Είμαι ασφαλής» και «Χρειάζομαι βοήθεια» που στέλνεις στις επαφές έκτακτης ανάγκης. Διαβάζεται μόνο όταν στέλνεις ένα και δεν αποστέλλεται ποτέ σε εμάς."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR adds your location to the I'm Safe and I Need Help texts you send to your emergency contacts. It's read only when you send one and is never sent to us."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR agrega tu ubicación a los mensajes de “Estoy a salvo” y “Necesito ayuda” que envías a tus contactos de emergencia. Solo se lee cuando envías uno y nunca se nos envía."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR ajoute votre position aux messages « Je vais bien » et « Besoin d'aide » que vous envoyez à vos contacts d'urgence. Elle n'est lue qu'au moment de l'envoi et ne nous est jamais transmise."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR מוסיפה את המיקום שלכם להודעות \"אני בסדר\" ו\"דרושה עזרה\" שאתם שולחים לאנשי הקשר לחירום. המיקום נקרא רק בזמן השליחה ולעולם לא נשלח אלינו."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR dodaje tvoju lokaciju porukama „Na sigurnom sam” i „Trebam pomoć” koje šalješ kontaktima za hitne slučajeve. Očitava se samo kad šalješ poruku i nikad se ne šalje nama."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR menambahkan lokasi Anda ke pesan Saya Selamat dan Butuh Bantuan yang Anda kirim ke kontak darurat. Lokasi hanya dibaca saat Anda mengirimnya dan tidak pernah dikirim ke kami."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR aggiunge la tua posizione ai messaggi “Sto bene” e “Mi serve aiuto” che invii ai contatti di emergenza. Viene letta solo quando ne invii uno e non viene mai inviata a noi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone ARは、緊急連絡先に送る「無事です」「助けが必要」のメッセージに現在地を追加します。位置情報は送信時にだけ取得され、私たちに送られることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR은 비상 연락처에 보내는 '안전해요'와 '도움이 필요해요' 문자에 위치를 추가해요. 위치는 보낼 때만 읽히며 저희에게 전송되지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O SafeZone AR inclui sua localização nas mensagens “Estou bem” e “Preciso de ajuda” que você envia aos contatos de emergência. Ela só é lida quando você envia uma e nunca é enviada para nós."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR adaugă locația ta în mesajele „Sunt bine” și „Am nevoie de ajutor” pe care le trimiți contactelor de urgență. E citită doar când trimiți unul și nu ne este trimisă niciodată."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR จะเพิ่มตำแหน่งของคุณลงในข้อความ \"ฉันปลอดภัย\" และ \"ต้องการความช่วยเหลือ\" ที่คุณส่งถึงผู้ติดต่อฉุกเฉิน ระบบอ่านตำแหน่งเฉพาะตอนส่งเท่านั้น และไม่เคยส่งมาให้เรา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR, acil durum kişilerinize gönderdiğiniz “Güvendeyim” ve “Yardıma İhtiyacım Var” mesajlarına konumunuzu ekler. Konum yalnızca mesaj gönderirken okunur ve asla bize gönderilmez."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR 會在你傳給緊急聯絡人的「我平安」和「我需要幫助」訊息中加入你的位置。只有在傳送時才會讀取，絕不會傳給我們。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

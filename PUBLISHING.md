@@ -10,7 +10,7 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | App Store Connect app ID | `6833083545` (name `SafeZone AR`, SKU `safezone-ar`, primary language English (U.S.), full user access) |
 | Distribution certificate | `Apple Distribution: YIGIT UZUN` (`L7DBAWU77K`), valid until 25.10.2027 |
 | App Store profile | `SafeZone AR AppStore Yigit` (`2544YYZ2NS`, UUID `764d6981-00fd-4ada-a9e8-2b5bee7fa6cf`), valid until 25.10.2027 |
-| Version / build | `1.0.26 (4)` in preparation; `1.0 (3)` is live (builds 1 and 2 also uploaded; build 1 has no purchase, build 2 is English and Turkish only) |
+| Version / build | `1.0.26 (4)` waiting for review; `1.0 (3)` is live (builds 1 and 2 also uploaded; build 1 has no purchase, build 2 is English and Turkish only) |
 | App languages | 16: en, tr, es, fr, pt-BR, it, ja, ko, zh-Hant, id, el, ro, hr, th, ar, he (since build 3) |
 | Minimum iOS | 18.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`) |
@@ -103,6 +103,61 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 - **Store text:** What's New and Promotional Text for all 18 localizations come from
   `fastlane/aso/release_1_0_26.py` (writes `release_notes.txt` and `promotional_text.txt`). They were pushed to version
   1.0.26 (`39eb978a-9880-4f46-8c8b-3a5e23556402`) with the API and read back with 0 mismatches.
+- **Checked in the IPA:** `codesign --verify --deep --strict` passes, signed by `Apple Distribution: YIGIT UZUN
+  (6WLRJ2NL45)`; `1.0.26 (4)`, `MinimumOSVersion = 18.0`, `ITSAppUsesNonExemptEncryption = false`,
+  `get-task-allow = false`; the location prompt is localized (checked in `tr.lproj`); no widget extension inside.
+- **Tests:** all unit tests passed on the source tree before the snapshot.
+- **Upload:** `fastlane pilot upload` (same command as build 1). Build 4 (`3eaf3e1b-2645-4d33-a2f8-df8a18ba3a76`) read
+  back `VALID` about 4 minutes later and was attached to version 1.0.26 with the API.
+- **Privacy page:** deployed with `firebase deploy --only hosting:safezone --project korean-computer` on 21 November
+  2026; https://safezone-ar-app.web.app/privacy shows the new section and the 21 November effective date.
+- **Submitted for review:** 21 November 2026 at 13:53 Istanbul time (10:53 UTC), as review submission
+  `35124a73-a116-4454-8ce6-f2cb1764fd88`, created and submitted through the API. Read-back: the submission and version
+  1.0.26 are `WAITING_FOR_REVIEW`. Release type is **Manual**: after approval, someone has to press Release.
+  (1.0.26 was live, `READY_FOR_SALE`, by 22 November 2026.)
+
+## Version 1.0.27, build 5 (22 November 2026): SafeZone Pro plans and widgets
+
+- **Version:** `1.0.27` (ASC version `975db566-b2ab-45c9-b344-ea79c7a029bc`, created by the user, release type Manual).
+  `MARKETING_VERSION = 1.0.27` and `CURRENT_PROJECT_VERSION = 5` in all targets, the widget included.
+- **Widget signing:** this is the first build with `SafeZoneWidgets.appex`. App ID `yigit-uzun.safezone-ar.widgets`
+  (`Z2GH858DN9`) and profile **SafeZone AR Widgets AppStore Yigit** (`453CKHJN9G`, App Store, same distribution
+  certificate `L7DBAWU77K`) were created through the API and installed; `Signing/ExportOptions-Yigit.plist` maps it.
+- **Archive / IPA:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0.27-build5{.xcarchive,/life-triangle.ipa}`
+  (32.7 MB). Checked: app and widget both `1.0.27 (5)`, `codesign --verify --deep --strict` passes, Apple
+  Distribution: YIGIT UZUN, `get-task-allow = false`, no Test Store key in the binary.
+- **Upload:** `fastlane pilot upload` (same command as build 1). Build 5 (`90cfc5bb-5910-4be4-a27d-1f76af56ccab`) read
+  back `VALID`, `usesNonExemptEncryption = false`, and is attached to version 1.0.27.
+- **Store text:** `fastlane/aso/release_1_0_27.py` writes description (the Pro paragraph now describes the plans and
+  auto-renewal, never a price), What's New (plans + the new widgets) and Promotional Text for all 18 locales;
+  `validate_keywords.py` passes (0 errors). Pushed with the API and read back: 18 locales × 3 fields, 0 mismatches.
+- **App Review notes:** the purchase paragraph now describes the subscriptions, trial, lifetime plans, Family Sharing,
+  where the plans are (Settings > SafeZone Pro), that prices come from StoreKit, and the widgets.
+- **Promotional images (one per product, 1024×1024, no text):** first built in the Canva design **SafeZone Pro — App
+  Store subscription images** (`DAHboMQ-Jcc`). On the user's request each product then got its own composition (Pro
+  Monthly: wall calendar + person; Pro Annual: 12-part year ring around a room; Pro Lifetime: infinity loop on ink;
+  Family Monthly: house + family + calendar tag; Family Annual: home plan + 12 checked months; Family Lifetime: house +
+  family on an infinity ribbon, deep teal). These replaced the first set in App Store Connect
+  (`/v2/subscriptionImages`, `/v2/inAppPurchaseImages`; all six `COMPLETE`, 1024×1024); files in
+  `screenshots/subscription-art/`. Pages 1–6 of `DAHboMQ-Jcc` were switched to the same images on 2026-11-22 (full-bleed
+  1024×1024; their exports match the uploaded files pixel for pixel apart from anti-aliasing).
+- **Retention message** `3d46525c-…` ("SafeZone Pro - keep every room quake-ready"): header and body in 18 locales
+  (no prices or offers, per Apple's rules), image `screenshots/subscription-art/retention.png` (3840×2160, Canva page 7)
+  placed as `RETENTION_MESSAGE_ASSET`, assigned to all four subscriptions. Version `51dc2b01-…` is
+  `PREPARE_FOR_SUBMISSION`.
+- **Prices checked in ASC:** every subscription has 175 territory prices and 175 territories; both annual plans have
+  a one-week free trial in all 175. Samples: Pro Annual US $29.99, DE €34.99, GB £29.99, JP ¥5000, TR ₺1499.99.
+- **Legal pages updated** (`hosting/eula.html`, `privacy.html`, `support.html`): subscriptions, auto-renewal,
+  cancellation, trials, Family Sharing. Deployed by the user with
+  `firebase deploy --only hosting:safezone --project korean-computer` on 22 November 2026; the live eula, privacy and
+  support pages read back with the subscription text and the 22 November effective date.
+- **Tests:** all 248 unit tests pass on the final source.
+- **Submitted for review:** 22 November 2026 at 12:03 UTC, as review submission
+  `814c626e-c4be-4366-94df-3fb55ecd1ffd`, created through the API with 9 items: version 1.0.27, subscription group
+  version, the four subscription versions, the two lifetime in-app purchase versions and the retention message
+  version (`reviewSubmissionItems` with `appStoreVersion`, `subscriptionGroupVersion`, `subscriptionVersion`,
+  `inAppPurchaseVersion`, `retentionMessageVersion`). Read-back: version, six products and retention message
+  `WAITING_FOR_REVIEW`; `safezone_pro_lifetime` still `APPROVED`. Release type Manual.
 
 ## SafeZone Pro (in-app purchase, set up 11 November 2026)
 
@@ -120,6 +175,43 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 
 The public SDK keys are in `life-triangle/Services/Purchases/ProStore.swift` (`RevenueCatKeys`). Debug
 builds use the Test Store key; Release builds use the App Store key.
+
+## SafeZone Pro plans (subscriptions, set up 22 November 2026)
+
+Six products were created through a RevenueCat product store state plan (`4cd96727-…`, applied
+07:39 UTC), all with the same 175 territories as the original unlock and with names and descriptions
+in all 18 store locales. Every product unlocks the same entitlement, `life_triangle_pro`.
+
+| Product | Type | US price | Family Sharing | Intro offer |
+|---|---|---|---|---|
+| `safezone_pro_monthly` | auto-renewable, 1 month | $6.99 | No | — |
+| `safezone_pro_annual` | auto-renewable, 1 year | $29.99 | No | 1-week free trial, all 175 territories |
+| `safezone_pro_lifetime_individual` | non-consumable | $74.99 | No | — |
+| `safezone_family_monthly` | auto-renewable, 1 month | $11.99 | Yes (permanent) | — |
+| `safezone_family_annual` | auto-renewable, 1 year | $49.99 | Yes (permanent) | 1-week free trial, all 175 territories |
+| `safezone_family_lifetime` | non-consumable | $109.99 | Yes (permanent) | — |
+
+- Subscription group: **SafeZone Pro** (group name localized in 18 locales). Levels, reordered through
+  the App Store Connect API on the user's approval: level 1 `safezone_family_annual` + `safezone_family_monthly`,
+  level 2 `safezone_pro_annual` + `safezone_pro_monthly`. So Pro → Family is an upgrade (immediate), Family
+  → Pro a downgrade (at renewal), and monthly ↔ annual within a tier a crossgrade.
+- Other territories' prices come from Apple's equalization of the US price.
+- App Review screenshot: `screenshots/review/safezone-pro-plans-paywall.png` (1206×2622, the new plans
+  paywall), uploaded with the App Store Connect API over RevenueCat's blank placeholder. Read-back:
+  all six products are `READY_TO_SUBMIT` with the screenshot's checksum.
+- RevenueCat offering **`safezone_pro`** (not current): `$rc_annual`, `$rc_monthly`, `$rc_lifetime`,
+  `family_annual`, `family_monthly`, `family_lifetime`. Each package holds the App Store product and its
+  Test Store twin (Test Store plan `6c7c2456-…`).
+- The `default` offering is still current and still sells the original `safezone_pro_lifetime` ($9.99) to
+  app versions up to 1.0.26. The new app code uses the current offering once it sells subscriptions,
+  and otherwise falls back to `safezone_pro` (`ProPlan.plansOffering`).
+
+**Still to do for release:**
+1. Ship an app version with this code and add all six products to that version's submission. The first
+   subscription has to be submitted together with an app version, like the first non-consumable was:
+   use **Add for Review** on the products in App Store Connect.
+2. Once most users run that version, make `safezone_pro` the current offering. Optionally take
+   `safezone_pro_lifetime` off sale then. Its buyers keep Pro: the entitlement mapping stays.
 
 ## Website and legal links (set up 13 November 2026)
 

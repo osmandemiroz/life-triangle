@@ -31,13 +31,13 @@ DIRANCANG UNTUK PRIVASI
 Pindaian, ukuran, dan foto tetap di perangkat Anda. Tanpa akun, tanpa iklan, tanpa pelacakan. Satu-satunya penggunaan jaringan adalah untuk pembelian opsional SafeZone Pro.
 
 SAFEZONE PRO
-Mode Gempa, latihan, panduan, dan titik perlindungan untuk setiap ruangan tidak pernah memerlukan pembelian. Simulator gempa, rencana perbaikan, dan laporan PDF sudah termasuk untuk satu ruangan, dan menyelesaikan satu latihan serta tiga perbaikan akan membuka ruangan kedua. SafeZone Pro adalah pembelian satu kali yang menghadirkan semuanya ke setiap ruangan di rumah Anda dan dapat dibagikan melalui Berbagi Keluarga.
+Mode Gempa, latihan, panduan, dan titik perlindungan untuk setiap ruangan tidak pernah memerlukan pembelian. Simulator gempa, rencana perbaikan, dan laporan PDF sudah termasuk untuk satu ruangan, dan menyelesaikan satu latihan serta tiga perbaikan akan membuka ruangan kedua. SafeZone Pro menghadirkan semuanya ke setiap ruangan: langganan bulanan atau tahunan (paket tahunan dimulai dengan uji coba 7 hari) atau pembelian seumur hidup satu kali, untuk Anda atau seluruh keluarga melalui Berbagi Keluarga. Langganan diperpanjang otomatis hingga dibatalkan di pengaturan Akun Apple.
 
 JUJUR TENTANG KETERBATASAN
 SafeZone AR melihat apa yang ada di dalam ruangan. Aplikasi ini tidak dapat menilai struktur bangunan atau memprediksi kerusakan, dan tidak pernah menyebut suatu titik dijamin aman. Ini adalah alat bantu kesiapsiagaan yang mengikuti panduan baku Merunduk, Berlindung, Bertahan.
 
 PERSYARATAN
-Pemindaian ruangan memerlukan iPhone atau iPad dengan pemindai LiDAR, seperti model iPhone Pro dan model iPad Pro terbaru. Di iPhone dan iPad lain, gambar ruangan Anda secara manual dalam sekitar dua menit dan dapatkan titik perlindungan, pemeriksaan bahaya, dan simulator gempa yang sama.
+Pemindaian ruangan memerlukan pemindai LiDAR (iPhone Pro, iPad Pro terbaru). Di perangkat lain, gambar ruangan secara manual dalam sekitar dua menit dan dapatkan titik perlindungan, pemeriksaan bahaya, dan simulator gempa yang sama.
 
 KETENTUAN DAN PRIVASI
 Ketentuan Penggunaan (EULA): https://safezone-ar-app.web.app/eula

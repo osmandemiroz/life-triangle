@@ -1,7 +1,7 @@
-Modul Cutremur, refăcut:
-• File În timpul seismului și După seism: întâi Apleacă-te, Adăpostește-te, Ține-te, apoi pași clari după ce se oprește seismul.
-• „Sunt bine” și „Am nevoie de ajutor” scriu cu o atingere un mesaj contactelor de urgență, cu locația ta dacă vrei. Tu îl verifici și îl trimiți din Mesaje.
-• Plan de urgență: până la 5 contacte și două puncte de întâlnire, păstrate doar pe iPhone-ul tău.
-• Locuri noi: bloc înalt și lângă coastă.
-• O listă pentru după seism, de la răni la gaz, și cum suni la urgențe cu butoanele iPhone-ului.
-• Sub dărâmături? Un semnal sonor puternic și o lumină SOS îi ajută pe alții să te găsească.
+SafeZone Pro vine acum cu planuri:
+• Doar pentru tine sau pentru toată familia: planul Familie se partajează cu până la 5 membri ai familiei prin Partajare familială.
+• Plătești lunar, anual sau o singură dată. Planurile anuale încep cu o perioadă de probă de 7 zile pentru abonații noi.
+• Îți vezi planul și îți gestionezi sau anulezi abonamentul din Setări > SafeZone Pro.
+• Ai cumpărat deja SafeZone Pro? Rămâne al tău, fără să faci nimic.
+• Widgeturi noi: „Anunț după cutremur” de pe ecranul principal pornește un mesaj „Sunt bine” sau „Am nevoie de ajutor” către contactele de urgență, iar un widget pe ecranul de blocare deschide Modul Cutremur cu o atingere.
+Modul Cutremur, locurile de protecție, exercițiul și ghidurile nu necesită niciodată o achiziție.

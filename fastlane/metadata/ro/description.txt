@@ -31,13 +31,13 @@ CONFIDENȚIALITATEA PE PRIMUL LOC
 Scanările, măsurătorile și fotografiile rămân pe dispozitivul tău. Fără cont, fără reclame, fără urmărire. Rețeaua este folosită doar pentru achiziția opțională SafeZone Pro.
 
 SAFEZONE PRO
-Modul Cutremur, exercițiul, ghidurile și locurile de protecție pentru fiecare cameră nu necesită niciodată o achiziție. Simulatorul de cutremur, planul de remediere și raportul PDF sunt incluse pentru o cameră, iar dacă termini un exercițiu și trei remedieri o deblochezi și pe a doua. SafeZone Pro este o achiziție unică ce le aduce în fiecare cameră din casa ta și se partajează cu familia prin Partajare familială.
+Modul Cutremur, exercițiul, ghidurile și locurile de protecție pentru fiecare cameră nu necesită niciodată o achiziție. Simulatorul de cutremur, planul de remediere și raportul PDF sunt incluse pentru o cameră, iar dacă termini un exercițiu și trei remedieri o deblochezi și pe a doua. SafeZone Pro le aduce în fiecare cameră: abonament lunar sau anual (cel anual începe cu o probă de 7 zile) ori achiziție unică pe viață, pentru tine sau toată familia prin Partajare familială. Abonamentele se reînnoiesc automat până le anulezi din setările contului Apple.
 
 TRANSPARENT ÎN PRIVINȚA LIMITELOR
 SafeZone AR analizează ce se află în interiorul unei camere. Nu poate evalua structura unei clădiri și nu poate prezice pagubele, iar niciun loc nu este prezentat vreodată drept sigur cu garanție. Este un instrument de pregătire care urmează recomandările consacrate „Apleacă-te, Adăpostește-te, Ține-te”.
 
 CERINȚE
-Scanarea camerelor necesită un iPhone sau iPad cu scaner LiDAR, cum ar fi modelele iPhone Pro și modelele iPad Pro recente. Pe alte iPhone-uri și iPad-uri, desenează camera de mână în aproximativ două minute și primești aceleași locuri de protecție, verificarea pericolelor și simulatorul de cutremur.
+Scanarea necesită un scaner LiDAR (iPhone Pro, iPad Pro recente). Pe alte dispozitive, desenează camera de mână în circa două minute și primești aceleași locuri de protecție, verificarea pericolelor și simulatorul de cutremur.
 
 TERMENI ȘI CONFIDENȚIALITATE
 Termeni de utilizare (EULA): https://safezone-ar-app.web.app/eula

@@ -1,7 +1,7 @@
-Deprem Modu yenilendi:
-• Sarsıntı Sırasında ve Sarsıntıdan Sonra sekmeleri: önce Çök, Kapan, Tutun; sarsıntı durunca da adım adım ne yapacağınız.
-• “Güvendeyim” ve “Yardıma İhtiyacım Var”, acil durum kişilerinize tek dokunuşla bir mesaj yazar; isterseniz konumunuzu da ekler. Mesajı kontrol edip Mesajlar'dan siz gönderirsiniz.
-• Acil Durum Planı: en fazla 5 kişi ve iki buluşma noktası, yalnızca iPhone'unuzda saklanır.
-• Yeni seçenekler: yüksek bina ve kıyıya yakın.
-• Sarsıntıdan sonrası için yaralanmalardan gaza kadar bir kontrol listesi ve iPhone'unuzun düğmeleriyle acil yardımı nasıl arayacağınız.
-• Enkaz altında mısınız? Yüksek sesli bir sinyal ve SOS ışığı, sizi bulmalarına yardımcı olur.
+SafeZone Pro artık planlarla geliyor:
+• Yalnızca sizin için ya da tüm aileniz için: Aile planı, Aile Paylaşımı ile en fazla 5 aile üyesiyle paylaşılır.
+• Aylık, yıllık ya da tek seferlik ödeyin. Yıllık planlar yeni aboneler için 7 günlük denemeyle başlar.
+• Planınızı görmek, aboneliğinizi yönetmek veya iptal etmek için: Ayarlar > SafeZone Pro.
+• SafeZone Pro'yu daha önce satın aldınız mı? Sizde kalır, hiçbir şey yapmanız gerekmez.
+• Yeni widget'lar: Ana Ekran'daki “Deprem Sonrası Durum Bildirimi”, acil durum kişilerinize “Güvendeyim” veya “Yardıma İhtiyacım Var” mesajı yazmayı başlatır; Kilit Ekranı widget'ı Deprem Modu'nu tek dokunuşla açar.
+Deprem Modu, korunma noktaları, tatbikat ve rehberler hiçbir zaman satın alma gerektirmez.

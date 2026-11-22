@@ -1,7 +1,7 @@
-Način rada Potres, obnovljen:
-• Kartice Tijekom potresa i Nakon potresa: najprije sagni se, pokrij se, drži se, a zatim jasni koraci kad se tlo smiri.
-• „Na sigurnom sam” i „Trebam pomoć” jednim dodirom pišu poruku tvojim kontaktima za hitne slučajeve, s tvojom lokacijom ako želiš. Ti je provjeriš i pošalješ iz aplikacije Poruke.
-• Plan za hitne slučajeve: do 5 kontakata i dva mjesta okupljanja, spremljeni samo na tvom iPhoneu.
-• Nova mjesta: visoka zgrada i blizu obale.
-• Popis za nakon potresa, od ozljeda do plina, i kako nazvati hitne službe tipkama iPhonea.
-• Ispod ruševina? Glasan zvučni signal i SOS svjetlo pomažu da te pronađu.
+SafeZone Pro sada dolazi u planovima:
+• Samo za tebe ili za cijelu obitelj: obiteljski plan dijeli se s do 5 članova obitelji putem značajke Dijeljenje s obitelji.
+• Plaćaj mjesečno, godišnje ili jednokratno. Godišnji planovi počinju 7-dnevnom probom za nove pretplatnike.
+• Plan vidiš, a pretplatom upravljaš ili je otkazuješ ovdje: Postavke > SafeZone Pro.
+• Već imaš SafeZone Pro? Ostaje tvoj i ne trebaš ništa poduzimati.
+• Novi widgeti: „Javljanje nakon potresa” na početnom zaslonu pokreće poruku „Na sigurnom sam” ili „Trebam pomoć” za tvoje kontakte za hitne slučajeve, a widget na zaključanom zaslonu otvara Način rada Potres jednim dodirom.
+Način rada Potres, mjesta zaštite, vježba i vodiči nikad ne zahtijevaju kupnju.

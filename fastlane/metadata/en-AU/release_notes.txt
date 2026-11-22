@@ -1,7 +1,7 @@
-Earthquake Mode, rebuilt:
-• During Shaking and After Shaking tabs: Drop, Cover, Hold On first, then clear steps once the shaking stops.
-• I'm Safe and I Need Help write a text to your emergency contacts in one tap, with your location if you choose. You check it and send it from Messages.
-• Emergency Plan: up to 5 contacts and two meeting points, kept only on your iPhone.
-• New places to pick: high-rise and near the coast.
-• An after-shaking checklist, from injuries to gas, and how to call emergency services with your iPhone's buttons.
-• Trapped? A loud sound signal and an SOS light help others find you.
+SafeZone Pro now comes in plans:
+• Just for you, or for your whole family: a Family plan is shared with up to 5 family members through Family Sharing.
+• Pay monthly, yearly or once. Yearly plans start with a 7-day trial for new subscribers.
+• See your plan, and manage or cancel a subscription, in Settings > SafeZone Pro.
+• Already bought SafeZone Pro? It stays yours. There's nothing to do.
+• New widgets: “Earthquake Check-In” on the Home Screen starts an “I'm Safe” or “I Need Help” text to your emergency contacts, and a Lock Screen widget opens Earthquake Mode in one tap.
+Earthquake Mode, protection spots, the drill and the guides never need a purchase.

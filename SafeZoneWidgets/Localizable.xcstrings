@@ -1,0 +1,1306 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Drop · Cover · Hold On" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انخفض · احتمِ · تمسّك"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σκύψε · Καλύψου · Κρατήσου"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop · Cover · Hold On"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agáchate · Cúbrete · Sujétate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baissez-vous · Abritez-vous · Agrippez-vous"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התכופפו · תפסו מחסה · היאחזו"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sagni se · Pokrij se · Drži se"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merunduk · Berlindung · Bertahan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbassati · Riparati · Reggiti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まず低く · 頭を守り · 動かない"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "엎드리기 · 가리기 · 붙잡기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abaixe-se · Proteja-se · Segure-se"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apleacă-te · Adăpostește-te · Ține-te"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หมอบ · ป้อง · เกาะ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çök · Kapan · Tutun"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "趴下 · 掩護 · 穩住"
+          }
+        }
+      }
+    },
+    "Earthquake Check-In" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاطمئنان بعد الزلزال"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενημέρωση μετά τον σεισμό"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake Check-In"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aviso tras un sismo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelles après un séisme"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדכון אחרי רעידת אדמה"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Javljanje nakon potresa"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabar Setelah Gempa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviso dopo il terremoto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震後の安否連絡"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지진 후 안부 알리기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aviso após o terremoto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anunț după cutremur"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แจ้งสถานะหลังแผ่นดินไหว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Sonrası Durum Bildirimi"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震後通知家人"
+          }
+        }
+      }
+    },
+    "Earthquake Mode" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وضع الزلزال"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λειτουργία Σεισμού"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earthquake Mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo Sismo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode Séisme"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב רעידת אדמה"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Način rada Potres"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode Gempa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità Terremoto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震モード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지진 모드"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo Terremoto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modul Cutremur"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหมดแผ่นดินไหว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Modu"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震模式"
+          }
+        }
+      }
+    },
+    "I'm Safe" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنا بأمان"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Είμαι ασφαλής"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'm Safe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estoy a salvo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vais bien"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אני בסדר"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na sigurnom sam"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saya Selamat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sto bene"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無事です"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안전해요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estou bem"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunt bine"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ฉันปลอดภัย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvendeyim"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我平安"
+          }
+        }
+      }
+    },
+    "I Need Help" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحتاج مساعدة"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρειάζομαι βοήθεια"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I Need Help"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesito ayuda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besoin d'aide"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דרושה עזרה"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trebam pomoć"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Butuh Bantuan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi serve aiuto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "助けが必要"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도움이 필요해요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preciso de ajuda"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am nevoie de ajutor"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต้องการความช่วยเหลือ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yardıma İhtiyacım Var"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我需要幫助"
+          }
+        }
+      }
+    },
+    "Let your people know" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طمئن أحبّاءك"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ενημέρωσε τους δικούς σου"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let your people know"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisa a los tuyos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévenez vos proches"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדכנו את הקרובים"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Javi svojima"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabari orang terdekat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvisa i tuoi cari"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大切な人に知らせる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족에게 알리기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avise os seus"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anunță-ți apropiații"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แจ้งคนที่คุณห่วงใย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yakınlarınıza haber verin"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓家人知道"
+          }
+        }
+      }
+    },
+    "Open Earthquake Mode" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح وضع الزلزال"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Άνοιγμα Λειτουργίας Σεισμού"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Earthquake Mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Modo Sismo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le Mode Séisme"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחת מצב רעידת אדמה"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvori način rada Potres"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Mode Gempa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Modalità Terremoto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震モードを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지진 모드 열기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Modo Terremoto"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide Modul Cutremur"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดโหมดแผ่นดินไหว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Modunu Aç"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟地震模式"
+          }
+        }
+      }
+    },
+    "Opens Earthquake Mode with an I'm Safe text for your emergency contacts, ready for you to check and send in Messages." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح وضع الزلزال مع رسالة «أنا بأمان» لجهات اتصال الطوارئ، جاهزة لتراجعها وترسلها من تطبيق الرسائل."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίγει τη Λειτουργία Σεισμού με ένα μήνυμα «Είμαι ασφαλής» για τις επαφές έκτακτης ανάγκης, έτοιμο να το ελέγξεις και να το στείλεις από τα Μηνύματα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Earthquake Mode with an I'm Safe text for your emergency contacts, ready for you to check and send in Messages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el Modo Sismo con un mensaje de “Estoy a salvo” para tus contactos de emergencia, listo para que lo revises y lo envíes desde Mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le Mode Séisme avec un message « Je vais bien » pour vos contacts d'urgence, prêt à être vérifié et envoyé depuis Messages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פותח את מצב רעידת אדמה עם הודעת \"אני בסדר\" לאנשי הקשר לחירום, מוכנה לבדיקה ולשליחה מאפליקציית ההודעות."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvara način rada Potres s porukom „Na sigurnom sam” za tvoje kontakte za hitne slučajeve, spremnom da je provjeriš i pošalješ iz aplikacije Poruke."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka Mode Gempa dengan pesan Saya Selamat untuk kontak darurat Anda, siap Anda periksa dan kirim dari Pesan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre Modalità Terremoto con un messaggio “Sto bene” per i tuoi contatti di emergenza, pronto da controllare e inviare da Messaggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震モードを開いて、緊急連絡先への「無事です」のメッセージを用意します。内容を確認して、メッセージAppから送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지진 모드를 열고 비상 연락처에게 보낼 '안전해요' 문자를 준비해요. 확인한 뒤 메시지 앱에서 보내세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o Modo Terremoto com uma mensagem de “Estou bem” para seus contatos de emergência, pronta para você conferir e enviar pelo Mensagens."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide Modul Cutremur cu un mesaj „Sunt bine” pentru contactele tale de urgență, gata să îl verifici și să îl trimiți din Mesaje."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดโหมดแผ่นดินไหวพร้อมข้อความ \"ฉันปลอดภัย\" ถึงผู้ติดต่อฉุกเฉิน ให้คุณตรวจดูแล้วส่งจากแอปข้อความเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Modunu, acil durum kişileriniz için hazır bir “Güvendeyim” mesajıyla açar. Mesajı kontrol edip Mesajlar'dan siz gönderirsiniz."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟地震模式，為你的緊急聯絡人備好「我平安」訊息。你確認後，再從「訊息」傳送。"
+          }
+        }
+      }
+    },
+    "Opens Earthquake Mode with an I Need Help text for your emergency contacts, ready for you to check and send in Messages." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح وضع الزلزال مع رسالة «أحتاج مساعدة» لجهات اتصال الطوارئ، جاهزة لتراجعها وترسلها من تطبيق الرسائل."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίγει τη Λειτουργία Σεισμού με ένα μήνυμα «Χρειάζομαι βοήθεια» για τις επαφές έκτακτης ανάγκης, έτοιμο να το ελέγξεις και να το στείλεις από τα Μηνύματα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Earthquake Mode with an I Need Help text for your emergency contacts, ready for you to check and send in Messages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el Modo Sismo con un mensaje de “Necesito ayuda” para tus contactos de emergencia, listo para que lo revises y lo envíes desde Mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le Mode Séisme avec un message « Besoin d'aide » pour vos contacts d'urgence, prêt à être vérifié et envoyé depuis Messages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פותח את מצב רעידת אדמה עם הודעת \"דרושה עזרה\" לאנשי הקשר לחירום, מוכנה לבדיקה ולשליחה מאפליקציית ההודעות."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvara način rada Potres s porukom „Trebam pomoć” za tvoje kontakte za hitne slučajeve, spremnom da je provjeriš i pošalješ iz aplikacije Poruke."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka Mode Gempa dengan pesan Butuh Bantuan untuk kontak darurat Anda, siap Anda periksa dan kirim dari Pesan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre Modalità Terremoto con un messaggio “Mi serve aiuto” per i tuoi contatti di emergenza, pronto da controllare e inviare da Messaggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地震モードを開いて、緊急連絡先への「助けが必要」のメッセージを用意します。内容を確認して、メッセージAppから送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지진 모드를 열고 비상 연락처에게 보낼 '도움이 필요해요' 문자를 준비해요. 확인한 뒤 메시지 앱에서 보내세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o Modo Terremoto com uma mensagem de “Preciso de ajuda” para seus contatos de emergência, pronta para você conferir e enviar pelo Mensagens."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide Modul Cutremur cu un mesaj „Am nevoie de ajutor” pentru contactele tale de urgență, gata să îl verifici și să îl trimiți din Mesaje."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดโหมดแผ่นดินไหวพร้อมข้อความ \"ต้องการความช่วยเหลือ\" ถึงผู้ติดต่อฉุกเฉิน ให้คุณตรวจดูแล้วส่งจากแอปข้อความเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deprem Modunu, acil durum kişileriniz için hazır bir “Yardıma İhtiyacım Var” mesajıyla açar. Mesajı kontrol edip Mesajlar'dan siz gönderirsiniz."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟地震模式，為你的緊急聯絡人備好「我需要幫助」訊息。你確認後，再從「訊息」傳送。"
+          }
+        }
+      }
+    },
+    "Opens SafeZone AR to write an I'm Safe or I Need Help text to your emergency contacts. You check it and send it in Messages." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح SafeZone AR ليكتب رسالة «أنا بأمان» أو «أحتاج مساعدة» إلى جهات اتصال الطوارئ. تراجعها ثم ترسلها من تطبيق الرسائل."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίγει το SafeZone AR για να γράψει ένα μήνυμα «Είμαι ασφαλής» ή «Χρειάζομαι βοήθεια» στις επαφές έκτακτης ανάγκης. Το ελέγχεις και το στέλνεις από τα Μηνύματα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens SafeZone AR to write an I'm Safe or I Need Help text to your emergency contacts. You check it and send it in Messages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre SafeZone AR para escribir un mensaje de “Estoy a salvo” o “Necesito ayuda” a tus contactos de emergencia. Lo revisas y lo envías desde Mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre SafeZone AR pour rédiger un message « Je vais bien » ou « Besoin d'aide » à vos contacts d'urgence. Vous le vérifiez et l'envoyez depuis Messages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פותח את SafeZone AR כדי לכתוב הודעת \"אני בסדר\" או \"דרושה עזרה\" לאנשי הקשר לחירום. אתם בודקים אותה ושולחים מאפליקציית ההודעות."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvara SafeZone AR i piše poruku „Na sigurnom sam” ili „Trebam pomoć” tvojim kontaktima za hitne slučajeve. Ti je provjeriš i pošalješ iz aplikacije Poruke."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membuka SafeZone AR untuk menulis pesan Saya Selamat atau Butuh Bantuan ke kontak darurat Anda. Anda memeriksanya lalu mengirimnya dari Pesan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre SafeZone AR per scrivere un messaggio “Sto bene” o “Mi serve aiuto” ai tuoi contatti di emergenza. Tu lo controlli e lo invii da Messaggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone ARを開いて、緊急連絡先への「無事です」か「助けが必要」のメッセージを作成します。内容を確認して、メッセージAppから送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SafeZone AR을 열어 비상 연락처에게 보낼 '안전해요'나 '도움이 필요해요' 문자를 작성해요. 확인한 뒤 메시지 앱에서 보내세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o SafeZone AR para escrever uma mensagem de “Estou bem” ou “Preciso de ajuda” para seus contatos de emergência. Você confere e envia pelo Mensagens."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide SafeZone AR ca să scrie un mesaj „Sunt bine” sau „Am nevoie de ajutor” pentru contactele tale de urgență. Tu îl verifici și îl trimiți din Mesaje."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด SafeZone AR เพื่อเขียนข้อความ \"ฉันปลอดภัย\" หรือ \"ต้องการความช่วยเหลือ\" ถึงผู้ติดต่อฉุกเฉินให้ คุณตรวจดูแล้วส่งจากแอปข้อความเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acil durum kişilerinize “Güvendeyim” veya “Yardıma İhtiyacım Var” mesajı yazmak için SafeZone AR'ı açar. Mesajı kontrol edip Mesajlar'dan siz gönderirsiniz."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 SafeZone AR，為你的緊急聯絡人寫好「我平安」或「我需要幫助」訊息。你確認後，再從「訊息」傳送。"
+          }
+        }
+      }
+    },
+    "Shows Drop, Cover, Hold On guidance immediately. Works offline." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض إرشادات «انخفض، احتمِ، تمسّك» فورًا. يعمل دون إنترنت."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δείχνει αμέσως τις οδηγίες «Σκύψε, Καλύψου, Κρατήσου». Λειτουργεί χωρίς σύνδεση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows Drop, Cover, Hold On guidance immediately. Works offline."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra de inmediato los pasos de Agáchate, Cúbrete y Sujétate. Funciona sin conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche immédiatement les consignes Baissez-vous, Abritez-vous, Agrippez-vous. Fonctionne hors ligne."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מציג מיד את ההנחיות \"התכופפו, תפסו מחסה, היאחזו\". עובד גם בלי אינטרנט."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odmah prikazuje upute Sagni se, pokrij se, drži se. Radi bez interneta."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsung menampilkan panduan Merunduk, Berlindung, Bertahan. Berfungsi tanpa internet."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra subito le istruzioni Abbassati, Riparati, Reggiti. Funziona offline."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「まず低く・頭を守り・動かない」の手順をすぐに表示します。オフラインで使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "엎드리기, 가리기, 붙잡기 행동요령을 바로 보여 줘요. 오프라인에서도 작동해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra na hora as orientações de Abaixe-se, Proteja-se e Segure-se. Funciona offline."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afișează imediat instrucțiunile Apleacă-te, Adăpostește-te, Ține-te. Funcționează offline."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แสดงคำแนะนำ หมอบ ป้อง เกาะ ทันที ใช้งานได้แม้ออฟไลน์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çök, Kapan, Tutun rehberini hemen gösterir. İnternetsiz çalışır."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即顯示「趴下、掩護、穩住」指引。可離線使用。"
+          }
+        }
+      }
+    },
+    "Writes a text message for you to check and send" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يكتب لك رسالة نصية لتراجعها وترسلها"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Γράφει ένα μήνυμα για να το ελέγξεις και να το στείλεις"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writes a text message for you to check and send"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe un mensaje para que lo revises y lo envíes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rédige un message que vous vérifiez puis envoyez"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כותב הודעה שתוכלו לבדוק ולשלוח"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piše poruku koju provjeriš i pošalješ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menulis pesan untuk Anda periksa dan kirim"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrive un messaggio che puoi controllare e inviare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認して送信できるメッセージを作成します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인 후 보낼 수 있는 문자를 작성해요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreve uma mensagem para você conferir e enviar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrie un mesaj pe care îl verifici și îl trimiți"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เขียนข้อความให้คุณตรวจดูและส่ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrol edip göndermeniz için bir mesaj yazar"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寫好一則訊息讓你確認後傳送"
+          }
+        }
+      }
+    },
+    "You check the text and send it in Messages." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تراجع الرسالة ثم ترسلها من تطبيق الرسائل."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγχεις το μήνυμα και το στέλνεις από τα Μηνύματα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You check the text and send it in Messages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisas el mensaje y lo envías desde Mensajes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous vérifiez le message et l'envoyez depuis Messages."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אתם בודקים את ההודעה ושולחים מאפליקציית ההודעות."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti provjeriš poruku i pošalješ je iz aplikacije Poruke."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anda memeriksa pesannya lalu mengirimnya dari Pesan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu controlli il messaggio e lo invii da Messaggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容を確認して、メッセージAppから送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인한 뒤 메시지 앱에서 보내세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você confere a mensagem e envia pelo Mensagens."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu verifici mesajul și îl trimiți din Mesaje."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณตรวจดูข้อความแล้วส่งจากแอปข้อความเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesajı kontrol edip Mesajlar'dan siz gönderirsiniz."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你確認後，再從「訊息」傳送。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -8,6 +8,8 @@
 	<dict>
 		<key>yigit-uzun.safezone-ar</key>
 		<string>SafeZone AR AppStore Yigit</string>
+		<key>yigit-uzun.safezone-ar.widgets</key>
+		<string>SafeZone AR Widgets AppStore Yigit</string>
 	</dict>
 	<key>signingCertificate</key>
 	<string>Apple Distribution</string>

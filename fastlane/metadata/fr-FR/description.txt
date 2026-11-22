@@ -25,19 +25,19 @@ MODE SÉISME : QUAND ÇA TREMBLE
 SE PRÉPARER ET S'EXERCER
 • Exercice chronométré Baissez-vous, Abritez-vous, Agrippez-vous, avec retours haptiques et indications VoiceOver
 • Préparer la maison : 12 étapes pour réduire les dangers et se préparer, de la fixation des meubles hauts au kit d'urgence
-• « Triangle de vie ou Baissez-vous, Abritez-vous, Agrippez-vous ? » : un guide sur l'idée du triangle de vie et sur les raisons pour lesquelles les services de secours enseignent Baissez-vous, Abritez-vous, Agrippez-vous
+• « Triangle de vie ou Baissez-vous, Abritez-vous, Agrippez-vous ? » : l'idée du triangle de vie, et pourquoi les secours enseignent Baissez-vous, Abritez-vous, Agrippez-vous
 
 CONFIDENTIALITÉ DÈS LA CONCEPTION
 Les scans, les mesures et les photos restent sur votre appareil. Pas de compte, pas de publicité, pas de pistage. Le réseau ne sert qu'à l'achat facultatif de SafeZone Pro.
 
 SAFEZONE PRO
-Le Mode Séisme, l'exercice, les guides et les points de protection de chaque pièce ne demandent jamais d'achat. Le simulateur de séisme, le plan de mise en sécurité et le rapport PDF sont inclus pour une pièce, et terminer un exercice plus trois corrections en débloque une deuxième. SafeZone Pro est un achat unique qui les étend à toutes les pièces de votre logement, et il est partagé via le Partage familial.
+Le Mode Séisme, l'exercice, les guides et les points de protection de chaque pièce ne demandent jamais d'achat. Le simulateur de séisme, le plan de mise en sécurité et le rapport PDF sont inclus pour une pièce, et terminer un exercice plus trois corrections en débloque une deuxième. SafeZone Pro les étend à toute la maison : abonnement mensuel ou annuel (l'annuel commence par 7 jours d'essai) ou achat unique à vie, pour vous ou votre famille via le Partage familial. Renouvellement automatique jusqu'à résiliation dans votre compte Apple.
 
 TRANSPARENT SUR SES LIMITES
 SafeZone AR examine ce qui se trouve à l'intérieur d'une pièce. Il ne peut pas évaluer la structure d'un bâtiment ni prédire des dégâts, et il ne garantit jamais qu'un endroit est sûr. C'est une aide à la préparation qui suit les consignes reconnues Baissez-vous, Abritez-vous, Agrippez-vous.
 
 CONFIGURATION REQUISE
-Le scan d'une pièce nécessite un iPhone ou un iPad doté d'un scanner LiDAR, comme les modèles iPhone Pro et les modèles iPad Pro récents. Sur les autres iPhone et iPad, dessinez votre pièce à la main en deux minutes environ : mêmes points de protection, repérage des dangers et simulateur de séisme.
+Le scan d'une pièce nécessite un scanner LiDAR (iPhone Pro, iPad Pro récents). Ailleurs, dessinez votre pièce à la main en deux minutes environ : mêmes points de protection, repérage des dangers et simulateur de séisme.
 
 CONDITIONS ET CONFIDENTIALITÉ
 Conditions d'utilisation (EULA) : https://safezone-ar-app.web.app/eula

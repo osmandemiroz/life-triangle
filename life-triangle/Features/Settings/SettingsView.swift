@@ -27,7 +27,7 @@ struct SettingsView: View {
             Section {
                 Button { isShowingPro = true } label: {
                     LabeledContent {
-                        Text(proStore.isPro ? String(localized: "Unlocked") : String(localized: "One-time purchase"))
+                        Text(proStore.isPro ? String(localized: "Active") : String(localized: "See Plans"))
                     } label: {
                         Label(String(localized: "SafeZone Pro"), systemImage: "house.fill")
                     }

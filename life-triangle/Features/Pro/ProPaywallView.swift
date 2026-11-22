@@ -3,15 +3,17 @@
 //  life-triangle
 //
 //  SafeZone Pro: what it adds, what stays free, how to earn a second room
-//  without paying, and the one-time purchase. Opened from Settings, or when a
-//  room's earthquake test needs Pro. Never shown during Earthquake Mode, the
-//  drill, onboarding, or the guides.
+//  without paying, and the plans — for one person or the whole family,
+//  monthly, yearly, or once. Opened from Settings, Home, or when a room's
+//  earthquake test needs Pro. Never shown during Earthquake Mode, the drill,
+//  onboarding, or the guides.
 //
-//  One illustrated card at the top (with Restore and Close in its corners), a
-//  short pitch, and a purchase panel pinned to the bottom with the price, the
-//  button, and the legal links.
+//  One illustrated card at the top (with Restore and Close in its corners),
+//  a short pitch, the plan picker, and a panel pinned to the bottom with the
+//  button, what it will charge, and the legal links.
 //
 
+import StoreKit
 import SwiftData
 import SwiftUI
 import UIKit
@@ -26,9 +28,12 @@ struct ProPaywallView: View {
     @AppStorage(StorageKey.drillCount) private var drillCount = 0
     @State private var doneFixCount = 0
     @State private var freeRoomName: String?
+    @State private var audience: ProPlan.Audience = .individual
+    @State private var term: ProPlan.Term = .annual
+    @State private var isManagingSubscription = false
 
     private enum Context: Equatable {
-        /// Opened from Settings.
+        /// Opened from Settings or Home.
         case general
         /// Opened from this room's earthquake test.
         case lockedRoom(String)
@@ -40,6 +45,11 @@ struct ProPaywallView: View {
         if store.isPro { return .unlocked }
         if let lockedRoomName { return .lockedRoom(lockedRoomName) }
         return .general
+    }
+
+    /// The plan the button buys: the chosen one, or the closest one on sale.
+    private var selectedPlan: ProPlan? {
+        store.plan(audience, term) ?? store.plans(for: audience).first ?? store.plans.first
     }
 
     var body: some View {
@@ -66,12 +76,13 @@ struct ProPaywallView: View {
             freeRoomName = ProRoomSlots.freeRoomID.flatMap {
                 RoomPersistenceService.roomName(for: $0, context: modelContext)
             }
-            await store.loadProduct()
+            await store.loadPlans()
         }
         .onChange(of: store.isPro) { _, isPro in
             // Bought from a room's test: go straight back so the simulator can open.
             if isPro && lockedRoomName != nil { dismiss() }
         }
+        .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
     }
 
     // MARK: Hero
@@ -208,16 +219,20 @@ struct ProPaywallView: View {
     private var subtitle: String {
         switch context {
         case .general:
-            return String(localized: "Pay once and simulate your whole home. Your scans never leave this iPhone.")
+            return String(localized: "Test your whole home in the earthquake simulator. Your scans never leave this iPhone.")
         case .lockedRoom:
             if let freeRoomName {
                 return String(localized: "“\(freeRoomName)” is your free room. SafeZone Pro brings the earthquake simulator to all the rest.")
             }
             return String(localized: "Your free room stays free. SafeZone Pro brings the earthquake simulator to every other room.")
         case .unlocked:
-            return store.isFamilyShared
-                ? String(localized: "Shared with you by a member of your family. Every room can use the earthquake simulator.")
-                : String(localized: "SafeZone Pro is yours, and your Apple family’s too. Thank you for supporting SafeZone AR.")
+            if store.isFamilyShared {
+                return String(localized: "Shared with you by a member of your family. Every room can use the earthquake simulator.")
+            }
+            if store.membership?.isFamilyPlan == true {
+                return String(localized: "SafeZone Pro is yours, and your Apple family’s too. Thank you for supporting SafeZone AR.")
+            }
+            return String(localized: "SafeZone Pro is active on this Apple Account. Thank you for supporting SafeZone AR.")
         }
     }
 
@@ -233,26 +248,52 @@ struct ProPaywallView: View {
     private var details: some View {
         switch context {
         case .general:
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 16) {
+                planPicker
                 benefits
                 FreeNote(text: Text("**Always free for everyone:** Earthquake Mode, protection spots, the drill, and the guides."))
+                FinePrint()
             }
         case .lockedRoom:
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 16) {
+                planPicker
                 if ProRoomSlots.earnedRoomID == nil {
                     earnCard
                 } else {
                     benefits
                 }
                 FreeNote(text: Text("**Always free:** protection spots for this room."))
+                FinePrint()
             }
         case .unlocked:
-            VStack(alignment: .leading, spacing: 12) {
-                UnlockedRow(title: String(localized: "Earthquake simulator for every room"))
-                UnlockedRow(title: String(localized: "A fix-it plan for the whole home"))
-                UnlockedRow(title: String(localized: "A PDF report for every room"))
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 12) {
+                    UnlockedRow(title: String(localized: "Earthquake simulator for every room"))
+                    UnlockedRow(title: String(localized: "A fix-it plan for the whole home"))
+                    UnlockedRow(title: String(localized: "A PDF report for every room"))
+                }
+                .padding(.horizontal, 4)
+                if let membership = store.membership {
+                    MembershipCard(membership: membership) { isManagingSubscription = true }
+                }
             }
-            .padding(.horizontal, 4)
+        }
+    }
+
+    @ViewBuilder
+    private var planPicker: some View {
+        if store.plans.isEmpty {
+            if store.isLoadingPlans {
+                ProgressView()
+                    .frame(maxWidth: .infinity, minHeight: 120)
+            }
+        } else {
+            ProPlanPicker(
+                plans: store.plans,
+                trialEligibleProductIDs: store.trialEligibleProductIDs,
+                audience: $audience,
+                term: $term
+            )
         }
     }
 
@@ -327,7 +368,6 @@ struct ProPaywallView: View {
                     .buttonStyle(.pill(.primary))
                     .accessibilityIdentifier("pro.done")
             } else {
-                priceRow
                 purchaseButton
                 statusMessage
             }
@@ -345,63 +385,69 @@ struct ProPaywallView: View {
         }
     }
 
-    private var priceRow: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(String(localized: "SafeZone Pro"))
-                    .font(.callout.weight(.semibold))
-                Text(String(localized: "One-time purchase · Family Sharing"))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 1) {
-                Group {
-                    if let price = store.priceText {
-                        Text(price)
-                    } else {
-                        Text(verbatim: "$0.00").redacted(reason: .placeholder)
-                    }
-                }
-                .font(.title2.weight(.bold))
-                .monospacedDigit()
-                Text(String(localized: "No subscription"))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-
     private var purchaseButton: some View {
         Button {
-            Task { await store.purchase() }
+            guard let selectedPlan else { return }
+            Task { await store.purchase(selectedPlan) }
         } label: {
             if store.activity == .purchasing {
                 ProgressView().tint(.white)
             } else {
-                Text(String(localized: "Unlock Every Room"))
+                Text(purchaseTitle)
+                    .contentTransition(.opacity)
             }
         }
         .buttonStyle(.pill(.brand))
-        .disabled(store.package == nil || store.activity != .idle)
-        .accessibilityHint(String(localized: "One-time purchase. No subscription."))
+        .disabled(selectedPlan == nil || store.activity != .idle)
+        .accessibilityHint(purchaseSummary ?? "")
         .accessibilityIdentifier("pro.purchase")
+    }
+
+    private var purchaseTitle: String {
+        guard let selectedPlan else { return String(localized: "Subscribe") }
+        switch selectedPlan.term {
+        case .lifetime:
+            return String(localized: "Get Lifetime Access")
+        case .annual, .monthly:
+            return store.isEligibleForTrial(selectedPlan) ? String(localized: "Start Free Trial") : String(localized: "Subscribe")
+        }
+    }
+
+    /// Exactly what the button will charge, in one line.
+    private var purchaseSummary: String? {
+        guard let selectedPlan else { return nil }
+        switch selectedPlan.term {
+        case .lifetime:
+            return String(localized: "One-time payment of \(selectedPlan.price). No subscription.")
+        case .annual, .monthly:
+            if store.isEligibleForTrial(selectedPlan), let trial = selectedPlan.freeTrialDuration {
+                return String(localized: "Free for \(trial), then \(selectedPlan.billedPrice). Cancel anytime.")
+            }
+            return String(localized: "\(selectedPlan.billedPrice), renews automatically. Cancel anytime.")
+        }
     }
 
     @ViewBuilder
     private var statusMessage: some View {
-        if store.package == nil && !store.isLoadingProduct {
-            Button(String(localized: "Try Loading Again")) {
-                Task { await store.loadProduct() }
-            }
-            .font(.footnote.weight(.semibold))
-        }
         if let message = store.message {
             Label(message, systemImage: "exclamationmark.circle")
                 .font(.footnote)
                 .foregroundStyle(Color.safeRed)
                 .fixedSize(horizontal: false, vertical: true)
+        } else if let purchaseSummary {
+            Text(purchaseSummary)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .contentTransition(.opacity)
+                .accessibilityHidden(true)
+        }
+        if store.plans.isEmpty && !store.isLoadingPlans {
+            Button(String(localized: "Try Loading Again")) {
+                Task { await store.loadPlans() }
+            }
+            .font(.footnote.weight(.semibold))
         }
     }
 }
@@ -517,6 +563,67 @@ private struct UnlockedRow: View {
                 .background(Color.safeEmerald.opacity(0.12), in: .circle)
         }
         .labelStyle(.titleAndIcon)
+    }
+}
+
+/// The auto-renewal terms Apple asks every subscription screen to state.
+private struct FinePrint: View {
+    var body: some View {
+        Text(String(localized: "Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings."))
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 4)
+    }
+}
+
+/// The plan this Apple Account has: which one, and when it renews or ends.
+private struct MembershipCard: View {
+    let membership: ProMembership
+    let onManage: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                TagChip(text: String(localized: "Your Plan"), tint: .brandOrangeText)
+                Text(title)
+                    .font(.headline)
+                    .padding(.top, 4)
+                if let detail {
+                    Text(detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .accessibilityElement(children: .combine)
+
+            if membership.isManageableSubscription {
+                Button(String(localized: "Manage Subscription"), action: onManage)
+                    .buttonStyle(.pill(.tonal, compact: true))
+                    .accessibilityIdentifier("pro.manageSubscription")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardSurface(radius: 22, padding: 16)
+    }
+
+    private var title: String {
+        if membership.isSharedWithMe { return String(localized: "Family Sharing") }
+        let term = membership.term?.title ?? String(localized: "SafeZone Pro")
+        return membership.isFamilyPlan ? "\(term) · \(String(localized: "Family"))" : term
+    }
+
+    private var detail: String? {
+        guard let end = membership.expirationDate?.formatted(date: .abbreviated, time: .omitted) else {
+            return membership.isSharedWithMe ? nil : String(localized: "Paid once. Yours to keep.")
+        }
+        switch (membership.isTrial, membership.willRenew) {
+        case (true, true): return String(localized: "Free trial. Your first payment is on \(end).")
+        case (true, false): return String(localized: "Free trial ends on \(end).")
+        case (false, true): return String(localized: "Renews on \(end).")
+        case (false, false): return String(localized: "Ends on \(end).")
+        }
     }
 }
 

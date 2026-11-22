@@ -15,11 +15,14 @@ struct HomeView: View {
     @Environment(AppRouter.self) private var router
     @Environment(AppState.self) private var appState
     @Environment(EmergencyPlan.self) private var emergencyPlan
+    @Environment(ProStore.self) private var proStore
     @Query(sort: \ScannedSpace.updatedAt, order: .reverse) private var spaces: [ScannedSpace]
     @Query private var checklistItems: [PreparednessItem]
 
     @AppStorage(StorageKey.lastDrillDate) private var lastDrillTimestamp: Double = 0
     @AppStorage(StorageKey.hideGettingStarted) private var hideGettingStarted = false
+    @AppStorage(StorageKey.drillCount) private var drillCount = 0
+    @State private var isShowingPro = false
     @State private var isChoosingDemo = false
     @State private var pendingDemo: DemoRoom?
     @State private var demoRoom: DemoRoom?
@@ -109,6 +112,9 @@ struct HomeView: View {
         .fullScreenCover(item: $demoRoom) { demo in
             QuakeLabView(source: .demo(demo))
         }
+        .sheet(isPresented: $isShowingPro) {
+            ProPaywallView()
+        }
     }
 
     // MARK: Sections
@@ -143,6 +149,20 @@ struct HomeView: View {
             .scrollIndicators(.hidden)
             .padding(.horizontal, -Metrics.screenPadding)
             .reveal(4)
+
+            if hasRoomWaitingForPro {
+                Button { isShowingPro = true } label: {
+                    DashboardCard(
+                        title: String(localized: "Test your other rooms"),
+                        subtitle: proStore.featuredTrialDuration.map { String(localized: "Try SafeZone Pro free for \($0).") }
+                            ?? String(localized: "SafeZone Pro brings the earthquake simulator to every room."),
+                        symbol: "waveform.path", tint: .brandOrange
+                    )
+                }
+                .buttonStyle(.card)
+                .accessibilityIdentifier("home.pro")
+                .reveal(4)
+            }
         }
     }
 
@@ -235,6 +255,25 @@ struct HomeView: View {
     }
 
     private var fixItTasks: [FixItTask] { spaces.flatMap(\.fixItTasks) }
+
+    /// True once the free room is used and another saved room needs SafeZone Pro for its
+    /// earthquake test — the moment Pro has something concrete to offer.
+    private var hasRoomWaitingForPro: Bool {
+        guard !proStore.isPro else { return false }
+        let freeRoomID = ProRoomSlots.freeRoomID
+        let earnedRoomID = ProRoomSlots.earnedRoomID
+        let doneFixCount = fixItTasks.count(where: \.isDone)
+        return spaces.contains { space in
+            ProAccessPolicy.access(
+                roomID: space.id,
+                isPro: false,
+                freeRoomID: freeRoomID,
+                earnedRoomID: earnedRoomID,
+                drillCount: drillCount,
+                doneFixCount: doneFixCount
+            ) == .needsPro
+        }
+    }
 
     private var completedChecklistCount: Int {
         checklistItems.filter(\.isDone).count

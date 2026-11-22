@@ -2,13 +2,14 @@
 //  ProStore.swift
 //  life-triangle
 //
-//  SafeZone Pro, the app's one purchase: a one-time, non-consumable unlock
-//  with Family Sharing, sold through RevenueCat. This is the app's only
-//  network use. RevenueCat sees an anonymous ID and the purchase, never a
-//  room, a scan, or a photo.
+//  SafeZone Pro, sold through RevenueCat: monthly and yearly subscriptions
+//  and a one-time lifetime unlock, each for one person or for a whole Apple
+//  family (see ProPlan). This is the app's only network use. RevenueCat sees
+//  an anonymous ID and the purchase, never a room, a scan, or a photo.
 //
-//  RevenueCat project "life-triangle": entitlement `life_triangle_pro`, the
-//  `default` offering's `$rc_lifetime` package, product `safezone_pro_lifetime`.
+//  RevenueCat project "life-triangle": entitlement `life_triangle_pro`. The
+//  plans live in the `safezone_pro` offering; the `default` offering keeps
+//  the original one-time unlock for app versions before subscriptions.
 //
 
 import Foundation
@@ -21,26 +22,48 @@ final class ProStore {
     static let shared = ProStore()
 
     static let entitlementID = "life_triangle_pro"
+    /// The offering with the subscription plans, used until it becomes the current offering.
+    static let plansOfferingID = "safezone_pro"
 
     enum Activity: Equatable {
         case idle, purchasing, restoring
     }
 
-    /// True when this Apple Account (or someone in its family) owns SafeZone Pro.
+    /// True when this Apple Account (or someone in its family) has SafeZone Pro.
     private(set) var isPro = false
-    /// True when Pro came from a family member's purchase.
-    private(set) var isFamilyShared = false
-    /// The one-time purchase, once its price has loaded.
-    private(set) var package: Package?
-    private(set) var isLoadingProduct = false
+    /// The plan behind `isPro`, when RevenueCat knows it.
+    private(set) var membership: ProMembership?
+    /// Every plan on sale, once prices have loaded.
+    private(set) var plans: [ProPlan] = []
+    /// Products whose free trial this Apple Account may still start.
+    private(set) var trialEligibleProductIDs: Set<String> = []
+    private(set) var isLoadingPlans = false
     private(set) var activity: Activity = .idle
     /// A problem to show the person, already in plain language.
     var message: String?
 
     private var isConfigured = false
 
-    /// The local price, e.g. "$9.99" or "₺499,99".
-    var priceText: String? { package?.storeProduct.localizedPriceString }
+    /// True when Pro came from a family member's purchase.
+    var isFamilyShared: Bool { membership?.isSharedWithMe == true }
+
+    func plans(for audience: ProPlan.Audience) -> [ProPlan] {
+        plans.filter { $0.audience == audience }
+    }
+
+    func plan(_ audience: ProPlan.Audience, _ term: ProPlan.Term) -> ProPlan? {
+        plans.first { $0.audience == audience && $0.term == term }
+    }
+
+    func isEligibleForTrial(_ plan: ProPlan) -> Bool {
+        plan.freeTrial != nil && trialEligibleProductIDs.contains(plan.productID)
+    }
+
+    /// The free trial to mention outside the Pro screen, e.g. "7 days", if this person can start one.
+    var featuredTrialDuration: String? {
+        guard let annual = plan(.individual, .annual), isEligibleForTrial(annual) else { return nil }
+        return annual.freeTrialDuration
+    }
 
     /// Sets up RevenueCat and starts following the customer's purchases. Call once at launch.
     func configure() {
@@ -48,8 +71,19 @@ final class ProStore {
         isConfigured = true
 
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains(LaunchArgument.proUnlocked) {
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains(LaunchArgument.proUnlocked) {
             isPro = true
+            membership = ProMembership(
+                productID: "safezone_family_annual",
+                willRenew: true,
+                expirationDate: Calendar.current.date(byAdding: .year, value: 1, to: .now)
+            )
+            return
+        }
+        if arguments.contains(LaunchArgument.proPreviewPlans) {
+            plans = ProPlan.previews
+            trialEligibleProductIDs = Set(plans.filter { $0.freeTrial != nil }.map(\.productID))
             return
         }
         Purchases.logLevel = .warn
@@ -57,35 +91,41 @@ final class ProStore {
 
         Purchases.configure(withAPIKey: RevenueCatKeys.current)
         Task { await followCustomerInfo() }
-        Task { await loadProduct() }
+        Task { await loadPlans() }
     }
 
-    /// Loads the purchase and its price, if they aren't loaded already.
-    func loadProduct() async {
-        guard Purchases.isConfigured, package == nil, !isLoadingProduct else { return }
-        isLoadingProduct = true
-        defer { isLoadingProduct = false }
+    /// Loads the plans and their prices, if they aren't loaded already.
+    func loadPlans() async {
+        guard Purchases.isConfigured, plans.isEmpty, !isLoadingPlans else { return }
+        isLoadingPlans = true
+        defer { isLoadingPlans = false }
         do {
-            let current = try await Purchases.shared.offerings().current
-            package = current?.lifetime ?? current?.availablePackages.first
+            let offerings = try await Purchases.shared.offerings()
+            let offering = ProPlan.plansOffering(
+                current: offerings.current,
+                named: offerings.offering(identifier: Self.plansOfferingID)
+            )
+            let loaded = (offering?.availablePackages ?? []).compactMap(ProPlan.init(package:))
+            await checkTrialEligibility(for: loaded)
+            plans = loaded
         } catch {
-            AppLog.purchases.error("Could not load SafeZone Pro: \(error.localizedDescription, privacy: .public)")
+            AppLog.purchases.error("Could not load SafeZone Pro plans: \(error.localizedDescription, privacy: .public)")
         }
     }
 
-    /// Buys SafeZone Pro. Returns true when Pro is unlocked afterwards.
+    /// Buys a plan. Returns true when Pro is unlocked afterwards.
     @discardableResult
-    func purchase() async -> Bool {
-        guard Purchases.isConfigured, activity == .idle else { return isPro }
-        guard let package else {
+    func purchase(_ plan: ProPlan) async -> Bool {
+        guard Purchases.isConfigured else {
             message = String(localized: "SafeZone Pro isn't available right now. Check your internet connection and try again.")
             return false
         }
+        guard activity == .idle else { return isPro }
         message = nil
         activity = .purchasing
         defer { activity = .idle }
         do {
-            let result = try await Purchases.shared.purchase(package: package)
+            let result = try await Purchases.shared.purchase(package: plan.package)
             if !result.userCancelled { apply(result.customerInfo) }
         } catch {
             message = Self.message(for: error)
@@ -93,7 +133,7 @@ final class ProStore {
         return isPro
     }
 
-    /// Restores a purchase made on another device, or by a family member.
+    /// Restores purchases made on another device, or by a family member.
     func restore() async {
         guard Purchases.isConfigured, activity == .idle else { return }
         message = nil
@@ -109,6 +149,18 @@ final class ProStore {
         }
     }
 
+    private func checkTrialEligibility(for plans: [ProPlan]) async {
+        let packages = plans.filter { $0.freeTrial != nil }.map(\.package)
+        guard !packages.isEmpty else {
+            trialEligibleProductIDs = []
+            return
+        }
+        let eligibility = await Purchases.shared.checkTrialOrIntroDiscountEligibility(packages: packages)
+        trialEligibleProductIDs = Set(
+            eligibility.filter { $0.value.status == .eligible }.map(\.key.storeProduct.productIdentifier)
+        )
+    }
+
     private func followCustomerInfo() async {
         for await info in Purchases.shared.customerInfoStream {
             apply(info)
@@ -117,8 +169,14 @@ final class ProStore {
 
     private func apply(_ info: CustomerInfo) {
         let entitlement = info.entitlements[Self.entitlementID]
+        let wasPro = isPro
         isPro = entitlement?.isActive == true
-        isFamilyShared = isPro && entitlement?.ownershipType == .familyShared
+        membership = isPro ? entitlement.map(ProMembership.init(entitlement:)) : nil
+        // A lapsed subscriber has used their trial; ask the store again rather than keep offering it.
+        if wasPro != isPro, !plans.isEmpty {
+            let current = plans
+            Task { await checkTrialEligibility(for: current) }
+        }
     }
 
     private static func message(for error: Error) -> String? {

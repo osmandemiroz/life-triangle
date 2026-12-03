@@ -1,7 +1,3 @@
-SafeZone Pro artık planlarla geliyor:
-• Yalnızca sizin için ya da tüm aileniz için: Aile planı, Aile Paylaşımı ile en fazla 5 aile üyesiyle paylaşılır.
-• Aylık, yıllık ya da tek seferlik ödeyin. Yıllık planlar yeni aboneler için 7 günlük denemeyle başlar.
-• Planınızı görmek, aboneliğinizi yönetmek veya iptal etmek için: Ayarlar > SafeZone Pro.
-• SafeZone Pro'yu daha önce satın aldınız mı? Sizde kalır, hiçbir şey yapmanız gerekmez.
-• Yeni widget'lar: Ana Ekran'daki “Deprem Sonrası Durum Bildirimi”, acil durum kişilerinize “Güvendeyim” veya “Yardıma İhtiyacım Var” mesajı yazmayı başlatır; Kilit Ekranı widget'ı Deprem Modu'nu tek dokunuşla açar.
+Evinizi kısaca kontrol etme zamanı: eşyaların yeri değişir, raflar zamanla dolar. Taradığınız bir odayı açın ve şimdi nelerin düşebileceğini görmek için deprem simülatöründe yeniden sallayın.
+İpucu: Deprem Sonrası Durum Bildirimi widget'ını Ana Ekran'a ekleyin. Tek dokunuşla acil durum kişileriniz için “Güvendeyim” ya da “Yardıma İhtiyacım Var” mesajı yazılır; kontrol edip siz gönderirsiniz.
 Deprem Modu, korunma noktaları, tatbikat ve rehberler hiçbir zaman satın alma gerektirmez.

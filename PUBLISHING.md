@@ -10,7 +10,7 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | App Store Connect app ID | `6833083545` (name `SafeZone AR`, SKU `safezone-ar`, primary language English (U.S.), full user access) |
 | Distribution certificate | `Apple Distribution: YIGIT UZUN` (`L7DBAWU77K`), valid until 25.10.2027 |
 | App Store profile | `SafeZone AR AppStore Yigit` (`2544YYZ2NS`, UUID `764d6981-00fd-4ada-a9e8-2b5bee7fa6cf`), valid until 25.10.2027 |
-| Version / build | `1.0.26 (4)` waiting for review; `1.0 (3)` is live (builds 1 and 2 also uploaded; build 1 has no purchase, build 2 is English and Turkish only) |
+| Version / build | `1.0.29 (7)` submitted for review (3 December 2026); `1.0.28 (6)` is live. Earlier: 1.0.27 (5), 1.0.26 (4), 1.0 (3); builds 1 and 2 also uploaded |
 | App languages | 16: en, tr, es, fr, pt-BR, it, ja, ko, zh-Hant, id, el, ro, hr, th, ar, he (since build 3) |
 | Minimum iOS | 18.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`) |
@@ -158,6 +158,56 @@ process as FREQ (`../manifest/PUBLISHING.md`).
   version (`reviewSubmissionItems` with `appStoreVersion`, `subscriptionGroupVersion`, `subscriptionVersion`,
   `inAppPurchaseVersion`, `retentionMessageVersion`). Read-back: version, six products and retention message
   `WAITING_FOR_REVIEW`; `safezone_pro_lifetime` still `APPROVED`. Release type Manual.
+
+## Version 1.0.28, build 6 (24 November 2026): new app icon
+
+- **What changed:** only the app icon. The "Safe Corner" room (plant, sturdy table over the orange safe-spot mat,
+  bookshelf strapped to the wall, crooked frame) replaces the oak table with scan brackets. The prompt is in
+  `docs/app-icon-prompts.md` (v3). Build 5 already contained every string (checked against the catalog), so nothing
+  else differs. `hosting/icon.png` and `hosting/favicon.png` were updated to the same art (deploy the site to publish).
+- **Version:** `1.0.28` (ASC version `58f4c1ce-cff6-4c61-9fcf-df943b3f24ef`, created by the user, release type Manual).
+  `MARKETING_VERSION = 1.0.28` and `CURRENT_PROJECT_VERSION = 6` in all targets, the widget included.
+- **Archive / IPA:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0.28-build6{.xcarchive,/life-triangle.ipa}`
+  (32.7 MB). Checked: app and widget both `1.0.28 (6)`, `codesign --verify --deep --strict` passes, Apple
+  Distribution: YIGIT UZUN, profile `SafeZone AR AppStore Yigit`, `get-task-allow = false`, `MinimumOSVersion = 18.0`,
+  `ITSAppUsesNonExemptEncryption = false`, 1024 px `AppIcon` in `Assets.car`.
+- **Upload:** `fastlane pilot upload` (same command as build 1). Build 6 (`881760cc-bcb0-4c3e-ae8d-806cde354ac4`) read
+  back `VALID`, `usesNonExemptEncryption = false`, about 2 minutes later and was attached to version 1.0.28 with the API.
+- **Store text:** `fastlane/aso/release_1_0_28.py` writes What's New (the new icon, plus the 1.0.27 line on what never
+  needs a purchase) and Promotional Text (back to the core promise, from each description's tagline) for all 18
+  locales; `validate_keywords.py` passes (0 errors). Pushed with the API and read back: 18 locales × 2 fields,
+  0 mismatches. Description, keywords, name and subtitle unchanged.
+- **App previews removed:** on the user's request, all 13 preview videos (`IPHONE_61`; en-US, tr, es-MX, fr-FR, ja,
+  ko, zh-Hant, ar-SA, el, hr, id, it, pt-BR) were deleted from version 1.0.28 through the API; read back 0 previews
+  left. 1.0.27 keeps them until 1.0.28 is released. The files remain in `screenshots/app-preview/iphone/`.
+- **Submitted for review:** 24 November 2026 at 14:19 UTC, as review submission
+  `30203775-237f-4f33-a934-b1e2577ce073` (one item: version 1.0.28), created through the API. Read-back: submission
+  and version `WAITING_FOR_REVIEW`. Release type Manual: after approval, someone has to press Release.
+
+## Version 1.0.29, build 7 (3 December 2026): app previews back
+
+- **Why:** retention dropped after 1.0.28, the release that removed the preview videos. The user asked to put them
+  back, with fresh What's New and promotional text, in a new version.
+- **What changed in the binary:** nothing but the version number. Build 7 is the 1.0.28 code.
+- **Version:** `1.0.29` (ASC version `609506ad-0756-4b57-82f2-23ad00311ce3`, created through the API, release type
+  Manual). It copied description, keywords and screenshots from 1.0.28. `MARKETING_VERSION = 1.0.29` and
+  `CURRENT_PROJECT_VERSION = 7` in all targets, the widget included.
+- **Archive / IPA:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.0.29-build7{.xcarchive,/life-triangle.ipa}`
+  (32.7 MB). Checked: app and widget both `1.0.29 (7)`, `codesign --verify --deep --strict` passes, Apple
+  Distribution: YIGIT UZUN, profile `SafeZone AR AppStore Yigit`, `get-task-allow = false`, `MinimumOSVersion = 18.0`,
+  `ITSAppUsesNonExemptEncryption = false`.
+- **Upload:** `fastlane pilot upload` (same command as build 1). Build 7 (`7634b481-6fc6-4f51-9aa2-a8ebba1d1d02`) read
+  back `VALID`, `usesNonExemptEncryption = false`, about 3 minutes later and was attached to version 1.0.29 with the API.
+- **Store text:** `fastlane/aso/release_1_0_29.py` writes What's New (a home check-up nudge to shake a scanned room
+  again, a tip for the Earthquake Check-In widget, and the 1.0.27 line on what never needs a purchase) and
+  Promotional Text (leads with the simulator) for all 18 locales. It claims no new feature. `validate_keywords.py`
+  passes (0 errors). Pushed with the API and read back: 18 locales × 2 fields, 0 mismatches.
+- **App previews restored:** the 13 videos in `screenshots/app-preview/iphone/` (`IPHONE_61`; en-US, tr, es-MX, fr-FR,
+  ja, ko, zh-Hant, ar-SA, el, hr, id, it, pt-BR) uploaded again with `tools/app-preview/previews.rb`, poster frame
+  00:00:10:00. Read back `COMPLETE`, one per locale.
+- **Submitted for review:** 3 December 2026 at 14:43 UTC, as review submission
+  `22a3f9f1-dc9a-4575-ba40-8c9598cda359` (one item: version 1.0.29), created through the API. Read-back: submission
+  and version `WAITING_FOR_REVIEW`. Release type Manual: after approval, someone has to press Release.
 
 ## SafeZone Pro (in-app purchase, set up 11 November 2026)
 

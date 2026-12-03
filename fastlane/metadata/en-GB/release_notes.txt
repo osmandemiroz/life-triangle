@@ -1,7 +1,3 @@
-SafeZone Pro now comes in plans:
-• Just for you, or for your whole family: a Family plan is shared with up to 5 family members through Family Sharing.
-• Pay monthly, yearly or once. Yearly plans start with a 7-day trial for new subscribers.
-• See your plan, and manage or cancel a subscription, in Settings > SafeZone Pro.
-• Already bought SafeZone Pro? It stays yours. There's nothing to do.
-• New widgets: “Earthquake Check-In” on the Home Screen starts an “I'm Safe” or “I Need Help” text to your emergency contacts, and a Lock Screen widget opens Earthquake Mode in one tap.
+A quick home check-up: furniture moves and shelves fill up over time. Open a room you've scanned and shake it again in the earthquake simulator to see what could fall now.
+Tip: add the Earthquake Check-In widget to your Home Screen. One tap writes an I'm Safe or I Need Help text for your emergency contacts, ready for you to check and send.
 Earthquake Mode, protection spots, the drill and the guides never need a purchase.

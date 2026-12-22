@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+    android:description="@string/check_in_widget_description" android:initialLayout="@layout/widget_check_in_wide" android:minWidth="130dp" android:minHeight="102dp" android:minResizeWidth="102dp" android:minResizeHeight="90dp"
+    android:previewLayout="@layout/widget_check_in_wide" android:resizeMode="horizontal|vertical" android:targetCellWidth="4" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen|keyguard" tools:targetApi="s" />

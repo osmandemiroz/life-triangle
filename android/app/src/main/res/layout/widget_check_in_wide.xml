@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:theme="@android:style/Theme.DeviceDefault" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_background" android:orientation="vertical" android:padding="12dp">
+    <TextView android:id="@+id/heading" style="@style/WidgetCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/let_your_people_know" android:textAllCaps="true" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginVertical="8dp" android:layout_weight="1" android:baselineAligned="false" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/safe" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" 
+            android:background="@drawable/widget_button_green" android:gravity="center" android:orientation="vertical" android:padding="6dp">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:importantForAccessibility="no" android:src="@drawable/ic_shield_check" />
+            <TextView android:id="@+id/safe_title" style="@style/WidgetTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:text="@string/im_safe_2" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/help" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp"
+            android:background="@drawable/widget_button_red" android:gravity="center" android:orientation="vertical" android:padding="6dp">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:importantForAccessibility="no" android:src="@drawable/ic_warning" />
+            <TextView android:id="@+id/help_title" style="@style/WidgetTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:text="@string/i_need_help_2" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/note" style="@style/WidgetCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/widget_note" />
+</LinearLayout>

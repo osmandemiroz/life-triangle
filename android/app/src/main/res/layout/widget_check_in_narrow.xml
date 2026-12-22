@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:theme="@android:style/Theme.DeviceDefault" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_background" android:orientation="vertical" android:padding="8dp">
+    <LinearLayout android:id="@+id/safe" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" 
+        android:background="@drawable/widget_button_green" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_shield_check" />
+        <TextView android:id="@+id/safe_title" style="@style/WidgetTitle" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:gravity="center_vertical|start" android:text="@string/im_safe_2" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/help" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp"
+        android:background="@drawable/widget_button_red" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_warning" />
+        <TextView android:id="@+id/help_title" style="@style/WidgetTitle" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:layout_weight="1" android:gravity="center_vertical|start" android:text="@string/i_need_help_2" />
+    </LinearLayout>
+</LinearLayout>

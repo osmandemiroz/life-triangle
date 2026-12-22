@@ -1,0 +1,1670 @@
+[
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.11134659635117444,
+    "floorPGV" : 0.10473039592546196,
+    "groundPGA" : 0.061981646416434028,
+    "hazards" : [
+      {
+        "archetype" : "wardrobe",
+        "band" : "low",
+        "consequence" : 0.75539451192514584,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000006",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bed",
+        "band" : "low",
+        "consequence" : 0.19761282788992066,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000001",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bookcase",
+        "band" : "low",
+        "consequence" : 0.74424347060329477,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.6077700754096016,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000004",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "nightstand",
+        "band" : "low",
+        "consequence" : 0.10835770967266947,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000003",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.65877443325159557,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 5,
+    "room" : "bedroom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.20746613499745795,
+    "floorPGV" : 0.19896949164500449,
+    "groundPGA" : 0.11548707409286672,
+    "hazards" : [
+      {
+        "archetype" : "wardrobe",
+        "band" : "low",
+        "consequence" : 0.75539451192514584,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000006",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bed",
+        "band" : "low",
+        "consequence" : 0.19761282788992066,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000001",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bookcase",
+        "band" : "low",
+        "consequence" : 0.74424347060329477,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0.0026673254718161919,
+        "mountFailed" : 0,
+        "rocked" : 2,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.6077700754096016,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000004",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "nightstand",
+        "band" : "low",
+        "consequence" : 0.10835770967266947,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000003",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.65877443325159557,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 6,
+    "room" : "bedroom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.38656051088470855,
+    "floorPGV" : 0.38997279107775984,
+    "groundPGA" : 0.21518086487930072,
+    "hazards" : [
+      {
+        "archetype" : "wardrobe",
+        "band" : "low",
+        "consequence" : 0.75539451192514584,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000006",
+        "likelihood" : 0,
+        "medianSlide" : 0.0071395755967895358,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 12,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bed",
+        "band" : "low",
+        "consequence" : 0.19761282788992066,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000001",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 5,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bookcase",
+        "band" : "low",
+        "consequence" : 0.74424347060329477,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "likelihood" : 0,
+        "medianSlide" : 0.0041235404299171368,
+        "medianTipRatio" : 0.23041683417634956,
+        "mountFailed" : 0,
+        "rocked" : 12,
+        "score" : 0,
+        "slid" : 4,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.6077700754096016,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000004",
+        "likelihood" : 0,
+        "medianSlide" : 0.0058432796680236345,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 11,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "nightstand",
+        "band" : "low",
+        "consequence" : 0.10835770967266947,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000003",
+        "likelihood" : 0,
+        "medianSlide" : 0.0049811572156066488,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 10,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.65877443325159557,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "likelihood" : 0,
+        "medianSlide" : 0.0023921804050640837,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 5,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 7,
+    "room" : "bedroom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.72025744624431298,
+    "floorPGV" : 0.77804731859462306,
+    "groundPGA" : 0.4009349528846004,
+    "hazards" : [
+      {
+        "archetype" : "bookcase",
+        "band" : "moderate",
+        "consequence" : 0.74424347060329477,
+        "fellOff" : 0,
+        "fixes" : [
+          "anchorToWall",
+          "heavyItemsLow",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "likelihood" : 0.20000000000000001,
+        "medianSlide" : 0.037999907238744898,
+        "medianTipRatio" : 0.58998979780698946,
+        "mountFailed" : 0,
+        "rocked" : 16,
+        "score" : 33,
+        "slid" : 0,
+        "toppled" : 4,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "moderate",
+        "consequence" : 0.65877443325159557,
+        "fellOff" : 0,
+        "fixes" : [
+          "tvStraps",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "likelihood" : 0.25,
+        "medianSlide" : 0.044203503799101054,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 2,
+        "score" : 33,
+        "slid" : 13,
+        "toppled" : 5,
+        "walked" : 0
+      },
+      {
+        "archetype" : "wardrobe",
+        "band" : "low",
+        "consequence" : 0.75539451192514584,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000006",
+        "likelihood" : 0,
+        "medianSlide" : 0.066986210208288766,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 3,
+        "score" : 0,
+        "slid" : 17,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "bed",
+        "band" : "low",
+        "consequence" : 0.19761282788992066,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000001",
+        "likelihood" : 0,
+        "medianSlide" : 0.081032407687479518,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 19,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.6077700754096016,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000004",
+        "likelihood" : 0,
+        "medianSlide" : 0.089938581476675217,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "nightstand",
+        "band" : "low",
+        "consequence" : 0.10835770967266947,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000003",
+        "likelihood" : 0,
+        "medianSlide" : 0.093249942197171837,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 8,
+    "room" : "bedroom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+      {
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "time" : 3.1187500000000004
+      },
+      {
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "time" : 9.9000000000000004
+      }
+    ],
+    "floorPGA" : 1.3420170303559595,
+    "floorPGV" : 1.564754728101269,
+    "groundPGA" : 0.7470405722866853,
+    "hazards" : [
+      {
+        "archetype" : "bookcase",
+        "band" : "severe",
+        "consequence" : 0.74424347060329477,
+        "fellOff" : 0,
+        "fixes" : [
+          "anchorToWall",
+          "heavyItemsLow",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "likelihood" : 0.94999999999999996,
+        "medianSlide" : 0.015192169228499343,
+        "medianTipRatio" : 1,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 73,
+        "slid" : 1,
+        "toppled" : 19,
+        "walked" : 1
+      },
+      {
+        "archetype" : "television",
+        "band" : "high",
+        "consequence" : 0.65877443325159557,
+        "fellOff" : 10,
+        "fixes" : [
+          "tvStraps",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "likelihood" : 0.5,
+        "medianSlide" : 0.35112800980857894,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 47,
+        "slid" : 4,
+        "toppled" : 6,
+        "walked" : 12
+      },
+      {
+        "archetype" : "wardrobe",
+        "band" : "moderate",
+        "consequence" : 0.75539451192514584,
+        "fellOff" : 0,
+        "fixes" : [
+          "anchorToWall",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000006",
+        "likelihood" : 0.16500000000000001,
+        "medianSlide" : 0.35471113378094221,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 2,
+        "score" : 31,
+        "slid" : 17,
+        "toppled" : 1,
+        "walked" : 11
+      },
+      {
+        "archetype" : "bed",
+        "band" : "low",
+        "consequence" : 0.19761282788992066,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000001",
+        "likelihood" : 0.29999999999999999,
+        "medianSlide" : 0.34942301055711056,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 11,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 20
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.6077700754096016,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000004",
+        "likelihood" : 0.014999999999999999,
+        "medianSlide" : 0.075095399927032375,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 7,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 1
+      },
+      {
+        "archetype" : "nightstand",
+        "band" : "low",
+        "consequence" : 0.10835770967266947,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000003",
+        "likelihood" : 0.29999999999999999,
+        "medianSlide" : 0.45342448946901448,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 6,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 20
+      }
+    ],
+    "intensity" : 9,
+    "room" : "bedroom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+      {
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "time" : 2.645
+      },
+      {
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "time" : 2.98875
+      }
+    ],
+    "floorPGA" : 2.500508282360089,
+    "floorPGV" : 3.1286647059644683,
+    "groundPGA" : 1.3919205911764099,
+    "hazards" : [
+      {
+        "archetype" : "bookcase",
+        "band" : "severe",
+        "consequence" : 0.74424347060329477,
+        "fellOff" : 0,
+        "fixes" : [
+          "anchorToWall",
+          "heavyItemsLow",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000002",
+        "likelihood" : 0.90000000000000002,
+        "medianSlide" : 0.15534748971721482,
+        "medianTipRatio" : 1,
+        "mountFailed" : 0,
+        "rocked" : 1,
+        "score" : 71,
+        "slid" : 1,
+        "toppled" : 18,
+        "walked" : 10
+      },
+      {
+        "archetype" : "television",
+        "band" : "high",
+        "consequence" : 0.65877443325159557,
+        "fellOff" : 17,
+        "fixes" : [
+          "tvStraps",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000005",
+        "likelihood" : 0.84999999999999998,
+        "medianSlide" : 1.3351668842230624,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 61,
+        "slid" : 0,
+        "toppled" : 3,
+        "walked" : 17
+      },
+      {
+        "archetype" : "wardrobe",
+        "band" : "moderate",
+        "consequence" : 0.75539451192514584,
+        "fellOff" : 0,
+        "fixes" : [
+          "anchorToWall",
+          "moveAwayFromBed"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000006",
+        "likelihood" : 0.28499999999999998,
+        "medianSlide" : 0.84891024261463499,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 2,
+        "score" : 40,
+        "slid" : 17,
+        "toppled" : 1,
+        "walked" : 19
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "moderate",
+        "consequence" : 0.6077700754096016,
+        "fellOff" : 0,
+        "fixes" : [
+          "antiTipKit",
+          "moveAwayFromBed",
+          "clearTheExit"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000004",
+        "likelihood" : 0.20999999999999999,
+        "medianSlide" : 0.41630810197603196,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 28,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 14
+      },
+      {
+        "archetype" : "bed",
+        "band" : "low",
+        "consequence" : 0.19761282788992066,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000001",
+        "likelihood" : 0.23999999999999999,
+        "medianSlide" : 0.47817616823248316,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 10,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 16
+      },
+      {
+        "archetype" : "nightstand",
+        "band" : "low",
+        "consequence" : 0.10835770967266947,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000003",
+        "likelihood" : 0.29999999999999999,
+        "medianSlide" : 1.0105092555722754,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 6,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 20
+      }
+    ],
+    "intensity" : 10,
+    "room" : "bedroom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.061981646416434041,
+    "floorPGV" : 0.053144318592835416,
+    "groundPGA" : 0.061981646416434028,
+    "hazards" : [
+      {
+        "archetype" : "sofa",
+        "band" : "low",
+        "consequence" : 0.25699356925091854,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000030",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.38447393506404848,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000036",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "tvStand",
+        "band" : "low",
+        "consequence" : 0.17852483695909743,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000032",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "diningTable",
+        "band" : "low",
+        "consequence" : 0.36113904128338153,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000034",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "coffeeTable",
+        "band" : "low",
+        "consequence" : 0.22472572821320191,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000031",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.40058203148631583,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "chair",
+        "band" : "low",
+        "consequence" : 0.11580115450975739,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000035",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 5,
+    "room" : "livingRoom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.11548707409286672,
+    "floorPGV" : 0.10682051311371291,
+    "groundPGA" : 0.11548707409286672,
+    "hazards" : [
+      {
+        "archetype" : "sofa",
+        "band" : "low",
+        "consequence" : 0.25699356925091854,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000030",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.38447393506404848,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000036",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "tvStand",
+        "band" : "low",
+        "consequence" : 0.17852483695909743,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000032",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "diningTable",
+        "band" : "low",
+        "consequence" : 0.36113904128338153,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000034",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "coffeeTable",
+        "band" : "low",
+        "consequence" : 0.22472572821320191,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000031",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.40058203148631583,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "chair",
+        "band" : "low",
+        "consequence" : 0.11580115450975739,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000035",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 6,
+    "room" : "livingRoom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.21518086487930066,
+    "floorPGV" : 0.21330025462220811,
+    "groundPGA" : 0.21518086487930072,
+    "hazards" : [
+      {
+        "archetype" : "sofa",
+        "band" : "low",
+        "consequence" : 0.25699356925091854,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000030",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.38447393506404848,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000036",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "tvStand",
+        "band" : "low",
+        "consequence" : 0.17852483695909743,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000032",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "diningTable",
+        "band" : "low",
+        "consequence" : 0.36113904128338153,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000034",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "coffeeTable",
+        "band" : "low",
+        "consequence" : 0.22472572821320191,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000031",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.40058203148631583,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "chair",
+        "band" : "low",
+        "consequence" : 0.11580115450975739,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000035",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 0,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 7,
+    "room" : "livingRoom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.40093495288460052,
+    "floorPGV" : 0.44001430589134871,
+    "groundPGA" : 0.4009349528846004,
+    "hazards" : [
+      {
+        "archetype" : "sofa",
+        "band" : "low",
+        "consequence" : 0.25699356925091854,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000030",
+        "likelihood" : 0,
+        "medianSlide" : 0,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 3,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.38447393506404848,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000036",
+        "likelihood" : 0,
+        "medianSlide" : 0.0035966226598333137,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 5,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "tvStand",
+        "band" : "low",
+        "consequence" : 0.17852483695909743,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000032",
+        "likelihood" : 0,
+        "medianSlide" : 0.0046679417730527096,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 9,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "diningTable",
+        "band" : "low",
+        "consequence" : 0.36113904128338153,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000034",
+        "likelihood" : 0,
+        "medianSlide" : 0.0063510029352370411,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 11,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "coffeeTable",
+        "band" : "low",
+        "consequence" : 0.22472572821320191,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000031",
+        "likelihood" : 0,
+        "medianSlide" : 0.0050612719544706622,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 10,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "television",
+        "band" : "low",
+        "consequence" : 0.40058203148631583,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "likelihood" : 0,
+        "medianSlide" : 0.0089362419630987407,
+        "medianTipRatio" : 0.00021607492428223426,
+        "mountFailed" : 0,
+        "rocked" : 2,
+        "score" : 0,
+        "slid" : 11,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "chair",
+        "band" : "low",
+        "consequence" : 0.11580115450975739,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000035",
+        "likelihood" : 0,
+        "medianSlide" : 0.0092362653494150772,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 15,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 8,
+    "room" : "livingRoom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+
+    ],
+    "floorPGA" : 0.7470405722866853,
+    "floorPGV" : 0.96486818299596966,
+    "groundPGA" : 0.7470405722866853,
+    "hazards" : [
+      {
+        "archetype" : "television",
+        "band" : "moderate",
+        "consequence" : 0.40058203148631583,
+        "fellOff" : 0,
+        "fixes" : [
+          "tvStraps"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "likelihood" : 0.29999999999999999,
+        "medianSlide" : 0.052299619843099845,
+        "medianTipRatio" : 0.4162374124850351,
+        "mountFailed" : 0,
+        "rocked" : 6,
+        "score" : 22,
+        "slid" : 8,
+        "toppled" : 6,
+        "walked" : 0
+      },
+      {
+        "archetype" : "sofa",
+        "band" : "low",
+        "consequence" : 0.25699356925091854,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000030",
+        "likelihood" : 0,
+        "medianSlide" : 0.055582346142380765,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "low",
+        "consequence" : 0.38447393506404848,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000036",
+        "likelihood" : 0,
+        "medianSlide" : 0.08373434648209313,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "tvStand",
+        "band" : "low",
+        "consequence" : 0.17852483695909743,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000032",
+        "likelihood" : 0,
+        "medianSlide" : 0.066178755225579561,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "diningTable",
+        "band" : "low",
+        "consequence" : 0.36113904128338153,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000034",
+        "likelihood" : 0,
+        "medianSlide" : 0.081535029598658701,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "coffeeTable",
+        "band" : "low",
+        "consequence" : 0.22472572821320191,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000031",
+        "likelihood" : 0,
+        "medianSlide" : 0.060276337378032327,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      },
+      {
+        "archetype" : "chair",
+        "band" : "low",
+        "consequence" : 0.11580115450975739,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000035",
+        "likelihood" : 0,
+        "medianSlide" : 0.090338354143639346,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 9,
+    "room" : "livingRoom",
+    "samples" : 1261
+  },
+  {
+    "events" : [
+      {
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "time" : 3.1675
+      }
+    ],
+    "floorPGA" : 1.3919205911764101,
+    "floorPGV" : 2.0762868711423819,
+    "groundPGA" : 1.3919205911764099,
+    "hazards" : [
+      {
+        "archetype" : "television",
+        "band" : "moderate",
+        "consequence" : 0.40058203148631583,
+        "fellOff" : 13,
+        "fixes" : [
+          "tvStraps"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000033",
+        "likelihood" : 0.65000000000000002,
+        "medianSlide" : 0.73777520261332841,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 32,
+        "slid" : 0,
+        "toppled" : 7,
+        "walked" : 13
+      },
+      {
+        "archetype" : "dresser",
+        "band" : "moderate",
+        "consequence" : 0.38447393506404848,
+        "fellOff" : 0,
+        "fixes" : [
+          "antiTipKit"
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000036",
+        "likelihood" : 0.28499999999999998,
+        "medianSlide" : 0.49932168867124949,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 21,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 19
+      },
+      {
+        "archetype" : "diningTable",
+        "band" : "low",
+        "consequence" : 0.36113904128338153,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000034",
+        "likelihood" : 0.12,
+        "medianSlide" : 0.23086400316502781,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 13,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 8
+      },
+      {
+        "archetype" : "tvStand",
+        "band" : "low",
+        "consequence" : 0.17852483695909743,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000032",
+        "likelihood" : 0.20999999999999999,
+        "medianSlide" : 0.45718969635417539,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 8,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 14
+      },
+      {
+        "archetype" : "coffeeTable",
+        "band" : "low",
+        "consequence" : 0.22472572821320191,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000031",
+        "likelihood" : 0.13500000000000001,
+        "medianSlide" : 0.22871426815911289,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 8,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 9
+      },
+      {
+        "archetype" : "chair",
+        "band" : "low",
+        "consequence" : 0.11580115450975739,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000035",
+        "likelihood" : 0.23999999999999999,
+        "medianSlide" : 0.33204696781924087,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 6,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 16
+      },
+      {
+        "archetype" : "sofa",
+        "band" : "low",
+        "consequence" : 0.25699356925091854,
+        "fellOff" : 0,
+        "fixes" : [
+
+        ],
+        "id" : "DE300000-0000-0000-0000-000000000030",
+        "likelihood" : 0,
+        "medianSlide" : 0.086606851350899364,
+        "medianTipRatio" : 0,
+        "mountFailed" : 0,
+        "rocked" : 0,
+        "score" : 0,
+        "slid" : 20,
+        "toppled" : 0,
+        "walked" : 0
+      }
+    ],
+    "intensity" : 10,
+    "room" : "livingRoom",
+    "samples" : 1261
+  }
+]

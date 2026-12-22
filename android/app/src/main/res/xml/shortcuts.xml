@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon. The same actions the iOS app offers through Siri and its quick action. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:enabled="true" android:icon="@drawable/ic_shortcut_earthquake" android:shortcutId="earthquake" android:shortcutLongLabel="@string/open_earthquake_mode" android:shortcutShortLabel="@string/earthquake_mode">
+        <intent android:action="com.safezonear.EARTHQUAKE_MODE" android:targetClass="com.safezonear.app.MainActivity" android:targetPackage="com.yigituzun.safezonear" />
+    </shortcut>
+    <shortcut android:enabled="true" android:icon="@drawable/ic_shortcut_safe" android:shortcutId="safe" android:shortcutLongLabel="@string/im_safe_2" android:shortcutShortLabel="@string/im_safe_2">
+        <intent android:action="com.safezonear.IM_SAFE" android:targetClass="com.safezonear.app.MainActivity" android:targetPackage="com.yigituzun.safezonear" />
+    </shortcut>
+    <shortcut android:enabled="true" android:icon="@drawable/ic_shortcut_help" android:shortcutId="help" android:shortcutLongLabel="@string/i_need_help_2" android:shortcutShortLabel="@string/i_need_help_2">
+        <intent android:action="com.safezonear.NEED_HELP" android:targetClass="com.safezonear.app.MainActivity" android:targetPackage="com.yigituzun.safezonear" />
+    </shortcut>
+</shortcuts>

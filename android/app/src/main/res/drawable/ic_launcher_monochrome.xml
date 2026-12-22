@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon's table with a tilted picture above it, for themed home screens. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="51" android:pivotY="41" android:rotation="6">
+        <path android:fillColor="#000" android:fillType="evenOdd" android:pathData="M42,31.5h18a1.5,1.5 0,0 1,1.5 1.5v16a1.5,1.5 0,0 1,-1.5 1.5h-18a1.5,1.5 0,0 1,-1.5 -1.5v-16a1.5,1.5 0,0 1,1.5 -1.5zM51,35.5a5.5,5.5 0,1 0,0 11a5.5,5.5 0,1 0,0 -11z" />
+    </group>
+    <path android:fillColor="#000" android:pathData="M33,56h42a2,2 0,0 1,2 2v2.5a2,2 0,0 1,-2 2h-1.5v14.5h-4v-14.5h-31v14.5h-4v-14.5h-1.5a2,2 0,0 1,-2 -2v-2.5a2,2 0,0 1,2 -2z" />
+</vector>

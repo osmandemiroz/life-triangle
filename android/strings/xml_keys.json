@@ -1,0 +1,13 @@
+{
+ "SafeZone AR": "app_name",
+ "Drop · Cover · Hold On": "drop_cover_hold_on_2",
+ "Earthquake Check-In": "earthquake_check_in",
+ "Earthquake Mode": "earthquake_mode",
+ "I'm Safe": "im_safe_2",
+ "I Need Help": "i_need_help_2",
+ "Let your people know": "let_your_people_know",
+ "Open Earthquake Mode": "open_earthquake_mode",
+ "Shows Drop, Cover, Hold On guidance immediately. Works offline.": "earthquake_widget_description",
+ "Writes an I'm Safe or I Need Help text to your emergency contacts. You check it before it's sent.": "check_in_widget_description",
+ "You check the text before it's sent.": "widget_note"
+}

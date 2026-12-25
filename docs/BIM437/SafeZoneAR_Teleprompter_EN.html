@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SafeZone AR teleprompter</title>
+<meta name="claude:search" content="Auto-scrolling teleprompter for the ten-slide SafeZone AR thesis presentation. English speech for three speakers, each in their own colour, with Turkish stage directions, a timeline, a stopwatch, speed and text-size controls, a filter to rehearse one speaker's part, and a second view with short answers to likely jury questions. Dark navy, large type. Also: speech script, autocue, rehearsal tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1130;--bar:#161e4a;--ink:#fff;--soft:#b9c3e6;--Osman:#80f1df;--Yiğit:#c9bdfe;--Hilmi:#ffaf91;--fs:1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+button:hover{background:#ffffff1a}
+button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+button[aria-pressed=true]{background:#fff;color:#0b1130;font-weight:700}
+header{background:var(--bar);padding:6px 16px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0;line-height:1.2}
+.set{display:flex;gap:2px}
+main{overflow-y:auto;position:relative;overscroll-behavior:contain}
+#mark{position:absolute;left:0;width:0;height:0;border:11px solid transparent;border-left:15px solid #fff;z-index:2;pointer-events:none;transform:translateY(-50%)}
+#stage{position:relative;overflow:hidden}
+#stage main{height:100%}
+.head{color:#0b1130;padding:12px max(5vw,28px);margin:0 0 .9em;font-size:18px;line-height:1.3}
+.head b{display:block;font-size:22px}
+.txt{position:relative}
+.txt p{font-size:calc(clamp(27px,4.6vw,50px)*var(--fs));line-height:1.36;margin:0 auto .72em;padding:0 max(5vw,28px);max-width:1180px;text-wrap:pretty}
+.txt p.past{opacity:.38}
+.txt .cue{font-size:clamp(17px,2vw,22px);line-height:1.45;background:var(--bar);border-radius:10px;padding:14px 18px;margin:0 max(5vw,28px) 1.6em;max-width:900px}
+@media(min-width:1180px){.txt .cue{margin-inline:calc((100% - 1180px)/2 + 5vw) 5vw}}
+.cue b{color:#fff}
+.cue q{display:block;margin-top:8px}
+footer{background:var(--bar);padding:8px 16px 10px}
+#line{display:flex;gap:2px;height:28px}
+#line button{min-height:0;height:28px;padding:0;border-radius:4px;color:#0b1130;font-size:14px;font-weight:700;min-width:0;position:relative;overflow:hidden}
+#line i{position:absolute;inset:0 auto 0 0;background:#0b1130a6;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;margin-top:6px}
+#play{background:#fff;color:#0b1130;font-weight:700;min-width:104px}
+.time{font-variant-numeric:tabular-nums;color:var(--soft)}
+.time b{color:#fff;font-size:20px}
+.out{align-self:center;text-align:center;min-width:86px;font-variant-numeric:tabular-nums}
+.hint{color:var(--soft);font-size:14px;margin:4px 0 0}
+#qa{padding:24px max(5vw,16px) 60px}
+#qa>*{max-width:820px;margin-inline:auto}
+#qa h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 auto 8px}
+#qa h2.w{margin-top:44px}
+#qa h3{font-size:20px;line-height:1.3;margin:30px auto 4px}
+#qa p{font-size:18px;margin:0 auto}
+#qa .who{font-size:15px;font-weight:700}
+#qa .note{color:var(--soft);font-size:16px}
+#qa dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 22px;margin-top:14px;font-size:18px}
+#qa dt{font-weight:700}#qa dd{margin:0;color:var(--soft)}
+[hidden]{display:none!important}
+.gone{visibility:hidden}
+@media(max-width:700px){.hint{display:none}header h1{display:none}header{padding-inline:8px;justify-content:center}#people{order:1}.gone{display:none}header button{padding:0 9px}footer{padding-inline:10px}.row{justify-content:center}}
+@media print{html,body{height:auto;display:block;overflow:visible;background:#fff;color:#000}header,footer,#mark{display:none}#stage,#stage main{height:auto;overflow:visible}.txt{padding:0!important}.txt p{font-size:13pt;padding:0;margin:0 0 7pt;opacity:1!important}.head{background:none!important;color:#000;border-top:1pt solid #000;padding:8pt 0 0;margin:12pt 0 6pt;break-after:avoid}.txt .cue{background:none;border:1pt dashed #000;font-size:11pt;margin:0 0 10pt}.cue b{color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SafeZone AR teleprompter</h1>
+  <div class="set" role="group" aria-label="Görünüm" id="views"><button id="v-text" aria-pressed="true">Metin</button><button id="v-qa" aria-pressed="false">Sorular</button></div>
+  <div class="set" role="group" aria-label="Kimin bölümü" id="people"></div>
+  <div class="set" role="group" aria-label="Metnin uzunluğu" id="len"><button id="l-short">Kısa</button><button id="l-full">Tam</button></div>
+</header>
+<div id="stage">
+  <div id="mark"></div>
+  <main id="scroll" tabindex="-1"><div class="txt" id="txt" lang="en"></div></main>
+  <main id="qa" lang="en" hidden></main>
+</div>
+<footer id="foot">
+  <div id="line"></div>
+  <div class="row">
+    <div class="set"><button id="prev" aria-label="Önceki slayt">◀</button><button id="play">Başlat</button><button id="next" aria-label="Sonraki slayt">▶</button><button id="zero">Başa dön</button></div>
+    <div class="time" id="time"></div>
+    <div class="set"><button id="slow" aria-label="Yavaşlat">−</button><span class="out" id="wpm"></span><button id="fast" aria-label="Hızlandır">+</button><button id="small" aria-label="Yazıyı küçült">A−</button><button id="big" aria-label="Yazıyı büyüt">A+</button></div>
+  </div>
+  <p class="hint">Boşluk: başlat veya durdur. Sol ve sağ ok: slayt. Yukarı ve aşağı ok: hız. Elle kaydırırsanız metin oradan devam eder.</p>
+</footer>
+<script>
+{
+// Strings are spoken text. {more} is spoken only in the full version. {cue, say, d} is a Turkish stage direction lasting d seconds.
+const DECK=[
+{who:'Osman',title:'SafeZone AR',say:[
+ "There is a tall bookcase next to your bed. Would you anchor it, or move it?",
+ "I'm Osman, here with Yiğit and Hilmi. This term we designed SafeZone AR.",
+ "We will answer that question here, on this table."]},
+{who:'Osman',title:'Which furniture should I secure first?',say:[
+ "In the 1994 Northridge earthquake, 33 to 73 people died, but eight to twelve thousand were injured. Falling furniture and broken glass are a major cause.",
+ "A checklist says, “Secure tall furniture.” It doesn't say where to start in this room.",
+ "We found no published tool that combines a phone scan with earthquake physics, offline. That is our original value.",
+ "We have three goals: find cover, rank the furniture, and explain every result. They serve UN Goals eleven point five and three."]},
+{who:'Osman',title:'Each constraint ruled out an alternative',say:[
+ {more:"Each constraint ruled out an option."},
+ "LiDAR is only on Pro iPhones, so you can also draw the room.",
+ "A floor plan is personal data, so everything stays on the phone.",
+ "We need answers in seconds, so we use rigid blocks, not finite elements.",
+ "False confidence can hurt someone, so we show four bands with reasons, not a percentage.",
+ "And LiDAR cannot see a screw, so we ask the user. Over to Yiğit."]},
+{who:'Yiğit',title:'Everything runs on the phone, without a server',say:[
+ "We used the C4 model, and generated these diagrams from our own code.",
+ "On the left, the user, the app and Apple's services are all on one phone. There is no server.",
+ "On the right: the app, a widget that opens Earthquake Mode, and the room store."]},
+{who:'Yiğit',title:'Components: two engines behind one room model',say:[
+ "Inside the app, the scan and the user's answers meet in one room model.",
+ "Two engines read only this model. One finds cover. The other finds what will fall.",
+ {more:"They don't depend on the interface, so we can test each one alone."}]},
+{who:'Yiğit',title:'Find cover, then find what falls',say:[
+ "The first algorithm takes the tables that the user calls sturdy, and grows each hazard by how far it can reach.",
+ "On the left, a loose shelf can reach the table, so the table is rejected. Anchor the shelf, and the same table is recommended.",
+ "The second algorithm shakes a copy of the room.",
+ {more:"At intensity nine, zero point seven five g on the ground becomes one point three four g on floor three."},
+ {more:"Every object can slide, rock or topple. This bookcase topples only if it passes eight point seven degrees while it is still turning."},
+ "In a thousand simulated earthquakes at intensity nine, the bookcase fell 925 times. Hilmi will explain the score."]},
+{who:'Hilmi',title:'Where each number in the score comes from',say:[
+ "The score is one hundred, times the square root of how often an object falls, times the harm it does.",
+ "The square root keeps rare dangers visible: two falls in twenty score 32, not 10.",
+ "The weights are our assumption. We moved them all by up to fifty percent, and the bookcase stayed first in 92 percent of trials.",
+ {more:"The band limits match one, four and ten falls in twenty."},
+ "But twenty runs were not enough. At intensity eight, they gave the right band in 82 percent of trials. A hundred runs gave 99. So our design now uses a hundred."]},
+{who:'Hilmi',title:'Anchoring helps most, if the anchor holds',say:[
+ "Let's see it here. This is only a demonstration. The tray is floor three, and this box is the bookcase.",
+ {cue:"Yiğit tepsiyi 3 saniye iki yana sallar. Uzun kutu devrilir, alçak kutu kalır.",say:"One shake proves nothing. That is why we shake the same room a hundred times.",d:8},
+ "It fell. The app says 72, Severe. Now we anchor it, and shake it the same way.",
+ {cue:"Osman hazır bandı duvara yapıştırır, Yiğit aynı şekilde sallar. Kutu kalır.",d:12},
+ "It held: 16, Low. But be careful. This whole drop comes from our own coefficient. The simulation does not model the anchor.",
+ "The coefficient is fair only if the anchor carries about nine hundred newtons. With a 267 newton strap, the bookcase still falls in 85 percent of runs.",
+ "Lowering the heavy items is real physics: 66. Moving it away from the bed only means that nobody is under it: 52.",
+ {more:"Against independent code, in two thousand cases, our solver missed no falls."}]},
+{who:'Yiğit',title:'Four ways the app could mislead someone',say:[
+ "This is a safety app, so we measured how it can be wrong.",
+ "If the scan misses a shelf, the table beside it is recommended, with no warning. So the user will confirm the furniture list first.",
+ {more:"One wrong answer, “anchored,” turns 72 into 16."},
+ "At intensity eight, our model says 48 percent fall. FEMA's published curve says 99.",
+ "So next term, we follow one rule: when we are not sure, we show the higher band.",
+ "Without a basis, the app recommends nothing. And it never judges the building itself.",
+ {more:"Our project risks have a plan B, too."}]},
+{who:'Osman',title:'Next term: test it, then release it',say:[
+ "Next term, we test it. Yiğit leads the scans and the release. I lead the physics check. Hilmi leads the expert review and the user study.",
+ "Hypothesis one: the scan is accurate enough. Two: the prediction is right. The worst mistake is to say “it won't fall” when it will. So our recall target is at least 90 percent.",
+ "Three: the advice changes behaviour. We will compare the app with the AFAD brochure, with forty people.",
+ "We expect it to help households, AFAD, schools and researchers.",
+ "So, back to the first question. Anchor it first. Check the anchor. If you cannot anchor it, move it away from the bed.",
+ "Thank you. We are ready for your questions."]}];
+
+const QA=[
+[2,"Why Northridge, and not an earthquake in Türkiye?","Because one study reports the deaths and the injuries together. It is not data for Türkiye, and we don't present it as such."],
+[2,"Is there really nothing like this?","We don't claim that. We say that we found none in our literature review."],
+[4,"Does the widget send messages by itself?","No. It opens the app, and the user approves every message."],
+[6,"Where do three quarters of the height and one metre come from?","They are our own cautious choices, not official distances. Experts will review them in work package three."],
+[6,"Is 925 in 1,000 a real probability?","No. It is the share inside our model, not the chance that a real bookcase falls."],
+[6,"Is intensity nine the same as magnitude nine?","No. Intensity describes the shaking at one place. Magnitude describes the size of the earthquake at its source."],
+[7,"Does a score of 72 mean a 72 percent chance of injury?","No. It combines how often the object falls with how much harm it can do. The band is the message, not the number."],
+[7,"Are the weights scientific?","The structure, likelihood times consequence, comes from FEMA E-74. The numbers are our assumptions, and experts will set them in work package three."],
+[8,"Your first presentation said 73. Why is it 72 now?","The old values came from twenty runs, and a seeding error made those records almost identical. We fixed the error and used 1,000 independent earthquakes."],
+[8,"Why does the anchored bookcase fall 973 times?","That is the count before our coefficient, because the simulator does not model the anchor. It is a little higher than 925 because an anchored object is solved alone, without its neighbours."],
+[8,"Where does 267 newtons come from?","It is the test load for child-safety furniture straps, 60 pounds. That test was not written for earthquakes."],
+[8,"You missed no falls. Does that prove the model is right?","No. It shows that we solve the equations correctly. Whether real furniture behaves this way is the question of work package two."],
+[7,"Does the App Store version already use a hundred runs?","Not yet. The store version still uses twenty. The corrected engine will come as an update."],
+[9,"FEMA says 99 percent and you say 48. Is your model wrong?","We don't know yet. The FEMA curve is for a free-standing block. For a free-standing block, our model gives 85 percent. Work package two will compare both with shake-table data."],
+[9,"Are these controls already in the app?","No. They are design decisions, and we will build them next term."],
+[10,"Why sixty cases?","If thirty of them really fall and we miss none, the miss rate is below 10 percent, with 95 percent confidence."],
+[10,"What if you cannot find forty people?","Then everyone tries both the app and the brochure, in random order."]];
+
+const WORDS=[["anchor","ANG-kır. Ortadaki ch, k okunur."],["LiDAR","LAY-dar"],["algorithm","AL-gı-ri-dım"],["hypothesis","hay-PO-thı-sis"],["coefficient","ko-i-Fİ-şınt"],["recommended","re-kı-MEN-did"],["topple","TO-pıl"],["g (zero point seven five g)","ci"]];
+
+const $=i=>document.getElementById(i),st=$('scroll'),mem={get(k){try{return localStorage.getItem('tp-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('tp-'+k,v)}catch{}}};
+const HEAD=1; // seconds for the click between slides
+let who='Hepsi',full=mem.get('full')==='1',wpm=+mem.get('wpm')||135,fs=+mem.get('fs')||1,on=false,t=0,watch=0,last=0,set=0,lock=null;
+let segs=[],start=[],tops=[],total=0,slides=[];
+const count=s=>s.split(/\s+/).reduce((n,w)=>n+(/\d/.test(w)?w.replace(/\D/g,'').length:1),0);
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+function build(){
+  slides=DECK.map((s,i)=>({...s,n:i+1})).filter(s=>who==='Hepsi'||s.who===who).map(s=>({...s,say:s.say.filter(x=>full||!x.more).map(x=>x.more||x)}));
+  $('txt').innerHTML=slides.map(s=>`<div class="head seg" data-n="${s.n}" data-d="${HEAD}" style="background:var(--${s.who})">Slayt ${s.n} · ${s.who}<b>${s.title}</b></div>`+s.say.map(x=>typeof x==='string'?`<p class="seg" data-w="${count(x)}">${x}</p>`:`<div class="cue seg" data-d="${x.d}" lang="tr"><b>Sahne:</b> ${x.cue}${x.say?` <br>Kutu devrilmezse şunu söyleyin:<q lang="en">${x.say}</q>`:''}</div>`).join('')).join('');
+  segs=[...$('txt').querySelectorAll('.seg')];
+  timing();layout();
+}
+function timing(){
+  let a=0;start=segs.map(e=>{const s=a;a+=e.dataset.d?+e.dataset.d:e.dataset.w*60/wpm;return s});start.push(a);total=a;
+  let html='';slides.forEach((s,k)=>{const i=segs.findIndex(e=>+e.dataset.n===s.n),j=k+1<slides.length?segs.findIndex(e=>+e.dataset.n===slides[k+1].n):segs.length;s.from=start[i];s.to=start[j];
+    html+=`<button data-k="${k}" style="flex:${s.to-s.from} 1 0;background:var(--${s.who})" aria-label="Slayt ${s.n}, ${s.who}, ${mmss(s.from)}" title="Slayt ${s.n}, ${s.who}, ${mmss(s.from)}">${s.n}<i></i></button>`});
+  $('line').innerHTML=html;$('wpm').textContent=wpm+' kel/dk';
+}
+const eye=()=>st.clientHeight*.34;
+function layout(){
+  const h=st.clientHeight;if(!h)return;
+  $('txt').style.padding=`${eye()}px 0 ${h-eye()}px`;$('mark').style.top=eye()+'px';
+  tops=segs.map(e=>e.offsetTop);const z=segs.at(-1);tops.push(z.offsetTop+z.offsetHeight);
+  put();
+}
+const at=x=>{let i=start.findIndex((s,k)=>k&&x<s);return i<0?segs.length-1:i-1};
+function put(){const i=at(t),p=(t-start[i])/(start[i+1]-start[i]);st.scrollTop=set=tops[i]+p*(tops[i+1]-tops[i])-eye();set=st.scrollTop;paint()}
+function read(){const y=st.scrollTop+eye();let i=tops.findIndex((v,k)=>k&&y<v);if(i<0){t=total;return}i--;t=start[i]+Math.max(0,(y-tops[i])/(tops[i+1]-tops[i]))*(start[i+1]-start[i])}
+function paint(){
+  const i=at(t);segs.forEach((e,k)=>e.classList.toggle('past',k<i&&e.tagName==='P'));
+  $('time').innerHTML=`<b>${mmss(t)}</b> / ${mmss(total)} &nbsp; Kronometre ${mmss(watch)}`;
+  slides.forEach((s,k)=>$('line').children[k].lastChild.style.width=100*Math.min(1,Math.max(0,(t-s.from)/(s.to-s.from)))+'%');
+}
+function tick(now){
+  if(!on)return;const dt=Math.max(0,(now-last)/1000);last=now;watch+=dt;
+  if(Math.abs(st.scrollTop-set)>3)read();
+  t=Math.min(total,t+dt);put();
+  if(t>=total)return play(false);
+  requestAnimationFrame(tick);
+}
+async function play(v=!on){
+  if(v===on)return;on=v;$('play').textContent=on?'Durdur':'Başlat';
+  if(on){if(t>=total){t=0;watch=0}last=performance.now();requestAnimationFrame(tick);try{lock=await navigator.wakeLock?.request('screen')}catch{}}
+  else{try{lock?.release()}catch{}lock=null}
+}
+function go(k){t=slides[Math.max(0,Math.min(slides.length-1,k))].from;put()}
+const cur=()=>{const k=slides.findIndex(s=>t<s.to-.001);return k<0?slides.length-1:k};
+const back=()=>{const k=cur();go(t-slides[k].from>2?k:k-1)},fwd=()=>go(cur()+1);
+function speed(d){const i=at(t),p=(t-start[i])/(start[i+1]-start[i]);wpm=Math.max(80,Math.min(200,wpm+d));mem.set('wpm',wpm);timing();t=start[i]+p*(start[i+1]-start[i]);put()}
+function size(d){fs=Math.max(.6,Math.min(2,+(fs+d).toFixed(2)));mem.set('fs',fs);document.documentElement.style.setProperty('--fs',fs);layout()}
+function person(p){play(false);who=p;t=0;watch=0;[...$('people').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===p));build()}
+function long(v){play(false);const n=slides[cur()].n;full=v;mem.set('full',v?1:0);$('l-short').setAttribute('aria-pressed',!v);$('l-full').setAttribute('aria-pressed',v);build();go(slides.findIndex(s=>s.n===n))}
+function view(q){play(false);$('qa').hidden=!q;st.hidden=$('foot').hidden=$('mark').hidden=q;$('people').classList.toggle('gone',q);$('len').classList.toggle('gone',q);$('v-text').setAttribute('aria-pressed',!q);$('v-qa').setAttribute('aria-pressed',q);if(!q)layout()}
+
+$('people').innerHTML=['Hepsi','Osman','Yiğit','Hilmi'].map(p=>`<button aria-pressed="${p===who}">${p}</button>`).join('');
+$('people').onclick=e=>e.target.tagName==='BUTTON'&&person(e.target.textContent);
+$('qa').innerHTML=`<h2>Likely questions</h2><p class="note" lang="tr">Cevaplar slayt notlarından ve nihai rapordan. İsim, o slaytı anlatan kişi.</p>`+QA.map(([n,q,a])=>`<h3>${q}</h3><p>${a}</p><p class="who" style="color:var(--${DECK[n-1].who})" lang="tr">Slayt ${n}, ${DECK[n-1].who}</p>`).join('')+`<h2 class="w" lang="tr">Telaffuz</h2><p class="note" lang="tr">Yaklaşık okunuş. Büyük harfli hece vurgulu.</p><dl>${WORDS.map(([w,s])=>`<dt>${w}</dt><dd lang="tr">${s}</dd>`).join('')}</dl>`;
+$('v-text').onclick=()=>view(false);$('v-qa').onclick=()=>view(true);
+$('l-short').onclick=()=>long(false);$('l-full').onclick=()=>long(true);$('play').onclick=()=>play();$('prev').onclick=back;$('next').onclick=fwd;
+$('zero').onclick=()=>{play(false);t=0;watch=0;put()};
+$('slow').onclick=()=>speed(-5);$('fast').onclick=()=>speed(5);$('small').onclick=()=>size(-.1);$('big').onclick=()=>size(.1);
+$('line').onclick=e=>{const b=e.target.closest('button');b&&go(+b.dataset.k)};
+st.addEventListener('scroll',()=>{if(!on&&Math.abs(st.scrollTop-set)>1){read();set=st.scrollTop;paint()}});
+addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
+addEventListener('keydown',e=>{
+  if(!$('qa').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const f={' ':()=>play(),ArrowRight:fwd,PageDown:fwd,ArrowLeft:back,PageUp:back,ArrowUp:()=>speed(5),ArrowDown:()=>speed(-5)}[e.key];
+  if(!f||(e.key===' '&&e.target.tagName==='BUTTON'))return;e.preventDefault();f();
+});
+document.documentElement.style.setProperty('--fs',fs);
+build();long(full);
+new ResizeObserver(layout).observe(st);document.fonts?.ready.then(layout);
+const hot=window.claude?.hot,boot=d=>{if(d?.who&&d.who!==who)person(d.who);if(d?.t){t=Math.min(d.t,total);watch=d.watch||0;put()}};
+hot?.snapshot?.(()=>({who,t,watch}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

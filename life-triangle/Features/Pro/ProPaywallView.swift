@@ -4,13 +4,15 @@
 //
 //  SafeZone Pro: what it adds, what stays free, how to earn a second room
 //  without paying, and the plans — for one person or the whole family,
-//  monthly, yearly, or once. Opened from Settings, Home, or when a room's
-//  earthquake test needs Pro. Never shown during Earthquake Mode, the drill,
-//  onboarding, or the guides.
+//  monthly, yearly, or once. Opened from Settings, Home, or a room's
+//  earthquake test, and on its own at two moments (see ProOffer): right after
+//  onboarding, and after the first test of one of the user's own rooms. Never
+//  shown during Earthquake Mode, which closes it, the drill, or the guides.
 //
-//  One illustrated card at the top (with Restore and Close in its corners),
-//  a short pitch, the plan picker, and a panel pinned to the bottom with the
-//  button, what it will charge, and the legal links.
+//  From top to bottom: a picture (the user's own rooms once there are any), a
+//  short pitch, free and Pro side by side, and how the trial works. The plans,
+//  the purchase button, and exactly what it charges stay pinned to the bottom,
+//  on screen from the first moment. The button is the only orange thing here.
 //
 
 import StoreKit
@@ -18,38 +20,51 @@ import SwiftData
 import SwiftUI
 import UIKit
 
+/// Where the Pro screen was opened from, which decides its picture and its pitch.
+enum ProPaywallEntry: Hashable, Identifiable {
+    /// Settings, or a card about Pro.
+    case general
+    /// On its own, right after onboarding.
+    case welcome
+    /// On its own, after the first test of one of the user's rooms.
+    case testedRoom
+    /// The earthquake test of a room that needs Pro.
+    case lockedRoom(id: UUID, name: String)
+
+    var id: Self { self }
+}
+
 struct ProPaywallView: View {
-    /// The room whose earthquake test led here, if any.
-    var lockedRoomName: String?
+    var entry: ProPaywallEntry = .general
+    /// Closes the screen when it isn't presented as a sheet.
+    var onClose: (() -> Void)?
 
     @Environment(ProStore.self) private var store
+    @Environment(AppState.self) private var appState
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(StorageKey.drillCount) private var drillCount = 0
+    @Query(sort: \ScannedSpace.updatedAt, order: .reverse) private var spaces: [ScannedSpace]
     @State private var doneFixCount = 0
-    @State private var freeRoomName: String?
+    @State private var openedAt = Date.now
     @State private var audience: ProPlan.Audience = .individual
     @State private var term: ProPlan.Term = .annual
     @State private var isManagingSubscription = false
 
-    private enum Context: Equatable {
-        /// Opened from Settings or Home.
-        case general
-        /// Opened from this room's earthquake test.
-        case lockedRoom(String)
-        /// SafeZone Pro is already unlocked.
-        case unlocked
-    }
-
-    private var context: Context {
-        if store.isPro { return .unlocked }
-        if let lockedRoomName { return .lockedRoom(lockedRoomName) }
-        return .general
-    }
-
     /// The plan the button buys: the chosen one, or the closest one on sale.
     private var selectedPlan: ProPlan? {
         store.plan(audience, term) ?? store.plans(for: audience).first ?? store.plans.first
+    }
+
+    /// The selected plan's trial, if this person can start it.
+    private var trialSchedule: ProTrialSchedule? {
+        guard let selectedPlan, store.isEligibleForTrial(selectedPlan) else { return nil }
+        return selectedPlan.trialSchedule(startingAt: openedAt)
+    }
+
+    private var freeRoomName: String? {
+        ProRoomSlots.freeRoomID.flatMap { id in spaces.first { $0.id == id }?.name }
     }
 
     var body: some View {
@@ -72,17 +87,24 @@ struct ProPaywallView: View {
         }
         .task {
             store.message = nil
+            ProOffer.noteProScreen()
             doneFixCount = RoomPersistenceService.doneFixCount(context: modelContext)
-            freeRoomName = ProRoomSlots.freeRoomID.flatMap {
-                RoomPersistenceService.roomName(for: $0, context: modelContext)
-            }
             await store.loadPlans()
         }
+        .onDisappear { ProOffer.noteProScreen() }
         .onChange(of: store.isPro) { _, isPro in
             // Bought from a room's test: go straight back so the simulator can open.
-            if isPro && lockedRoomName != nil { dismiss() }
+            if isPro, case .lockedRoom = entry { close() }
+        }
+        .onChange(of: appState.isEarthquakeModePresented) { _, isPresented in
+            // Nothing may stand between someone and Earthquake Mode.
+            if isPresented { close() }
         }
         .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
+    }
+
+    private func close() {
+        if let onClose { onClose() } else { dismiss() }
     }
 
     // MARK: Hero
@@ -91,13 +113,12 @@ struct ProPaywallView: View {
         VStack(spacing: 0) {
             heroBar
             Group {
-                switch context {
-                case .general:
-                    PaywallHomeStage()
-                case .lockedRoom(let roomName):
-                    PaywallRoomStage(roomName: roomName)
-                case .unlocked:
+                if store.isPro {
                     PaywallUnlockedSeal()
+                } else if spaces.isEmpty {
+                    PaywallHomeStage()
+                } else {
+                    PaywallRoomsStage(spaces: spaces, lockedRoomID: lockedRoomID)
                 }
             }
             .padding(.horizontal, 14)
@@ -110,38 +131,36 @@ struct ProPaywallView: View {
         }
     }
 
-    /// Restore on the left, what this is about in the middle, Close on the right.
+    private var lockedRoomID: UUID? {
+        if case .lockedRoom(let id, _) = entry { return id }
+        return nil
+    }
+
+    /// Restore on the left, what this is in the middle, and the way out on the right. Where large
+    /// text leaves no room for all three, the buttons stay and the name goes.
     private var heroBar: some View {
-        ZStack {
-            heroChip
-                .padding(.horizontal, 96)
-            HStack {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                ZStack {
+                    if !store.isPro { restoreButton.fixedSize() }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                TagChip(text: String(localized: "SafeZone Pro"), tint: .ink)
+                    .fixedSize()
+                    .accessibilityHidden(true)
+                closeButton
+                    .fixedSize()
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            HStack(spacing: 8) {
                 if !store.isPro { restoreButton }
                 Spacer(minLength: 0)
                 closeButton
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .padding(.horizontal, 6)
         .padding(.top, 4)
-    }
-
-    @ViewBuilder
-    private var heroChip: some View {
-        if case .lockedRoom(let roomName) = context {
-            HStack(spacing: 5) {
-                Circle().fill(Color.brandOrange).frame(width: 5, height: 5)
-                Text(roomName)
-                    .font(.caption.weight(.semibold))
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, 9)
-            .frame(height: 22)
-            .background(Color.surfaceMuted, in: .capsule)
-            .accessibilityHidden(true)
-        } else {
-            TagChip(text: String(localized: "SafeZone Pro"), tint: .brandOrangeText)
-                .accessibilityHidden(true)
-        }
     }
 
     private var restoreButton: some View {
@@ -169,20 +188,30 @@ struct ProPaywallView: View {
         .accessibilityIdentifier("pro.restore")
     }
 
+    /// Says "Not Now" where the screen opened on its own, so it's plain that Pro is optional.
     private var closeButton: some View {
-        Button {
-            dismiss()
-        } label: {
-            Image(systemName: "xmark")
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(Color.primary)
-                .frame(width: 30, height: 30)
-                .background(Color.surfaceMuted, in: .circle)
-                .frame(width: 44, height: 44)
-                .contentShape(.rect)
+        Button(action: close) {
+            if entry == .welcome && !store.isPro {
+                Text(String(localized: "Not Now"))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.primary)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 30)
+                    .background(Color.surfaceMuted, in: .capsule)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+            } else {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(Color.primary)
+                    .frame(width: 30, height: 30)
+                    .background(Color.surfaceMuted, in: .circle)
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
+                    .accessibilityLabel(String(localized: "Close"))
+            }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(String(localized: "Close"))
         .accessibilityIdentifier("pro.close")
     }
 
@@ -203,29 +232,22 @@ struct ProPaywallView: View {
     }
 
     private var title: Text {
-        switch context {
-        case .general:
-            let highlight = Text("quake‑ready.").foregroundStyle(Self.headlineOrange)
-            return Text("Make every room \(highlight)")
-        case .lockedRoom(let roomName):
-            let highlight = Text(roomName).foregroundStyle(Self.headlineOrange)
-            return Text("Test \(highlight) and every other room.")
-        case .unlocked:
+        if store.isPro {
             let highlight = Text("unlocked.").foregroundStyle(Color.safeEmerald)
             return Text("Every room is \(highlight)")
+        }
+        switch entry {
+        case .general, .welcome:
+            return Text(String(localized: "See what falls before it happens"))
+        case .testedRoom:
+            return Text(String(localized: "One room tested. Now the rest of your home."))
+        case .lockedRoom(_, let roomName):
+            return Text("Test \(roomName) and every other room.")
         }
     }
 
     private var subtitle: String {
-        switch context {
-        case .general:
-            return String(localized: "Test your whole home in the earthquake simulator. Your scans never leave this iPhone.")
-        case .lockedRoom:
-            if let freeRoomName {
-                return String(localized: "“\(freeRoomName)” is your free room. SafeZone Pro brings the earthquake simulator to all the rest.")
-            }
-            return String(localized: "Your free room stays free. SafeZone Pro brings the earthquake simulator to every other room.")
-        case .unlocked:
+        if store.isPro {
             if store.isFamilyShared {
                 return String(localized: "Shared with you by a member of your family. Every room can use the earthquake simulator.")
             }
@@ -234,38 +256,24 @@ struct ProPaywallView: View {
             }
             return String(localized: "SafeZone Pro is active on this Apple Account. Thank you for supporting SafeZone AR.")
         }
+        switch entry {
+        case .general, .welcome:
+            return String(localized: "Shake every room of your home in the earthquake simulator, then fix the worst things first.")
+        case .testedRoom:
+            return String(localized: "Every room has its own hazards. SafeZone Pro tests all of them and tells you what to fix first.")
+        case .lockedRoom:
+            if let freeRoomName {
+                return String(localized: "“\(freeRoomName)” is your free room. SafeZone Pro brings the earthquake simulator to all the rest.")
+            }
+            return String(localized: "Your free room stays free. SafeZone Pro brings the earthquake simulator to every other room.")
+        }
     }
-
-    /// Orange that reads as a headline on the canvas in both appearances.
-    private static let headlineOrange = Color(
-        light: UIColor(red: 0.76, green: 0.32, blue: 0.10, alpha: 1),
-        dark: UIColor(red: 1.0, green: 0.56, blue: 0.30, alpha: 1)
-    )
 
     // MARK: Details
 
     @ViewBuilder
     private var details: some View {
-        switch context {
-        case .general:
-            VStack(alignment: .leading, spacing: 16) {
-                planPicker
-                benefits
-                FreeNote(text: Text("**Always free for everyone:** Earthquake Mode, protection spots, the drill, and the guides."))
-                FinePrint()
-            }
-        case .lockedRoom:
-            VStack(alignment: .leading, spacing: 16) {
-                planPicker
-                if ProRoomSlots.earnedRoomID == nil {
-                    earnCard
-                } else {
-                    benefits
-                }
-                FreeNote(text: Text("**Always free:** protection spots for this room."))
-                FinePrint()
-            }
-        case .unlocked:
+        if store.isPro {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 12) {
                     UnlockedRow(title: String(localized: "Earthquake simulator for every room"))
@@ -277,45 +285,24 @@ struct ProPaywallView: View {
                     MembershipCard(membership: membership) { isManagingSubscription = true }
                 }
             }
-        }
-    }
-
-    @ViewBuilder
-    private var planPicker: some View {
-        if store.plans.isEmpty {
-            if store.isLoadingPlans {
-                ProgressView()
-                    .frame(maxWidth: .infinity, minHeight: 120)
-            }
         } else {
-            ProPlanPicker(
-                plans: store.plans,
-                trialEligibleProductIDs: store.trialEligibleProductIDs,
-                audience: $audience,
-                term: $term
-            )
+            VStack(alignment: .leading, spacing: 16) {
+                if store.plans.contains(where: { $0.audience == .family }) {
+                    ProAudiencePicker(audience: $audience)
+                }
+                if dynamicTypeSize.isAccessibilitySize {
+                    ProPlanRows(plans: store.plans, audience: audience, term: $term)
+                }
+                ProComparison()
+                if let trialSchedule, let selectedPlan {
+                    ProTrialTimeline(schedule: trialSchedule, billedPrice: selectedPlan.billedPrice)
+                }
+                if lockedRoomID != nil, ProRoomSlots.earnedRoomID == nil {
+                    earnCard
+                }
+                FinePrint()
+            }
         }
-    }
-
-    private var benefits: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            BenefitRow(
-                systemImage: "waveform.path",
-                title: String(localized: "Earthquake simulator for every room"),
-                detail: String(localized: "See what slides, tips over, or falls.")
-            )
-            BenefitRow(
-                systemImage: "wrench.and.screwdriver.fill",
-                title: String(localized: "A fix-it plan for the whole home"),
-                detail: String(localized: "Tick off fixes and watch results improve.")
-            )
-            BenefitRow(
-                systemImage: "doc.richtext",
-                title: String(localized: "A PDF report for every room"),
-                detail: String(localized: "Share it with family or your landlord.")
-            )
-        }
-        .padding(.horizontal, 4)
     }
 
     private var earnCard: some View {
@@ -364,10 +351,11 @@ struct ProPaywallView: View {
     private var purchasePanel: some View {
         VStack(spacing: 10) {
             if store.isPro {
-                Button(String(localized: "Done")) { dismiss() }
+                Button(String(localized: "Done"), action: close)
                     .buttonStyle(.pill(.primary))
                     .accessibilityIdentifier("pro.done")
             } else {
+                planTiles
                 purchaseButton
                 statusMessage
             }
@@ -382,6 +370,21 @@ struct ProPaywallView: View {
                 .fill(Color.cardBackground)
                 .shadow(color: .black.opacity(0.07), radius: 14, y: -6)
                 .ignoresSafeArea(edges: .bottom)
+        }
+    }
+
+    /// The plans, directly above the button that buys them.
+    @ViewBuilder
+    private var planTiles: some View {
+        if !dynamicTypeSize.isAccessibilitySize {
+            if !store.plans.isEmpty {
+                ProPlanTiles(plans: store.plans, audience: audience, term: $term)
+                    .padding(.top, 6)
+                    .padding(.bottom, 4)
+            } else if store.isLoadingPlans {
+                ProgressView()
+                    .frame(maxWidth: .infinity, minHeight: 84)
+            }
         }
     }
 
@@ -404,12 +407,14 @@ struct ProPaywallView: View {
     }
 
     private var purchaseTitle: String {
-        guard let selectedPlan else { return String(localized: "Subscribe") }
+        guard let selectedPlan else { return String(localized: "Unlock Every Room") }
         switch selectedPlan.term {
         case .lifetime:
             return String(localized: "Get Lifetime Access")
         case .annual, .monthly:
-            return store.isEligibleForTrial(selectedPlan) ? String(localized: "Start Free Trial") : String(localized: "Subscribe")
+            return store.isEligibleForTrial(selectedPlan)
+                ? String(localized: "Start Free Trial")
+                : String(localized: "Unlock Every Room")
         }
     }
 
@@ -453,57 +458,6 @@ struct ProPaywallView: View {
 }
 
 // MARK: - Parts
-
-/// One thing SafeZone Pro adds: an orange symbol in a white well, a title, and one line about it.
-private struct BenefitRow: View {
-    let systemImage: String
-    let title: String
-    let detail: String
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: systemImage)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Color.brandOrangeText)
-                .frame(width: 36, height: 36)
-                .background(Color.cardBackground, in: .rect(cornerRadius: 11, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1)
-                }
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                Text(detail)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// What stays free, on a green tint.
-private struct FreeNote: View {
-    let text: Text
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: "checkmark.shield.fill")
-                .foregroundStyle(Color.safeEmerald)
-                .accessibilityHidden(true)
-            text
-                .font(.footnote)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(Color.safeEmerald.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
-    }
-}
 
 /// One step toward earning a second room: a circle that fills when it's done, the step, a trailing
 /// status, and optionally a line of detail with a progress bar.
@@ -585,7 +539,7 @@ private struct MembershipCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                TagChip(text: String(localized: "Your Plan"), tint: .brandOrangeText)
+                TagChip(text: String(localized: "Your Plan"), tint: .ink)
                 Text(title)
                     .font(.headline)
                     .padding(.top, 4)
@@ -598,6 +552,10 @@ private struct MembershipCard: View {
             }
             .accessibilityElement(children: .combine)
 
+            // A trial that will turn into a payment can still be reminded of.
+            if membership.trialReminderDate() != nil {
+                TrialReminderButton()
+            }
             if membership.isManageableSubscription {
                 Button(String(localized: "Manage Subscription"), action: onManage)
                     .buttonStyle(.pill(.tonal, compact: true))

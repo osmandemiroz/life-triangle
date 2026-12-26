@@ -27,6 +27,7 @@ enum Route: Hashable {
     case fixItPlan
     case quakeMethod
     case emergencyPlan
+    case seasonalEvent(SeasonalEvent)
     #if DEBUG
     case debugSpatial
     #endif
@@ -107,6 +108,19 @@ final class AppRouter {
     func startScan() {
         selectedTab = .rooms
         paths[.rooms] = [CompatibilityChecker.canScanRooms ? .scanSetup : .drawRoom]
+    }
+
+    /// Opens an event from its App Store card. It lands on Home's own stack, so Back leads to Home
+    /// and nothing open in another tab is lost. During onboarding it waits there until Home appears.
+    func showEvent(_ event: SeasonalEvent) {
+        selectedTab = .home
+        paths[.home] = [.seasonalEvent(event)]
+    }
+
+    /// True while an event opened from the App Store is what Home shows first.
+    var isShowingEvent: Bool {
+        if case .seasonalEvent = paths[.home]?.first { return true }
+        return false
     }
 
     /// After a scan is saved, the scanning screens are dropped so Back from Review returns home
@@ -216,6 +230,7 @@ private struct RouteView: View {
             case .fixItPlan: FixItPlanView()
             case .quakeMethod: QuakeMethodView()
             case .emergencyPlan: EmergencyPlanView()
+            case .seasonalEvent(let event): SeasonalEventView(event: event)
             #if DEBUG
             case .debugSpatial: DebugSpatialView()
             #endif

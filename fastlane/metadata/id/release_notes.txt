@@ -1,3 +1,5 @@
-Saatnya cek rumah sebentar: perabot berpindah dan rak makin penuh seiring waktu. Buka ruangan yang sudah Anda pindai dan guncang lagi di simulator gempa untuk melihat apa yang bisa jatuh sekarang.
-Tips: tambahkan widget Kabar Setelah Gempa ke Layar Utama. Sekali ketuk, pesan “Saya Selamat” atau “Butuh Bantuan” untuk kontak darurat Anda langsung tertulis, siap Anda periksa dan kirim.
+Dari demo ke ruangan Anda sendiri: setelah gempa demo, sekali ketuk untuk memulai ruangan Anda dan menguji perabot yang sebenarnya.
+Tahun Baru Siaga Gempa (4–31 Januari): uji ruangan, amankan perabot, lakukan latihan.
+Layar SafeZone Pro yang lebih jelas: ruangan Anda sendiri, apa saja yang tersedia tanpa pembelian, apa yang ditambahkan Pro, dan tanggal pasti masa uji coba.
+Baru: aktifkan pengingat dan iPhone Anda akan memberi tahu dua hari sebelum masa uji coba berakhir.
 Mode Gempa, titik perlindungan, latihan, dan panduan tidak pernah memerlukan pembelian.

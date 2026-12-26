@@ -20,13 +20,15 @@ KEYWORD_LIMIT = 100
 
 PLAN = {
     # ── English ────────────────────────────────────────────────────────────
-    # en-US: United States, plus Japan's second language.
+    # en-US: United States, plus Japan's second language. Since 1.4.53 the
+    # subtitle leads with preparedness and the drill: in six weeks the scanning
+    # words (room scanner, lidar, 3d) never ranked, while the preparedness terms did.
     "en-US": (
         "Earthquake Safety: SafeZone AR",
-        "Quake Simulator & Room Scanner",
-        ["emergency", "preparedness", "disaster", "prep", "kit", "lidar", "3d", "scan",
-         "tips", "drill", "plan", "checklist", "triangle,life", "ready", "guide",
-         "seismic", "home", "family"],
+        "Preparedness Drill & Simulator",
+        ["emergency", "disaster", "prep", "kit", "quake", "survival", "tips", "plan",
+         "checklist", "triangle,life", "home", "ready", "guide", "seismic", "shake",
+         "family", "room"],
     ),
     # en-GB: the English listing in Türkiye, Greece, Indonesia, Romania, Croatia,
     # Israel, Thailand, Morocco, Nepal, the Philippines, Latin America, Italy,
@@ -34,27 +36,29 @@ PLAN = {
     # storefront with en-US, so it carries the same core set.
     "en-GB": (
         "Earthquake Safety: SafeZone AR",
-        "Quake Simulator & Room Scanner",
-        ["emergency", "preparedness", "disaster", "prep", "kit", "lidar", "3d", "scan",
-         "tips", "drill", "plan", "checklist", "triangle,life", "ready", "guide",
-         "seismic", "home", "family"],
+        "Preparedness Drill & Simulator",
+        ["emergency", "disaster", "prep", "kit", "quake", "survival", "tips", "plan",
+         "checklist", "triangle,life", "home", "ready", "guide", "family", "seismic",
+         "room"],
     ),
     # en-AU: New Zealand and Australia, where en-GB is indexed as well, so its
     # subtitle and keywords only add words en-GB does not have.
     "en-AU": (
         "Earthquake Safety: SafeZone AR",
         "Safe Spot Finder & Shake Test",
-        ["survival", "guide", "family", "hazards", "falling", "furniture", "seismic",
-         "aftershock", "protection", "zone", "home", "cover", "tremor", "evacuation",
-         "shelter", "quakes"],
+        ["hazards", "falling", "furniture", "aftershock", "protection", "zone", "cover",
+         "tremor", "evacuation", "shelter", "quakes", "scan", "lidar", "3d", "family",
+         "seismic"],
     ),
     # ── Türkiye (with en-GB) ───────────────────────────────────────────────
+    # Since 1.4.53 the subtitle names the simulator and the drill: "deprem simülatörü" didn't
+    # find the app at all, and "oda tarama" never ranked.
     "tr": (
         "Deprem Güvenliği: SafeZone AR",
-        "Oda Tarama ve Sarsıntı Testi",
+        "Deprem Simülatörü ve Tatbikatı",
         ["anında", "uygulaması", "afet", "acil durum", "çantası", "yaşam,üçgeni", "hayat",
-         "simülasyon", "tatbikat", "hazırlık", "güvenli,alan", "mobilya", "çök kapan tutun",
-         "rehber", "sabitleme", "ev"],
+         "simülasyon", "hazırlık", "öncesi", "güvenli,alan", "sarsıntı", "çök kapan tutun",
+         "rehber", "mobilya", "oda", "ev"],
     ),
     # ── Japan (with en-US) ─────────────────────────────────────────────────
     "ja": (

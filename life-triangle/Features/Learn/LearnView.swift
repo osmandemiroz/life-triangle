@@ -44,7 +44,7 @@ struct LearnView: View {
         .background(Color.screenBackground)
         .screenTitle(String(localized: "Learn"), subtitle: String(localized: "Know what to do, and why"))
         .fullScreenCover(item: $demoRoom) { demo in
-            QuakeLabView(source: .demo(demo))
+            QuakeLabView(source: .demo(demo), onAddRoom: router.startScan)
         }
     }
 

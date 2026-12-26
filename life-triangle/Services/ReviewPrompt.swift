@@ -5,9 +5,10 @@
 //  When to ask for an App Store rating. Only Apple's own prompt is used (App
 //  Review Guideline 5.6.1), with no "Do you like the app?" gate in front of
 //  it. It comes only after someone has finished something worthwhile —
-//  practiced the drill, or ticked off a fix — and never near an earthquake:
-//  for three days after Earthquake Mode is opened, which may have been during
-//  a real one, the app doesn't ask at all.
+//  found where to take cover, practiced the drill, or ticked off a fix — and
+//  never near an earthquake: for three days after Earthquake Mode is opened,
+//  which may have been during a real one, the app doesn't ask at all. It also
+//  keeps its distance from the SafeZone Pro screen.
 //
 
 import Foundation
@@ -21,16 +22,21 @@ nonisolated enum ReviewMoment: String, Sendable {
     case roomAnalyzed
     /// The earthquake simulator finished a run for one of the user's own rooms.
     case simulationFinished
+    /// The app was opened on another day than before.
+    case returnedAnotherDay
+    /// A room's safety map was finished, and it has a recommended place to take cover.
+    case protectionSpotFound
     /// A Drop, Cover, Hold On drill was finished.
     case drillCompleted
     /// A fix from the fix-it plan was marked done.
     case fixCompleted
 
-    /// Results and simulations show hazards, which is no moment to ask; finishing the drill or a fix is.
+    /// Good news and finished tasks are moments to ask. Opening the app never is (the ground may be
+    /// shaking), and neither are hazards or a simulation still on screen.
     var mayAsk: Bool {
         switch self {
-        case .drillCompleted, .fixCompleted: return true
-        case .roomAnalyzed, .simulationFinished: return false
+        case .protectionSpotFound, .drillCompleted, .fixCompleted: return true
+        case .roomAnalyzed, .simulationFinished, .returnedAnotherDay: return false
         }
     }
 }
@@ -41,6 +47,7 @@ nonisolated enum ReviewPromptPolicy {
         var lastAskDate: Date?
         var lastAskVersion: String?
         var lastEarthquakeModeDate: Date?
+        var lastProScreenDate: Date?
     }
 
     /// Worthwhile moments, including the current one, before the first ask: enough to have seen
@@ -48,12 +55,21 @@ nonisolated enum ReviewPromptPolicy {
     static let momentsBeforeAsking = 3
     /// No asking for this long after Earthquake Mode was opened: it may have been a real earthquake.
     static let quietPeriodAfterEarthquakeMode: TimeInterval = 72 * 60 * 60
+    /// No asking this soon after the SafeZone Pro screen: a favor right after a price feels like a bill.
+    static let quietPeriodAfterProScreen: TimeInterval = 10 * 60
+    /// Opening the app counts toward asking on at most this many later days, so visits alone never
+    /// add up to an ask.
+    static let countedReturnDays = 2
+    /// Closing Earthquake Mode this quickly, without moving on to what to do afterwards, was a look
+    /// around the app rather than an earthquake.
+    static let quickLookDuration: TimeInterval = 30
     /// At most one ask in this long, and one per app version. Apple also caps it at three a year.
     static let minimumIntervalBetweenAsks: TimeInterval = 120 * 24 * 60 * 60
 
     static func shouldAsk(after moment: ReviewMoment, state: State, now: Date, version: String) -> Bool {
         guard moment.mayAsk, state.momentCount >= momentsBeforeAsking else { return false }
         if let quake = state.lastEarthquakeModeDate, now.timeIntervalSince(quake) < quietPeriodAfterEarthquakeMode { return false }
+        if let proScreen = state.lastProScreenDate, now.timeIntervalSince(proScreen) < quietPeriodAfterProScreen { return false }
         if state.lastAskVersion == version { return false }
         if let last = state.lastAskDate, now.timeIntervalSince(last) < minimumIntervalBetweenAsks { return false }
         return true
@@ -69,9 +85,14 @@ enum ReviewPrompt {
         static let lastAskDate = "review.lastAskDate"
         static let lastAskVersion = "review.lastAskVersion"
         static let lastEarthquakeModeDate = "review.lastEarthquakeModeDate"
+        static let lastVisitDay = "review.lastVisitDay"
+        static let returnDays = "review.returnDays"
     }
 
     private static var defaults: UserDefaults { .standard }
+
+    /// The last time Earthquake Mode was opened for more than a quick look.
+    static var lastEarthquakeModeDate: Date? { defaults.object(forKey: Key.lastEarthquakeModeDate) as? Date }
 
     /// Records a moment and, if it's time, shows Apple's rating prompt a moment later.
     static func record(_ moment: ReviewMoment, using requestReview: RequestReviewAction) {
@@ -100,9 +121,33 @@ enum ReviewPrompt {
         count(moment)
     }
 
-    /// Earthquake Mode was opened: hold off asking for a while.
-    static func noteEarthquakeModeOpened(now: Date = .now) {
+    /// Counts a visit on a later day than the last one, on the first few such days.
+    static func countVisit(now: Date = .now, calendar: Calendar = .current) {
+        let today = calendar.startOfDay(for: now)
+        guard let lastDay = defaults.object(forKey: Key.lastVisitDay) as? Date else {
+            defaults.set(today, forKey: Key.lastVisitDay)
+            return
+        }
+        guard today > lastDay else { return }
+        defaults.set(today, forKey: Key.lastVisitDay)
+        let returnDays = defaults.integer(forKey: Key.returnDays)
+        guard returnDays < ReviewPromptPolicy.countedReturnDays else { return }
+        defaults.set(returnDays + 1, forKey: Key.returnDays)
+        count(.returnedAnotherDay)
+    }
+
+    /// Earthquake Mode was opened: hold off asking for a while. Returns what was noted before, for
+    /// `forgetEarthquakeMode(restoring:)`.
+    @discardableResult
+    static func noteEarthquakeModeOpened(now: Date = .now) -> Date? {
+        let previous = lastEarthquakeModeDate
         defaults.set(now, forKey: Key.lastEarthquakeModeDate)
+        return previous
+    }
+
+    /// Earthquake Mode turned out to be a quick look around: go back to what was noted before.
+    static func forgetEarthquakeMode(restoring previous: Date?) {
+        defaults.set(previous, forKey: Key.lastEarthquakeModeDate)
     }
 
     /// Counts the moment; returns true (and remembers asking) when the prompt should show now.
@@ -120,7 +165,8 @@ enum ReviewPrompt {
             momentCount: total,
             lastAskDate: defaults.object(forKey: Key.lastAskDate) as? Date,
             lastAskVersion: defaults.string(forKey: Key.lastAskVersion),
-            lastEarthquakeModeDate: defaults.object(forKey: Key.lastEarthquakeModeDate) as? Date
+            lastEarthquakeModeDate: lastEarthquakeModeDate,
+            lastProScreenDate: ProOffer.lastProScreenDate
         )
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
         guard ReviewPromptPolicy.shouldAsk(after: moment, state: state, now: now, version: version) else { return false }

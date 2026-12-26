@@ -1,1 +1,1 @@
-emergency,preparedness,disaster,prep,kit,lidar,3d,scan,tips,drill,plan,checklist,triangle,life,ready
+emergency,disaster,prep,kit,quake,survival,tips,plan,checklist,triangle,life,home,ready,guide,shake

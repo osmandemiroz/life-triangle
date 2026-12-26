@@ -10,7 +10,7 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 | App Store Connect app ID | `6833083545` (name `SafeZone AR`, SKU `safezone-ar`, primary language English (U.S.), full user access) |
 | Distribution certificate | `Apple Distribution: YIGIT UZUN` (`L7DBAWU77K`), valid until 25.10.2027 |
 | App Store profile | `SafeZone AR AppStore Yigit` (`2544YYZ2NS`, UUID `764d6981-00fd-4ada-a9e8-2b5bee7fa6cf`), valid until 25.10.2027 |
-| Version / build | `1.0.29 (7)` submitted for review (3 December 2026); `1.0.28 (6)` is live. Earlier: 1.0.27 (5), 1.0.26 (4), 1.0 (3); builds 1 and 2 also uploaded |
+| Version / build | `1.0.29 (7)` is live; `1.4.53 (9)` submitted for review (25 December 2026). Earlier: 1.0.28 (6), 1.0.27 (5), 1.0.26 (4), 1.0 (3); builds 1 and 2 also uploaded |
 | App languages | 16: en, tr, es, fr, pt-BR, it, ja, ko, zh-Hant, id, el, ro, hr, th, ar, he (since build 3) |
 | Minimum iOS | 18.0 |
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`) |
@@ -208,6 +208,40 @@ process as FREQ (`../manifest/PUBLISHING.md`).
 - **Submitted for review:** 3 December 2026 at 14:43 UTC, as review submission
   `22a3f9f1-dc9a-4575-ba40-8c9598cda359` (one item: version 1.0.29), created through the API. Read-back: submission
   and version `WAITING_FOR_REVIEW`. Release type Manual: after approval, someone has to press Release.
+
+## Version 1.4.53, build 9 (25 December 2026): growth release
+
+- **Why:** nobody had started a trial or bought Pro, and most people never saw the Pro screen. Background and rules are
+  at the top of `docs/release-growth-plan.md`.
+- **What changed in the app:** a new SafeZone Pro screen, two one-time introductions to Pro (after onboarding, after the
+  first test of an own room), an optional local notification two days before a trial ends, "Test Your Own Room" after a
+  demo earthquake, and better-timed rating requests. New strings are in all 16 languages. Prices and the free tier are
+  unchanged.
+- **Version:** `1.4.53` (ASC version `be6f2d26-0b18-4e6f-897f-05cbe8d7e1be`, created through the API, release type
+  Manual). It copied the description, screenshots (7 per device) and all 13 app previews from 1.0.29.
+  `MARKETING_VERSION = 1.4.53` and `CURRENT_PROJECT_VERSION = 9` in all targets, the widget included.
+- **Store text:** `fastlane/aso/release_1_4_53.py` writes What's New and Promotional Text for 18 locales. The subtitle
+  and keywords changed for en-US, en-GB and tr, and the keywords for en-AU (`keyword_plan.py`; reasons in
+  `ASO-strategy.md`). `validate_keywords.py` passes with 0 errors. Pushed with the API and read back: 0 differences.
+- **App Review notes:** updated with where the Pro screen now appears and how the reminder works.
+- **In-App Event:** "Earthquake-Ready New Year" (`6852086713`), 18 languages, card and details image each, 175
+  territories; card from 1 January 2027, event 4 January to 1 February, 08:00 UTC. Texts and settings are in
+  `fastlane/aso/event_new_year_2027.py`; read back with 0 differences and every image `COMPLETE`. Its link
+  `safezonear://event/new-year-2027` (scheme in `life-triangle-Info.plist`) **needs 1.4.53 to be released first**.
+- **Tests:** all 210 unit tests and all 5 UI flow tests pass. The event was opened through its link before and after
+  onboarding and all three steps were done in the simulator (`-eventRunning YES` makes it run early in Debug builds). The Pro screen was checked on iOS 27 and iOS 18.2, on
+  iPhone and iPad, in dark mode, at large text sizes, and in English, Turkish, Greek, Arabic, Japanese and Croatian.
+- **Archive / IPA:** `/Users/osmandemiroz/Desktop/yigit/SafeZoneAR-Yigit-1.4.53-build9{.xcarchive,/life-triangle.ipa}`
+  (32 MB). Checked: app and widget both `1.4.53 (9)`, `codesign --verify --deep --strict` passes, Apple Distribution:
+  YIGIT UZUN, both App Store profiles, `get-task-allow = false`, `MinimumOSVersion = 18.0`,
+  `ITSAppUsesNonExemptEncryption = false`, no Test Store key in the binary.
+- **Upload:** `fastlane pilot upload`. Build 8 went up first (its first try failed with "Could not connect to the server
+  (-1004)", so look for "Successfully uploaded" in the log) and was replaced by build 9
+  (`b8117227-8f24-4003-a614-96f6b9ed478f`), which holds the event. Build 9 read back `VALID` and is attached.
+- **Submitted for review:** 25 December 2026 at 12:27 UTC, as review submission
+  `c7de6bf6-a533-4c1e-bd54-fa133bb9e545` with two items: version 1.4.53 and the In-App Event. Read-back: submission,
+  version and event `WAITING_FOR_REVIEW`. Release type Manual: after approval, **press Release before 1 January 2027**,
+  because the event's card appears that day and its link needs 1.4.53.
 
 ## SafeZone Pro (in-app purchase, set up 11 November 2026)
 

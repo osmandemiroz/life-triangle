@@ -3,7 +3,8 @@
 //  life-triangleTests
 //
 //  When SafeZone AR may ask for an App Store rating: only after finishing
-//  something, never soon after Earthquake Mode, at most once per version.
+//  something, never soon after Earthquake Mode or the SafeZone Pro screen, at
+//  most once per version.
 //
 
 import Foundation
@@ -24,6 +25,7 @@ struct ReviewPromptPolicyTests {
     @Test func asksAfterEnoughFinishedMoments() {
         #expect(ask(State(momentCount: 3)))
         #expect(ask(State(momentCount: 5), after: .fixCompleted))
+        #expect(ask(State(momentCount: 3), after: .protectionSpotFound))
     }
 
     @Test func waitsUntilTheAppHasBeenUsedForReal() {
@@ -34,6 +36,17 @@ struct ReviewPromptPolicyTests {
     @Test func neverAsksOverResultsOrASimulation() {
         #expect(!ask(State(momentCount: 10), after: .roomAnalyzed))
         #expect(!ask(State(momentCount: 10), after: .simulationFinished))
+    }
+
+    @Test func neverAsksForOpeningTheApp() {
+        #expect(!ask(State(momentCount: 10), after: .returnedAnotherDay))
+        // Coming back can't reach the threshold by itself.
+        #expect(ReviewPromptPolicy.countedReturnDays < ReviewPromptPolicy.momentsBeforeAsking)
+    }
+
+    @Test func keepsItsDistanceFromTheProScreen() {
+        #expect(!ask(State(momentCount: 5, lastProScreenDate: now.addingTimeInterval(-60))))
+        #expect(ask(State(momentCount: 5, lastProScreenDate: now.addingTimeInterval(-11 * 60))))
     }
 
     @Test func staysQuietForDaysAfterEarthquakeMode() {

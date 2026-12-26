@@ -2,13 +2,13 @@
 //  PaywallStage.swift
 //  life-triangle
 //
-//  The illustrations at the top of the SafeZone Pro screen. Opened from
-//  Settings, a small home of four rooms shakes every few seconds: tall
+//  The illustrations at the top of the SafeZone Pro screen. Before any room
+//  is saved, a small home of four rooms shakes every few seconds: tall
 //  furniture lights up where it would fall, the bookshelf tips over, and the
-//  take-cover spots stay green. Opened from a room's earthquake test, that one
-//  room waits with its test still to run. Once Pro is unlocked, a seal says so.
-//  Plans are drawn in a fixed design space, and every loop steps aside for
-//  Reduce Motion.
+//  take-cover spots stay green. After that, the person's own rooms take its
+//  place, tested and untested. Once Pro is unlocked, a seal says so. The home
+//  is drawn in a fixed design space, and its loop steps aside for Reduce
+//  Motion. Orange is left to the purchase button alone.
 //
 
 import SwiftUI
@@ -37,7 +37,7 @@ struct PaywallHomeStage: View {
             HStack(spacing: 10) {
                 StagePill {
                     Circle()
-                        .fill(Color.brandOrange)
+                        .fill(Color.safeRed)
                         .frame(width: 6, height: 6)
                         .phaseAnimator(reduceMotion ? [1.0] : [1.0, 0.35]) { dot, opacity in
                             dot.opacity(opacity)
@@ -47,7 +47,7 @@ struct PaywallHomeStage: View {
                 } label: {
                     Text(String(localized: "Earthquake test · 4 rooms"))
                 }
-                SeismographLine(color: .brandOrange, lineWidth: 1.6, amplitude: 0.9)
+                SeismographLine(color: .safeRed, lineWidth: 1.6, amplitude: 0.9)
                     .frame(height: 26)
             }
         }
@@ -189,60 +189,148 @@ private struct HomePlan: View {
     }
 }
 
-// MARK: - One room, test not run yet
+// MARK: - Your rooms
 
-/// The room whose earthquake test led to the Pro screen: its plan, and a test still waiting to run.
-struct PaywallRoomStage: View {
-    let roomName: String
+/// The person's own rooms side by side: the tested ones with their hazard count, the rest still
+/// waiting. Homes with fewer than three saved rooms are filled up with the ones most homes have.
+struct PaywallRoomsStage: View {
+    /// Saved rooms, newest first.
+    let spaces: [ScannedSpace]
+    /// The room whose earthquake test led here, if any.
+    var lockedRoomID: UUID?
 
-    var body: some View {
-        VStack(spacing: 8) {
-            RoomPlan()
-                .frame(maxWidth: .infinity)
+    private static let tileCount = 3
 
-            HStack(spacing: 10) {
-                StagePill {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 10, weight: .bold))
-                } label: {
-                    Text(String(localized: "Earthquake test needs Pro"))
-                }
-                FlatTrace()
-                    .stroke(Color.ink.opacity(0.22), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, dash: [3, 5]))
-                    .frame(height: 26)
+    private enum Tile: Identifiable {
+        case saved(ScannedSpace)
+        case suggested(name: String, symbol: String)
+
+        var id: String {
+            switch self {
+            case .saved(let space): space.id.uuidString
+            case .suggested(let name, _): name
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "Floor plan of “\(roomName)”. Its earthquake test needs SafeZone Pro."))
-        .accessibilityAddTraits(.isImage)
+    }
+
+    private var tiles: [Tile] {
+        let tested = spaces.filter { $0.quakeSummaryData != nil && $0.id != lockedRoomID }
+        let locked = spaces.filter { $0.id == lockedRoomID }
+        let others = spaces.filter { $0.quakeSummaryData == nil && $0.id != lockedRoomID }
+        let saved = Array((tested.prefix(locked.isEmpty ? 2 : 1) + locked + others).prefix(Self.tileCount))
+
+        let suggestions = [
+            (String(localized: "Bedroom"), "bed.double.fill"),
+            (String(localized: "Kitchen"), "refrigerator.fill"),
+            (String(localized: "Living Room"), "sofa.fill"),
+            (String(localized: "Kids' Room"), "teddybear.fill"),
+        ].filter { suggestion in
+            !spaces.contains { $0.name.localizedCaseInsensitiveContains(suggestion.0) }
+        }
+        return saved.map(Tile.saved)
+            + suggestions.prefix(Self.tileCount - saved.count).map { Tile.suggested(name: $0.0, symbol: $0.1) }
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            ForEach(tiles) { tile in
+                switch tile {
+                case .saved(let space):
+                    SavedRoomTile(space: space, isLocked: space.id == lockedRoomID)
+                case .suggested(let name, let symbol):
+                    SuggestedRoomTile(name: name, symbol: symbol)
+                }
+            }
+        }
+        .padding(.top, 4)
+        .padding(.bottom, 6)
     }
 }
 
-/// A single room, drawn in a 274 × 134 design space inside a 3 pt outer wall.
-private struct RoomPlan: View {
+/// A saved room: its floor plan, its name, and what its earthquake test found.
+private struct SavedRoomTile: View {
+    let space: ScannedSpace
+    let isLocked: Bool
+
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            Bed(pillowAlongTop: true).placed(12, 14, 54, 80)
-            FallZone().placed(224, 18, 32, 78)
-            PlanBlock(fill: .planTall, radius: 2).placed(258, 22, 12, 70)
-            CoverSpot(showsCheck: true).placed(120, 44, 60, 34)
-            PlanBlock(fill: .cardBackground, radius: 8, line: 1.2).placed(122, 90, 16, 16)
-            PlanBlock(fill: .surfaceMuted, radius: 2, line: 1.2).placed(92, 110, 78, 18)
-            PlanBlock(fill: .surfaceMuted, radius: 3, line: 1.2).placed(186, 110, 30, 18)
+        let summary = space.quakeSummary
+        RoomTileLayout(name: space.name, status: status(summary), tint: tint(summary)) {
+            FloorPlanView(content: FloorPlanContent(space: space), showsZones: summary != nil, showsLabels: false)
+                .opacity(summary == nil ? 0.45 : 1)
+                .background(Color.planFloor)
+                .overlay {
+                    if isLocked {
+                        Image(systemName: "lock.fill")
+                            .font(.footnote.weight(.bold))
+                            .foregroundStyle(Color.onInk)
+                            .frame(width: 32, height: 32)
+                            .background(Color.ink, in: .circle)
+                    }
+                }
+                .clipShape(.rect(cornerRadius: 16, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(summary == nil && !isLocked ? Color.hairline : Color.ink, lineWidth: summary == nil && !isLocked ? 1 : 2)
+                }
         }
-        .frame(width: 274, height: 134, alignment: .topLeading)
-        .padding(3)
-        .background(Color.planFloor, in: .rect(cornerRadius: 7, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Color.ink, lineWidth: 3)
+    }
+
+    private func status(_ summary: QuakeSummary?) -> String {
+        guard let summary else { return String(localized: "Not tested") }
+        return summary.hazardCount == 0
+            ? String(localized: "Nothing falls")
+            : String(localized: "\(summary.hazardCount) hazards")
+    }
+
+    private func tint(_ summary: QuakeSummary?) -> Color {
+        guard let summary else { return .secondary }
+        return summary.hazardCount == 0 ? .safeEmerald : (summary.worstBand ?? .low).tintColor
+    }
+}
+
+/// A room most homes have that hasn't been saved yet.
+private struct SuggestedRoomTile: View {
+    let name: String
+    let symbol: String
+
+    var body: some View {
+        RoomTileLayout(name: name, status: String(localized: "Not tested"), tint: .secondary) {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(Color.ink.opacity(0.22), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                .overlay {
+                    Image(systemName: symbol)
+                        .font(.title2)
+                        .foregroundStyle(Color.ink.opacity(0.35))
+                }
         }
-        .overlay(alignment: .topLeading) {
-            ZStack(alignment: .topLeading) {
-                // A window on the top wall, and the doorway on the left.
-                Rectangle().fill(Color.safeBlue).frame(width: 70, height: 3).offset(x: 103)
-                Rectangle().fill(Color.planFloor).frame(width: 3, height: 26).offset(y: 101)
-            }
+    }
+}
+
+private struct RoomTileLayout<Picture: View>: View {
+    let name: String
+    let status: String
+    let tint: Color
+    @ViewBuilder var picture: Picture
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            picture
+                .frame(height: 104)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 5)
+            Text(name)
+                .font(.footnote.weight(.semibold))
+                .minimumScaleFactor(0.8)
+            Text(status)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(tint)
+                .minimumScaleFactor(0.75)
         }
+        .lineLimit(1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(name)
+        .accessibilityValue(status)
     }
 }
 
@@ -316,16 +404,6 @@ private struct StagePill<Mark: View>: View {
         .frame(height: 26)
         .background(Color.surfaceMuted, in: .capsule)
         .fixedSize()
-    }
-}
-
-/// A straight line across the middle: a seismograph with nothing recorded yet.
-private struct FlatTrace: Shape {
-    func path(in rect: CGRect) -> Path {
-        Path { path in
-            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
-        }
     }
 }
 
@@ -446,21 +524,18 @@ private struct CheckBadge: View {
     }
 }
 
-/// A room's name on the plan, in a white capsule with an orange dot.
+/// A room's name on the plan, in a white capsule.
 private struct RoomTag: View {
     let name: String
 
     var body: some View {
-        HStack(spacing: 4) {
-            Circle().fill(Color.brandOrange).frame(width: 5, height: 5)
-            Text(name)
-                .font(.system(size: 9.5, weight: .semibold))
-                .lineLimit(1)
-        }
-        .padding(.horizontal, 6)
-        .frame(height: 16)
-        .background(Color.cardBackground, in: .capsule)
-        .overlay { Capsule().strokeBorder(Color.ink.opacity(0.12), lineWidth: 1) }
+        Text(name)
+            .font(.system(size: 9.5, weight: .semibold))
+            .lineLimit(1)
+            .padding(.horizontal, 6)
+            .frame(height: 16)
+            .background(Color.cardBackground, in: .capsule)
+            .overlay { Capsule().strokeBorder(Color.ink.opacity(0.12), lineWidth: 1) }
     }
 }
 
@@ -473,12 +548,6 @@ private extension View {
 
 #Preview("Home") {
     PaywallHomeStage()
-        .padding()
-        .background(Color.cardBackground)
-}
-
-#Preview("Room") {
-    PaywallRoomStage(roomName: "Kids’ room")
         .padding()
         .background(Color.cardBackground)
 }

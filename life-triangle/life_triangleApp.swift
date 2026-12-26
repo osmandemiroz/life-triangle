@@ -92,11 +92,18 @@ enum LaunchArgument {
     static let debugQuakeDemo = "debugQuakeDemo"
     /// DEBUG: treats SafeZone Pro as bought, without contacting RevenueCat (for screenshots).
     static let proUnlocked = "-proUnlocked"
+    /// DEBUG: with `-proUnlocked`, a yearly plan in its free trial.
+    static let proTrial = "-proTrial"
+    /// DEBUG: opens the SafeZone Pro screen at launch as it looks from one place in the app (value:
+    /// `general`, `welcome`, `testedRoom`, or `lockedRoom`), for screenshots.
+    static let debugPaywall = "debugPaywall"
     /// DEBUG: shows the SafeZone Pro plans at US prices without contacting RevenueCat (for
     /// screenshots and the App Review screenshot).
     static let proPreviewPlans = "-proPreviewPlans"
     /// DEBUG: uses the App Store sandbox instead of RevenueCat's Test Store.
     static let revenueCatAppStore = "-revenueCatAppStore"
+    /// DEBUG: the App Store event started yesterday, whatever the date is (for tests and screenshots).
+    static let eventRunning = "-eventRunning"
     /// DEBUG: acts as if this device had no LiDAR scanner, so rooms are drawn by hand.
     static let drawRooms = "-drawRooms"
     /// DEBUG: acts as if this device had a LiDAR scanner (the scan copy and buttons), and makes the

@@ -302,6 +302,7 @@ struct QuakeResultsPanel: View {
     var onReplay: () -> Void
     var onConfigure: () -> Void
     var onMakePlan: (() -> Void)?
+    var onAddRoom: (() -> Void)?
     var onEditBuilding: () -> Void
     var onShowMethod: () -> Void
 
@@ -415,10 +416,18 @@ struct QuakeResultsPanel: View {
                 .buttonStyle(.pill(.primary))
                 .accessibilityIdentifier("quake.makePlan")
             } else if isDemo {
-                Text(String(localized: "This is a demo room. Scan one of your own rooms to get a fix-it plan for it."))
+                Text(String(localized: "This is a demo room. Your own furniture will move differently."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let onAddRoom {
+                    Button(action: onAddRoom) {
+                        Label(String(localized: "Test Your Own Room"), systemImage: AddRoomStyle.symbol)
+                    }
+                    .buttonStyle(.pill(.primary))
+                    .accessibilityIdentifier("quake.testOwnRoom")
+                }
             }
             HStack(spacing: 10) {
                 Button(action: onReplay) {

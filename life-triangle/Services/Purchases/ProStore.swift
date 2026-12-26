@@ -79,6 +79,15 @@ final class ProStore {
                 willRenew: true,
                 expirationDate: Calendar.current.date(byAdding: .year, value: 1, to: .now)
             )
+            if arguments.contains(LaunchArgument.proTrial) {
+                membership = ProMembership(
+                    productID: "safezone_pro_annual",
+                    isTrial: true,
+                    willRenew: true,
+                    expirationDate: Calendar.current.date(byAdding: .day, value: 7, to: .now)
+                )
+            }
+            TrialReminder.shared.follow(membership)
             return
         }
         if arguments.contains(LaunchArgument.proPreviewPlans) {
@@ -172,6 +181,7 @@ final class ProStore {
         let wasPro = isPro
         isPro = entitlement?.isActive == true
         membership = isPro ? entitlement.map(ProMembership.init(entitlement:)) : nil
+        TrialReminder.shared.follow(membership)
         // A lapsed subscriber has used their trial; ask the store again rather than keep offering it.
         if wasPro != isPro, !plans.isEmpty {
             let current = plans

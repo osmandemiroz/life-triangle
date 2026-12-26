@@ -1,1 +1,1 @@
-survival,guide,family,hazards,falling,furniture,seismic,aftershock,protection,zone,home,cover,tremor
+hazards,falling,furniture,aftershock,protection,zone,cover,tremor,evacuation,shelter,quakes,scan,3d

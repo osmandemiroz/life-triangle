@@ -45,6 +45,8 @@ struct HomeView: View {
                     .reveal(1)
                 }
 
+                eventSection
+
                 HStack(spacing: 12) {
                     Button { router.startScan() } label: {
                         if CompatibilityChecker.canScanRooms {
@@ -110,7 +112,7 @@ struct HomeView: View {
             .navigationTransition(.zoom(sourceID: "demoPicker", in: sheetNamespace))
         }
         .fullScreenCover(item: $demoRoom) { demo in
-            QuakeLabView(source: .demo(demo))
+            QuakeLabView(source: .demo(demo), onAddRoom: router.startScan)
         }
         .sheet(isPresented: $isShowingPro) {
             ProPaywallView()
@@ -118,6 +120,24 @@ struct HomeView: View {
     }
 
     // MARK: Sections
+
+    @ViewBuilder
+    private var eventSection: some View {
+        let now = Date.now
+        if let event = SeasonalEvent.current(at: now) {
+            Button { router.zoom(to: .seasonalEvent(event)) } label: {
+                SeasonalEventCard(
+                    event: event,
+                    progress: SeasonalEventProgress(event: event, spaces: spaces, checklist: checklistItems, lastDrillTimestamp: lastDrillTimestamp),
+                    phase: event.phase(at: now)
+                )
+            }
+            .buttonStyle(.card)
+            .zoomSource(for: .seasonalEvent(event))
+            .accessibilityIdentifier("home.event")
+            .reveal(1)
+        }
+    }
 
     @ViewBuilder
     private var roomsSection: some View {
@@ -150,18 +170,11 @@ struct HomeView: View {
             .padding(.horizontal, -Metrics.screenPadding)
             .reveal(4)
 
-            if hasRoomWaitingForPro {
-                Button { isShowingPro = true } label: {
-                    DashboardCard(
-                        title: String(localized: "Test your other rooms"),
-                        subtitle: proStore.featuredTrialDuration.map { String(localized: "Try SafeZone Pro free for \($0).") }
-                            ?? String(localized: "SafeZone Pro brings the earthquake simulator to every room."),
-                        symbol: "waveform.path", tint: .brandOrange
-                    )
-                }
-                .buttonStyle(.card)
-                .accessibilityIdentifier("home.pro")
-                .reveal(4)
+            if offersPro {
+                Button { isShowingPro = true } label: { ProOfferCard() }
+                    .buttonStyle(.card)
+                    .accessibilityIdentifier("home.pro")
+                    .reveal(4)
             }
         }
     }
@@ -256,10 +269,11 @@ struct HomeView: View {
 
     private var fixItTasks: [FixItTask] { spaces.flatMap(\.fixItTasks) }
 
-    /// True once the free room is used and another saved room needs SafeZone Pro for its
-    /// earthquake test — the moment Pro has something concrete to offer.
-    private var hasRoomWaitingForPro: Bool {
+    /// True once a room has been tested, or another saved room needs SafeZone Pro for its earthquake
+    /// test — when Pro has something concrete to offer.
+    private var offersPro: Bool {
         guard !proStore.isPro else { return false }
+        if spaces.contains(where: { $0.quakeSummaryData != nil }) { return true }
         let freeRoomID = ProRoomSlots.freeRoomID
         let earnedRoomID = ProRoomSlots.earnedRoomID
         let doneFixCount = fixItTasks.count(where: \.isDone)
@@ -506,6 +520,20 @@ struct DashboardCard: View {
         .cardSurface(padding: 14)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// SafeZone Pro for the rest of the home, with the free trial if this person can start one.
+struct ProOfferCard: View {
+    @Environment(ProStore.self) private var proStore
+
+    var body: some View {
+        DashboardCard(
+            title: String(localized: "Test your other rooms"),
+            subtitle: proStore.featuredTrialDuration.map { String(localized: "Try SafeZone Pro free for \($0).") }
+                ?? String(localized: "SafeZone Pro brings the earthquake simulator to every room."),
+            symbol: "waveform.path", tint: .brandOrange
+        )
     }
 }
 

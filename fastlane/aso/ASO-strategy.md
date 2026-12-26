@@ -258,3 +258,56 @@ Research uses the same autosuggest method as the rest of this file, in `data/aut
   accepted (`SECONDARY` in the validator), because their main markets are elsewhere.
 - **Interface language.** Both descriptions say the interface is in English and Turkish, because neither language
   is localized in the app.
+
+## Changed 2026-12-25 for 1.4.53: preparedness and the drill instead of scanning
+
+Six weeks after launch, search results were checked by position (iTunes Search API, first 200 results), next to App Store
+autosuggest. Positions, not volumes: neither source gives search numbers.
+
+| Storefront | Ranks | Doesn't rank |
+|---|---|---|
+| US | earthquake safety 2, earthquake kit 6, earthquake drill 33, earthquake preparedness 41, earthquake simulator 161 | room scanner, lidar room scanner, triangle of life, emergency preparedness |
+| Türkiye | deprem güvenliği 1, hayat üçgeni 1, yaşam üçgeni 2, deprem tatbikatı 2, deprem simülasyonu 4, deprem anında 13, deprem hazırlık 14, afet çantası 15, deprem çantası 16 | deprem simülatörü (only 8 apps do), oda tarama |
+| Japan | 家具転倒防止 1, 地震対策 3, 地震体験 3, 地震 シミュレーション 4 | |
+| Mexico / Italy / Taiwan | simulador de sismos 4 / simulatore terremoto 3 / 地震模擬 7 | |
+
+**Decisions:**
+- **English (en-US, en-GB):** the subtitle "Quake Simulator & Room Scanner" becomes "Preparedness Drill & Simulator". The
+  scanning words (scanner, lidar, 3d, scan) never ranked and give their space to quake, survival, home and family. The
+  preparedness, drill and simulator terms already rank, so they move into the stronger field. "Earthquake" stays in the
+  name and combines with all of them.
+- **en-AU** loses the words en-GB now carries (survival, guide, home, family) and keeps scan and 3d for New Zealand and
+  Australia.
+- **Turkish:** "Oda Tarama ve Sarsıntı Testi" becomes "Deprem Simülatörü ve Tatbikatı", a phrase people type that the app
+  wasn't found for. "tatbikat" leaves the keyword field, which gains "öncesi" (deprem öncesi).
+- **Everything else is unchanged.** Those listings already rank for their main terms.
+- **Check again** four weeks after release, with the same searches. If "earthquake simulator" and "deprem simülatörü"
+  haven't moved, put the old subtitle back.
+
+## In-App Events: Earthquake-Ready New Year (added 2026-12-25)
+
+Installs are the main limit, and an event card is a second place in search results and on the product page, without an ad
+budget. Texts, dates and settings: `event_new_year_2027.py` (18 locales, checked against Apple's limits).
+
+- **Why the new year:** people make plans for their home in January, and it belongs to no disaster. It runs in every
+  storefront at once.
+- **Words:** the event name carries the main term in each language (earthquake, deprem, 地震, sismo, terremoto…), and the
+  short description carries what people do: test, secure, drill. The name doesn't repeat the badge, and no text has a
+  price, "best" or "free".
+- **Settings:** badge Challenge, no purchase needed, for new users, high priority, 175 territories. The card appears on
+  1 January 2027, the event runs from 4 January to 1 February, always at 08:00 UTC.
+- **Link:** `safezonear://event/new-year-2027`. It only works from version 1.4.53, so **1.4.53 has to be released before
+  the card appears on 1 January.**
+- **Artwork:** `screenshots/in-app-events/new-year-2027/` (card 3840×2160, details 2160×3840), without any text, because
+  the App Store writes over the lower part.
+- **Judge it** in App Store Connect > Analytics > In-App Events: event page views, then downloads from the event.
+
+**Next events, one at a time:**
+
+| When | Where | Idea |
+|---|---|---|
+| 1–7 March 2027 | Türkiye | Deprem Haftası: a family drill week. Submit by about 20 February |
+| 30 August – 5 September 2027 | Japan | 防災週間 (Disaster Preparedness Week): secure the furniture |
+| 21 October 2027 | US, Canada, Italy and other ShakeOut countries | The Great ShakeOut drill |
+
+Each event needs its own entry in `SeasonalEvent` and an app update, because the app only opens events it knows.

@@ -8,6 +8,7 @@
 //  works anywhere; the AR view is an optional extra when standing in the room.
 //
 
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -15,6 +16,7 @@ struct SafetyAnalysisView: View {
     @Bindable var space: ScannedSpace
     @Environment(\.modelContext) private var modelContext
     @Environment(AppRouter.self) private var router
+    @Environment(AppState.self) private var appState
 
     @State private var filter: SafetyMapFilter = .all
     @State private var selection: ZoneSelection?
@@ -25,7 +27,12 @@ struct SafetyAnalysisView: View {
     @State private var didRefresh = false
     @State private var quakeLab: QuakeLabEntry?
     @State private var quakeLabRequest: QuakeLabRequest<QuakeLabEntry>?
+    @State private var paywall: ProPaywallEntry?
+    /// What was known about this room when the simulator opened, to tell a new test from saved results.
+    @State private var testDateBeforeLab: Date?
+    @State private var opensPlanAfterLab = false
     @Environment(ProStore.self) private var proStore
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         let zones = space.sortedProtectionZones
@@ -52,6 +59,13 @@ struct SafetyAnalysisView: View {
                     onOpenPlan: { router.push(.fixItPlan) }
                 )
                 .reveal(2)
+
+                // Watching one room shake raises the question about the others.
+                if space.quakeSummaryData != nil && !proStore.isPro {
+                    Button { paywall = .general } label: { ProOfferCard() }
+                        .buttonStyle(.card)
+                        .accessibilityIdentifier("results.pro")
+                }
 
                 mapCard
                     .reveal(3)
@@ -84,6 +98,9 @@ struct SafetyAnalysisView: View {
 
                 if isInFlow {
                     Button {
+                        if zones.first?.type.tier == .recommended {
+                            ReviewPrompt.record(.protectionSpotFound, using: requestReview)
+                        }
                         router.popToRoot()
                     } label: {
                         Text(String(localized: "Done"))
@@ -136,11 +153,17 @@ struct SafetyAnalysisView: View {
         .fullScreenCover(isPresented: $showsAR) {
             SafetyMapView(space: space)
         }
-        .quakeLabAccess($quakeLabRequest) { entry in quakeLab = entry }
-        .fullScreenCover(item: $quakeLab) { entry in
-            QuakeLabView(source: .room(space), startsWithResults: entry == .results) {
+        .sheet(item: $paywall) { ProPaywallView(entry: $0) }
+        .quakeLabAccess($quakeLabRequest) { entry in
+            testDateBeforeLab = space.quakeSummary?.runAt
+            opensPlanAfterLab = false
+            quakeLab = entry
+        }
+        .fullScreenCover(item: $quakeLab, onDismiss: offerProAfterTest) { entry in
+            QuakeLabView(source: .room(space), startsWithResults: entry == .results, onOpenPlan: {
+                opensPlanAfterLab = true
                 router.push(.fixItPlan)
-            }
+            })
         }
         .confirmationDialog(String(localized: "Delete this room?"), isPresented: $isConfirmingDelete, titleVisibility: .visible) {
             Button(String(localized: "Delete Room"), role: .destructive) {
@@ -320,6 +343,15 @@ struct SafetyAnalysisView: View {
 
     private func requestQuakeLab(_ entry: QuakeLabEntry) {
         quakeLabRequest = QuakeLabRequest(roomID: space.id, roomName: space.name, payload: entry)
+    }
+
+    /// Someone who just tested this room and closed the results, rather than going on to its fix-it
+    /// plan, is shown once what SafeZone Pro does for the rest of the home.
+    private func offerProAfterTest() {
+        guard !opensPlanAfterLab, !appState.isEarthquakeModePresented,
+              let runAt = space.quakeSummary?.runAt, runAt != testDateBeforeLab,
+              ProOffer.claim(.roomTested, store: proStore) else { return }
+        paywall = .testedRoom
     }
 
     /// True when this room's earthquake test would show SafeZone Pro rather than open, so the card

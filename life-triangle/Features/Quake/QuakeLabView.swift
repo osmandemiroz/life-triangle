@@ -20,6 +20,8 @@ struct QuakeLabView: View {
     let source: Source
     /// Opens the fix-it plan after this screen closes.
     var onOpenPlan: (() -> Void)?
+    /// Starts adding one of the user's own rooms after this screen closes; offered after a demo.
+    var onAddRoom: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -33,9 +35,10 @@ struct QuakeLabView: View {
     @State private var isShowingMethod = false
     @State private var isPanelCollapsed = false
 
-    init(source: Source, startsWithResults: Bool = false, onOpenPlan: (() -> Void)? = nil) {
+    init(source: Source, startsWithResults: Bool = false, onOpenPlan: (() -> Void)? = nil, onAddRoom: (() -> Void)? = nil) {
         self.source = source
         self.onOpenPlan = onOpenPlan
+        self.onAddRoom = onAddRoom
         _startsWithResults = State(initialValue: startsWithResults)
         switch source {
         case .room(let space):
@@ -223,6 +226,7 @@ struct QuakeLabView: View {
                         onReplay: model.replay,
                         onConfigure: model.configureAgain,
                         onMakePlan: space == nil ? nil : { makePlan(from: report) },
+                        onAddRoom: addRoomAction,
                         onEditBuilding: { buildingEdit = .edit },
                         onShowMethod: { isShowingMethod = true }
                     )
@@ -241,6 +245,15 @@ struct QuakeLabView: View {
     }
 
     // MARK: Actions
+
+    /// After a demo, the next step is the user's own room.
+    private var addRoomAction: (() -> Void)? {
+        guard model.isDemo, let onAddRoom else { return nil }
+        return {
+            dismiss()
+            onAddRoom()
+        }
+    }
 
     private func select(_ id: UUID?) {
         guard model.phase == .results, let id, model.report?.hazard(id: id) != nil else {

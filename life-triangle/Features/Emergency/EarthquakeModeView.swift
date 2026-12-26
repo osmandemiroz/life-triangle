@@ -22,6 +22,9 @@ struct EarthquakeModeView: View {
     @State private var situation: Situation = .indoors
     @State private var phase: EarthquakeModePhase = .during
     @State private var signals = EmergencySignals()
+    @State private var openedAt = Date.now
+    /// When Earthquake Mode was last noted before this time, in case this turns out to be a quick look.
+    @State private var previousOpening: Date?
 
     var body: some View {
         ZStack {
@@ -58,8 +61,9 @@ struct EarthquakeModeView: View {
         }
         .environment(\.colorScheme, .dark)
         .onAppear {
-            // It may be a real earthquake: no rating prompts for a few days.
-            ReviewPrompt.noteEarthquakeModeOpened()
+            // It may be a real earthquake: no rating prompts or offers for a few days.
+            openedAt = .now
+            previousOpening = ReviewPrompt.noteEarthquakeModeOpened(now: openedAt)
             UIApplication.shared.isIdleTimerDisabled = true
             // The check-in widget opens straight on the After tab, without the shaking alarm.
             if let requested = appState.takeRequestedPhase() {
@@ -150,6 +154,13 @@ struct EarthquakeModeView: View {
         .background(Color.black)
     }
 
+    private func close() {
+        if phase == .during, Date.now.timeIntervalSince(openedAt) < ReviewPromptPolicy.quickLookDuration {
+            ReviewPrompt.forgetEarthquakeMode(restoring: previousOpening)
+        }
+        dismiss()
+    }
+
     private func show(_ newPhase: EarthquakeModePhase) {
         guard newPhase != phase else { return }
         withAnimation(.lively) { phase = newPhase }
@@ -172,7 +183,7 @@ struct EarthquakeModeView: View {
     private var topBar: some View {
         HStack {
             Button {
-                dismiss()
+                close()
             } label: {
                 Label(String(localized: "Close"), systemImage: "xmark")
                     .font(.headline)

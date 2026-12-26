@@ -68,7 +68,7 @@ private struct QuakeLabAccessGate<Payload: Equatable>: ViewModifier {
                 Text(claimMessage(claim))
             }
             .sheet(item: $paywallRequest, onDismiss: openAfterPurchase) { request in
-                ProPaywallView(lockedRoomName: request.roomName)
+                ProPaywallView(entry: .lockedRoom(id: request.roomID, name: request.roomName))
             }
     }
 

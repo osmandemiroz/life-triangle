@@ -1,1 +1,1 @@
-Oda Tarama ve Sarsıntı Testi
+Deprem Simülatörü ve Tatbikatı

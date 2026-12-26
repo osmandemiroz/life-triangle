@@ -8,6 +8,28 @@ The app's niche shapes everything below. It's a safety app that people open befo
 - never put a prompt or a paywall near a frightening moment;
 - grow through families and households rather than through tricks.
 
+> **Update, 25 December 2026 (version 1.4.53).** RevenueCat showed why nobody had paid: 61 new customers since launch,
+> only 24 of them on a version that sells the plans, and no trial or purchase started. The Pro screen only opened from
+> Settings or from testing a *second* room, so most people never saw it. What changed:
+>
+> - **Pro introduces itself twice, ever** (`Services/Purchases/ProOffer.swift`): once after onboarding, with "Not Now" in
+>   the corner from the first moment, and once after someone tests their own first room and closes the results without
+>   going on to the fix-it plan. Never within 10 minutes of the last Pro screen, never in the 72 hours after Earthquake
+>   Mode, never without loaded prices, and never to existing users as a welcome. Earthquake Mode closes the Pro screen.
+> - **New Pro screen:** the person's own rooms with their hazard counts, free and Pro side by side, the trial on real
+>   dates, and the plans, price and button always on screen. There is no countdown, no invented review, no trial toggle
+>   and no delayed close button.
+> - **Trial reminder** (`TrialReminder.swift`): an optional local notification two days before the trial ends.
+> - **Demo → own room:** a demo's results end with "Test Your Own Room"; before, they ended in a sentence.
+> - **Rating prompt:** finishing a room that has a recommended protection spot may now ask, coming back on another day
+>   counts (twice at most) but never asks, and there's no ask within 10 minutes of the Pro screen. Opening Earthquake Mode
+>   for under 30 seconds and closing it counts as looking around, not as an earthquake.
+> - **First In-App Event:** "Earthquake-Ready New Year", 4 January to 1 February 2027 (`Models/SeasonalEvent.swift`,
+>   `Features/Home/SeasonalEventView.swift`). Three free steps: shake-test an own room, secure one thing, do the drill.
+>   They tick themselves off, and the last screen invites family. The App Store card opens the event directly, after
+>   onboarding for new people, and the welcome Pro screen stays out of the way.
+> - **The free tier is unchanged.** Sections 2 and 3 below describe the rules before this update.
+
 ---
 
 ## 1. Tester feedback: "the app only works on iPhone Pro / Pro Max". Real issue, now fixed
@@ -95,7 +117,7 @@ That "earn a room" loop also drives the behaviour we want (practising, fixing). 
 
 **⏳ Next growth moves, highest leverage first**
 1. **Institutions.** Schools, municipalities, building managers and workplaces need preparedness tools, and the TÜBİTAK 2209-A study gives credibility. One school or district partnership can beat months of ASO.
-2. **In-App Events on the App Store.** Run them around the Great ShakeOut (third Thursday of October) and Turkey's remembrance dates (6 February, 17 August). Frame them as preparedness and remembrance, never fear.
+2. **In-App Events on the App Store.** The first one runs in January 2027; the calendar is in `fastlane/aso/ASO-strategy.md`. Tie them to preparedness dates (Deprem Haftası, the Great ShakeOut), not to the anniversary of a disaster: App Review rejects apps that profit from tragic events, and it isn't what this app is for.
 3. **Apple Search Ads** on exact-match "deprem" / "earthquake" terms once ratings are above about 4.5 and there are at least 20 of them.
 4. **Screenshots:** add the drawing screen (see section 1). Optionally A/B test the first screenshot with Product Page Optimization.
 
